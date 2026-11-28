@@ -439,6 +439,12 @@ b,strong{font-weight:800}
 .mo-fig{width:54px;height:54px;flex:0 0 54px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.06)}.mo-tx{flex:1}.mo-tx p{margin:0 0 6px;font-size:.93rem;line-height:1.4}.mo-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .mo-x{background:none;border:0;color:var(--muted);font:inherit;font-size:.8rem;margin-top:8px;padding:0;cursor:pointer;text-decoration:underline}
 .teaser{display:flex;gap:12px;align-items:center;text-align:left;padding:10px;border-radius:14px;background:rgba(215,180,106,.08);border:1px dashed rgba(215,180,106,.5);margin:6px 0 12px}.teaser img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:0 0 auto}.teaser span{font-size:.9rem;line-height:1.35}.teaser b{display:block;color:var(--gold2);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.ew-look{font-size:.9rem;color:var(--muted);margin:8px 0;text-align:center}
+.ew-line{margin:12px 0 4px}.ew-track{position:relative;height:12px;border-radius:6px;background:rgba(255,255,255,.06);overflow:visible}.ew-track span{position:absolute;top:0;height:100%;border-right:1px solid rgba(0,0,0,.4)}.ew-track span:nth-child(odd){background:rgba(215,180,106,.18)}.ew-track span:nth-child(even){background:rgba(215,180,106,.08)}
+.ew-g{position:absolute;top:-3px;height:18px;border:2px solid rgba(255,255,255,.6);border-radius:4px}.ew-m{position:absolute;top:-6px;width:4px;height:24px;margin-left:-2px;background:var(--gold);border-radius:2px;box-shadow:0 0 8px var(--gold)}
+.ew-ticks{position:relative;height:14px;font-size:.7rem;color:var(--muted);margin-top:6px}.ew-ticks span{position:absolute;transform:translateX(-50%)}
+.ew-cues{margin-top:10px;font-size:.92rem}.ew-cues ul{margin:6px 0 0;padding-left:18px}.ew-cues li{margin:3px 0}.ew-contrast{margin:8px 0 0;font-size:.88rem;color:var(--muted)}
+.bn-new{text-align:center;font-size:.75rem;letter-spacing:.05em;text-transform:uppercase;color:var(--gold2);margin:10px 0 0}
 .bn-btn{width:100%;margin-top:8px;border-color:rgba(215,180,106,.6)!important}
 .bn-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);margin:6px 0 12px;overflow:hidden}.bn-bar i{display:block;height:100%;background:var(--gold);transition:width .25s linear}
 .bn-img img{max-height:34vh;object-fit:contain}.bn-name{margin:10px 0 0;text-align:center}
@@ -452,6 +458,7 @@ b,strong{font-weight:800}
 .fm-ring{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid #f2d16b;border-radius:50%;box-shadow:0 0 0 3px rgba(0,0,0,.4),0 0 18px #f2d16b;animation:fmPulse 1.2s ease-in-out infinite alternate}
 @keyframes fmPulse{to{transform:translate(-50%,-50%) scale(1.08)}}
 .fm-dot{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;border:2px solid #fff}.fm-dot.ok{background:#5fae6a}.fm-dot.bad{background:#c0574f}
+.fm-four{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fm-four .fm-pic img{aspect-ratio:1}
 .fm-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fm-pic{padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:none;cursor:pointer;color:inherit;text-align:left}.fm-pic img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}.fm-pic small{display:block;padding:6px 8px;font-size:.8rem}
 .fm-pic.ok{border-color:#5fae6a}.fm-pic.dim{opacity:.45}
 .fm-cols{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}.fm-cols>div{display:flex;flex-direction:column;gap:8px}
@@ -5690,16 +5697,19 @@ function teaserHTML(t,r){ const R=TRACKS[t]&&TRACKS[t].rounds[r]; if(!R||R.soon|
   return `<div class="teaser"><img src="${P(q.in.img)}" alt=""><span><b>Voorproefje les ${r+1}</b>${first} <i>Wat zou het betekenen?</i></span></div>`; }
 /* ---------- bonusronde: 30 seconden waar of niet waar ---------- */
 let BN=null; const BN_SEC=30;
-function bonusPool(){ const out=[]; for(const t of TRACK_ORDER){ const T=TRACKS[t]; if(!T||T.bundle) continue; T.rounds.forEach((R,r)=>{ if(!R||R.soon||!R.q) return; const done=(st.results||{})[K(r,t)]||{}; R.q.forEach((q,i)=>{ if(q&&q.opts&&q.opts.length>=2&&q.in&&(i in done)&&!q.type) out.push({q,key:t+'|'+r+'|q'+i}); }); }); } return out; }
-function bonusStart(){ document.querySelectorAll('.lb').forEach(x=>x.remove()); const pool=bonusPool().sort(()=>Math.random()-.5); if(pool.length<4) return toast('Speel eerst een paar lessen');
+function bonusPool(){ const played=[], fresh=[], recent=new Set(st.bonusRecent||[]);
+  for(const t of TRACK_ORDER){ const T=TRACKS[t]; if(!T||T.bundle) continue; T.rounds.forEach((R,r)=>{ if(!R||R.soon||!R.q) return; const done=(st.results||{})[K(r,t)]||{}; R.q.forEach((q,i)=>{ if(!q||!q.opts||q.opts.length<2||!q.in||q.type) return; const x={q,key:t+'|'+r+'|q'+i,isNew:!(i in done)}; (x.isNew?fresh:played).push(x); }); }); }
+  const sh=a=>a.sort(()=>Math.random()-.5); const pA=sh(played.filter(x=>!recent.has(x.key))), pR=sh(played.filter(x=>recent.has(x.key))), fA=sh(fresh.filter(x=>!recent.has(x.key))), fR=sh(fresh.filter(x=>recent.has(x.key)));
+  return [...pA,...fA,...pR,...fR]; }
+function bonusStart(){ document.querySelectorAll('.lb').forEach(x=>x.remove()); const pool=bonusPool(); if(pool.filter(x=>!x.isNew).length<4) return toast('Speel eerst een paar lessen');
   BN={pool,i:0,ok:0,bad:0,end:Date.now()+BN_SEC*1000,cur:null}; st.view='bonus'; bonusNext(); clearInterval(window._bnT); window._bnT=setInterval(bonusTick,250); }
-function bonusNext(){ const x=BN.pool[BN.i%BN.pool.length]; BN.i++; const truth=Math.random()<.5, wr=x.q.opts.map((o,k)=>k).filter(k=>k!==x.q.c); const k=truth?x.q.c:wr[Math.floor(Math.random()*wr.length)];
+function bonusNext(){ const x=BN.pool[BN.i%BN.pool.length]; BN.i++; st.bonusRecent=[...(st.bonusRecent||[]).filter(k=>k!==x.key),x.key].slice(-300); const truth=Math.random()<.5, wr=x.q.opts.map((o,k)=>k).filter(k=>k!==x.q.c); const k=truth?x.q.c:wr[Math.floor(Math.random()*wr.length)];
   BN.cur={x,truth,txt:x.q.opts[k]}; bonusView(); }
 function bonusView(){ if(!BN) return hub(); const c=BN.cur, left=Math.max(0,Math.ceil((BN.end-Date.now())/1000));
   $(`<div class="dq bn"><div class="top"><button class="btn small" onclick="bonusEnd(true)">✕ Stoppen</button><span class="dq-clock bn-clock">⏱ ${left}s · ${BN.ok} goed</span></div>
    <div class="bn-bar"><i style="width:${left/BN_SEC*100}%"></i></div>
    <div class="frame dq-img bn-img"><img src="${P(c.x.q.in.img)}" alt=""></div>
-   <p class="bn-name"><b>${c.x.q.name}</b> betekent hier:</p><div class="fm-stmt">${mythOpt(c.txt)}</div>
+   ${c.x.isNew?'<p class="bn-new">Nieuw: alvast oefenen uit een volgende les</p>':''}<p class="bn-name"><b>${c.x.q.name}</b> betekent hier:</p><div class="fm-stmt">${mythOpt(c.txt)}</div>
    <div class="fm-tfb"><button class="fm-btn no" onclick="bonusAns(false)">✗ Niet waar</button><button class="fm-btn yes" onclick="bonusAns(true)">✓ Waar</button></div>
    <p class="muted center" style="font-size:.8rem;margin-top:10px">Tip: pijltje links is niet waar, rechts is waar.</p></div>`); }
 function bonusTick(){ if(!BN||st.view!=='bonus'){ clearInterval(window._bnT); return; } const left=Math.max(0,Math.ceil((BN.end-Date.now())/1000)); const c=document.querySelector('.bn-clock'), b=document.querySelector('.bn-bar i'); if(c) c.textContent=`⏱ ${left}s · ${BN.ok} goed`; if(b) b.style.width=(left/BN_SEC*100)+'%'; if(left<=0) bonusEnd(); }
@@ -5762,13 +5772,13 @@ function hofBoot(){ const m=location.hash.match(/hof=([A-Za-z0-9_-]+)/); if(!m) 
 /* ================= LESVORMEN: afwisseling binnen een les (pilot: De basis, les 1 t/m 4) ================= */
 const FMT_PILOT={
   0:{q:['tf','abc','tap','cmp','pair'], b:['tf','abc','tap','tf','abc'],
-     qtap:{2:{x:88,y:66,r:10,p:'Op dit schilderij staat een symbool voor <b>trouw in het huwelijk</b>. Waar zie je het? Tik erop.'}}, btap:{2:{x:9,y:50,r:10,p:'Ergens in deze kamer ligt een vrucht die in Brugge peperduur was: een echt <b>statussymbool</b>. Welke vrucht is het? Tik erop.'}}},
+     qtap:{2:{x:88,y:66,r:10,p:'Op dit schilderij staat een symbool voor <b>trouw in het huwelijk</b>. Waar zie je het? Tik erop.'}}, btap:{2:{x:9,y:50,r:8,p:'Ergens in deze kamer ligt iets uit het verre zuiden dat zo duur was dat alleen rijke kooplieden het konden betalen: een echt <b>statussymbool</b>. Wat is het? Tik erop.'}}},
   1:{q:['tf','abc','tap','cmp','pair'], b:['tf','abc','tap','tf','abc'],
-     qtap:{2:{x:46,y:84,r:11,p:'Maria staat op een symbool van haar <b>zuiverheid</b>. Waar zie je het? Tik erop.'}}, btap:{2:{x:62,y:67,r:8,p:'Tussen alle wetenschappelijke spullen ligt ook iets voor het <b>geloof</b>: een boek met kerkliederen. Waar ligt het? Tik erop.'}}},
+     qtap:{2:{x:46,y:84,r:11,p:'Maria staat op een symbool van haar <b>zuiverheid</b>. Waar zie je het? Tik erop.'}}, btap:{2:{x:62,y:67,r:6,p:'Holbein verstopte op dit schilderij een verwijzing naar de <b>Reformatie</b>, de grote geloofsstrijd van zijn tijd. Waar zit die? Tik erop.'}}},
   2:{q:['tf','abc','tap','cmp','pair'], b:['tf','abc','tap','abc'],
-     qtap:{2:{x:12,y:40,r:15,p:'Deze heilige herken je aan haar <b>attribuut</b>: het voorwerp dat bij haar verhaal hoort. Waar zie je het? Tik erop.'}}, btap:{2:{x:33,y:37,r:10,p:'Het spreekwoord luidt: <b>zo de ouden zongen, zo piepen de jongen</b>. Welke vader geeft hier het slechte voorbeeld, met zijn glas omhoog? Tik op hem.'}}},
+     qtap:{2:{x:12,y:40,r:15,p:'Deze heilige herken je aan haar <b>attribuut</b>: het voorwerp dat bij haar verhaal hoort. Waar zie je het? Tik erop.'}}, btap:{2:{x:33,y:37,r:8,alt:[{x:52,y:38,r:7}],p:'<b>Zo de ouden zongen, zo piepen de jongen.</b> Wie geeft de kinderen hier het slechte voorbeeld? Tik op die persoon.'}}},
   3:{q:['tf','abc','tap','cmp','pair'], b:['tap','abc','tf','tf','abc'],
-     qtap:{2:{x:66,y:75,r:10,p:'Op dit schilderij staat een symbool voor <b>vergankelijkheid</b>: niets duurt eeuwig. Waar zie je het? Tik erop.'}}, btap:{0:{x:47,y:74,r:9,p:'<b>Iemand de blauwe huik omhangen</b> betekent: je man bedriegen. Welke vrouw doet dat hier letterlijk? Tik op haar.'}}}};
+     qtap:{2:{x:66,y:75,r:10,p:'Op dit schilderij staat een symbool voor <b>vergankelijkheid</b>: niets duurt eeuwig. Waar zie je het? Tik erop.'}}, btap:{0:{x:47,y:74,r:6,p:'Ergens op dit schilderij <b>bedriegt een vrouw haar man</b>, letterlijk uitgebeeld als spreekwoord. Waar? Tik op haar.'}}}};
 const FMT_NAME={tf:'Waar of niet waar',abc:'Kies het juiste antwoord',tap:'Zoek en tik',cmp:'Vergelijk',pair:'Koppel'};
 function fmtOf(kind,r,i){ if(curT()!=='basis'||st.t!=='basis') return null; if(kind==='q'&&st.view!=='q') return null; const F=FMT_PILOT[r]; if(!F) return null; const f=(kind==='q'?F.q:F.b)[i]; return f&&f!=='abc'?f:null; }
 function fmtWrong(item){ return item.c===0?1:0; }
@@ -5781,13 +5791,16 @@ function tfHTML(item,key,a,fn){ const s=fmtTfOpt(item,key);
 function tfPick(fn,good,orig,c,said){ window._tfSaid=said; window[fn](good?c:(c===0?1:0)); }
 /* tik op het schilderij */
 function tapHTML(img,T,a,fn,item){ const mk=`<span class="fm-ring" style="left:${T.x}%;top:${T.y}%;width:${T.r*2}%;"></span>`;
-  if(a===null) return `<div class="fm-tap"><p class="fm-p">${T.p}</p><div class="fm-tapimg" onclick="tapAt(event,${T.x},${T.y},${T.r},'${fn}',${item.c})"><img src="${P(img)}" alt=""><span class="fm-hint">Tik op het schilderij</span></div></div>`;
+  if(a===null) return `<div class="fm-tap"><p class="fm-p">${T.p}</p><div class="fm-tapimg" onclick="window._tapT=${esc(JSON.stringify(T)).replace(/"/g,'&quot;')};tapAt(event,${T.x},${T.y},${T.r},'${fn}',${item.c})"><img src="${P(img)}" alt=""><span class="fm-hint">Tik op het schilderij</span></div></div>`;
   return `<div class="fm-tap"><div class="fm-tapimg done" onclick="lb('${img}','')"><img src="${P(img)}" alt="">${mk}${window._tapXY?`<span class="fm-dot ${a===item.c?'ok':'bad'}" style="left:${window._tapXY[0]}%;top:${window._tapXY[1]}%"></span>`:''}</div></div>`; }
 function tapAt(e,x,y,r,fn,c){ const b=e.currentTarget.getBoundingClientRect(); const px=(e.clientX-b.left)/b.width*100, py=(e.clientY-b.top)/b.height*100; window._tapXY=[px,py];
-  const ar=b.width/b.height, dx=(px-x), dy=(py-y)/ar; const ok=Math.hypot(dx,dy)<=r; window[fn](ok?c:(c===0?1:0)); }
+  const ar=b.width/b.height; const pts=[{x,y,r},...((window._tapT&&window._tapT.alt)||[])]; const ok=pts.some(q=>Math.hypot(px-q.x,(py-q.y)/ar)<=q.r); window[fn](ok?c:(c===0?1:0)); }
 /* vergelijk twee schilderijen */
-function cmpHTML(Q,other,a,item){ const L=hashS('cmp'+Q.in.img)%2===0; const A=L?[Q.in,other]:[other,Q.in];
-  return `<div class="fm-cmp"><p class="fm-p">Op welk van deze twee schilderijen staat een symbool voor <b>${mythOpt(item.opts[item.c])}</b>?</p><div class="fm-two">${A.map((w,k)=>{ const good=w===Q.in; const cls=a===null?'':good?'ok':'dim';
+function cmpSet(Q,item){ const tk=toks(item.opts[item.c]||''); const pool=[]; for(const t of ['basis']){ TRACKS[t].rounds.forEach((R,r)=>{ if(!R||R.soon) return; R.q.forEach(q=>{ if(q===Q||!q.in||q.in.img===Q.in.img) return; const ot=toks(q.opts[q.c]||''); let ov=0; ot.forEach(w=>{ if(tk.has(w)&&w.length>3) ov++; }); if(!ov) pool.push(q.in); }); }); }
+  const rr=rng(hashS('cmp4'+Q.in.img)); const pick=[]; const P2=pool.slice(); while(pick.length<3&&P2.length){ pick.push(P2.splice(Math.floor(rr()*P2.length),1)[0]); }
+  const all=[Q.in,...pick]; for(let i=all.length-1;i>0;i--){ const j=Math.floor(rr()*(i+1)); [all[i],all[j]]=[all[j],all[i]]; } return all; }
+function cmpHTML(Q,other,a,item){ const A=cmpSet(Q,item);
+  return `<div class="fm-cmp"><p class="fm-p">Op welk van deze vier schilderijen staat een symbool voor <b>${mythOpt(item.opts[item.c]).replace(/^./,c=>c.toLowerCase())}</b>?</p><div class="fm-four">${A.map((w,k)=>{ const good=w===Q.in; const cls=a===null?'':good?'ok':'dim';
     return `<button class="fm-pic ${cls}" ${a!==null?'disabled':''} onclick="answer(${good?item.c:(item.c===0?1:0)})"><img src="${P(w.img)}" alt="">${a!==null?`<small>${w.t}</small>`:''}</button>`; }).join('')}</div></div>`; }
 /* koppel symbolen aan betekenissen */
 let PAIR=null;
@@ -6820,6 +6833,18 @@ function ewYear(y){ if(!y) return null; const m=String(y).match(/(1[2-9]\d\d)/);
 function ewPool(){ const out=[], seen=new Set(); const add=(o)=>{ if(!o||!o.img||seen.has(o.img)) return; const yr=ewYear(o.y); if(!yr||yr<1250||yr>1960) return; seen.add(o.img); out.push({img:o.img,t:o.t,a:o.a,y:o.y,yr}); };
   for(const t of Object.keys(TRACKS)){ (TRACKS[t].rounds||[]).forEach(R=>{ if(!R||R.soon) return; (R.q||[]).forEach(q=>{ add(q.in); (q.also||[]).forEach(add); }); if(R.big) add(R.big); }); } return out; }
 const EW_PER=[[1250,1420,'middeleeuwen en gotiek'],[1420,1520,'renaissance'],[1520,1600,'maniërisme'],[1600,1720,'barok en Gouden Eeuw'],[1720,1790,'rococo'],[1790,1830,'neoclassicisme en romantiek'],[1830,1870,'romantiek en realisme'],[1870,1905,'impressionisme'],[1905,1961,'moderne kunst']];
+const EW_CUES={'middeleeuwen en gotiek':['Vaak een gouden achtergrond in plaats van lucht','Platte, langgerekte figuren met weinig diepte','Belangrijke personen zijn groter geschilderd dan de rest'],
+ 'renaissance':['Echte diepte: lijnen lopen naar één verdwijnpunt','Rustige, evenwichtige opbouw, vaak symmetrisch','Figuren met volume, klassieke gebouwen of een landschap'],
+ 'maniërisme':['Uitgerekte lichamen en gedraaide houdingen','Felle, soms onnatuurlijke kleuren','Volle, onrustige composities zonder rustpunt'],
+ 'barok en Gouden Eeuw':['Sterk licht tegen diep donker (clair-obscur)','Drama en beweging, of juist een stil huiselijk tafereel','Glanzende stoffen, metaal en heel precieze details'],
+ 'rococo':['Zachte pastelkleuren: roze, lichtblauw, crème','Speelse liefdestaferelen en feestjes in parken','Sierlijke krullen en luchtige, lichte toets'],
+ 'neoclassicisme en romantiek':['Strakke lijnen en helden uit de oudheid (neoclassicisme)','Of juist storm, natuur en grote gevoelens (romantiek)','Gladde verf waarin je de penseelstreek nauwelijks ziet'],
+ 'romantiek en realisme':['Gewone mensen en hun dagelijkse werk','Eerlijke, vaak donkere aardetinten','Grote, dramatische landschappen en luchten'],
+ 'impressionisme':['Losse penseelstreken die je duidelijk ziet','Buitenlicht en een vluchtig moment','Heldere kleuren en weinig zwart, ook in de schaduw'],
+ 'moderne kunst':['Vormen vereenvoudigd of in stukken gebroken','Kleur los van de werkelijkheid','Soms helemaal abstract: geen herkenbaar onderwerp']};
+const EW_LOOK=['Kijk eerst naar de achtergrond: goud, een diepe ruimte of losse vlekken?','Kijk naar de figuren: plat, rond, uitgerekt of vereenvoudigd?','Kijk naar het licht: egaal, of een fel contrast tussen licht en donker?','Kijk naar de verf: glad als glas, of zie je de penseelstreken?','Kijk naar de kleuren: goud, pastel, aardetinten of fel en onnatuurlijk?'];
+function ewLine(yr,guess){ const x=v=>((v-1250)/(1960-1250)*100).toFixed(1); const g=guess?(guess-1)*100:null;
+  return `<div class="ew-line"><div class="ew-track">${EW_PER.map(p=>`<span style="left:${x(p[0])}%;width:${x(p[1])-x(p[0])}%" title="${p[2]}"></span>`).join('')}${g!==null?`<i class="ew-g" style="left:${x(Math.max(1250,g))}%;width:${(100/(1960-1250)*100).toFixed(1)}%"></i>`:''}<b class="ew-m" style="left:${x(yr)}%"></b></div><div class="ew-ticks">${[1300,1500,1700,1900].map(v=>`<span style="left:${x(v)}%">${v}</span>`).join('')}</div></div>`; }
 function ewPeriod(yr){ const p=EW_PER.find(p=>yr>=p[0]&&yr<p[1]); return p?p[2]:''; }
 function ewStart(){ try{ setTimeout(()=>lauraTip('eeuw'),300); }catch(e){} const pool=ewPool().sort(()=>Math.random()-.5); const pick=[]; const cs={}; for(const x of pool){ const c=Math.floor(x.yr/100); if((cs[c]||0)>=3) continue; cs[c]=(cs[c]||0)+1; pick.push(x); if(pick.length>=EW_N) break; }
   EW={items:pick,i:0,ans:[],pts:0}; st.view='eeuw'; ewView(); scrollTo(0,0); }
@@ -6827,8 +6852,12 @@ function ewView(){ if(!EW) return hub(); st.view='eeuw'; const x=EW.items[EW.i],
   $(`<div class="dq rv ew"><div class="top"><button class="btn small" onclick="EW=null;hub()">✕ Stoppen</button><span class="dq-clock">${EW.i+1}/${EW.items.length} · ${EW.pts} pt</span></div>
    <div class="eyebrow">Raad de eeuw</div><h2 class="serif" style="margin:2px 0 8px">Uit welke eeuw komt dit werk?</h2>
    <div class="frame dq-img"><img src="${P(x.img)}" alt="" onerror="ewSkip()"></div>
+   ${a===undefined?`<p class="ew-look">🔍 ${EW_LOOK[EW.i%EW_LOOK.length]}</p>`:''}
    <div class="ew-c">${cents.map(c=>`<button class="ew-b ${a===undefined?'':c===cx?'ok':c===a?'bad':'dim'}" ${a!==undefined?'disabled':''} onclick="ewAns(${c})"><b>${c}e</b><small>${(c-1)*100}–${(c-1)*100+99}</small></button>`).join('')}</div>
-   ${a!==undefined?`<div class="card fb ${a===cx?'good':Math.abs(a-cx)===1?'':'bad'}"><b>${a===cx?'Precies goed! +10':Math.abs(a-cx)===1?'Net ernaast. +5':'Helaas.'}</b> <i>${x.t}</i>, ${x.a}, ${x.y}. Dat is de ${cx}e eeuw: <b>${ewPeriod(x.yr)}</b>.</div>
+   ${a!==undefined?`<div class="card fb ${a===cx?'good':Math.abs(a-cx)===1?'':'bad'}"><b>${a===cx?'Precies goed! +10':Math.abs(a-cx)===1?'Net ernaast. +5':'Helaas.'}</b> <i>${x.t}</i>, ${x.a}, ${x.y}. Dat is de ${cx}e eeuw: <b>${ewPeriod(x.yr)}</b>.
+     ${ewLine(x.yr,a)}
+     ${EW_CUES[ewPeriod(x.yr)]?`<div class="ew-cues"><b>Zo herken je de ${ewPeriod(x.yr)}:</b><ul>${EW_CUES[ewPeriod(x.yr)].map(c=>`<li>${c}</li>`).join('')}</ul></div>`:''}
+     ${a!==cx&&EW_CUES[ewPeriod((a-1)*100+50)]&&ewPeriod((a-1)*100+50)!==ewPeriod(x.yr)?`<p class="ew-contrast">Jij koos de ${a}e eeuw (${ewPeriod((a-1)*100+50)}). Daar zou je eerder zien: ${EW_CUES[ewPeriod((a-1)*100+50)][0].toLowerCase()}.</p>`:''}</div>
    ${nextBar(EW.i<EW.items.length-1?'Volgende werk →':'Bekijk je score →','ewNext()',a===cx)}`:''}</div>`); }
 function ewSkip(){ if(!EW||EW.ans[EW.i]!==undefined) return; const used=new Set(EW.items.map(x=>x.img)); const alt=ewPool().filter(x=>!used.has(x.img)).sort(()=>Math.random()-.5)[0]; if(!alt) return; EW.items[EW.i]=alt; ewView(); }
 function ewAns(c){ if(!EW||EW.ans[EW.i]!==undefined) return; const x=EW.items[EW.i], cx=Math.floor(x.yr/100)+1; EW.ans[EW.i]=c; const p=c===cx?10:Math.abs(c-cx)===1?5:0; EW.pts+=p; if(p===10){ try{ sfx('correct'); }catch(e){} xpAdd(3); } ewView();
@@ -6983,9 +7012,13 @@ function lsView(){ const S=LS.step, nm=st.name?', '+esc(st.name):'';
     <button class="btn primary big" onclick="lsDone()">Ga verder met je route</button>`;
   $(`<div class="dq ls"><div class="top"><button class="btn small" onclick="lsDone(true)">‹ Terug</button><span class="muted" style="font-size:.85rem">Waarom ik deze app maakte</span></div>${body}</div>`); scrollTo(0,0); }
 function lsDone(back){ if(!st.lauraStory){ st.lauraStory=1; try{ xpAdd(10); }catch(e){} } save(); hub(); }
+function lsPopCheck(){ if(st.lauraStory||st.lsPop===dqDay()||(st.lsPopN||0)>=2||!st.introDone) return; const d=(st.vdays||[]).length; if(d<2||d>7||modulesDone()<1) return;
+  setTimeout(()=>{ if(st.view!=='start'||document.querySelector('.lb')) return; st.lsPop=dqDay(); st.lsPopN=(st.lsPopN||0)+1; save(); const m=document.createElement('div'); m.className='lb gl-modal';
+    m.innerHTML=`<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${lauraSVG(0,false)}</div><div class="ob-bubble"><b>Mag ik je iets vertellen${st.name?', '+esc(st.name):''}?</b><br>Hoe ik zelf verliefd werd op de verhalen in schilderijen, en waarom ik deze app maakte. Het duurt maar twee minuten.</div>
+     <button class="btn primary big" onclick="this.closest('.lb').remove();lsStart()">Vertel maar</button><button class="btn small" style="margin-top:8px" onclick="this.closest('.lb').remove()">Een andere keer</button></div>`; qModal?qModal(m):document.body.appendChild(m); },2600); }
 function lsCard(){ if(st.lauraStory||!st.introDone) return ''; return `<button class="rv-card ls-card" onclick="lsStart()"><span class="rv-ic">💛</span><span class="rv-tx"><b>Waarom ik deze app maakte</b><small>Laura vertelt · 2 minuten</small></span></button>`; }
 
-function hub(){ st.view='start'; pathMode=null; save(); try{ if(!st.goal) st.goal={g:'een'}; }catch(e){} if(NOTI){ if(!NOTI.flushed) notiFlush(); NOTI.until=0; } setTimeout(notiLater,1400);
+function hub(){ st.view='start'; pathMode=null; save(); try{ if(!st.goal) st.goal={g:'een'}; }catch(e){} try{ lsPopCheck(); }catch(e){} if(NOTI){ if(!NOTI.flushed) notiFlush(); NOTI.until=0; } setTimeout(notiLater,1400);
   const h=new Date().getHours(), gr=h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond';
   const N=nextStep(), I=xpInfo(), alive=st.dqLast===dqDay()||st.dqLast===dqPrevDay(dqDay()), streak=alive?(st.dqStreak||0):0;
   const dqd=dqDone(), T=kvdToday(); try{ symLoadChunk(T.chunk); }catch(e){} const kd=T.K.ans!==undefined; const ch=st.chests||0;
@@ -6999,7 +7032,7 @@ function hub(){ st.view='start'; pathMode=null; save(); try{ if(!st.goal) st.goa
       <div class="hk-plaque"><b>${N.t}${m?', les '+m[1]:''}</b>${m&&/ · /.test(N.s)?`<small>${sub}</small>`:(!m?`<small>${N.s}</small>`:'')}</div>
       <button class="hk-cta" onclick="${N.fn}">${cta}</button>`; })()}
     <h2 class="hx-h hk-h">Vandaag</h2>${momentCard()}${goalBar()}
-    ${lsCard()}${routeCard2()}${dxCard()}${rvCard()}${ewCard()}${mmCard()}${hofCard()}
+    ${routeCard2()}${dxCard()}${rvCard()}${ewCard()}${mmCard()}
     <div class="hk-tiles">
       <button class="hk-tile ${dqd?'done':''}" onclick="dqStart()"><span class="hk-gilt sm"><span class="hk-mat"><img src="${P('q1')}" alt=""></span></span><b>Dagquiz</b><small>${dqd?`${st.dq[dqDay()].score}/5 goed`:'5 vragen'}</small></button>
       <button class="hk-tile ${kd?'done':''}" onclick="kvdView()"><span class="hk-gilt sm"><span class="hk-mat hk-kvd"><img src="${symImg(T.im[0])}" alt=""></span></span><b>Kunstwerk</b><small>${kd?'Bekeken':'van de dag'}</small></button>
@@ -7026,6 +7059,8 @@ function meView(){ st.view='me'; save(); const I=xpInfo(), alive=st.dqLast===dqD
     ${rvCard()}${meterHTML(rvMeter())}
     ${streak>=2?`<div class="share-row" style="margin:-6px 0 14px">${shareBtn('streak',streakShareText(streak),null,'Deel je reeks van '+streak+' dagen','small')}</div>`:''}
     <div class="hx-list">
+      ${row('🏅','Hall of Fame','Je oorkondes, badges en vrienden','hofView()')}
+      ${row('💛','Waarom Laura deze app maakte','Laura vertelt · 2 minuten','lsStart()')}
       ${row('🏛️','Mijn museum',`${museumPct()}% compleet · je zalen en favorieten`,"openFav('me')")}
       ${row('🃏','Mijn gidsen en kaarten','Band met je gidsen, weetjes en badges',"albumView('me')")}
       ${row('🏆','Testerscompetitie','Het volledige scorebord','boardView()')}
