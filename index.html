@@ -617,6 +617,7 @@ body:has(.opts.open):has(.detail-n) .photo img{max-height:min(31svh,310px)!impor
 .fsc-st{position:absolute;color:#f3d98a;font-size:16px;opacity:0;animation:fscTw 1.8s ease-in-out infinite}.fsc-st.s1{left:12%;top:14px;animation-delay:1.4s}.fsc-st.s2{left:52%;top:6px;animation-delay:1.9s}.fsc-st.s3{left:84%;top:18px;animation-delay:2.4s}
 @keyframes fscIn{to{transform:translate(-50%,0);opacity:1}}@keyframes fscSpot{to{opacity:1}}@keyframes fscBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes fscTw{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
 @media(prefers-reduced-motion:reduce){.fsc *{animation:none!important;opacity:1!important;transform:none!important}.fsc-fr{transform:translateX(-50%)!important}}
+.vupd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:9999;background:#d7b46a;color:#1b1f2e;border:0;border-radius:999px;padding:10px 18px;font:600 .92rem inherit;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 .lc2-rail.packed{gap:0;align-items:flex-start}.lc2-page{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;padding-right:2px}.lc2-page .lc2-card{flex:none;padding:12px 15px}.lc2-page .lc2-card>b{margin-bottom:3px}.lc2-page .lc2-card p{margin:0;line-height:1.4;font-size:.97rem}
 .lc2-hint{margin-left:auto;display:flex;align-items:center;gap:6px;background:rgba(215,180,106,.12);border:1px solid rgba(215,180,106,.4);border-radius:999px;padding:3px 12px 3px 3px;color:var(--gold2);font:inherit;font-size:.85rem;cursor:pointer;transition:opacity .3s}.lc2-hint.gone{opacity:0;pointer-events:none}
 .lc2-av{width:30px;height:30px;border-radius:50%;overflow:hidden;background:#2a3558;display:flex;align-items:flex-start;justify-content:center}.lc2-av svg{width:30px;height:auto}
@@ -14220,6 +14221,11 @@ async function statsView(days){ days=days||30; st.view='stats'; const key=localS
 try{ if(localStorage.getItem('kml-statskey')&&/[?&]stats=/.test(location.search)) setTimeout(()=>statsView(),600); }catch(e){}
 
 try{ addPairX(); }catch(e){} try{ addPairBron(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){}
+
+/* nieuwe versie? bij terugkomen in de app even checken en melden */
+const BUILD='1795991650';
+function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); if(m&&m[1]!==BUILD&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>location.reload(); document.body.appendChild(d); } }).catch(()=>{}); }
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
 </body>
 </html>
