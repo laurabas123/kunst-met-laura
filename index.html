@@ -7124,7 +7124,7 @@ function lsPopCheck(){ if(st.lauraStory||st.lsPop===dqDay()||(st.lsPopN||0)>=2||
      <button class="btn primary big" onclick="this.closest('.lb').remove();lsStart()">Vertel maar</button><button class="btn small" style="margin-top:8px" onclick="this.closest('.lb').remove()">Een andere keer</button></div>`; qModal?qModal(m):document.body.appendChild(m); },2600); }
 function lsCard(){ if(st.lauraStory||!st.introDone) return ''; return `<button class="rv-card ls-card" onclick="lsStart()"><span class="rv-ic">💛</span><span class="rv-tx"><b>Waarom ik deze app maakte</b><small>Laura vertelt · 2 minuten</small></span></button>`; }
 
-function hub(){ st.view='start'; pathMode=null; save(); try{ if(!st.goal) st.goal={g:'een'}; }catch(e){} try{ lsPopCheck(); }catch(e){} if(NOTI){ if(!NOTI.flushed) notiFlush(); NOTI.until=0; } setTimeout(notiLater,1400);
+function hub(){ st.view='start'; pathMode=null; save(); setTimeout(()=>{ try{ const im=document.querySelector('.hk-frame img[data-pk]'); if(im&&innerWidth>=700) hiFind(im.dataset.pk,1400).then(u=>{ if(!u) return; const x=new Image(); x.onload=()=>{ if(document.body.contains(im)) im.src=u; }; x.src=u; }); }catch(e){} },300); try{ if(!st.goal) st.goal={g:'een'}; }catch(e){} try{ lsPopCheck(); }catch(e){} if(NOTI){ if(!NOTI.flushed) notiFlush(); NOTI.until=0; } setTimeout(notiLater,1400);
   const h=new Date().getHours(), gr=h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond';
   const N=nextStep(), I=xpInfo(), alive=st.dqLast===dqDay()||st.dqLast===dqPrevDay(dqDay()), streak=alive?(st.dqStreak||0):0;
   const dqd=dqDone(), T=kvdToday(); try{ symLoadChunk(T.chunk); }catch(e){} const kd=T.K.ans!==undefined; const ch=st.chests||0;
