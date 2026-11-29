@@ -5971,6 +5971,15 @@ FMT_T.bijbel={
   5:{q:['tf','tap','abc','tf','pair'], b:['tf','abc','tap','abc','tf'], qtap:{1:{x:50,y:70,r:6,boxes:[[37,55,63,85]],p:'In het licht houdt een oude man iets heel bijzonders vast. <b>Wat?</b> Tik erop.'}}, btap:{2:{x:63,y:58,r:6,boxes:[[57,52,70,65]],p:'Ergens staat een dier dat voor Christus als <b>offer</b> staat. Tik erop.'}}},
   6:{q:['tf','abc','tf','tf','pair'], b:['tf','abc','tap','abc','tf'], qtap:{}, btap:{2:{x:16,y:22,r:6,boxes:[[3,12,32,34]],p:'Iemand houdt het licht vast bij dit verraad. <b>Wie?</b> Tik op haar.'}}},
   7:{q:['tf','abc','tap','tf','pair'], b:['tap','abc','tf','abc','tf'], qtap:{2:{x:45,y:73,r:6,boxes:[[39,62,53,84]],p:'Christus geeft iets dat de macht over <b>hemel en aarde</b> voorstelt. Tik erop.'}}, btap:{0:{x:51,y:37,r:6,boxes:[[39,24,63,50]],p:'Bovenin zit de <b>rechter</b> over de wereld. Waar? Tik op hem.'}}}};
+FMT_T.myth={
+  0:{q:['tf','abc','tap','tf','pair'], b:['tf','abc','tap','abc'], qtap:{2:{x:63,y:27,r:6,boxes:[[55,18,71,36]],p:'Deze godin draagt een klein teken in haar haar waaraan je haar herkent. Tik erop.'}}, btap:{2:{x:11,y:6,r:6,boxes:[[1,0,24,15]],p:'Linksboven staat iets dat herinnert aan Ariadnes <b>kroon</b>. Tik erop.'}}},
+  1:{q:['tf','abc','tf','pair','tap'], b:['tf','tap','abc','tf','abc'], qtap:{4:{x:75,y:35,r:6,boxes:[[52,8,98,64]],p:'Iemand vloog te dicht bij de zon. <b>Wie valt er?</b> Tik op hem.'}}, btap:{1:{x:66,y:7,r:6,boxes:[[50,0,83,17]],p:'Daphne verandert al in een boom. <b>Waar zie je dat begint?</b> Tik erop.'}}},
+  2:{q:['tap','abc','tf','pair','tf'], b:['tf','tap','abc','tf','abc'], qtap:{0:{x:60,y:20,r:6,boxes:[[49,4,76,36]],p:'Jupiter verschijnt hier in een vermomming. <b>Waar zie je hem?</b> Tik erop.'}}, btap:{1:{x:13,y:58,r:6,boxes:[[1,47,26,69]],p:'Ver weg staan Europa’s <b>vriendinnen</b>, wanhopig zwaaiend. Waar? Tik op hen.'}}},
+  3:{q:['tf','abc','tf','pair','tf'], b:['tap','abc','tf','abc','tf'], qtap:{}, btap:{0:{x:85,y:48,r:6,boxes:[[72,24,99,73]],p:'Iemand moet kiezen wie de mooiste godin is. <b>Wie?</b> Tik op hem.'}}},
+  4:{q:['tf','abc','tf','tf','pair'], b:['tf','tap','abc','abc','tf'], qtap:{}, btap:{1:{x:88,y:64,r:6,boxes:[[74,45,100,83]],p:'Juno herken je aan haar vaste <b>vogel</b>. Waar is hij? Tik erop.'}}},
+  5:{q:['tf','abc','tf','tf','pair'], b:['tf','tap','abc','tf','abc'], qtap:{}, btap:{1:{x:40,y:27,r:6,boxes:[[27,14,53,41]],p:'De oude man redt iets heel kostbaars uit de brandende stad. <b>Wat?</b> Tik erop.'}}},
+  6:{q:['tf','abc','tf','tf','pair'], b:['tf','abc','tap','abc','tf'], qtap:{}, btap:{2:{x:22,y:85,r:6,boxes:[[4,71,41,99]],p:'Ergens spelen kleine engeltjes met de <b>wapens</b> van de koning. Waar? Tik erop.'}}},
+  7:{q:['tf','abc','tf','tf','pair'], b:['tf','tap','abc','tf','abc'], qtap:{}, btap:{1:{x:15,y:20,r:6,boxes:[[0,0,33,46]],p:'Iemand blaast Venus naar de kust. <b>Wie?</b> Tik erop.'}}}};
 function fmtP(T,r){ return T==='basis'?FMT_PILOT[r]:(FMT_T[T]||{})[r]; }
 const FMT_SYM=['basis','mix','deugden','bijbel','myth','heilig','ge','n3'];
 function fmtAuto(kind,T,r,i){ const R=TRACKS[T]&&TRACKS[T].rounds[r]; if(!R) return null;
