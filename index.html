@@ -13945,8 +13945,12 @@ function lc2Pack(){ const rail=document.querySelector('.lc2-rail'); if(!rail||in
   cards.forEach(c=>{ c.style.minHeight='0'; const ch=c.offsetHeight+10; if(cur.length>=3||(cur.length>=2&&h+ch>avail)){ pages.push(cur); cur=[]; h=0; } cur.push(c); h+=ch; }); /* altijd 2, liefst 3 blokjes per pagina */
   if(cur.length) pages.push(cur);
   rail.innerHTML=''; pages.forEach(P=>{ const pg=document.createElement('div'); pg.className='lc2-page'; P.forEach(c=>pg.appendChild(c)); rail.appendChild(pg); });
-  const d=rail.nextElementSibling; if(pages.length<2){ d.innerHTML=''; return; }
+  const d=rail.nextElementSibling; requestAnimationFrame(lc2Grow); if(pages.length<2){ d.innerHTML=''; return; }
   d.innerHTML=pages.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')+`<button class="lc2-hint" onclick="const r=document.querySelector('.lc2-rail');r.scrollBy({left:r.clientWidth,behavior:'smooth'})"><span class="lc2-av">${lauraSVG(0,true)}</span><span class="lc2-say">Veeg voor meer</span><span class="lc2-arr">→</span></button>`; }
+function lc2Grow(){ const box=document.querySelector('.lc2-img'), hd=document.querySelector('.lc2-hd'), d=document.querySelector('.lc2-dots'), bar=document.querySelector('.nxbar'); if(!box||!d||innerWidth>=900) return;
+  const pages=[...document.querySelectorAll('.lc2-page')], tallest=Math.max(0,...pages.map(p=>p.offsetHeight)), rail=document.querySelector('.lc2-rail');
+  const bottom=rail.getBoundingClientRect().top+tallest+(d.offsetHeight+14), lim=innerHeight-(bar?bar.offsetHeight:0)-16, extra=lim-bottom; if(extra<12) return;
+  const w=box.offsetWidth, maxW=hd.offsetWidth*.6, nw=Math.min(maxW, w+(extra-8)/.75); if(nw>w+6) box.style.flexBasis=nw+'px'; }
 function lc2Dots(r){ const i=Math.round(r.scrollLeft/r.clientWidth), D=r.nextElementSibling, n=D.querySelectorAll('i').length; D.querySelectorAll('i').forEach((d,k)=>d.classList.toggle('on',k===i)); const h=D.querySelector('.lc2-hint'); if(h) h.classList.toggle('gone',i>=n-1); }
 function question(){ window.ROUND_END=false;
   if(st.view!=='kq') st.view='q';
