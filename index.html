@@ -603,6 +603,7 @@ body:has(.opts.open):has(.detail-n) .photo img{max-height:min(31svh,310px)!impor
 .lc2-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none}.lc2-rail::-webkit-scrollbar{display:none}
 .lc2-card{flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;padding:18px;border-radius:16px;background:var(--panel2,rgba(255,255,255,.05));border:1px solid rgba(215,180,106,.25);min-height:170px}.lc2-card>b{display:block;color:var(--gold2);margin-bottom:6px}.lc2-card p b{display:inline;color:inherit}
 @media(min-width:900px){.lc2{max-width:820px;margin:0 auto}.lc2-img{flex-basis:220px}.lc2-rail{display:grid;grid-template-columns:1fr 1fr;overflow:visible}.lc2-card{min-height:0;padding:14px 16px}.lc2-card p{font-size:.95rem;line-height:1.45}.lc2-card:last-child:nth-child(odd){grid-column:1/-1}.lc2-img img{aspect-ratio:16/9}.lc2-hd{margin:2px 0 10px}.lc2-dots{display:none!important}}.lc2-card p{margin:0;font-size:1.02rem;line-height:1.55}
+.fv-pic{position:relative}.fv-vd{position:absolute;z-index:3;top:10px;left:10px;padding:5px 12px;border-radius:999px;font-weight:700;font-size:.9rem;line-height:1.2;box-shadow:0 2px 8px rgba(0,0,0,.45)}.fv-vd.ok{background:#4f9a62;color:#fff}.fv-vd.bad{background:#c0574a;color:#fff}.fv-wr{color:#e58b7f;display:block;margin-bottom:2px}
 .lc2-rail.packed{gap:0;align-items:flex-start}.lc2-page{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;padding-right:2px}.lc2-page .lc2-card{flex:none;padding:14px 16px}.lc2-page .lc2-card p{margin:0;line-height:1.45}
 .lc2-hint{margin-left:auto;display:flex;align-items:center;gap:6px;background:rgba(215,180,106,.12);border:1px solid rgba(215,180,106,.4);border-radius:999px;padding:3px 12px 3px 3px;color:var(--gold2);font:inherit;font-size:.85rem;cursor:pointer;transition:opacity .3s}.lc2-hint.gone{opacity:0;pointer-events:none}
 .lc2-av{width:30px;height:30px;border-radius:50%;overflow:hidden;background:#2a3558;display:flex;align-items:flex-start;justify-content:center}.lc2-av svg{width:30px;height:auto}
@@ -5951,7 +5952,7 @@ function hofBoot(){ const m=location.hash.match(/hof=([A-Za-z0-9_-]+)/); if(!m) 
   if((st.friends||{})[f.id]){ st.friends[f.id]=f; save(); } HOF_IN=f; setTimeout(()=>{ try{ history.replaceState(null,'',location.pathname); }catch(e){} hofFriend(f.id,f); },1600); }
 /* ================= LESVORMEN: afwisseling binnen een les (pilot: De basis, les 1 t/m 4) ================= */
 const FMT_PILOT={
-  4:{q:['tf','abc','tf','tf','abc','tf','tf','abc','tf','tf'], b:['abc','tf','abc','abc','tf']},
+  4:{q:['tf','abc','tf','tf','abc','tap','tf','abc','tf','abc','pair'], b:['abc','tf','abc','abc','tf'], qtap:{5:{x:67,y:22,r:6,boxes:[[61,13,74,37]],p:'Eustachius ziet tijdens de jacht een wonder dat hem bekeert. <b>Wat ziet hij?</b> Tik erop.'}}, btap:{}},
   5:{q:['abc','tf','tf','abc','tf'], b:['tf','abc','tf','tf','abc']},
   0:{q:['tf','abc','tap','cmp','pair'], b:['tf','abc','tap','tf','abc'],
      qtap:{2:{x:88,y:66,r:10,p:'Op dit schilderij staat een symbool voor <b>trouw in het huwelijk</b>. Waar zie je het? Tik erop.'}}, btap:{2:{x:9,y:50,r:8,p:'Ergens in deze kamer ligt iets uit het verre zuiden dat zo duur was dat alleen rijke kooplieden het konden betalen: een echt <b>statussymbool</b>. Wat is het? Tik erop.'}}},
@@ -6062,11 +6063,11 @@ let _cmpT=null,_cmpEl=null;
 function cmpTap(el,v,img,cap){ if(_cmpT&&_cmpEl===el){ clearTimeout(_cmpT); _cmpT=null; _cmpEl=null; lb(img,cap); return; } clearTimeout(_cmpT); _cmpEl=el; el.classList.add('pend'); _cmpT=setTimeout(()=>{ _cmpT=null; _cmpEl=null; answer(v); },320); }
 /* koppel symbolen aan betekenissen */
 let PAIR=null;
-function pairHTML(R,i,a,item){ const ids=[...new Set([0,1,i])].slice(0,3); const L=ids.map(k=>({k,t:R.q[k].name})), Rr=ids.map(k=>({k,t:R.q[k].opts[R.q[k].c]}));
+function pairHTML(R,i,a,item){ const ids=item.pairIds||[...new Set([0,1,i])].slice(0,3); const LT=k=>item.pairIds?R.q[k].in.t:R.q[k].name, RT=k=>item.pairR?item.pairR[k]:R.q[k].opts[R.q[k].c]; const L=ids.map(k=>({k,t:LT(k)})), Rr=ids.map(k=>({k,t:RT(k)}));
   const rr=rng(hashS('pair'+st.r)); for(let j=Rr.length-1;j>0;j--){ const m=Math.floor(rr()*(j+1)); [Rr[j],Rr[m]]=[Rr[m],Rr[j]]; }
   if(!PAIR||PAIR.r!==st.r) PAIR={r:st.r,sel:null,done:{},err:0};
-  if(a!==null) return `<div class="fm-pair done">${ids.map(k=>`<div class="fm-prow" onclick="lb('${R.q[k].in.img}','${artLbCap(R.q[k].in)}')"><img src="${P(R.q[k].in.img)}" data-pk="${R.q[k].in.img}" alt=""><span><b>${R.q[k].name}</b><small>${mythOpt(R.q[k].opts[R.q[k].c])}</small></span></div>`).join('')}</div>`;
-  return `<div class="fm-pair"><p class="fm-p">${curT()==='basis'?'Welke betekenis hoort bij welk symbool? Tik eerst op een symbool en daarna op de betekenis.':'Wat hoort bij elkaar? Tik eerst links en daarna rechts.'}</p><div class="fm-cols"><div>${L.map(x=>`<button class="fm-pb ${PAIR.done[x.k]?'ok':PAIR.sel===x.k?'sel':''}" ${PAIR.done[x.k]?'disabled':''} onclick="pairSel(${x.k})">${x.t}</button>`).join('')}</div><div>${Rr.map(x=>`<button class="fm-pb ${PAIR.done[x.k]?'ok':''}" ${PAIR.done[x.k]?'disabled':''} onclick="pairTo(${x.k},${ids.length},${item.c})">${mythOpt(x.t)}</button>`).join('')}</div></div></div>`; }
+  if(a!==null) return `<div class="fm-pair done">${ids.map(k=>`<div class="fm-prow" onclick="lb('${R.q[k].in.img}','${artLbCap(R.q[k].in)}')"><img src="${P(R.q[k].in.img)}" data-pk="${R.q[k].in.img}" alt=""><span><b>${LT(k)}</b><small>${mythOpt(RT(k))}</small></span></div>`).join('')}</div>`;
+  return `<div class="fm-pair"><p class="fm-p">${item.pairP?item.pairP:curT()==='basis'?'Welke betekenis hoort bij welk symbool? Tik eerst op een symbool en daarna op de betekenis.':'Wat hoort bij elkaar? Tik eerst links en daarna rechts.'}</p><div class="fm-cols"><div>${L.map(x=>`<button class="fm-pb ${PAIR.done[x.k]?'ok':PAIR.sel===x.k?'sel':''}" ${PAIR.done[x.k]?'disabled':''} onclick="pairSel(${x.k})">${x.t}</button>`).join('')}</div><div>${Rr.map(x=>`<button class="fm-pb ${PAIR.done[x.k]?'ok':''}" ${PAIR.done[x.k]?'disabled':''} onclick="pairTo(${x.k},${ids.length},${item.c})">${mythOpt(x.t)}</button>`).join('')}</div></div></div>`; }
 function pairSel(k){ PAIR.sel=k; question(); }
 function pairTo(k,n,c){ if(PAIR.sel===null) return toast('Kies eerst een symbool links'); if(PAIR.sel===k){ PAIR.done[k]=1; try{ sfx('correct'); }catch(e){} } else { PAIR.err++; const b=[...document.querySelectorAll('.fm-pb')].find(x=>x.getAttribute('onclick')===`pairTo(${k},${n},${c})`); if(b){ b.classList.add('shake'); } toast('Net niet, probeer opnieuw'); }
   PAIR.sel=null; if(Object.keys(PAIR.done).length>=n){ const ok=PAIR.err<=1; window._pairErr=PAIR.err; PAIR=null; answer(ok?c:(c===0?1:0)); } else question(); }
@@ -6105,12 +6106,12 @@ function fbVar(){ return curT()==='kenner'?null:'A1'; }
 function fbView(Q,a){ const V=fbVar(), good=a===Q.c, f=fmtOf('q',st.r,st.i); const vd=fmtVerdict(f,good,Q,qKey()); const used=new Set();
   const W=artWhere(Q.in)||''; const cap=`<b>${Q.in.a||''}</b> · <i>${Q.in.t||''}</i>${W?' · '+String(W).split(',')[0]:''}`;
   const head=V==='A3'?`<div class="fv-h ${good?'ok':'bad'}">${good?'✓':'✗'} ${vd}</div>`:`<div class="fv-h ${good?'ok':'bad'}"><span class="fv-ic">${good?'✓':'✗'}</span>${vd}</div>`;
-  const pic=`<div class="fv-pic ${V==='A3'?'wide':''}" onclick="lb('${Q.in.img}','${artLbCap(Q.in)}')">${Q.pin?`<span class="ph-pinw"><img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt=""><span class="sa-pin" style="left:${Q.pin.x}%;top:${Q.pin.y}%"><i>${Q.pin.l||''}</i><b></b></span></span>`:`<img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt="">`}</div>`;
+  const pic=`<div class="fv-pic ${V==='A3'?'wide':''}" onclick="lb('${Q.in.img}','${artLbCap(Q.in)}')"><span class="fv-vd ${good?'ok':'bad'}">${good?'✓ Goed':'✗ Fout'}</span>${Q.pin?`<span class="ph-pinw"><img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt=""><span class="sa-pin" style="left:${Q.pin.x}%;top:${Q.pin.y}%"><i>${Q.pin.l||''}</i><b></b></span></span>`:`<img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt="">`}</div>`;
   const AL=Q.also||[];
   const also=!AL.length?'':V==='A3'?`<div class="fv-tag">Ook te zien in</div><div class="fv-mos n${Math.min(3,AL.length)}">${AL.slice(0,3).map(w=>`<button onclick="lb('${w.img}','${artLbCap(w)}')"><img src="${P(w.img)}" data-pk="${w.img}" alt="${esc(w.t)}"></button>`).join('')}</div>`
     :`<div class="fv-tag">Ook te zien in</div><div class="fv-row">${AL.slice(0,3).map(w=>`<button onclick="lb('${w.img}','${artLbCap(w)}')"><img src="${P(w.img)}" data-pk="${w.img}" alt="${esc(w.t)}"><small>${String(w.a||'').replace(/\s*\(.*?\)/g,'').split(' ').slice(-1)[0]}</small></button>`).join('')}</div>`;
   $(`<div>${topBar()}<div class="fv fv-scroll">${head}${pic}<div class="fv-cap">${cap}</div>
-    ${f==='pair'?'':`<div class="fv-tag c">${esc(Q.name)} betekent</div><div class="fv-ans">${mythOpt(Q.opts[Q.c])}</div>`}
+    ${f==='pair'?'':`<div class="fv-tag c">${good?'':'<span class="fv-wr">✗ Jouw antwoord was fout. </span>'}${esc(Q.name)} betekent</div><div class="fv-ans">${mythOpt(Q.opts[Q.c])}</div>`}
     <p class="fv-exp">${linkTerms(Q.exp,used)}</p>${also}
     <button class="fbx-redo" style="display:block;margin:14px auto 0" onclick="delete res(st.r)[st.i];question()">↺ Vraag opnieuw</button></div>
     ${nextBar(st.i<ROUNDS[st.r].q.length-1?'Volgende vraag →':'Door naar de eindtoets ★','nav(1)',good,'nav(-1)')}</div>`); scrollTo(0,0); { const go=()=>{ const t=document.querySelector('.fv-pic'), bar=document.querySelector('.nxbar'), end=document.querySelector('.fbx-redo'); if(t&&end){ { const im=t.querySelector('img'), al=document.querySelector('.fv-row')||end; const avail=innerHeight-(bar?bar.offsetHeight:0)-16, span=al.getBoundingClientRect().bottom-t.getBoundingClientRect().top; if(im&&span>avail){ const h=im.getBoundingClientRect().height; im.style.setProperty('max-height',Math.max(130,h-(span-avail))+'px','important'); } } const top0=t.getBoundingClientRect().top+scrollY-8, need=end.getBoundingClientRect().bottom+scrollY+10-(innerHeight-(bar?bar.offsetHeight:0)); scrollTo({top:Math.max(0,Math.min(top0,need)),behavior:'smooth'}); } }; setTimeout(go,450); } }
@@ -7303,6 +7304,10 @@ function lsPopCheck(){ if(st.lauraStory||st.lsPop===dqDay()||(st.lsPopN||0)>=2||
 function lsCard(){ if(st.lauraStory||!st.introDone) return ''; return `<button class="rv-card ls-card" onclick="lsStart()"><span class="rv-ic">💛</span><span class="rv-tx"><b>Waarom ik deze app maakte</b><small>Laura vertelt · 2 minuten</small></span></button>`; }
 
 function addPairX(){ try{ const R=TRACKS.basis.rounds[2]; if(R&&R.q.length===5) R.q.push({...R.q[4],pairX:1,also:[]}); }catch(e){} }
+function addPairBron(){ try{ const R=TRACKS.basis.rounds[4]; if(!R||R.q.length!==10) return;
+  R.q.push({icon:null, name:'Koppel: welke bron?', in:R.q[1].in, question:'Uit welk boek komt elk verhaal?', opts:['Alles goed gekoppeld','Niet goed gekoppeld'], c:0, pairIds:[1,3,5,7], pairR:{1:'De Bijbel',3:'Ovidius’ Metamorfosen',5:'De Gulden Legende',7:'Ripa’s Iconologia'},
+    pairP:'Uit welk boek komt elk verhaal? Tik eerst op een schilderij en daarna op de bron.',
+    exp:'<b>Mozes</b> komt uit de <b>Bijbel</b>, <b>Actaeon</b> uit de <b>Metamorfosen</b> van Ovidius, <b>Eustachius</b> uit de <b>Gulden Legende</b> en de <b>Roem</b> uit <b>Ripa’s Iconologia</b>. Weet je de bron, dan kun je het verhaal opzoeken.', also:[]}); }catch(e){} }
 function hub(){ st.view='start'; pathMode=null; save(); setTimeout(()=>{ try{ const im=document.querySelector('.hk-frame img[data-pk]'); if(im&&innerWidth>=700) hiFind(im.dataset.pk,1400).then(u=>{ if(!u) return; const x=new Image(); x.onload=()=>{ if(document.body.contains(im)) im.src=u; }; x.src=u; }); }catch(e){} },300); try{ if(!st.goal) st.goal={g:'een'}; }catch(e){} try{ lsPopCheck(); }catch(e){} if(NOTI){ if(!NOTI.flushed) notiFlush(); NOTI.until=0; } setTimeout(notiLater,1400);
   const h=new Date().getHours(), gr=h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond';
   const N=nextStep(), I=xpInfo(), alive=st.dqLast===dqDay()||st.dqLast===dqPrevDay(dqDay()), streak=alive?(st.dqStreak||0):0;
@@ -14188,7 +14193,7 @@ async function statsView(days){ days=days||30; st.view='stats'; const key=localS
     <h3>Bezoekers per dag</h3><div class="sday">${(D.days||[]).map(d=>`<div title="${d.d}: ${d.n}"><i style="height:${Math.max(4,Math.round(d.n/Math.max(...D.days.map(x=>x.n))*60))}px"></i></div>`).join('')}</div></div>`); }
 try{ if(localStorage.getItem('kml-statskey')&&/[?&]stats=/.test(location.search)) setTimeout(()=>statsView(),600); }catch(e){}
 
-try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){}
+try{ addPairX(); }catch(e){} try{ addPairBron(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){}
 </script>
 </body>
 </html>
