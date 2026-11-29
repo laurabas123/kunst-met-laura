@@ -599,6 +599,7 @@ body:has(.opts.open):has(.detail-n) .photo img{max-height:min(31svh,310px)!impor
 .fm-pic{position:relative}.fm-zm{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(11,17,32,.72);border:1px solid rgba(215,180,106,.6);color:var(--ink);font-size:.85rem;z-index:2}
 .fm-pic.pend{border-color:var(--gold)}.fm-hint2{font-size:.8rem;color:var(--muted);margin:-4px 0 8px}
 .sa-pin i:empty{display:none}.sa-pin i:empty+b{width:4px;height:16px;filter:drop-shadow(0 0 3px rgba(0,0,0,.8))}.sa-pin i:empty+b::after{margin:14px 0 0 -8px;border-left-width:10px;border-right-width:10px;border-top-width:14px}
+.lc-only .lcard{margin-top:8px}.lc-only .lc-rows dd{margin-bottom:10px}
 .hk-eb{display:none}
 @media(min-width:900px){
  .hk-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px;align-items:center;margin:4px 0 18px}
@@ -13814,10 +13815,12 @@ function question(){ window.ROUND_END=false;
   const T=curT(); const Q = TRACKS[T].rounds[st.r].q[st.i];
   const a = (st.i in res(st.r,T)) ? res(st.r,T)[st.i] : null;
   if(Q.type) return kennerRender(Q,a,T);
+  window.LREAD=window.LREAD||{};
+  if(Q.learn&&a===null&&!LREAD[qKey()]){ $(`<div>${topBar()}<h2>Eerst even lezen</h2><div class="lc-only">${learnCard(Q.learn,false).replace('Lees de kaart, bekijk het voorbeeld en beantwoord dan de vraag.','Lees de kaart. Daarna krijg je er een vraag over.')}</div>${nextBar('Naar de vraag →',"LREAD[qKey()]=1;question();scrollTo(0,0)",null,st.i>0?'nav(-1)':null)}</div>`); scrollTo(0,0); return; }
   if(a===null) window._tapXY=null; const FM=fmtQ(Q,a), showPh=!FM||FM.photo||(a!==null&&FM.after);
   let h = `<div>${topBar()}
     <h2>${a===null?`Vraag ${st.i+1}`:FM&&FM.solo?`${st.i+1}. Koppelpuzzel`:`${st.i+1}. ${Q.name}`}</h2>${FM?FM.head:''}
-    ${!showPh?'':Q.learn?`<div class="mini qmix">${photo(a===null?{...Q.in,t:'Titel volgt na je antwoord'}:Q.in,Q.icon,a!==null&&Q.pin)}${learnCard(Q.learn,a!==null)}</div>`:photo(a===null?{...Q.in,t:'Titel volgt na je antwoord'}:Q.in,Q.icon,a!==null&&Q.pin)}
+    ${!showPh?'':Q.learn&&a!==null?`<div class="mini qmix">${photo(Q.in,Q.icon,Q.pin)}${learnCard(Q.learn,true)}</div>`:photo(a===null?{...Q.in,t:'Titel volgt na je antwoord'}:Q.in,Q.icon,a!==null&&Q.pin)}
     ${((!showPh||fmtOf('q',st.r,st.i)==='tf')&&a===null)||(FM&&FM.solo)?'':`<div class="context"><div>${a===null&&diffOf()==='g'?'<b class="muted">🔒 Maker, titel en museum zie je na je antwoord</b>':a===null?`<b>${Q.in.a}</b><div class="meta muted">🔒 Titel volgt na je antwoord</div><div class="meta mus">${Q.in.where}</div><div class="cap1"><b>${Q.in.a}</b>${Q.in.where?` · ${String(Q.in.where).split(',')[0]}`:''}</div>`:artCapHTML(Q.in)}</div></div>`}
     ${FM&&!FM.q&&(a===null||FM.solo)?'':`<p style="margin-top:14px;font-size:1.05rem">${Q.question}</p>`}
     ${FM?FM.body:optsHtml(Q,qKey(),a,'answer')}`;
