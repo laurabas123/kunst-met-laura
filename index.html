@@ -469,7 +469,7 @@ body:has(.fm-tf:not(.done)) .context{padding-top:8px;padding-bottom:8px}
 .fm-pic.ok{border-color:#5fae6a}.fm-pic.dim{opacity:.45}
 .fm-cols{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}.fm-cols>div{display:flex;flex-direction:column;gap:8px}
 .fm-pb{padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;font:inherit;text-align:left;cursor:pointer}.fm-pb.sel{border-color:var(--gold);box-shadow:0 0 0 2px rgba(215,180,106,.4)}.fm-pb.ok{border-color:#5fae6a;opacity:.6}.fm-pb.shake{animation:shake .3s 2}
-.fm-prow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.fm-prow span{color:var(--muted);text-align:right}
+.fm-prow{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);cursor:zoom-in}.fm-prow img{width:56px;height:56px;object-fit:cover;border-radius:8px;flex:0 0 auto}.fm-prow b{display:block}.fm-prow small{display:block;color:var(--muted);font-size:.9rem}
 .an{position:absolute;inset:0;pointer-events:none;z-index:4}
 .an-rule i{position:absolute;left:50%;top:58%;width:10px;height:10px;margin:-5px;border-radius:50%;background:radial-gradient(#fff6cf,#d7b46a 60%,transparent 70%);animation:anRule 3.2s ease-in-out var(--d) infinite;opacity:0}
 @keyframes anRule{0%{opacity:0;transform:rotate(var(--a)) translateX(0) scale(.4)}40%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(110px) scale(1.2)}}
@@ -5823,7 +5823,7 @@ let PAIR=null;
 function pairHTML(R,i,a,item){ const ids=[...new Set([0,1,i])].slice(0,3); const L=ids.map(k=>({k,t:R.q[k].name})), Rr=ids.map(k=>({k,t:R.q[k].opts[R.q[k].c]}));
   const rr=rng(hashS('pair'+st.r)); for(let j=Rr.length-1;j>0;j--){ const m=Math.floor(rr()*(j+1)); [Rr[j],Rr[m]]=[Rr[m],Rr[j]]; }
   if(!PAIR||PAIR.r!==st.r) PAIR={r:st.r,sel:null,done:{},err:0};
-  if(a!==null) return `<div class="fm-pair done">${ids.map(k=>`<div class="fm-prow"><b>${R.q[k].name}</b><span>${mythOpt(R.q[k].opts[R.q[k].c])}</span></div>`).join('')}</div>`;
+  if(a!==null) return `<div class="fm-pair done">${ids.map(k=>`<div class="fm-prow" onclick="lb('${R.q[k].in.img}','${artLbCap(R.q[k].in)}')"><img src="${P(R.q[k].in.img)}" data-pk="${R.q[k].in.img}" alt=""><span><b>${R.q[k].name}</b><small>${mythOpt(R.q[k].opts[R.q[k].c])}</small></span></div>`).join('')}</div>`;
   return `<div class="fm-pair"><p class="fm-p">Welke betekenis hoort bij welk symbool? Tik eerst op een symbool en daarna op de betekenis.</p><div class="fm-cols"><div>${L.map(x=>`<button class="fm-pb ${PAIR.done[x.k]?'ok':PAIR.sel===x.k?'sel':''}" ${PAIR.done[x.k]?'disabled':''} onclick="pairSel(${x.k})">${x.t}</button>`).join('')}</div><div>${Rr.map(x=>`<button class="fm-pb ${PAIR.done[x.k]?'ok':''}" ${PAIR.done[x.k]?'disabled':''} onclick="pairTo(${x.k},${ids.length},${item.c})">${mythOpt(x.t)}</button>`).join('')}</div></div></div>`; }
 function pairSel(k){ PAIR.sel=k; question(); }
 function pairTo(k,n,c){ if(PAIR.sel===null) return toast('Kies eerst een symbool links'); if(PAIR.sel===k){ PAIR.done[k]=1; try{ sfx('correct'); }catch(e){} } else { PAIR.err++; const b=[...document.querySelectorAll('.fm-pb')].find(x=>x.getAttribute('onclick')===`pairTo(${k},${n},${c})`); if(b){ b.classList.add('shake'); } toast('Net niet, probeer opnieuw'); }
@@ -5833,7 +5833,7 @@ function fmtQ(Q,a){ const f=fmtOf('q',st.r,st.i); if(!f) return null; const R=TR
   if(f==='tf') return {head:fmtHead(f), photo:true, q:true, body:tfHTML(Q,qKey(),a,'answer')};
   if(f==='tap'&&F.qtap[st.i]) return {head:fmtHead(f), photo:false, q:false, body:tapHTML(Q.in.img,F.qtap[st.i],a,'answer',Q)};
   if(f==='cmp'){ const o=R.q[(st.i+1)%R.q.length].in; return {head:fmtHead(f), photo:false, q:false, body:cmpHTML(Q,o,a,Q)}; }
-  if(f==='pair') return {head:fmtHead(f), photo:false, after:true, q:false, body:pairHTML(R,st.i,a,Q)};
+  if(f==='pair') return {head:fmtHead(f), photo:false, after:false, q:false, solo:true, body:pairHTML(R,st.i,a,Q)};
   return null; }
 function fmtB(B,D,a){ if(a===null) window._tapXY=null; const f=fmtOf('b',st.r,st.bigStep); if(!f) return null; const F=FMT_PILOT[st.r];
   if(f==='tf') return {head:fmtHead(f), desc:true, q:true, body:tfHTML(D,bKey(),a,'bigAnswer')};
@@ -13669,10 +13669,10 @@ function question(){ window.ROUND_END=false;
   if(Q.type) return kennerRender(Q,a,T);
   if(a===null) window._tapXY=null; const FM=fmtQ(Q,a), showPh=!FM||FM.photo||(a!==null&&FM.after);
   let h = `<div>${topBar()}
-    <h2>${a===null?`Vraag ${st.i+1}`:`${st.i+1}. ${Q.name}`}</h2>${FM?FM.head:''}
+    <h2>${a===null?`Vraag ${st.i+1}`:FM&&FM.solo?`${st.i+1}. Koppelpuzzel`:`${st.i+1}. ${Q.name}`}</h2>${FM?FM.head:''}
     ${!showPh?'':Q.learn?`<div class="mini qmix">${photo(a===null?{...Q.in,t:'Titel volgt na je antwoord'}:Q.in,Q.icon,a!==null&&Q.pin)}${learnCard(Q.learn,a!==null)}</div>`:photo(a===null?{...Q.in,t:'Titel volgt na je antwoord'}:Q.in,Q.icon,a!==null&&Q.pin)}
-    ${(!showPh||fmtOf('q',st.r,st.i)==='tf')&&a===null?'':`<div class="context"><div>${a===null&&diffOf()==='g'?'<b class="muted">🔒 Maker, titel en museum zie je na je antwoord</b>':a===null?`<b>${Q.in.a}</b><div class="meta muted">🔒 Titel volgt na je antwoord</div><div class="meta mus">${Q.in.where}</div>`:artCapHTML(Q.in)}</div></div>`}
-    ${FM&&!FM.q&&a===null?'':`<p style="margin-top:14px;font-size:1.05rem">${Q.question}</p>`}
+    ${((!showPh||fmtOf('q',st.r,st.i)==='tf')&&a===null)||(FM&&FM.solo)?'':`<div class="context"><div>${a===null&&diffOf()==='g'?'<b class="muted">🔒 Maker, titel en museum zie je na je antwoord</b>':a===null?`<b>${Q.in.a}</b><div class="meta muted">🔒 Titel volgt na je antwoord</div><div class="meta mus">${Q.in.where}</div>`:artCapHTML(Q.in)}</div></div>`}
+    ${FM&&!FM.q&&(a===null||FM.solo)?'':`<p style="margin-top:14px;font-size:1.05rem">${Q.question}</p>`}
     ${FM?FM.body:optsHtml(Q,qKey(),a,'answer')}`;
   if(a!==null){
     const good = a===Q.c;
