@@ -561,12 +561,13 @@ body:has(.fm-tf:not(.done)) .context{padding-top:8px;padding-bottom:8px}
 .fm-stack + .fm-tf .fm-btn{padding:13px}
 body:has(.fm-stack) .detail-n{display:inline-block;margin:6px 10px 6px 0}body:has(.fm-stack) .fm-tag{margin-bottom:6px}
 body:has(.fm-stack) h2{font-size:1.45rem;margin-bottom:6px}
+.cap1{display:none}
 /* ABC: alles op één scherm */
 @media(max-width:899px){
-body:has(.opts.open) .photo img{max-height:min(24svh,240px)!important;min-height:0!important}
+body:has(.opts.open) .photo img{max-height:min(36svh,360px)!important;min-height:0!important}
 body:has(.opts.open) .photo{padding:6px!important}
-body:has(.opts.open) .photo .zoom{display:none}
-body:has(.opts.open) .context{margin-top:6px;padding:6px 12px!important;font-size:.82rem;line-height:1.35}
+body:has(.opts.open) .context{margin:6px 0 0;padding:0 0 0 10px!important;background:none!important;border-radius:0;font-size:.85rem;line-height:1.3}
+body:has(.opts.open) .context>div>*:not(.cap1){display:none}body:has(.opts.open) .context .cap1{display:block;color:var(--muted)}body:has(.opts.open) .context .cap1 b{color:var(--ink);font-weight:600}
 body:has(.opts.open) h2{font-size:1.4rem;margin:2px 0 6px}
 body:has(.opts.open) .fade>p{margin:8px 0;font-size:.98rem!important;line-height:1.45}
 body:has(.opts.open) .opts{gap:7px;margin-top:6px}body:has(.opts.open) .opt{padding:10px 12px;min-height:0}
@@ -574,7 +575,7 @@ body:has(.opts.open) .detail-n{margin:4px 0}
 body:has(.opts.open) .progress{margin:6px 0}
 body:has(.opts.open) .mini+.card{margin-top:6px!important;padding:10px 12px;font-size:.88rem;line-height:1.4}
 body:has(.opts.open) .mini+.card+p{margin:8px 0 4px;font-size:.98rem!important}
-body:has(.opts.open):has(.detail-n) .photo img{max-height:min(20svh,200px)!important}
+body:has(.opts.open):has(.detail-n) .photo img{max-height:min(26svh,260px)!important}
 }
 .hk-eb{display:none}
 @media(min-width:900px){
@@ -13785,7 +13786,7 @@ function question(){ window.ROUND_END=false;
   let h = `<div>${topBar()}
     <h2>${a===null?`Vraag ${st.i+1}`:FM&&FM.solo?`${st.i+1}. Koppelpuzzel`:`${st.i+1}. ${Q.name}`}</h2>${FM?FM.head:''}
     ${!showPh?'':Q.learn?`<div class="mini qmix">${photo(a===null?{...Q.in,t:'Titel volgt na je antwoord'}:Q.in,Q.icon,a!==null&&Q.pin)}${learnCard(Q.learn,a!==null)}</div>`:photo(a===null?{...Q.in,t:'Titel volgt na je antwoord'}:Q.in,Q.icon,a!==null&&Q.pin)}
-    ${((!showPh||fmtOf('q',st.r,st.i)==='tf')&&a===null)||(FM&&FM.solo)?'':`<div class="context"><div>${a===null&&diffOf()==='g'?'<b class="muted">🔒 Maker, titel en museum zie je na je antwoord</b>':a===null?`<b>${Q.in.a}</b><div class="meta muted">🔒 Titel volgt na je antwoord</div><div class="meta mus">${Q.in.where}</div>`:artCapHTML(Q.in)}</div></div>`}
+    ${((!showPh||fmtOf('q',st.r,st.i)==='tf')&&a===null)||(FM&&FM.solo)?'':`<div class="context"><div>${a===null&&diffOf()==='g'?'<b class="muted">🔒 Maker, titel en museum zie je na je antwoord</b>':a===null?`<b>${Q.in.a}</b><div class="meta muted">🔒 Titel volgt na je antwoord</div><div class="meta mus">${Q.in.where}</div><div class="cap1"><b>${Q.in.a}</b>${Q.in.where?` · ${String(Q.in.where).split(',')[0]}`:''}</div>`:artCapHTML(Q.in)}</div></div>`}
     ${FM&&!FM.q&&(a===null||FM.solo)?'':`<p style="margin-top:14px;font-size:1.05rem">${Q.question}</p>`}
     ${FM?FM.body:optsHtml(Q,qKey(),a,'answer')}`;
   if(a!==null){
