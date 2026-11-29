@@ -448,7 +448,9 @@ b,strong{font-weight:800}
 .bn-btn{width:100%;margin-top:8px;border-color:rgba(215,180,106,.6)!important}
 .bn-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);margin:6px 0 12px;overflow:hidden}.bn-bar i{display:block;height:100%;background:var(--gold);transition:width .25s linear}
 .bn-img img{max-height:34vh;object-fit:contain}.bn-name{margin:10px 0 0;text-align:center}
-.hx:has(.fm-tf:not(.done)) .photo img,div:has(> .fm-tf:not(.done)) .photo img,body:has(.fm-tf:not(.done)) .photo img{max-height:min(26vh,260px)!important;min-height:110px!important}
+.hx:has(.fm-tf:not(.done)) .photo img,div:has(> .fm-tf:not(.done)) .photo img,body:has(.fm-tf:not(.done)) .photo img{max-height:min(36svh,360px)!important;min-height:110px!important}
+body:has(.fm-tf:not(.done)) .photo{padding:6px!important}
+.fm-tf .fm-q em{font-style:normal;font-weight:600;color:var(--gold2);white-space:nowrap}
 body:has(.fm-tf:not(.done)) .context{padding-top:8px;padding-bottom:8px}
 .fm-split{display:grid;grid-template-columns:40% 1fr;gap:10px;align-items:start}.fm-split .mini{margin:0}.fm-split .photo{padding:6px!important}.fm-split .photo img{max-height:200px!important;min-height:0!important;width:100%;object-fit:cover}.fm-split .card{margin:0;padding:12px;font-size:.9rem;line-height:1.4}.fm-split .photo .fav,.fm-split .photo .zoomhint{display:none}
 .fm-tf .fm-stmt{padding:12px 14px;margin:8px 0}.fm-tf .fm-ask{margin:2px 0 8px}
@@ -5925,8 +5927,8 @@ function fmtWrong(item){ return item.c===0?1:0; }
 function fmtTfOpt(item,key){ const o=optSet(item,key), wr=o.filter(x=>x.orig!==item.c); const showC=(hashS(key+'tf')%2)===0||!wr.length; return showC?{txt:item.opts[item.c],orig:item.c,truth:true}:{txt:wr[0].txt,orig:wr[0].orig,truth:false}; }
 function fmtHead(f){ return `<div class="fm-tag">${FMT_NAME[f]||''}</div>`; }
 /* waar of niet waar */
-function tfHTML(item,key,a,fn,lab){ const s=fmtTfOpt(item,key); const LB=lab||'Stelling: het antwoord is';
-  if(a===null) return `<div class="fm-tf"><div class="fm-stmt"><span class="fm-lab">${LB}${lab?' <em>Waar of niet waar?</em>':''}</span><span class="fm-q">${lab?mythOpt(s.txt)+'.':'“'+mythOpt(s.txt)+'”'}</span></div>${lab?'':'<p class="fm-ask">Klopt deze stelling?</p>'}<div class="fm-tfb"><button class="fm-btn no" onclick="tfPick('${fn}',${s.truth?0:1},${s.orig},${item.c},0)">✗ Niet waar</button><button class="fm-btn yes" onclick="tfPick('${fn}',${s.truth?1:0},${s.orig},${item.c},1)">✓ Waar</button></div></div>`;
+function tfHTML(item,key,a,fn,lab){ const s=fmtTfOpt(item,key); const LB=(lab&&lab!=='-')?lab:'Stelling: het antwoord is';
+  if(a===null) return `<div class="fm-tf"><div class="fm-stmt">${lab==='-'?'':`<span class="fm-lab">${LB}${lab?' <em>Waar of niet waar?</em>':''}</span>`}<span class="fm-q">${lab==='-'?mythOpt(s.txt)+'. <em>Waar of niet waar?</em>':lab?mythOpt(s.txt)+'.':'“'+mythOpt(s.txt)+'”'}</span></div>${lab?'':'<p class="fm-ask">Klopt deze stelling?</p>'}<div class="fm-tfb"><button class="fm-btn no" onclick="tfPick('${fn}',${s.truth?0:1},${s.orig},${item.c},0)">✗ Niet waar</button><button class="fm-btn yes" onclick="tfPick('${fn}',${s.truth?1:0},${s.orig},${item.c},1)">✓ Waar</button></div></div>`;
   const ok=a===item.c, said=window._tfSaid; return `<div class="fm-tf done"><div class="fm-stmt ${ok?'ok':'bad'}"><span class="fm-lab">Stelling: het antwoord is</span><span class="fm-q">“${mythOpt(s.txt)}”</span><span class="fm-res">${said===undefined?'':`Jij koos <b>${said?'waar':'niet waar'}</b>. `}${s.truth?'De stelling klopt.':'De stelling klopt niet. Het juiste antwoord is: <b>'+mythOpt(item.opts[item.c])+'</b>'}</span></div></div>`; }
 function tfPick(fn,good,orig,c,said){ window._tfSaid=said; window[fn](good?c:(c===0?1:0)); }
 /* tik op het schilderij */
@@ -5954,7 +5956,7 @@ function pairTo(k,n,c){ if(PAIR.sel===null) return toast('Kies eerst een symbool
   PAIR.sel=null; if(Object.keys(PAIR.done).length>=n){ const ok=PAIR.err<=1; window._pairErr=PAIR.err; PAIR=null; answer(ok?c:(c===0?1:0)); } else question(); }
 /* in de les: kies de juiste vorm */
 function fmtQ(Q,a){ const f=fmtOf('q',st.r,st.i); if(!f) return null; const R=TRACKS.basis.rounds[st.r], F=FMT_PILOT[st.r];
-  if(f==='tf') return {head:fmtHead(f), photo:true, q:true, body:tfHTML(Q,qKey(),a,'answer')};
+  if(f==='tf') return {head:fmtHead(f), photo:true, q:true, body:tfHTML(Q,qKey(),a,'answer',a===null?'-':null)};
   if(f==='tap'&&F.qtap[st.i]) return {head:fmtHead(f), photo:false, q:false, body:tapHTML(Q.in.img,F.qtap[st.i],a,'answer',Q)};
   if(f==='cmp'){ const o=R.q[(st.i+1)%R.q.length].in; return {head:fmtHead(f), photo:false, q:false, body:cmpHTML(Q,o,a,Q)}; }
   if(f==='pair') return {head:fmtHead(f), photo:false, after:false, q:false, solo:true, body:pairHTML(R,st.i,a,Q)};
