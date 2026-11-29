@@ -607,6 +607,16 @@ body:has(.opts.open):has(.detail-n) .photo img{max-height:min(31svh,310px)!impor
 .fv-h{white-space:nowrap;font-size:min(1.65rem,5.9vw)!important}.fv-ic{flex:none}
 .fv-roomy .fv-cap{font-size:.88rem!important;margin:6px 0 16px!important}.fv-roomy .fv-ans{font-size:1.65rem!important;line-height:1.15!important;margin:0 8px 12px!important}.fv-roomy .fv-exp{font-size:1.04rem!important;line-height:1.6!important;text-align:left!important;margin:0!important;padding:14px 16px 14px 18px;background:rgba(255,255,255,.04);border-radius:12px;border-left:3px solid #c9a45c}.fv-roomy .fbx-redo{margin-top:16px!important}.fv-roomy .fv-wr{display:block;text-align:center;font-weight:600;font-size:.9rem;margin:0 0 6px}
 .lc2-img img{object-position:50% 12%}.lc2-hd>div:last-child{min-width:0;flex:1}.lc2-hd h2{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.fsc{position:relative;height:190px;margin:-6px -6px 12px;overflow:hidden;border-radius:14px}.fsc-wall{position:absolute;inset:0;background:linear-gradient(#3a2f45,#2a2236 70%,#1b1724);}
+.fsc-floor{position:absolute;left:0;right:0;bottom:0;height:34px;background:repeating-linear-gradient(90deg,#5a3e2a 0 26px,#4d3424 26px 52px);box-shadow:inset 0 6px 10px rgba(0,0,0,.4)}
+.fsc-rope{position:absolute;left:6%;right:6%;bottom:44px;height:2px;background:#b8923f;border-radius:2px;opacity:.8}
+.fsc-fr{position:absolute;top:22px;width:24%;transform:translate(-50%,-30px);opacity:0;padding:5px;background:linear-gradient(135deg,#e7c873,#9c7426);box-shadow:0 6px 14px rgba(0,0,0,.5);animation:fscIn .7s cubic-bezier(.2,.8,.3,1.2) forwards}
+.fsc-fr img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.fsc-spot{position:absolute;top:-10px;width:30%;height:150px;transform:translateX(-50%);background:radial-gradient(ellipse at top,rgba(255,236,180,.28),transparent 70%);opacity:0;animation:fscSpot 1s ease forwards}
+.fsc-laura{position:absolute;right:-2px;bottom:4px;width:78px;animation:fscBob 2.4s ease-in-out 1.3s infinite}.fsc-laura svg{width:100%;height:auto;display:block}
+.fsc-st{position:absolute;color:#f3d98a;font-size:16px;opacity:0;animation:fscTw 1.8s ease-in-out infinite}.fsc-st.s1{left:12%;top:14px;animation-delay:1.4s}.fsc-st.s2{left:52%;top:6px;animation-delay:1.9s}.fsc-st.s3{left:84%;top:18px;animation-delay:2.4s}
+@keyframes fscIn{to{transform:translate(-50%,0);opacity:1}}@keyframes fscSpot{to{opacity:1}}@keyframes fscBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes fscTw{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.fsc *{animation:none!important;opacity:1!important;transform:none!important}.fsc-fr{transform:translateX(-50%)!important}}
 .lc2-rail.packed{gap:0;align-items:flex-start}.lc2-page{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;padding-right:2px}.lc2-page .lc2-card{flex:none;padding:12px 15px}.lc2-page .lc2-card>b{margin-bottom:3px}.lc2-page .lc2-card p{margin:0;line-height:1.4;font-size:.97rem}
 .lc2-hint{margin-left:auto;display:flex;align-items:center;gap:6px;background:rgba(215,180,106,.12);border:1px solid rgba(215,180,106,.4);border-radius:999px;padding:3px 12px 3px 3px;color:var(--gold2);font:inherit;font-size:.85rem;cursor:pointer;transition:opacity .3s}.lc2-hint.gone{opacity:0;pointer-events:none}
 .lc2-av{width:30px;height:30px;border-radius:50%;overflow:hidden;background:#2a3558;display:flex;align-items:flex-start;justify-content:center}.lc2-av svg{width:30px;height:auto}
@@ -4452,7 +4462,7 @@ const MOMENT_TIP={ochtend:'Fijn! ’s Ochtends is je hoofd vaak nog fris. Ik zie
 function momentCard(){ if(!st.moment&&st.momentSaid!==dqDay()&&(st.vdays||[]).length>=2&&!(st.momentSkip===dqDay())){ setTimeout(()=>{ if(document.querySelector('.mo-card')){ st.momentSaid=dqDay(); save(); voxPlay('guides','moment_ask'); } },400); } if(st.moment||(st.momentSkip&&st.momentSkip===dqDay())||(st.momentSkipN||0)>=2) return ''; const days=(st.vdays||[]).length; if(days<2||modulesDone()<1) return '';
   return `<div class="mo-card"><div class="mo-fig">${lauraSVG(0,true)}</div><div class="mo-tx"><p><b>Wist je dat?</b> Eén les duurt maar zo’n 5 minuten. En elke dag een paar minuten blijft beter hangen dan één keer lang leren.</p><p>Wanneer leer jij het fijnst?</p>
    <div class="mo-b">${Object.entries(MOMS).map(([k,v])=>`<button class="btn small" onclick="momentPick('${k}')">${v}</button>`).join('')}</div><button class="mo-x" onclick="st.momentSkip=dqDay();st.momentSkipN=(st.momentSkipN||0)+1;save();hub()" aria-label="Niet nu">Niet nu</button></div></div>`; }
-function voxPlay(sid,key){ try{ voxLoad(sid); }catch(e){ return; } let k=0; const go=()=>{ if(window.VOX&&VOX[sid]&&VOX[sid][key]){ try{ auResume(); }catch(e){} speak(sid,key,true); } else if(k++<30) setTimeout(go,150); }; setTimeout(go,600); }
+function voxPlay(sid,key){ try{ voxLoad(sid); }catch(e){ return; } let k=0; const go=()=>{ if(window.VOX&&VOX[sid]&&VOX[sid][key]){ try{ auResume(); }catch(e){} speak(sid,key,true); } else if(k++<200) setTimeout(go,150); }; setTimeout(go,600); }
 function momentPick(k){ st.moment=k; save(); hub(); setTimeout(()=>toast(MOMENT_TIP[k]),300); voxPlay('guides','moment_'+k); }
 function momentNow(){ const h=new Date().getHours(); return h<12?'ochtend':h<18?'middag':'avond'; }
 const GOAL_ON=true; /* dagdoel: standaard één les per dag */
@@ -4897,7 +4907,7 @@ function bigDone(){ const r=st.r, t=st.t; if(roundComplete(r)){ if(!notiOn()) no
   const fullNow=splitTrack(t)&&!(st.diplomas||{})[t+'2']&&Array.from({length:n},(_,i)=>i).every(i=>roundComplete(i,t));
   if(halfNow){ st.half=st.half||{}; st.half[t]={day:dqDay(),at:Date.now()}; if(t==='myth'){ st.storyEarned=st.storyEarned||{}; st.storyEarned.zeus=st.storyEarned.zeus||Date.now(); } save(); }
   try{ roundMilestones(r); }catch(e){} try{ storyEarnCheck(); }catch(e){} hub();
-  if(finPending(t)) finGateModal(t); else if(halfNow) diplomaModal(t,1); else if(fullNow) diplomaModal(t,2); else if(r+1<n&&!partLocked(t,r+1)) unlockModal(t,r+1); else if(r+1<n) partLockModal(t); return; } openRound(r+1); }
+  if(finPending(t)){ window._finWait=Date.now()+1800; setTimeout(()=>finGateModal(t),400); } else if(halfNow) diplomaModal(t,1); else if(fullNow) diplomaModal(t,2); else if(r+1<n&&!partLocked(t,r+1)) unlockModal(t,r+1); else if(r+1<n) partLockModal(t); return; } openRound(r+1); }
 function flushDefer(){ if(!DEFER.length||midLesson()) return; const L=DEFER.splice(0); L.forEach((el,i)=>setTimeout(()=>qModal(el),600+i*50)); }
 window.NOTI=null; const LATER=[];
 function notiStart(){ st.notiN=(st.notiN||0)+1; save(); NOTI={until:Date.now()+25000,budget:st.notiN%2===1?2:1,used:0,list:[],flushed:false}; setTimeout(notiFlush,3300); }
@@ -4949,7 +4959,7 @@ function bondLevelUp(k,lv){ const g=k, G=GUIDES[g], L=BOND_LV[lv].n, nm=st.name?
 function roundMilestones(r){ const t=st.t, k=t+'|'+r; st.bondR=st.bondR||{}; st.mile=st.mile||{};
   if(!st.bondR[k]){ st.bondR[k]=1; bondAdd(guideOf(t),3); xpAdd(50,'les voltooid'); try{ streakBump(); }catch(e){} try{ goalLesson(); }catch(e){} try{ questEv('round'); }catch(e){} if(!(st.comp&&st.comp.asked)) notiAdd({pri:2,show:()=>setTimeout(()=>{ try{ napoleonScene(); }catch(e){} },600)}); }
   const R=TRACKS[t].rounds.filter(x=>!x.soon), n=R.length, done=TRACKS[t].rounds.filter((x,i)=>!x.soon&&roundComplete(i,t)).length, g=guideOf(t), nm=st.name?`, ${st.name}`:'';
-  if(trackDone(t) && !finPending(t) && !st.mile[t+'|d']){ st.mile[t+'|d']=1; st.mile[t+'|h']=1; save(); const B=freshArt([t]); if(t==='basis') setTimeout(()=>{ try{ storyChoiceModal(); }catch(e){} },1500);
+  if(trackDone(t) && !st.mile[t+'|d']){ st.mile[t+'|d']=1; st.mile[t+'|h']=1; save(); const B=freshArt([t]); if(t==='basis') setTimeout(()=>{ try{ storyChoiceModal(); }catch(e){} },1500);
     return setTimeout(()=>rewardModal(g,'Cursus voltooid!',`Wat een prestatie${nm}! Je hebt <b>${TRACKS[t].title}</b> helemaal afgerond. Dit verdient een plek aan de muur.${t==='basis'?'<br><br>Maak nu de <b>eindtoets</b>: daarna wacht er nog een speciale beloning op je.':''}`,B,'guides|done_'+(t==='basis'?'basis':g)),1200); }
   if(n>=4 && done>=Math.ceil(n/2) && !st.mile[t+'|h']){ st.mile[t+'|h']=1; save(); const B=freshArt([t]);
     setTimeout(()=>rewardModal(g,'Halverwege!',`Je bent al halverwege <b>${TRACKS[t].title}</b>${nm}! Als beloning krijg je een meesterwerk voor je eigen museum.`,B,'guides|half_'+g),1200); } }
@@ -6032,10 +6042,11 @@ function fmtAuto(kind,T,r,i){ const R=TRACKS[T]&&TRACKS[T].rounds[r]; if(!R) ret
   if(m===1) return 'abc'; if(m===2&&T==='basis'&&R.q.length>=4) return 'cmp'; if(m===3&&sym&&R.q.length>=5&&!R.q.some(x=>x.learn)) return 'pair'; return 'tf'; }
 function fmtOf(kind,r,i){ const T=curT(); if(st.t!==T) return null; if(kind==='q'&&st.view!=='q') return null; if(T==='kenner') return null;
   const f=fmtSeq(T,r)[(kind==='q'?'q':'b')+i]; return f&&f!=='abc'?f:null; }
-function fmtRaw(kind,T,r,i){ const FP=fmtP(T,r); let f; if(FP) f=(kind==='q'?FP.q:FP.b)[i]; else f=fmtAuto(kind,T,r,i);
+function fmtRaw(kind,T,r,i){ if(kind==='q'){ const Q=TRACKS[T].rounds[r].q[i]; if(Q&&(Q.pairX||Q.pairIds)) return 'pair'; } let f=fmtBase(kind,T,r,i); if(kind==='q'&&f==='pair') f='abc'; /* eigen vraag blijft ABC; koppelpuzzel komt als extra vraag erachter */
+  if(f==='tf'&&kind==='q'){ const Q=TRACKS[T].rounds[r].q[i]; if(String(Q&&Q.question||'').replace(/<[^>]+>/g,'').length>150) f='abc'; } return f||'abc'; }
+function fmtBase(kind,T,r,i){ const FP=fmtP(T,r); let f; if(FP) f=(kind==='q'?FP.q:FP.b)[i]; else f=fmtAuto(kind,T,r,i);
   if(f==='tap'){ if(!(FP&&((kind==='q'?FP.qtap:FP.btap)||{})[i])) f='tf'; }
-  if(f==='tf'&&kind==='q'){ const Q=TRACKS[T].rounds[r].q[i]; if(String(Q&&Q.question||'').replace(/<[^>]+>/g,'').length>150) f='abc'; } /* lange vraag: schilderij wordt te klein → ABC */
-  return f||'abc'; }
+  return f; }
 const FMT_SEQ={};
 /* nooit 3x achter elkaar dezelfde vorm, behalve ABC */
 function fmtSeq(T,r){ const K=T+'|'+r; if(FMT_SEQ[K]) return FMT_SEQ[K]; const R=TRACKS[T].rounds[r], out={}, seq=[];
@@ -7308,7 +7319,8 @@ function lsPopCheck(){ if(st.lauraStory||st.lsPop===dqDay()||(st.lsPopN||0)>=2||
      <button class="btn primary big" onclick="this.closest('.lb').remove();lsStart()">Vertel maar</button><button class="btn small" style="margin-top:8px" onclick="this.closest('.lb').remove()">Een andere keer</button></div>`; qModal?qModal(m):document.body.appendChild(m); },2600); }
 function lsCard(){ if(st.lauraStory||!st.introDone) return ''; return `<button class="rv-card ls-card" onclick="lsStart()"><span class="rv-ic">💛</span><span class="rv-tx"><b>Waarom ik deze app maakte</b><small>Laura vertelt · 2 minuten</small></span></button>`; }
 
-function addPairX(){ try{ const R=TRACKS.basis.rounds[2]; if(R&&R.q.length===5) R.q.push({...R.q[4],pairX:1,also:[]}); }catch(e){} }
+function addPairX(){ try{ for(const T in TRACKS){ if(T==='kenner'||!TRACKS[T].rounds) continue; TRACKS[T].rounds.forEach((R,r)=>{ if(!R||R.soon||!R.q||R.q.some(q=>q.pairX||q.pairIds)) return;
+    let i=R.q.findIndex((q,k)=>!q.type&&fmtBase('q',T,r,k)==='pair'); if(i<0&&fmtBase('q',T,r,R.q.length)==='pair') i=R.q.length-1; if(i>=0) R.q.push({...R.q[i],pairX:1,also:[]}); }); } }catch(e){} } /* elke koppelpuzzel als extra vraag; de eigen vraag blijft */
 function addPairBron(){ try{ const R=TRACKS.basis.rounds[4]; if(!R||R.q.length!==10) return;
   R.q.push({icon:null, name:'Koppel: welke bron?', in:R.q[1].in, question:'Uit welk boek komt elk verhaal?', opts:['Alles goed gekoppeld','Niet goed gekoppeld'], c:0, pairIds:[1,3,5,7], pairR:{1:'De Bijbel',3:'Ovidius’ Metamorfosen',5:'De Gulden Legende',7:'Ripa’s Iconologia'},
     pairP:'Uit welk boek komt elk verhaal? Tik eerst op een schilderij en daarna op de bron.',
@@ -13714,7 +13726,7 @@ function finBadgeModal(t){ const last=TRACKS[t].rounds.length-1, B=TRACKS[t].bad
     <div class="serif" style="font-size:1.8rem;color:var(--gold2);line-height:1.1">${B.name}</div><p style="margin-top:8px">${B.txt}</p>
     <button class="btn primary big" onclick="this.closest('.lb').remove();try{roundMilestones(${last});}catch(e){}">Ophalen</button></div>`;
   qModal(m); try{ sfx(['bell','magic']); }catch(e){} }
-function finGateModal(t){ if(document.querySelector('.fin-gate')) return; const nm=st.name?`, ${st.name}`:''; const last=TRACKS[t].rounds.length-1, B=TRACKS[t].badges[last];
+function finGateModal(t){ if(document.querySelector('.fin-gate')) return; if(document.querySelector('.gl-modal')||(window._finWait&&Date.now()<window._finWait)){ setTimeout(()=>finGateModal(t),700); return; } const nm=st.name?`, ${st.name}`:''; const last=TRACKS[t].rounds.length-1, B=TRACKS[t].badges[last];
   const m=document.createElement('div'); m.className='lb gl-modal kcel fin-gate'; m.dataset.vox='guides|'+'fingate';
   m.innerHTML=`${confHTML(30)}<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig kc-fig">${lauraSVG(0,false,true)}</div>
     <h3 class="center" style="margin:6px 0 4px">Gefeliciteerd${nm}!</h3>
@@ -13723,8 +13735,12 @@ function finGateModal(t){ if(document.querySelector('.fin-gate')) return; const 
     <button class="btn primary big" onclick="this.closest('.lb').remove();finSel=null;finalView()">Start de eindtoets 🏁</button>
     <button class="btn small" style="margin-top:8px" onclick="this.closest('.lb').remove();hub()">Later</button></div>`;
   document.body.appendChild(m); try{ sfx(['bell','magic']); }catch(e){} }
+/* uitslag eindtoets: Laura in haar museum, schilderijen uit de cursus komen aan de muur */
+function finScene(t,pct){ const R=TRACKS[t].rounds.filter(x=>x&&!x.soon&&x.q&&x.q[0]&&x.q[0].in), pick=[0,1,2].map(k=>R[Math.min(R.length-1,Math.round(k*(R.length-1)/2))]).map((x,k)=>x.q[k%x.q.length].in||x.q[0].in);
+  return `<div class="fsc" aria-hidden="true"><div class="fsc-wall">${pick.map((o,k)=>`<i class="fsc-spot" style="left:${15+k*29}%;animation-delay:${.2+k*.35}s"></i><div class="fsc-fr" style="left:${15+k*29}%;animation-delay:${.25+k*.35}s"><img src="${P(o.img)}" alt=""></div>`).join('')}
+    <div class="fsc-floor"></div><div class="fsc-rope"></div></div><div class="fsc-laura">${lauraSVG(0,false,pct>=60)}</div>${pct>=60?'<b class="fsc-st s1">✦</b><b class="fsc-st s2">✦</b><b class="fsc-st s3">✦</b>':''}</div>`; }
 function finalNew(){ const t=st.t, pool=[];
-  ROUNDS.forEach((R,r)=>{ if(R.soon) return; R.q.forEach((q,i)=>{ if(!q.type) pool.push({r,i}); }); });
+  ROUNDS.forEach((R,r)=>{ if(R.soon) return; if(t==='basis'&&r>3) return; R.q.forEach((q,i)=>{ if(!q.type&&!q.learn&&!q.pairX&&!q.pairIds&&!/^(Toepassen|Bron\b|Stap\b|Koppel|Waarom|De bedenker)/.test(q.name||'')) pool.push({r,i}); }); }); /* alleen echte symbolen uit de symboollessen */
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
   const ws=(WHO_SETS[t]||[]).map((_,r)=>r).filter(r=>ROUNDS[r]&&!ROUNDS[r].soon); for(let i=ws.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ws[i],ws[j]]=[ws[j],ws[i]];}
   const stems=x=>new Set(shortAns(ROUNDS[x.r].q[x.i]).toLowerCase().replace(/[^a-zà-ÿ ]/g,' ').split(/\s+/).filter(w=>w.length>=6).map(w=>w.slice(0,7)));
@@ -13759,7 +13775,8 @@ function finalView(){
   } else {
     const ms=Math.max(0,F.m.length-F.miss), wp=F.w.reduce((s,w)=>s+(w.pts||0),0), wmax=F.w.length*4, TL=tlState().end, tn=tlItems().length, ts=TL&&!TL.skipped?TL.score:0, tot=ms+wp+ts, max=F.m.length+wmax+tn, pct=Math.round(tot/max*100);
     const firstScore=!F.score; F.score={tot,max,pct}; if(!F.best||pct>F.best) F.best=pct; save(); if(firstScore&&trackDone(t)) setTimeout(()=>{ try{ finBadgeModal(t); }catch(e){} },700); if(t==='basis'&&trackDone('basis')) setTimeout(kennerUnlockModal,900);
-    h+=`<div class="card center award"><div class="eyebrow">Uitslag eindtoets</div><div class="score">${tot} / ${max}</div>
+    try{ voxLoad('guides'); }catch(e){}
+    h+=`<div class="card center award">${finScene(t,pct)}<div class="eyebrow">Uitslag eindtoets</div><div class="score">${tot} / ${max}</div>
       <p>${F.w.length?`Wie ben ik?: <b>${wp}/${wmax}</b> · `:''}Koppelen: <b>${ms}/${F.m.length}</b> · Tijdlijn: <b>${ts}/${tn}</b></p>
       <div class="tier ${pct>=90?'goud':pct>=60?'zilver':'brons'}">${pct}%${F.best>pct?` · beste: ${F.best}%`:''}</div>
       <p style="margin-top:10px">${pct>=90?'Uitstekend! Je beheerst deze cursus.':pct>=60?'Mooi resultaat. Een paar symbolen kun je nog eens opfrissen.':'Kijk de lessen nog eens door en probeer het opnieuw: elke poging krijg je andere vragen.'}</p>
@@ -14019,7 +14036,7 @@ function big(){
     const done=roundComplete(st.r);
     const openQ=[...ROUNDS[st.r].q.keys()].filter(k=>!(k in res(st.r))).length, openD=n-Object.keys(bres(st.r)).length;
     if(done){ const rr=st.r; if(!notiOn()) notiStart(); setTimeout(()=>{ try{ roundMilestones(rr); }catch(e){} try{ storyEarnCheck(); }catch(e){} },800); }
-    const gate=done&&finPending(st.t); if(gate) setTimeout(()=>finGateModal(st.t),900);
+    const gate=done&&finPending(st.t); if(gate){ window._finWait=Date.now()+2200; setTimeout(()=>finGateModal(st.t),900); }
     if(done) h+=`<div class="les-done"><span>✓</span><div><b>Les ${st.r+1} afgerond!</b><small>${st.t==='basis'?'Hierna: de kunstkennersles':ROUNDS[st.r+1]&&!ROUNDS[st.r+1].soon?`Hierna: les ${st.r+2}`:'Je hebt alle lessen gedaan'}</small></div></div>`;
     h += gate ? `<div class="card center award"><div class="eyebrow">Alle lessen afgerond!</div>
         <div class="badge-big">${badgeSVG(st.r,true)}</div>
