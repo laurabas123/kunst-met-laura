@@ -4831,7 +4831,9 @@ function bondPts(k){ return ((st.bond||{})[k])||0; }
 function bondLv(k){ const p=bondPts(k); let l=0; BOND_LV.forEach((L,i)=>{ if(p>=L.p) l=i; }); return l; }
 function bondAdd(g,n){ const k=BKEY(g); st.bond=st.bond||{}; const before=bondLv(k); st.bond[k]=bondPts(k)+n; const after=bondLv(k); save();
   if(after>before){ st.bondQ=st.bondQ||[]; for(let l=before+1;l<=after;l++) st.bondQ.push([k,l]); save(); } }
-function bondFlush(){ const Q=st.bondQ||[]; if(!Q.length) return; st.bondQ=[]; save(); Q.forEach(([k,l],j)=>setTimeout(()=>bondLevelUp(k,l),400+j*50)); }
+/* band-melding: alleen bij de start van een speurtocht, max 1 keer per 3 afgeronde lessen, 1 tegelijk */
+function bondFlush(){ const Q=st.bondQ||[]; if(!Q.length) return; const n=Object.keys(st.bondR||{}).length; if(st.bondShownAt!=null&&n-st.bondShownAt<3) return;
+  const [k,l]=Q.shift(); st.bondQ=Q; st.bondShownAt=n; save(); setTimeout(()=>bondLevelUp(k,l),700); }
 
 /* ---------- weetjeskaarten ---------- */
 function cardHave(id){ return !!(st.cards&&st.cards[id]); }
@@ -13732,7 +13734,6 @@ function finalNew(){ const t=st.t, pool=[];
   st.final[t]={v:2, m, order, pairs:{}, miss:0, w:ws.slice(0,2).map(r=>({r,shown:1,wrong:[]})), stage:ws.length?0:1, wc:0}; delete tlState(t).end; tlWork=null; }
 let finSel=null;
 function finalView(){
-  if(st.view!=='final') try{ bondFlush(); }catch(e){}
   st.view='final';
   const t=st.t; finalState(); if(!st.final[t].m||st.final[t].v!==2) finalNew();
   const F=st.final[t], Q=({r,i})=>ROUNDS[r].q[i];
@@ -13995,6 +13996,7 @@ function big(){
   const n = B.details.length;
   let h = `<div>${topBar()}<h2>Meesterwerk: ${B.t}</h2>`;
   if(st.bigStep===-1){
+    try{ bondFlush(); }catch(e){}
     h += `<div class="mw-intro"><div class="mw-pic" onclick="lb('${B.img}','${artLbCap(B)}')"><img src="${P(B.img)}" data-pk="${B.img}" alt="${esc(B.t)}"><span class="mw-zoom">⤢ Inzoomen</span></div>
       <div class="mw-txt"><div class="mw-cap"><b>${B.a||''}</b><div class="meta"><i>${B.t||''}</i>${B.y?' ('+B.y+')':''}${artWhere(B)?` · ${artWhere(B)}`:''}</div></div>
       <p class="mw-lead">${B.intro}</p>
