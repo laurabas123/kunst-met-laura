@@ -584,7 +584,7 @@ body:has(.opts.open):has(.detail-n) .photo img{max-height:min(26svh,260px)!impor
 .also{margin-top:14px}.also .also-h span{font-size:1.2rem}
 .aw-img{aspect-ratio:1/1}
 .fm-stack + .fm-tf .fm-lab{text-transform:none;letter-spacing:0;font-size:.9rem;color:var(--ink);font-weight:700;margin-bottom:4px}
-.fm-stack + .fm-tf .fm-stmt{text-align:left}.fm-stack + .fm-tf .fm-q em{font-style:normal;font-weight:400;color:var(--gold2);white-space:nowrap}
+.fm-stack + .fm-tf .fm-stmt{text-align:left}.fm-stack + .fm-tf .fm-lab em{font-style:normal;font-weight:600;color:var(--gold2);white-space:nowrap}.fm-stack + .fm-tf .fm-q em{font-style:normal;font-weight:400;color:var(--gold2);white-space:nowrap}
 .fm-pic1 img{max-height:min(40svh,400px)}
 .hk-eb{display:none}
 @media(min-width:900px){
@@ -5926,7 +5926,7 @@ function fmtTfOpt(item,key){ const o=optSet(item,key), wr=o.filter(x=>x.orig!==i
 function fmtHead(f){ return `<div class="fm-tag">${FMT_NAME[f]||''}</div>`; }
 /* waar of niet waar */
 function tfHTML(item,key,a,fn,lab){ const s=fmtTfOpt(item,key); const LB=lab||'Stelling: het antwoord is';
-  if(a===null) return `<div class="fm-tf"><div class="fm-stmt"><span class="fm-lab">${LB}</span><span class="fm-q">${lab?mythOpt(s.txt)+'. <em>Waar of niet waar?</em>':'“'+mythOpt(s.txt)+'”'}</span></div>${lab?'':'<p class="fm-ask">Klopt deze stelling?</p>'}<div class="fm-tfb"><button class="fm-btn no" onclick="tfPick('${fn}',${s.truth?0:1},${s.orig},${item.c},0)">✗ Niet waar</button><button class="fm-btn yes" onclick="tfPick('${fn}',${s.truth?1:0},${s.orig},${item.c},1)">✓ Waar</button></div></div>`;
+  if(a===null) return `<div class="fm-tf"><div class="fm-stmt"><span class="fm-lab">${LB}${lab?' <em>Waar of niet waar?</em>':''}</span><span class="fm-q">${lab?mythOpt(s.txt)+'.':'“'+mythOpt(s.txt)+'”'}</span></div>${lab?'':'<p class="fm-ask">Klopt deze stelling?</p>'}<div class="fm-tfb"><button class="fm-btn no" onclick="tfPick('${fn}',${s.truth?0:1},${s.orig},${item.c},0)">✗ Niet waar</button><button class="fm-btn yes" onclick="tfPick('${fn}',${s.truth?1:0},${s.orig},${item.c},1)">✓ Waar</button></div></div>`;
   const ok=a===item.c, said=window._tfSaid; return `<div class="fm-tf done"><div class="fm-stmt ${ok?'ok':'bad'}"><span class="fm-lab">Stelling: het antwoord is</span><span class="fm-q">“${mythOpt(s.txt)}”</span><span class="fm-res">${said===undefined?'':`Jij koos <b>${said?'waar':'niet waar'}</b>. `}${s.truth?'De stelling klopt.':'De stelling klopt niet. Het juiste antwoord is: <b>'+mythOpt(item.opts[item.c])+'</b>'}</span></div></div>`; }
 function tfPick(fn,good,orig,c,said){ window._tfSaid=said; window[fn](good?c:(c===0?1:0)); }
 /* tik op het schilderij */
