@@ -595,6 +595,7 @@ body:has(.opts.open):has(.detail-n) .photo img{max-height:min(31svh,310px)!impor
 .qtall .photo .zoom{display:none}.qtall .photo .badge-ic{width:34px;height:34px;right:6px;bottom:6px}.qtall .photo .badge-ic svg{width:22px;height:22px}
 .qtall-s{display:flex;flex-direction:column;gap:10px;min-width:0}.qtall-s .context{margin:0!important}.qtall-s p{margin:0!important;font-size:.98rem!important;line-height:1.45}
 }
+@media(max-width:899px){.photo.wide{margin-left:-12px!important;margin-right:-12px!important;padding:5px!important;border-width:4px!important}.photo.wide img{width:100%!important;max-height:none!important}}
 .hk-eb{display:none}
 @media(min-width:900px){
  .hk-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px;align-items:center;margin:4px 0 18px}
@@ -5983,7 +5984,7 @@ function fmtVerdict(f,good,item,key){ const pe=window._pairErr||0;
 function fmtScroll(){ setTimeout(()=>{ const b=document.querySelector('.fm-tf:not(.done) .fm-tfb,.fm-tapimg:not(.done),.fm-four,.fm-pair:not(.done)'); if(!b) return; const r=b.getBoundingClientRect(); if(r.bottom>innerHeight-8){ const top=document.querySelector('.fm-tag'); const maxUp=top?top.getBoundingClientRect().top-8:r.bottom; scrollBy({top:Math.min(r.bottom-innerHeight+16,maxUp),behavior:'smooth'}); } },120); }
 /* staande schilderijen: vraag naast het schilderij, zodat het schilderij groter kan */
 function qLayout(){ if(innerWidth>=900) return; const ph=document.querySelector('.fade>.photo, .fade>.mini>.photo'); if(!ph||!document.querySelector('.opts.open,.fm-tf:not(.done)')) return;
-  const img=ph.querySelector('img'); const go=()=>{ if(!img.naturalWidth||img.naturalHeight/img.naturalWidth<1.35) return; const host=ph.parentElement.classList.contains('mini')?ph.parentElement:ph;
+  const img=ph.querySelector('img'); const go=()=>{ if(img.naturalWidth&&img.naturalHeight/img.naturalWidth<0.85){ ph.classList.add('wide'); return; } if(!img.naturalWidth||img.naturalHeight/img.naturalWidth<1.35) return; const host=ph.parentElement.classList.contains('mini')?ph.parentElement:ph;
     let q=host.nextElementSibling; while(q&&!(q.tagName==='P'&&!q.classList.length)) { if(q.classList&&(q.classList.contains('opts')||q.classList.contains('fm-tf'))) { q=null; break; } q=q.nextElementSibling; }
     const ctx=host.parentElement.querySelector(':scope>.context'); const w=document.createElement('div'); w.className='qtall'; host.before(w); w.appendChild(host); const side=document.createElement('div'); side.className='qtall-s'; w.appendChild(side); if(ctx) side.appendChild(ctx); if(q) side.appendChild(q); try{ fmtScroll(); }catch(e){} };
   if(img.complete) go(); else img.addEventListener('load',go,{once:true}); }
