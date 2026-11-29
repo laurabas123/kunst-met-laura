@@ -6087,7 +6087,7 @@ function qLayout(){ setTimeout(qFit,60); setTimeout(mwFit,60); { const m=documen
   if(img.complete) go(); else img.addEventListener('load',go,{once:true}); }
 
 /* uitleiding na antwoord: proefvarianten (A3 in les 1, A1 in les 2) */
-function fbVar(){ if(curT()!=='basis') return null; return {0:'A1',1:'A1'}[st.r]||null; }
+function fbVar(){ return curT()==='kenner'?null:'A1'; }
 function fbView(Q,a){ const V=fbVar(), good=a===Q.c, f=fmtOf('q',st.r,st.i); const vd=fmtVerdict(f,good,Q,qKey()); const used=new Set();
   const W=artWhere(Q.in)||''; const cap=`<b>${Q.in.a||''}</b> · <i>${Q.in.t||''}</i>${W?' · '+String(W).split(',')[0]:''}`;
   const head=V==='A3'?`<div class="fv-h ${good?'ok':'bad'}">${good?'✓':'✗'} ${vd}</div>`:`<div class="fv-h ${good?'ok':'bad'}"><span class="fv-ic">${good?'✓':'✗'}</span>${vd}</div>`;
@@ -6095,11 +6095,11 @@ function fbView(Q,a){ const V=fbVar(), good=a===Q.c, f=fmtOf('q',st.r,st.i); con
   const AL=Q.also||[];
   const also=!AL.length?'':V==='A3'?`<div class="fv-tag">Ook te zien in</div><div class="fv-mos n${Math.min(3,AL.length)}">${AL.slice(0,3).map(w=>`<button onclick="lb('${w.img}','${artLbCap(w)}')"><img src="${P(w.img)}" data-pk="${w.img}" alt="${esc(w.t)}"></button>`).join('')}</div>`
     :`<div class="fv-tag">Ook te zien in</div><div class="fv-row">${AL.slice(0,3).map(w=>`<button onclick="lb('${w.img}','${artLbCap(w)}')"><img src="${P(w.img)}" data-pk="${w.img}" alt="${esc(w.t)}"><small>${String(w.a||'').replace(/\s*\(.*?\)/g,'').split(' ').slice(-1)[0]}</small></button>`).join('')}</div>`;
-  $(`<div>${topBar()}<div class="fv${st.r===0?' fv-scroll':''}">${head}${pic}<div class="fv-cap">${cap}</div>
+  $(`<div>${topBar()}<div class="fv fv-scroll">${head}${pic}<div class="fv-cap">${cap}</div>
     ${f==='pair'?'':`<div class="fv-tag c">${esc(Q.name)} betekent</div><div class="fv-ans">${mythOpt(Q.opts[Q.c])}</div>`}
     <p class="fv-exp">${linkTerms(Q.exp,used)}</p>${also}
     <button class="fbx-redo" style="display:block;margin:14px auto 0" onclick="delete res(st.r)[st.i];question()">↺ Vraag opnieuw</button></div>
-    ${nextBar(st.i<ROUNDS[st.r].q.length-1?'Volgende vraag →':'Door naar de eindtoets ★','nav(1)',good,'nav(-1)')}</div>`); scrollTo(0,0); if(st.r===0){ const go=()=>{ const t=document.querySelector('.fv-pic'), bar=document.querySelector('.nxbar'), end=document.querySelector('.fbx-redo'); if(t&&end){ const top0=t.getBoundingClientRect().top+scrollY-8, need=end.getBoundingClientRect().bottom+scrollY+10-(innerHeight-(bar?bar.offsetHeight:0)); scrollTo({top:Math.max(0,Math.min(top0,need)),behavior:'smooth'}); } }; setTimeout(go,450); } }
+    ${nextBar(st.i<ROUNDS[st.r].q.length-1?'Volgende vraag →':'Door naar de eindtoets ★','nav(1)',good,'nav(-1)')}</div>`); scrollTo(0,0); { const go=()=>{ const t=document.querySelector('.fv-pic'), bar=document.querySelector('.nxbar'), end=document.querySelector('.fbx-redo'); if(t&&end){ { const im=t.querySelector('img'), al=document.querySelector('.fv-row')||end; const avail=innerHeight-(bar?bar.offsetHeight:0)-16, span=al.getBoundingClientRect().bottom-t.getBoundingClientRect().top; if(im&&span>avail){ const h=im.getBoundingClientRect().height; im.style.setProperty('max-height',Math.max(130,h-(span-avail))+'px','important'); } } const top0=t.getBoundingClientRect().top+scrollY-8, need=end.getBoundingClientRect().bottom+scrollY+10-(innerHeight-(bar?bar.offsetHeight:0)); scrollTo({top:Math.max(0,Math.min(top0,need)),behavior:'smooth'}); } }; setTimeout(go,450); } }
 /* combo: goed op rij */
 function comboNote(ok){ if(!ok){ st._combo=0; return; } st._combo=(st._combo||0)+1; const c=st._combo; if(c>=3&&c%2===1){ xpAdd(5); setTimeout(()=>{ toast(`🔥 ${c} op rij! +5 XP`); },350); } }
 let KF_STILL=false;
