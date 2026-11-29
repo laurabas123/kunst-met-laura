@@ -448,7 +448,7 @@ b,strong{font-weight:800}
 .bn-btn{width:100%;margin-top:8px;border-color:rgba(215,180,106,.6)!important}
 .bn-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);margin:6px 0 12px;overflow:hidden}.bn-bar i{display:block;height:100%;background:var(--gold);transition:width .25s linear}
 .bn-img img{max-height:34vh;object-fit:contain}.bn-name{margin:10px 0 0;text-align:center}
-.hx:has(.fm-tf:not(.done)) .photo img,div:has(> .fm-tf:not(.done)) .photo img,body:has(.fm-tf:not(.done)) .photo img{max-height:min(36svh,360px)!important;min-height:110px!important}
+.hx:has(.fm-tf:not(.done)) .photo img,div:has(> .fm-tf:not(.done)) .photo img,body:has(.fm-tf:not(.done)) .photo img{max-height:min(39svh,390px)!important;min-height:110px!important}
 body:has(.fm-tf:not(.done)) .photo{padding:6px!important}
 .fm-tf .fm-q em{font-style:normal;font-weight:600;color:var(--gold2);white-space:nowrap}
 body:has(.fm-tf:not(.done)) .context{padding-top:8px;padding-bottom:8px}
@@ -546,9 +546,9 @@ body:has(.fm-tf:not(.done)) .context{padding-top:8px;padding-bottom:8px}
 .aw figcaption{padding:8px 2px 0}.aw figcaption i{display:block;font-family:Corm,Georgia,serif;font-size:1.05rem;line-height:1.2;color:var(--ink)}.aw figcaption span{display:block;font-size:.8rem;color:var(--gold2);margin-top:2px}
 .aw figcaption p{margin:6px 0 0;font-size:.84rem;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 @media(min-width:900px){.also-rail2{margin:0;padding:0 0 8px}.aw{flex-basis:calc(33.3% - 8px)}}
-.mw-intro{display:grid;gap:16px;margin-top:6px}
+.mw-intro{display:grid;gap:12px;margin-top:6px}
 .mw-pic{position:relative;border-radius:14px;overflow:hidden;background:#0b1120;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:zoom-in;line-height:0;text-align:center;padding:10px;border:1px solid rgba(215,180,106,.35)}
-.mw-pic img{max-width:100%;max-height:min(46vh,460px);width:auto;height:auto;border-radius:6px}
+.mw-pic img{max-width:100%;max-height:min(50svh,480px);width:auto;height:auto;border-radius:6px}
 .mw-zoom{position:absolute;right:12px;bottom:12px;line-height:1.3;font-size:.78rem;background:rgba(11,17,32,.75);color:var(--ink);padding:5px 10px;border-radius:99px;border:1px solid rgba(215,180,106,.5)}
 .mw-cap{font-size:.9rem;padding-left:12px;border-left:3px solid var(--gold);margin-bottom:12px}
 .mw-lead{font-size:1.02rem;line-height:1.6;margin:0 0 12px}
@@ -587,7 +587,7 @@ body:has(.opts.open):has(.detail-n) .photo img{max-height:min(31svh,310px)!impor
 .aw-img{aspect-ratio:1/1}
 .fm-stack + .fm-tf .fm-lab{text-transform:none;letter-spacing:0;font-size:.9rem;color:var(--ink);font-weight:700;margin-bottom:4px}
 .fm-stack + .fm-tf .fm-stmt{text-align:left}.fm-stack + .fm-tf .fm-lab em{font-style:normal;font-weight:600;color:var(--gold2);white-space:nowrap}.fm-stack + .fm-tf .fm-q em{font-style:normal;font-weight:400;color:var(--gold2);white-space:nowrap}
-.fm-pic1 img{max-height:min(40svh,400px)}
+.fm-pic1 img{max-height:min(44svh,440px)}
 @media(max-width:899px){
 .qtall{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin-top:4px}
 .qtall .photo{margin:0!important;display:inline-block!important}
@@ -596,6 +596,8 @@ body:has(.opts.open):has(.detail-n) .photo img{max-height:min(31svh,310px)!impor
 .qtall-s{display:flex;flex-direction:column;gap:10px;min-width:0}.qtall-s .context{margin:0!important}.qtall-s p{margin:0!important;font-size:.98rem!important;line-height:1.45}
 }
 @media(max-width:899px){.photo.wide{margin-left:-12px!important;margin-right:-12px!important;padding:5px!important;border-width:4px!important}.photo.wide img{width:100%!important;max-height:none!important}}
+.fm-pic{position:relative}.fm-zm{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(11,17,32,.72);border:1px solid rgba(215,180,106,.6);color:var(--ink);font-size:.85rem;z-index:2}
+.fm-pic.pend{border-color:var(--gold)}.fm-hint2{font-size:.8rem;color:var(--muted);margin:-4px 0 8px}
 .hk-eb{display:none}
 @media(min-width:900px){
  .hk-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px;align-items:center;margin:4px 0 18px}
@@ -5937,7 +5939,7 @@ function fmtTfOpt(item,key){ const o=optSet(item,key), wr=o.filter(x=>x.orig!==i
 function fmtHead(f){ return `<div class="fm-tag">${FMT_NAME[f]||''}</div>`; }
 /* waar of niet waar */
 function tfHTML(item,key,a,fn,lab){ const s=fmtTfOpt(item,key); const LB=(lab&&lab!=='-')?lab:'Stelling: het antwoord is';
-  if(a===null) return `<div class="fm-tf"><div class="fm-stmt">${lab==='-'?'':`<span class="fm-lab">${LB}${lab?' <em>Waar of niet waar?</em>':''}</span>`}<span class="fm-q">${lab==='-'?mythOpt(s.txt)+'. <em>Waar of niet waar?</em>':lab?mythOpt(s.txt)+'.':'“'+mythOpt(s.txt)+'”'}</span></div>${lab?'':'<p class="fm-ask">Klopt deze stelling?</p>'}<div class="fm-tfb"><button class="fm-btn no" onclick="tfPick('${fn}',${s.truth?0:1},${s.orig},${item.c},0)">✗ Niet waar</button><button class="fm-btn yes" onclick="tfPick('${fn}',${s.truth?1:0},${s.orig},${item.c},1)">✓ Waar</button></div></div>`;
+  if(a===null) return `<div class="fm-tf"><div class="fm-stmt">${lab==='-'?'':`<span class="fm-lab">${LB}</span>`}<span class="fm-q">${lab==='-'?mythOpt(s.txt)+'.':lab?mythOpt(s.txt)+'.':'“'+mythOpt(s.txt)+'”'}</span></div>${lab?'':'<p class="fm-ask">Klopt deze stelling?</p>'}<div class="fm-tfb"><button class="fm-btn no" onclick="tfPick('${fn}',${s.truth?0:1},${s.orig},${item.c},0)">✗ Niet waar</button><button class="fm-btn yes" onclick="tfPick('${fn}',${s.truth?1:0},${s.orig},${item.c},1)">✓ Waar</button></div></div>`;
   const ok=a===item.c, said=window._tfSaid; return `<div class="fm-tf done"><div class="fm-stmt ${ok?'ok':'bad'}"><span class="fm-lab">Stelling: het antwoord is</span><span class="fm-q">“${mythOpt(s.txt)}”</span><span class="fm-res">${said===undefined?'':`Jij koos <b>${said?'waar':'niet waar'}</b>. `}${s.truth?'De stelling klopt.':'De stelling klopt niet. Het juiste antwoord is: <b>'+mythOpt(item.opts[item.c])+'</b>'}</span></div></div>`; }
 function tfPick(fn,good,orig,c,said){ window._tfSaid=said; window[fn](good?c:(c===0?1:0)); }
 /* tik op het schilderij */
@@ -5951,8 +5953,10 @@ function cmpSet(Q,item){ const tk=toks(item.opts[item.c]||''); const pool=[]; fo
   const rr=rng(hashS('cmp4'+Q.in.img)); const pick=[]; const P2=pool.slice(); while(pick.length<3&&P2.length){ pick.push(P2.splice(Math.floor(rr()*P2.length),1)[0]); }
   const all=[Q.in,...pick]; for(let i=all.length-1;i>0;i--){ const j=Math.floor(rr()*(i+1)); [all[i],all[j]]=[all[j],all[i]]; } return all; }
 function cmpHTML(Q,other,a,item){ const A=cmpSet(Q,item);
-  return `<div class="fm-cmp"><p class="fm-p">Op welk van deze vier schilderijen staat een symbool voor <b>${mythOpt(item.opts[item.c]).replace(/^./,c=>c.toLowerCase())}</b>?</p><div class="fm-four">${A.map((w,k)=>{ const good=w===Q.in; const cls=a===null?'':good?'ok':'dim';
-    return `<button class="fm-pic ${cls}" onclick="${a!==null?`lb('${w.img}','${artLbCap(w)}')`:`answer(${good?item.c:(item.c===0?1:0)})`}"><img src="${P(w.img)}" alt="">${a!==null?`<small>${w.t}</small>`:''}</button>`; }).join('')}</div></div>`; }
+  return `<div class="fm-cmp"><p class="fm-p">Op welk van deze vier schilderijen staat een symbool voor <b>${mythOpt(item.opts[item.c]).replace(/^./,c=>c.toLowerCase())}</b>?</p>${a===null?'<p class="fm-hint2">Dubbeltik op een schilderij om het te vergroten. Eén keer tikken is je antwoord.</p>':''}<div class="fm-four">${A.map((w,k)=>{ const good=w===Q.in; const cls=a===null?'':good?'ok':'dim';
+    return `<button class="fm-pic ${cls}" onclick="${a!==null?`lb('${w.img}','${artLbCap(w)}')`:`cmpTap(this,${good?item.c:(item.c===0?1:0)},'${w.img}','${artLbCap(w)}')`}">${a===null?`<span class="fm-zm" onclick="event.stopPropagation();lb('${w.img}','${artLbCap(w)}')" aria-label="Vergroten">⤢</span>`:''}<img src="${P(w.img)}" alt="">${a!==null?`<small>${w.t}</small>`:''}</button>`; }).join('')}</div></div>`; }
+let _cmpT=null,_cmpEl=null;
+function cmpTap(el,v,img,cap){ if(_cmpT&&_cmpEl===el){ clearTimeout(_cmpT); _cmpT=null; _cmpEl=null; lb(img,cap); return; } clearTimeout(_cmpT); _cmpEl=el; el.classList.add('pend'); _cmpT=setTimeout(()=>{ _cmpT=null; _cmpEl=null; answer(v); },320); }
 /* koppel symbolen aan betekenissen */
 let PAIR=null;
 function pairHTML(R,i,a,item){ const ids=[...new Set([0,1,i])].slice(0,3); const L=ids.map(k=>({k,t:R.q[k].name})), Rr=ids.map(k=>({k,t:R.q[k].opts[R.q[k].c]}));
@@ -5981,7 +5985,7 @@ function fmtVerdict(f,good,item,key){ const pe=window._pairErr||0;
   if(f==='cmp') return good?'Goed gezien!':'Net niet. Het was het andere schilderij.';
   if(f==='tf') return good?'Goed gezien!':'Net niet.';
   return good?'Goed gezien!':'Net niet.'; }
-function fmtScroll(){ setTimeout(()=>{ const b=document.querySelector('.fm-tf:not(.done) .fm-tfb,.fm-tapimg:not(.done),.fm-four,.fm-pair:not(.done)'); if(!b) return; const r=b.getBoundingClientRect(); if(r.bottom>innerHeight-8){ const top=document.querySelector('.fm-tag'); const maxUp=top?top.getBoundingClientRect().top-8:r.bottom; scrollBy({top:Math.min(r.bottom-innerHeight+16,maxUp),behavior:'smooth'}); } },120); }
+function fmtScroll(){ setTimeout(()=>{ if(document.getElementById('fb')) return; const b=document.querySelector('.fm-tf:not(.done) .fm-tfb,.fm-tapimg:not(.done),.fm-four,.fm-pair:not(.done)'); if(!b) return; const r=b.getBoundingClientRect(); if(r.bottom>innerHeight-8){ const top=document.querySelector('.fm-tag'); const maxUp=top?top.getBoundingClientRect().top-8:r.bottom; scrollBy({top:Math.min(r.bottom-innerHeight+16,maxUp),behavior:'smooth'}); } },120); }
 /* staande schilderijen: vraag naast het schilderij, zodat het schilderij groter kan */
 function qLayout(){ if(innerWidth>=900) return; const ph=document.querySelector('.fade>.photo, .fade>.mini>.photo'); if(!ph||!document.querySelector('.opts.open,.fm-tf:not(.done)')) return;
   const img=ph.querySelector('img'); const go=()=>{ if(img.naturalWidth&&img.naturalHeight/img.naturalWidth<0.85){ ph.classList.add('wide'); return; } if(!img.naturalWidth||img.naturalHeight/img.naturalWidth<1.35) return; const host=ph.parentElement.classList.contains('mini')?ph.parentElement:ph;
@@ -13832,7 +13836,7 @@ ${nextBar(st.i<ROUNDS[st.r].q.length-1?'Volgende vraag →':'Door naar de eindto
   }
   $(h+(a!==null?'':bottomNav())+'</div>'); fmtScroll(); qLayout();
 }
-function answer(k){ const wasA=(st.i in res(st.r,curT())); res(st.r,curT())[st.i]=k; try{ const ok=k===TR(st.r,curT()).q[st.i].c; cameoNote(ok); if(!wasA){ if(ok) try{ sfx('correct'); }catch(e){} firstMark(K(st.r,curT())+'|q|'+st.i,ok); ansReward(ok,'q'); } }catch(e){} question(); setTimeout(()=>{const c=document.getElementById('fb'); c&&c.scrollIntoView({behavior:'smooth',block:'start'});},80); }
+function answer(k){ const wasA=(st.i in res(st.r,curT())); res(st.r,curT())[st.i]=k; try{ const ok=k===TR(st.r,curT()).q[st.i].c; cameoNote(ok); if(!wasA){ if(ok) try{ sfx('correct'); }catch(e){} firstMark(K(st.r,curT())+'|q|'+st.i,ok); ansReward(ok,'q'); } }catch(e){} question(); setTimeout(()=>{const ok=document.querySelector('.fm-four .fm-pic.ok'); if(ok){ const y=ok.getBoundingClientRect().top+scrollY-14; scrollTo({top:y,behavior:'smooth'}); return; } const c=document.getElementById('fb'); c&&c.scrollIntoView({behavior:'smooth',block:'start'});},80); }
 
 function big(){
   st.view='big';
@@ -13841,7 +13845,7 @@ function big(){
   let h = `<div>${topBar()}<h2>Meesterwerk: ${B.t}</h2>`;
   if(st.bigStep===-1){
     h += `<div class="mw-intro"><div class="mw-pic" onclick="lb('${B.img}','${artLbCap(B)}')"><img src="${P(B.img)}" data-pk="${B.img}" alt="${esc(B.t)}"><span class="mw-zoom">⤢ Inzoomen</span></div>
-      <div class="mw-txt"><div class="mw-cap">${artCapHTML(B)}</div>
+      <div class="mw-txt"><div class="mw-cap"><b>${B.a||''}</b><div class="meta"><i>${B.t||''}</i>${B.y?' ('+B.y+')':''}${artWhere(B)?` · ${artWhere(B)}`:''}</div></div>
       <p class="mw-lead">${B.intro}</p>
       <div class="mw-meta"><span>🔍 ${n} details om te ontdekken</span><a href="${wiki(B.s)}" target="_blank" rel="noopener">Meer op Wikipedia ↗</a></div></div></div>
       ${nextBar('Start de speurtocht →','nav(1)',null)}`;
