@@ -5957,6 +5957,11 @@ const FMT_T={mix:{
      qtap:{0:{x:40,y:93,r:8,boxes:[[0,84,86,100]],p:'Fortuna staat op iets dat laat zien hoe <b>wankel het geluk</b> is. Waarop? Tik erop.'}},
      btap:{2:{x:65,y:15,r:7,boxes:[[51,3,79,27]],p:'Ergens hangt het teken van de verdreven Habsburgers: een <b>dubbelkoppige adelaar</b>. Waar? Tik erop.'}}}
 }};
+FMT_T.tech={
+  0:{q:['tf','abc','tf','pair','abc'], b:['tf','abc','tf','tf','tf']},
+  1:{q:['tf','abc','tf','pair','tf'], b:['tf','abc','tf','abc','tap'], btap:{4:{x:20,y:70,r:7,boxes:[[8,60,32,80],[55,60,86,78]],p:'Van Gogh schilderde niet alleen bloemen in volle bloei. Tik op een bloem die al <b>verwelkt</b> is.'}}},
+  2:{q:['tf','abc','tf','pair','tf'], b:['tap','abc','tf','abc','tf'], btap:{0:{x:18,y:20,r:6,boxes:[[11,13,26,27]],p:'Dürer zette zijn naam en het jaartal trots in de prent. <b>Waar?</b> Tik erop.'}}},
+  3:{q:['tf','abc','tf','pair','tf'], b:['tf','tap','abc','tf','abc'], btap:{1:{x:24,y:54,r:6,boxes:[[15,47,33,61],[27,5,53,21],[51,17,66,29]],p:'Michelangelo maakte sommige lichaamsdelen <b>opvallend groot</b>. Tik op zo’n lichaamsdeel.'}}}};
 function fmtP(T,r){ return T==='basis'?FMT_PILOT[r]:(FMT_T[T]||{})[r]; }
 const FMT_SYM=['basis','mix','deugden','bijbel','myth','heilig','ge','n3'];
 function fmtAuto(kind,T,r,i){ const R=TRACKS[T]&&TRACKS[T].rounds[r]; if(!R) return null;
