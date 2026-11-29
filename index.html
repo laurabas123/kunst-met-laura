@@ -5862,7 +5862,7 @@ function bonusPool(){ const played=[], fresh=[], recent=new Set(st.bonusRecent||
   const sh=a=>a.sort(()=>Math.random()-.5); const pA=sh(played.filter(x=>!recent.has(x.key))), pR=sh(played.filter(x=>recent.has(x.key))), fA=sh(fresh.filter(x=>!recent.has(x.key))), fR=sh(fresh.filter(x=>recent.has(x.key)));
   return [...pA,...fA,...pR,...fR]; }
 function bonusStart(){ document.querySelectorAll('.lb').forEach(x=>x.remove()); const pool=bonusPool(); if(pool.filter(x=>!x.isNew).length<4) return toast('Speel eerst een paar lessen');
-  BN={pool,i:0,ok:0,bad:0,end:Date.now()+BN_SEC*1000,cur:null}; st.view='bonus'; bonusNext(); clearInterval(window._bnT); window._bnT=setInterval(bonusTick,250); }
+  { const f=window._bnFrom; if(f){ (st.bonusDone=st.bonusDone||{})[K(f.r,f.t)]=1; save(); } } BN={pool,i:0,ok:0,bad:0,end:Date.now()+BN_SEC*1000,cur:null}; st.view='bonus'; bonusNext(); clearInterval(window._bnT); window._bnT=setInterval(bonusTick,250); }
 function bonusNext(){ const x=BN.pool[BN.i%BN.pool.length]; BN.i++; st.bonusRecent=[...(st.bonusRecent||[]).filter(k=>k!==x.key),x.key].slice(-300); const truth=Math.random()<.5, wr=x.q.opts.map((o,k)=>k).filter(k=>k!==x.q.c); const k=truth?x.q.c:wr[Math.floor(Math.random()*wr.length)];
   BN.cur={x,truth,txt:x.q.opts[k]}; bonusView(); }
 function bonusView(){ if(!BN) return hub(); const c=BN.cur, left=Math.max(0,Math.ceil((BN.end-Date.now())/1000));
@@ -5877,11 +5877,11 @@ function bonusAns(v){ if(!BN) return; const ok=v===BN.cur.truth; if(ok){ BN.ok++
   if(Date.now()>=BN.end) return bonusEnd(); setTimeout(()=>{ if(BN) bonusNext(); }, ok?120:450); }
 function bonusEnd(quit){ clearInterval(window._bnT); if(!BN) return hub(); const ok=BN.ok, bad=BN.bad; BN=null; if(quit&&ok+bad===0) return hub();
   const xp=ok*2, best=Math.max(st.bonusBest||0,ok), rec=ok>(st.bonusBest||0)&&ok>0; st.bonusBest=best; if(xp) xpAdd(xp); save(); st.view='bnres';
-  $(`<div class="dq rv"><div class="top"><button class="btn small" onclick="hub()">‹ Terug</button></div><div class="center" style="margin:14px 0">
+  $(`<div class="dq rv"><div class="center" style="margin:14px 0">
    <div class="eyebrow">Bonusronde</div><h2 class="serif" style="margin:6px 0">${ok} goed in ${BN_SEC} seconden</h2><p class="muted">${rec?'🏆 Nieuw record!':'Je record: '+best+' goed.'} ${xp?`+${xp} XP.`:''}</p></div>
-   <button class="btn primary big" onclick="bonusStart()">Nog een keer</button><button class="btn" style="margin-top:8px;width:100%" onclick="hub()">Terug naar vandaag</button></div>`); }
+   ${window._bnFrom?`<button class="btn primary big" onclick="const f=window._bnFrom;window._bnFrom=null;setTrack(f.t);openRound(f.r)">Terug naar de les</button>`:''}<button class="btn ${window._bnFrom?'':'primary big'}" style="margin-top:8px;width:100%;justify-content:center;text-align:center" onclick="window._bnFrom=null;hub()">Terug naar het hoofdmenu</button></div>`); }
 document.addEventListener('keydown',e=>{ if(st.view!=='bonus'||!BN) return; if(e.key==='ArrowLeft') bonusAns(false); else if(e.key==='ArrowRight') bonusAns(true); });
-function bonusBtn(){ return `<button class="btn bn-btn" onclick="bonusStart()">⚡ Bonusronde: 30 seconden waar of niet waar</button>`; }
+function bonusBtn(t,r){ const k=K(r,t); if((st.bonusDone||{})[k]) return ''; return `<button class="btn bn-btn" onclick="this.closest('.lb')&&this.closest('.lb').remove();window._bnFrom={t:'${t}',r:${r}};bonusStart()">⚡ Bonusronde: 30 seconden waar of niet waar</button>`; }
 
 /* ================= HALL OF FAME: oorkondes, badges en vrienden ================= */
 function hofTracks(){ return TRACK_ORDER.filter(t=>TRACKS[t]&&!TRACKS[t].bundle&&TRACKS[t].rounds&&TRACKS[t].rounds.some((R,r)=>R&&!R.soon&&roundComplete(r,t))); }
@@ -13970,7 +13970,7 @@ function big(){
       <div class="card center"><div class="eyebrow">Jouw score deze les</div><div class="score">${sc} / ${ROUNDS[st.r].q.length}</div>
       <p class="muted">${sc===ROUNDS[st.r].q.length?'Foutloos. Jij kijkt als een kunsthistoricus!':sc>=3?'Mooi! Je oog voor symbolen groeit.':'Elke fout is een nieuw symbool dat je nu kent.'}</p>
       <div class="row" style="justify-content:center">${st.t==='basis'?`<button class="btn primary" onclick="nav(1)">Afsluiten met de kunstkennersles 🎓</button>`:`<button class="btn primary" onclick="goNext()">${nextLabel()}</button>`}
-      <button class="btn" onclick="resetRound(${st.r})">Les opnieuw</button></div>${st.t==='basis'?'':nextNote()}${done?teaserHTML(st.t,st.r+1)+bonusBtn():''}</div>`;
+      <button class="btn" onclick="resetRound(${st.r})">Les opnieuw</button></div>${st.t==='basis'?'':nextNote()}${done?teaserHTML(st.t,st.r+1)+bonusBtn(st.t,st.r):''}</div>`;
     if(!((st.diffAsked||{})[st.t])) h+=`<div class="card diffask" id="diffask"><div style="display:flex;gap:12px;align-items:center"><div style="width:52px;height:52px;flex:0 0 52px;border-radius:50%;overflow:hidden">${lauraSVG(0,true)}</div><p style="margin:0"><b>Hoe ging deze les?</b> Dan stem ik de moeilijkheid op jou af.</p></div>
       <div class="row" style="justify-content:center;margin-top:12px">${[['b','Te moeilijk'],['m','Precies goed'],['g','Te makkelijk']].map(([k,t])=>`<button class="btn ${k==='m'?'primary':''}" onclick="diffAnswer('${k}')">${t}</button>`).join('')}</div></div>`;
   }
@@ -14036,7 +14036,7 @@ function unlockCard(t,r){ return `<div class="ul-card"><div class="ul-lock"><svg
 function unlockModal(t,r){ const R=TRACKS[t]&&TRACKS[t].rounds[r]; if(!R||R.soon) return home(); const G=GUIDES[guideOf(t)]; const m=document.createElement('div'); m.className='lb gl-modal kcel ul-modal';
   m.innerHTML=`${confHTML(30)}<div class="gl-box guide-box in-done" onclick="event.stopPropagation()"><div class="eyebrow center">Les ${r} afgerond</div><div class="gb-fig kc-fig">${G.svg(0,false,true)}</div>
    ${unlockCard(t,r)}<p class="muted center" style="margin:10px 0 10px;font-size:.92rem">${R.sub||''}</p>${teaserHTML(t,r)}
-   <button class="btn primary big" onclick="this.closest('.lb').remove();lessonGo('${t}',${r})">Nog één les: start les ${r+1} →</button>${bonusBtn()}
+   <button class="btn primary big" onclick="this.closest('.lb').remove();lessonGo('${t}',${r})">Nog één les: start les ${r+1} →</button>${bonusBtn(t,r-1)}
    <button class="btn" style="margin-top:8px" onclick="this.closest('.lb').remove();home()">Later</button></div>`;
   qModal(m); try{ sfx(['fanfare']); }catch(e){} }
 function lessonGo(t,r){ try{ auLeave(); }catch(e){} if(st.t!==t) setTrack(t); const R=TRACKS[t].rounds, n=R.length; const d=document.createElement('div'); d.className='lg-ov';
