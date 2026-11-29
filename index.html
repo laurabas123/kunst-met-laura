@@ -605,6 +605,7 @@ body:has(.opts.open):has(.detail-n) .photo img{max-height:min(31svh,310px)!impor
 @media(min-width:900px){.lc2{max-width:820px;margin:0 auto}.lc2-img{flex-basis:220px}.lc2-rail{display:grid;grid-template-columns:1fr 1fr;overflow:visible}.lc2-card{min-height:0;padding:14px 16px}.lc2-card p{font-size:.95rem;line-height:1.45}.lc2-card:last-child:nth-child(odd){grid-column:1/-1}.lc2-img img{aspect-ratio:16/9}.lc2-hd{margin:2px 0 10px}.lc2-dots{display:none!important}}.lc2-card p{margin:0;font-size:1.02rem;line-height:1.55}
 .lc2-dots{display:flex;align-items:center;gap:6px;margin:12px 2px 0}.lc2-dots i{width:8px;height:8px;border-radius:50%;background:rgba(215,180,106,.3)}.lc2-dots i.on{background:var(--gold)}.lc2-dots span{margin-left:auto;font-size:.8rem;color:var(--muted)}
 .lc-only .lcard{margin-top:8px}.lc-only .lc-rows dd{margin-bottom:10px}
+.les-done{display:flex;align-items:center;gap:12px;margin:6px 0 14px;padding:14px 16px;border-radius:16px;background:rgba(127,185,138,.14);border:1px solid rgba(127,185,138,.55)}.les-done>span{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#7fb98a;color:#0d1322;display:grid;place-items:center;font-weight:800}.les-done b{display:block;font-family:Corm,Georgia,serif;font-size:1.45rem;color:#9fd0a8;line-height:1.1}.les-done small{color:var(--muted)}
 .hk-eb{display:none}
 @media(min-width:900px){
  .hk-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px;align-items:center;margin:4px 0 18px}
@@ -4103,7 +4104,7 @@ const GCHEER = {
   catharina:['Bravissima! Aan het hof van Florence was je welkom geweest.','Applaus! Kennis is macht, en jij hebt er weer wat bij.','Magnifico! Mijn overgrootvader Lorenzo il Magnifico zou trots zijn.'],
   durer:['Wunderbar! Je kijkt net zo nauwkeurig als ik.','Applaus! Geen detail ontsnapt nog aan jouw blik.','Sehr gut! Daar maak ik meteen een gravure van.']
 };
-function guideCheer(r){ const g=guideOf(), G=GUIDES[g], arr=GCHEER[g], nm=st.name?`, ${st.name}`:''; try{ const ck='cheer_'+g+'_'+(r%arr.length), tag=st.t+'|'+r; if(window._cheerTag!==tag){ window._cheerTag=tag; voxLoad('guides'); setTimeout(()=>{ if(window.VOX&&VOX.guides&&VOX.guides[ck]){ try{ auResume(); }catch(e){} speak('guides',ck,true); } },700); } }catch(e){}
+function guideCheer(r){ const g=guideOf(), G=GUIDES[g]||GUIDES.laura, arr=GCHEER[g]||GCHEER.laura||['Goed gedaan!'], nm=st.name?`, ${st.name}`:''; try{ const ck='cheer_'+g+'_'+(r%arr.length), tag=st.t+'|'+r; if(window._cheerTag!==tag){ window._cheerTag=tag; voxLoad('guides'); setTimeout(()=>{ if(window.VOX&&VOX.guides&&VOX.guides[ck]){ try{ auResume(); }catch(e){} speak('guides',ck,true); } },700); } }catch(e){}
   const conf=Array.from({length:22},(_,k)=>`<i style="left:${(k*41)%100}%;animation-delay:${(k%6)*.2}s;background:${['#d7b46a','#c0645a','#3e63b0','#7fae7a','#efe4cf'][k%5]}"></i>`).join('');
   return `<div class="guide-cheer"><div class="confetti">${conf}</div><div class="gc-fig">${G.svg(0,false,true)}</div>
     <div class="ob-bubble gc-b"><b>${G.name}:</b> ${arr[r%arr.length].replace('!',nm+'!')}</div></div>`; }
@@ -5937,7 +5938,7 @@ const FMT_PILOT={
      qtap:{2:{x:88,y:66,r:10,p:'Op dit schilderij staat een symbool voor <b>trouw in het huwelijk</b>. Waar zie je het? Tik erop.'}}, btap:{2:{x:9,y:50,r:8,p:'Ergens in deze kamer ligt iets uit het verre zuiden dat zo duur was dat alleen rijke kooplieden het konden betalen: een echt <b>statussymbool</b>. Wat is het? Tik erop.'}}},
   1:{q:['tf','abc','tap','cmp','pair'], b:['tf','abc','tap','tf','abc'],
      qtap:{2:{x:46,y:84,r:11,p:'Maria staat op een symbool van haar <b>zuiverheid</b>. Waar zie je het? Tik erop.'}}, btap:{2:{x:62,y:67,r:6,p:'Holbein verstopte op dit schilderij een verwijzing naar de <b>Reformatie</b>, de grote geloofsstrijd van zijn tijd. Waar zit die? Tik erop.'}}},
-  2:{q:['tf','abc','tap','cmp','abc'], b:['tf','abc','tap','tf'],
+  2:{q:['tf','abc','tap','cmp','abc','pair'], b:['tf','abc','tap','tf'],
      qtap:{2:{x:12,y:40,r:15,p:'Deze heilige herken je aan haar <b>attribuut</b>: het voorwerp dat bij haar verhaal hoort. Waar zie je het? Tik erop.'}}, btap:{2:{x:33,y:37,r:8,boxes:[[15,24,48,66],[48,27,66,60]],p:'<b>Zo de ouden zongen, zo piepen de jongen.</b> Wie geeft de kinderen hier het slechte voorbeeld? Tik op die persoon.'}}},
   3:{q:['tf','abc','tap','cmp','tap'], b:['tap','abc','tf','tf','abc'],
      qtap:{4:{x:43,y:47,r:3,boxes:[[39,43,47,52]],p:'De dienstmeid heeft net iets gebracht dat voor <b>liefde en verlangen</b> staat. Wat is het? Tik erop.'},2:{x:66,y:75,r:10,p:'Op dit schilderij staat een symbool voor <b>vergankelijkheid</b>: niets duurt eeuwig. Waar zie je het? Tik erop.'}}, btap:{0:{x:47,y:74,r:6,p:'Ergens op dit schilderij <b>bedriegt een vrouw haar man</b>, letterlijk uitgebeeld als spreekwoord. Waar? Tik op haar.'}}}};
@@ -7258,6 +7259,7 @@ function lsPopCheck(){ if(st.lauraStory||st.lsPop===dqDay()||(st.lsPopN||0)>=2||
      <button class="btn primary big" onclick="this.closest('.lb').remove();lsStart()">Vertel maar</button><button class="btn small" style="margin-top:8px" onclick="this.closest('.lb').remove()">Een andere keer</button></div>`; qModal?qModal(m):document.body.appendChild(m); },2600); }
 function lsCard(){ if(st.lauraStory||!st.introDone) return ''; return `<button class="rv-card ls-card" onclick="lsStart()"><span class="rv-ic">💛</span><span class="rv-tx"><b>Waarom ik deze app maakte</b><small>Laura vertelt · 2 minuten</small></span></button>`; }
 
+function addPairX(){ try{ const R=TRACKS.basis.rounds[2]; if(R&&R.q.length===5) R.q.push({...R.q[4],pairX:1,also:[]}); }catch(e){} }
 function hub(){ st.view='start'; pathMode=null; save(); setTimeout(()=>{ try{ const im=document.querySelector('.hk-frame img[data-pk]'); if(im&&innerWidth>=700) hiFind(im.dataset.pk,1400).then(u=>{ if(!u) return; const x=new Image(); x.onload=()=>{ if(document.body.contains(im)) im.src=u; }; x.src=u; }); }catch(e){} },300); try{ if(!st.goal) st.goal={g:'een'}; }catch(e){} try{ lsPopCheck(); }catch(e){} if(NOTI){ if(!NOTI.flushed) notiFlush(); NOTI.until=0; } setTimeout(notiLater,1400);
   const h=new Date().getHours(), gr=h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond';
   const N=nextStep(), I=xpInfo(), alive=st.dqLast===dqDay()||st.dqLast===dqPrevDay(dqDay()), streak=alive?(st.dqStreak||0):0;
@@ -13948,6 +13950,7 @@ function big(){
     const openQ=[...ROUNDS[st.r].q.keys()].filter(k=>!(k in res(st.r))).length, openD=n-Object.keys(bres(st.r)).length;
     if(done){ const rr=st.r; if(!notiOn()) notiStart(); setTimeout(()=>{ try{ roundMilestones(rr); }catch(e){} try{ storyEarnCheck(); }catch(e){} },800); }
     const gate=done&&finPending(st.t); if(gate) setTimeout(()=>finGateModal(st.t),900);
+    if(done) h+=`<div class="les-done"><span>✓</span><div><b>Les ${st.r+1} afgerond!</b><small>${st.t==='basis'?'Hierna: de kunstkennersles':ROUNDS[st.r+1]&&!ROUNDS[st.r+1].soon?`Hierna: les ${st.r+2}`:'Je hebt alle lessen gedaan'}</small></div></div>`;
     h += gate ? `<div class="card center award"><div class="eyebrow">Alle lessen afgerond!</div>
         <div class="badge-big">${badgeSVG(st.r,true)}</div>
         <div class="serif" style="font-size:1.7rem;color:var(--gold2);line-height:1.1">Nog één stap: de eindtoets</div>
@@ -13975,7 +13978,7 @@ function big(){
       <div class="row" style="justify-content:center;margin-top:12px">${[['b','Te moeilijk'],['m','Precies goed'],['g','Te makkelijk']].map(([k,t])=>`<button class="btn ${k==='m'?'primary':''}" onclick="diffAnswer('${k}')">${t}</button>`).join('')}</div></div>`;
   }
   const bd=st.bigStep>=0&&st.bigStep<n&&(st.bigStep in bres(st.r));
-  $(h+(bd||st.bigStep===-1?'':st.bigStep>=n?`<div class="bnav"><button class="btn" onclick="nav(-1)">‹ Vorige</button><button class="btn primary" onclick="hub()">Naar het hoofdmenu</button></div>`:`<button class="bnav-s" onclick="nav(-1)">‹ Vorige</button>`)+'</div>'); fmtScroll(); qLayout();
+  $(h+(bd||st.bigStep===-1?'':st.bigStep>=n?(roundComplete(st.r)?nextBar(st.t==='basis'?'Naar de kunstkennersles 🎓':nextLabel(),st.t==='basis'?'nav(1)':'goNext()',null,'hub()').replace('aria-label="Vorige vraag">‹','aria-label="Hoofdmenu">⌂'):`<div class="bnav"><button class="btn" onclick="nav(-1)">‹ Vorige</button><button class="btn primary" onclick="hub()">Naar het hoofdmenu</button></div>`):`<button class="bnav-s" onclick="nav(-1)">‹ Vorige</button>`)+'</div>'); fmtScroll(); qLayout();
 }
 function bigAnswer(k){ const wasA=(st.bigStep in bres(st.r)); bres(st.r)[st.bigStep]=k; try{ const ok=k===TR(st.r).big.details[st.bigStep].c; cameoNote(ok); if(!wasA){ if(ok) try{ sfx('correct'); }catch(e){} firstMark(K(st.r,st.t)+'|b|'+st.bigStep,ok); ansReward(ok,'b'); } }catch(e){} big(); setTimeout(()=>{const c=document.getElementById('fb'); c&&c.scrollIntoView({behavior:'smooth',block:'start'});},80); }
 
@@ -14129,7 +14132,7 @@ async function statsView(days){ days=days||30; st.view='stats'; const key=localS
     <h3>Bezoekers per dag</h3><div class="sday">${(D.days||[]).map(d=>`<div title="${d.d}: ${d.n}"><i style="height:${Math.max(4,Math.round(d.n/Math.max(...D.days.map(x=>x.n))*60))}px"></i></div>`).join('')}</div></div>`); }
 try{ if(localStorage.getItem('kml-statskey')&&/[?&]stats=/.test(location.search)) setTimeout(()=>statsView(),600); }catch(e){}
 
-try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){}
+try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){}
 </script>
 </body>
 </html>
