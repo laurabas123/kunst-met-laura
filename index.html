@@ -604,6 +604,7 @@ body:has(.opts.open):has(.detail-n) .photo img{max-height:min(31svh,310px)!impor
 .lc2-card{flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;padding:18px;border-radius:16px;background:var(--panel2,rgba(255,255,255,.05));border:1px solid rgba(215,180,106,.25);min-height:170px}.lc2-card>b{display:block;color:var(--gold2);margin-bottom:6px}.lc2-card p b{display:inline;color:inherit}
 @media(min-width:900px){.lc2{max-width:820px;margin:0 auto}.lc2-img{flex-basis:220px}.lc2-rail{display:grid;grid-template-columns:1fr 1fr;overflow:visible}.lc2-card{min-height:0;padding:14px 16px}.lc2-card p{font-size:.95rem;line-height:1.45}.lc2-card:last-child:nth-child(odd){grid-column:1/-1}.lc2-img img{aspect-ratio:16/9}.lc2-hd{margin:2px 0 10px}.lc2-dots{display:none!important}}.lc2-card p{margin:0;font-size:1.02rem;line-height:1.55}
 .fv-pic{position:relative}.fv-vd{position:absolute;z-index:3;top:10px;left:10px;padding:5px 12px;border-radius:999px;font-weight:700;font-size:.9rem;line-height:1.2;box-shadow:0 2px 8px rgba(0,0,0,.45)}.fv-vd.ok{background:#4f9a62;color:#fff}.fv-vd.bad{background:#c0574a;color:#fff}.fv-wr{color:#e58b7f;display:block;margin-bottom:2px}
+.fv-h{white-space:nowrap;font-size:min(1.65rem,5.9vw)!important}.fv-ic{flex:none}
 .lc2-rail.packed{gap:0;align-items:flex-start}.lc2-page{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;padding-right:2px}.lc2-page .lc2-card{flex:none;padding:14px 16px}.lc2-page .lc2-card p{margin:0;line-height:1.45}
 .lc2-hint{margin-left:auto;display:flex;align-items:center;gap:6px;background:rgba(215,180,106,.12);border:1px solid rgba(215,180,106,.4);border-radius:999px;padding:3px 12px 3px 3px;color:var(--gold2);font:inherit;font-size:.85rem;cursor:pointer;transition:opacity .3s}.lc2-hint.gone{opacity:0;pointer-events:none}
 .lc2-av{width:30px;height:30px;border-radius:50%;overflow:hidden;background:#2a3558;display:flex;align-items:flex-start;justify-content:center}.lc2-av svg{width:30px;height:auto}
@@ -3898,7 +3899,7 @@ function kennerRender(Q,a,T){
     <div class="opts${a===null?' open':''}">${Q.opts.map((o,k)=>{ let cls=''; if(a!==null){ if(k===Q.c) cls='ok'; else if(k===a) cls='bad'; }
       return `<button class="opt ${cls}" ${a!==null?'disabled':''} onclick="answer(${k})"><span class="l">${L[k]}</span><span>${o}</span></button>`;}).join('')}</div>`;
   if(a!==null){ const good=a===Q.c, used=new Set();
-    h+=`<div class="card" id="fb"><div class="verdict ${good?'ok':'bad'}">${good?'Scherp gezien!':'Net niet. Het juiste antwoord is '+L[Q.c]+'.'}</div>
+    h+=`<div class="card" id="fb"><div class="verdict ${good?'ok':'bad'}">${good?'Scherp gezien!':'Bijna! Het juiste antwoord is '+L[Q.c]+'.'}</div>
       <p>${linkTerms(Q.exp,used)}</p>
       ${Q.look?`<h3>🔍 Waar let een kenner op?</h3><ul class="look">${Q.look.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
       ${termBox(termsIn(Q.question+' '+Q.exp))}
@@ -6083,7 +6084,7 @@ function fmtB(B,D,a){ if(a===null) window._tapXY=null; const f=fmtOf('b',st.r,st
   if(f==='tap'&&F.btap[st.bigStep]) return {head:fmtHead(f), desc:a!==null, q:false, body:tapHTML(B.img,F.btap[st.bigStep],a,'bigAnswer',D)};
   return null; }
 function fmtVerdict(f,good,item,key){ const pe=window._pairErr||0;
-  if(!f) return good?'Goed gezien!':'Net niet. Het juiste antwoord is '+corrL(item,key)+'.';
+  if(!f) return good?'Goed gezien!':'Bijna! Het juiste antwoord is '+corrL(item,key)+'.';
   if(f==='pair') return good?(pe?'Goed gekoppeld! Eén keer mis, maar nu zit het erin.':'Alles in één keer goed!'):`Gelukt, maar je had ${pe} keer mis. Lees de uitleg nog even.`;
   if(f==='tap') return good?'Goed gevonden!':'Net mis. Het gouden kader laat zien waar het zit.';
   if(f==='cmp') return good?'Goed gezien!':'Net niet. Het was het andere schilderij.';
@@ -7510,7 +7511,7 @@ function introView(){ st.view='intro'; const it=INTRO[IN.i]; if(!it) return path
     <div class="card in-uitleg"><div class="in-lh">${lauraSVG(0,true)}</div><p>${it.u}</p></div>
     ${(it.img||it.pimg)?`<figure class="in-fig"><div class="in-tag">${it.id==='genre'?'Voorbeeld van een genrestuk':it.id==='embleem'?'Voorbeeld van een embleem':'👇 De vraag gaat over dit werk'}</div><div class="frame">${it.pimg?`<img src="${P(it.pimg)}" alt="">`:introImg(it.img)?`<img src="${introImg(it.img)}" alt="">`:'<div class="in-ph">Afbeelding laden…</div>'}</div><figcaption>${a!==null||it.pimg?it.cap:it.cap.split(',')[0]+' · titel volgt na je antwoord'}</figcaption></figure>`:''}
     <p class="qtext">${it.q}</p><div class="opts">${opts}</div>
-    ${a!==null?`<div class="card" id="infb"><div class="verdict ${a===it.c?'ok':'bad'}">${a===it.c?'Goed gezien!':'Net niet. Het juiste antwoord is '+corr+'.'}</div><p>${it.e}</p>
+    ${a!==null?`<div class="card" id="infb"><div class="verdict ${a===it.c?'ok':'bad'}">${a===it.c?'Goed gezien!':'Bijna! Het juiste antwoord is '+corr+'.'}</div><p>${it.e}</p>
       ${nextBar(IN.i<INTRO.length-1?'Volgend begrip →':'Afronden →','introNext()',a===it.c)}<p class="center" style="margin:10px 0 0"><button class="btn small" onclick="askLaura()">💬 Snap je het niet? Stel Laura een vraag</button></p></div>`:''}</div>`); }
 function introQuit(){ if(!st.introQuitAsked) return introQuitModal(); introQuitGo(); }
 function introQuitGo(){ if(IN.from==='onb'){ ob.s=2; return onbView(); } introBack(); }
