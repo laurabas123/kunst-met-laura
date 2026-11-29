@@ -583,6 +583,9 @@ body:has(.opts.open):has(.detail-n) .photo img{max-height:min(26svh,260px)!impor
 .fbx-redo{margin-top:8px}
 .also{margin-top:14px}.also .also-h span{font-size:1.2rem}
 .aw-img{aspect-ratio:1/1}
+.fm-stack + .fm-tf .fm-lab{text-transform:none;letter-spacing:0;font-size:.9rem;color:var(--ink);font-weight:700;margin-bottom:4px}
+.fm-stack + .fm-tf .fm-stmt{text-align:left}.fm-stack + .fm-tf .fm-q em{font-style:normal;font-weight:400;color:var(--gold2);white-space:nowrap}
+.fm-pic1 img{max-height:min(40svh,400px)}
 .hk-eb{display:none}
 @media(min-width:900px){
  .hk-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px;align-items:center;margin:4px 0 18px}
@@ -5922,8 +5925,8 @@ function fmtWrong(item){ return item.c===0?1:0; }
 function fmtTfOpt(item,key){ const o=optSet(item,key), wr=o.filter(x=>x.orig!==item.c); const showC=(hashS(key+'tf')%2)===0||!wr.length; return showC?{txt:item.opts[item.c],orig:item.c,truth:true}:{txt:wr[0].txt,orig:wr[0].orig,truth:false}; }
 function fmtHead(f){ return `<div class="fm-tag">${FMT_NAME[f]||''}</div>`; }
 /* waar of niet waar */
-function tfHTML(item,key,a,fn){ const s=fmtTfOpt(item,key);
-  if(a===null) return `<div class="fm-tf"><div class="fm-stmt"><span class="fm-lab">Stelling: het antwoord is</span><span class="fm-q">“${mythOpt(s.txt)}”</span></div><p class="fm-ask">Klopt deze stelling?</p><div class="fm-tfb"><button class="fm-btn no" onclick="tfPick('${fn}',${s.truth?0:1},${s.orig},${item.c},0)">✗ Niet waar</button><button class="fm-btn yes" onclick="tfPick('${fn}',${s.truth?1:0},${s.orig},${item.c},1)">✓ Waar</button></div></div>`;
+function tfHTML(item,key,a,fn,lab){ const s=fmtTfOpt(item,key); const LB=lab||'Stelling: het antwoord is';
+  if(a===null) return `<div class="fm-tf"><div class="fm-stmt"><span class="fm-lab">${LB}</span><span class="fm-q">${lab?mythOpt(s.txt)+'. <em>Waar of niet waar?</em>':'“'+mythOpt(s.txt)+'”'}</span></div>${lab?'':'<p class="fm-ask">Klopt deze stelling?</p>'}<div class="fm-tfb"><button class="fm-btn no" onclick="tfPick('${fn}',${s.truth?0:1},${s.orig},${item.c},0)">✗ Niet waar</button><button class="fm-btn yes" onclick="tfPick('${fn}',${s.truth?1:0},${s.orig},${item.c},1)">✓ Waar</button></div></div>`;
   const ok=a===item.c, said=window._tfSaid; return `<div class="fm-tf done"><div class="fm-stmt ${ok?'ok':'bad'}"><span class="fm-lab">Stelling: het antwoord is</span><span class="fm-q">“${mythOpt(s.txt)}”</span><span class="fm-res">${said===undefined?'':`Jij koos <b>${said?'waar':'niet waar'}</b>. `}${s.truth?'De stelling klopt.':'De stelling klopt niet. Het juiste antwoord is: <b>'+mythOpt(item.opts[item.c])+'</b>'}</span></div></div>`; }
 function tfPick(fn,good,orig,c,said){ window._tfSaid=said; window[fn](good?c:(c===0?1:0)); }
 /* tik op het schilderij */
@@ -5957,7 +5960,7 @@ function fmtQ(Q,a){ const f=fmtOf('q',st.r,st.i); if(!f) return null; const R=TR
   if(f==='pair') return {head:fmtHead(f), photo:false, after:false, q:false, solo:true, body:pairHTML(R,st.i,a,Q)};
   return null; }
 function fmtB(B,D,a){ if(a===null) window._tapXY=null; const f=fmtOf('b',st.r,st.bigStep); if(!f) return null; const F=FMT_PILOT[st.r];
-  if(f==='tf') return {head:fmtHead(f), desc:true, q:true, body:tfHTML(D,bKey(),a,'bigAnswer')};
+  if(f==='tf') return {head:fmtHead(f), desc:true, q:true, body:tfHTML(D,bKey(),a,'bigAnswer',a===null?D.q:null)};
   if(f==='tap'&&F.btap[st.bigStep]) return {head:fmtHead(f), desc:a!==null, q:false, body:tapHTML(B.img,F.btap[st.bigStep],a,'bigAnswer',D)};
   return null; }
 function fmtVerdict(f,good,item,key){ const pe=window._pairErr||0;
@@ -13829,7 +13832,7 @@ function big(){
     const D=B.details[st.bigStep], a=(st.bigStep in bres(st.r))?bres(st.r)[st.bigStep]:null;
     h += `<div class="progress"><i style="width:${(st.bigStep)/n*100}%"></i></div>
       <p class="detail-n">Detail ${st.bigStep+1} van ${n}</p>${(()=>{ const FB=fmtB(B,D,a); if(FB&&FB.body.includes('fm-tap')) return FB.head+(a!==null?`<div class="card" style="margin-top:6px"><p style="margin:0">🔍 ${D.d}</p></div>`:'')+FB.body;
-      if(FB&&a===null) return `${FB.head}<div class="fm-stack"><div class="fm-pic1" onclick="lb('${B.img}','${artLbCap(B)}')"><img src="${P(B.img)}" data-pk="${B.img}" alt=""><span class="mw-zoom">⤢</span></div><div class="fm-dq"><p>🔍 ${D.d}</p><b>${D.q}</b></div></div>${FB.body}`;
+      if(FB&&a===null) return `${FB.head}<div class="fm-stack"><div class="fm-pic1" onclick="lb('${B.img}','${artLbCap(B)}')"><img src="${P(B.img)}" data-pk="${B.img}" alt=""><span class="mw-zoom">⤢</span></div><div class="fm-dq"><p>🔍 ${D.d}</p>${FB.body.includes('fm-tf')?'':`<b>${D.q}</b>`}</div></div>${FB.body}`;
       return `${FB?FB.head:''}<div class="mini">${photo(B)}</div>
       <div class="card" style="margin-top:6px"><p style="margin:0">🔍 ${D.d}</p></div>
       <p style="font-size:1.05rem"><b>${D.q}</b></p>
