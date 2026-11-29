@@ -4832,7 +4832,7 @@ function cameoShow(g,type,prefix){ const G=GUIDES[g]; if(!G||notiOn()) return; d
   if(type==='fact'){ const i=nextFact(g); if(i<0){ type='praise'; } else { st.cards=st.cards||{}; st.cards[g+':'+i]=Date.now(); txt=(prefix||'')+GLINES[g].facts[i]; tag='Weetje · nieuwe kaart in je album!'; dur=9000; bondAdd(g,1); } }
   if(type==='praise'){ txt=nmF(nextLine(g,'praise')); tag=''; }
   if(type==='enc'){ txt=nmF(nextLine(g,'enc')); tag=''; dur=6000; }
-  if(type==='zoom'){ txt='Wil je een schilderij beter bekijken? <b>Tik er twee keer op</b>, dan zoom je in. Eén keer tikken is je antwoord.'; tag='Tip'; dur=7000; }
+  if(type==='zoom'){ txt='Wil je een schilderij beter bekijken? <b>Tik er twee keer op</b>, dan zoom je in. Eén keer tikken is je antwoord.'; tag='Tip'; dur=7000;  try{ voxPlay('guides','zoom'); }catch(e){} }
   bondAdd(g,1); save();
   const d=document.createElement('div'); d.className='cameo'; d.setAttribute('role','status');
   d.innerHTML=`<div class="cm-fig">${G.svg(0,true)}</div><div class="cm-b"><div class="cm-n">${G.name}${tag?` <span class="cm-tag">${tag}</span>`:''}</div><div class="cm-t">${txt}</div></div>`;
