@@ -1582,10 +1582,10 @@ load();
 const L = ['A','B','C','D','E'];
 const $ = h => { const a=document.getElementById('app'); a.innerHTML=h; a.firstElementChild&&a.firstElementChild.classList.add('fade'); try{ navUpdate(); }catch(e){} try{ goldDecorate(); }catch(e){} try{ setTimeout(flushDefer,50); }catch(e){} window.scrollTo({top:0,behavior:'smooth'}); save(); setTimeout(()=>{ if(typeof maybeGuide==='function') maybeGuide(); },350); setTimeout(()=>{ try{ cameoFlush(); }catch(e){} },1100); };
 const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
-const P = k => { if(window.IMG&&window.IMG[k]) return window.IMG[k]; if(/^n3_/.test(k)){ ensureBundle('n3'); return BLANK; } if(/^s4[a-f]\d/.test(k)){ ensureBundle('n4'); return BLANK; } if(/^j[jklm](\d|B)$/.test(k)){ ensureBundle('bj2'); return BLANK; } if(/^hl[2479C]$/.test(k)){ ensureBundle('heil'); return BLANK; } if(/^yy[0-9]/.test(k)){ ensureBundle('yy'); return BLANK; } if(/^br[0-9]$/.test(k)){ ensureBundle('bron'); return BLANK; } const m=EXTRA_MUSEUMS.find(m=>m.bre.test(k)); if(!m) return 'img/'+k+'.jpg?v=3';
+const P = k => { if(window.IMG&&window.IMG[k]) return window.IMG[k]; if(/^n3_/.test(k)){ ensureBundle('n3'); return BLANK; } if(/^s4[a-f]\d/.test(k)){ ensureBundle('n4'); return BLANK; } if(/^j[jklm](\d|B)$/.test(k)){ ensureBundle('bj2'); return BLANK; } if(/^hl[2479C]$/.test(k)){ ensureBundle('heil'); return BLANK; } if(/^yy[0-9]/.test(k)){ ensureBundle('yy'); return BLANK; } if(/^br[0-9]$/.test(k)||/^dz[0-9B-C]+$/.test(k)){ ensureBundle('bron'); return BLANK; } const m=EXTRA_MUSEUMS.find(m=>m.bre.test(k)); if(!m) return 'img/'+k+'.jpg?v=3';
   const cur=TRACKS[st.t]&&TRACKS[st.t].bundle; if(cur && cur!==m.bundle && BUNDLES[cur]!=='ok') return BLANK; ensureBundle(m.bundle); return BLANK; };
 const BUNDLES={};
-function ensureBundle(id){ if(BUNDLES[id]) return; BUNDLES[id]='loading'; const s=document.createElement('script'); s.src='img/mus_'+id+'.js?v=4'; s.async=true; s.onerror=()=>{BUNDLES[id]=null;}; document.head.appendChild(s); }
+function ensureBundle(id){ if(BUNDLES[id]) return; BUNDLES[id]='loading'; const s=document.createElement('script'); s.src='img/mus_'+id+'.js?v=5'; s.async=true; s.onerror=()=>{BUNDLES[id]=null;}; document.head.appendChild(s); }
 function ensureBundleFor(k){ const m=EXTRA_MUSEUMS.find(m=>m.bre.test(k)); if(m) ensureBundle(m.bundle); }
 window.bundleLoaded = id => { BUNDLES[id]='ok'; try{ document.querySelectorAll('img[data-pk]').forEach(im=>{ const u=P(im.dataset.pk); if(u&&u!==BLANK) im.src=u; }); }catch(e){} if(st.view==='start'){ const y=window.scrollY; hub(); setTimeout(()=>window.scrollTo(0,y),0); } else if(st.view==='mm'){ mmView(); } else if(st.view==='mmm'){ mmMus(st.mmMus); } else if(st.view==='mmw'){ mmWork(st.mmImg); } else if(st.view==='eeuw'&&typeof EW!=='undefined'&&EW){ ewView(); } else if(st.view==='rv'&&typeof RV!=='undefined'&&RV){ rvView(); } else if(['q','big','kq','who','match','tl','final','home','paths','fav'].includes(st.view)){ const y=window.scrollY; render(); setTimeout(()=>window.scrollTo(0,y),0);} };
 ['mix','deugd','bijbel','myth','musea','hg'].forEach(g=>{const s=document.createElement('script');s.src='img/also_'+g+'.js?v=3';s.async=true;document.head.appendChild(s);});
@@ -2164,7 +2164,121 @@ const MIX_ROUNDS = [
     ],
     story:'<p>Na Vermeers dood in 1675 probeerde zijn weduwe dit schilderij buiten de verkoop te houden om schulden af te lossen. Het bleef niet bij de familie. Eeuwen later kocht Hitler het voor zijn geplande museum in Linz. Na de oorlog kwam het in Wenen terecht.</p><p>Het schilderij wordt ook wel <i>De allegorie van de schilderkunst</i> genoemd. Het combineert alles wat Vermeer kon: licht, stof, een kaart, glanzend koper, en een verborgen betoog over roem, geschiedenis en kunst.</p>'
   }
+},
+{ title:"Deel 2 · Les 5 — Fabeldieren en wonderwezens", sub:"Eenhoorn, pelikaan, feniks, salamander en sirene",
+  q:[
+  { icon:null, name:'De eenhoorn',
+    in:{img:'dz1', t:'Jonge vrouw met eenhoorn', a:'Rafaël', y:'ca. 1505–1506', where:'Galleria Borghese, Rome', s:'Raphael Young Woman with Unicorn'},
+    question:'Een jonge vrouw houdt een klein eenhoorntje op schoot. Waarom juist een eenhoorn?',
+    opts:['Hij staat voor kuisheid: alleen een maagd kon hem temmen','Hij staat voor kracht: geen jager kon hem ooit vangen','Hij staat voor rijkdom: zijn hoorn was meer waard dan goud'], c:0,
+    exp:'Volgens de middeleeuwse dierenboeken was de <b>eenhoorn</b> zo wild dat geen jager hem kon vangen. Alleen een <b>maagd</b> kon hem temmen: dan legde hij vredig zijn kop in haar schoot. Daarom staat hij voor <b>kuisheid</b> en zuiverheid. Op een portret als dit, waarschijnlijk rond een huwelijk, zegt hij: deze bruid is deugdzaam. Later werd de eenhoorn ook een beeld voor Maria en voor Christus.',
+    also:[
+      {img:'dz3', t:'De eenhoorn in gevangenschap (wandtapijt)', a:'Zuidelijke Nederlanden', y:'ca. 1495–1505', n:'Na de jacht ligt de eenhoorn veilig binnen een omheining: een beeld van liefde en trouw.', s:'Unicorn in Captivity Cloisters'},
+      {img:'dzB', t:'De dame met de eenhoorn: À mon seul désir', a:'Zuidelijke Nederlanden (ontwerp Parijs)', y:'ca. 1500', n:'In de beroemde wandtapijten in Parijs staat de eenhoorn trouw naast de dame.', s:'Lady and the Unicorn Cluny'}]},
+  { icon:null, name:'De pelikaan',
+    in:{img:'dz4', t:'Het pelikaanportret van Elizabeth I', a:'Nicholas Hilliard', y:'ca. 1573–1575', where:'Walker Art Gallery, Liverpool', s:'Hilliard Pelican Portrait Elizabeth'},
+    question:'Koningin Elizabeth I draagt een sieraad met een pelikaan. Wat doet een pelikaan volgens de oude dierenboeken?',
+    opts:['Hij voedt zijn jongen met zijn eigen bloed','Hij beschermt zijn jongen met zijn vleugels','Hij brengt zijn jongen het zingen bij'], c:0,
+    exp:'Men dacht dat de <b>pelikaan</b> zijn borst openpikte en zijn jongen voedde met zijn eigen <b>bloed</b>. Daarom werd hij een beeld van <b>Christus</b>, die zijn bloed gaf voor de mensen: je ziet hem soms bovenop een kruis. Elizabeth gebruikte hetzelfde beeld voor zichzelf: zij offerde zich op voor haar volk, als een moeder voor haar kinderen. Het idee komt uit de <i>Physiologus</i>, een oud boek over dieren en hun betekenis.',
+    also:[
+      {img:'dz5', t:'Pelikaan met jongen (uit een Grieks handschrift)', a:'Onbekend', y:'middeleeuwen', n:'De pelikaan pikt zijn borst open om zijn jongen te voeden.', s:'Pelican in her piety'},
+      {img:'q14', t:'Het Lam Gods (detail)', a:'Van Eyck', y:'1432', n:'Hetzelfde idee in een ander beeld: het lam dat zijn bloed geeft.', s:'Ghent Altarpiece Lamb'}]},
+  { icon:null, name:'De feniks',
+    in:{img:'dz6', t:'Het feniksportret van Elizabeth I', a:'toegeschreven aan Nicholas Hilliard', y:'ca. 1575', where:'National Portrait Gallery, Londen', s:'Phoenix Portrait Elizabeth'},
+    question:'Op haar borst draagt Elizabeth een juweel met een vogel die in de vlammen staat. Waar staat die vogel voor?',
+    opts:['Voor de opstanding: hij herrijst uit zijn eigen as','Voor de oorlog: hij vliegt brandend op de vijand af','Voor de zomer: hij komt alleen terug als het warm is'], c:0,
+    exp:'De <b>feniks</b> is een fabelvogel die na honderden jaren zichzelf verbrandt en dan <b>uit zijn as herrijst</b>. Christenen zagen er de <b>opstanding</b> van Christus in, en het eeuwige leven. Elizabeth, die nooit trouwde en geen opvolger had, gebruikte de feniks als beeld van een uniek en onsterfelijk vorstinnenschap: er is er maar één, en ze leeft voort.',
+    also:[
+      {img:'dz7', t:'De feniks in het Aberdeen-bestiarium', a:'Engelse verluchter', y:'ca. 1200', n:'In een middeleeuws dierenboek: de feniks in zijn brandende nest.', s:'Aberdeen Bestiary phoenix'},
+      {img:'m1', t:'Bacchus', a:'Caravaggio', y:'ca. 1596', n:'Ter vergelijking: ook de pauw stond voor eeuwig leven, maar dan omdat zijn vlees niet zou bederven.', s:'Caravaggio Bacchus'}]},
+  { icon:null, name:'De salamander',
+    in:{img:'dz8', t:'Salamanders van Frans I', a:'Franse beeldhouwers', y:'16e eeuw', where:'Kasteel van Chambord', s:'Chambord salamander Francis I'},
+    question:'Koning Frans I van Frankrijk liet overal in zijn kastelen een salamander in vlammen uithakken. Wat dacht men van de salamander?',
+    opts:['Dat hij in het vuur kon leven zonder te verbranden','Dat hij vuur kon spuwen naar al zijn vijanden','Dat hij het vuur kon voorspellen voor het uitbrak'], c:0,
+    exp:'Men geloofde dat de <b>salamander</b> in het <b>vuur</b> kon leven en het zelfs kon doven. Daarom staat hij voor <b>standvastigheid</b> en voor de rechtvaardige die door beproevingen heen ongedeerd blijft. Frans I koos hem als embleem met de spreuk <i>Nutrisco et extinguo</i>: "ik voed (het goede vuur) en doof (het slechte)". In het kasteel van Chambord zie je hem honderden keren.',
+    also:[]},
+  { icon:null, name:'De sirene',
+    in:{img:'dz9', t:'Odysseus en de sirenen', a:'John William Waterhouse', y:'1891', where:'National Gallery of Victoria, Melbourne', s:'Waterhouse Ulysses and the Sirens'},
+    question:'Vogels met vrouwenhoofden cirkelen om een schip; één man is aan de mast vastgebonden. Waar staan de sirenen voor?',
+    opts:['Voor dodelijke verleiding: hun gezang lokt je in het verderf','Voor goed nieuws: hun gezang kondigt een veilige haven aan','Voor heimwee: hun gezang doet je denken aan thuis'], c:0,
+    exp:'In de <i>Odyssee</i> zingen de <b>sirenen</b> zo mooi dat zeelieden naar hen toe varen en op de rotsen te pletter slaan. Odysseus laat zijn mannen was in hun oren stoppen en zich aan de <b>mast</b> vastbinden, zodat hij kan luisteren zonder toe te geven. Zo werd de sirene een beeld van <b>verleiding</b> die naar de ondergang leidt. Bij de oude Grieken waren het vogels met een vrouwenhoofd, zoals hier; later werden het zeemeerminnen.',
+    also:[
+      {img:'dz11', t:'De sirene', a:'John William Waterhouse', y:'ca. 1900', n:'Een sirene met een lier wacht op de rotsen op een drenkeling.', s:'Waterhouse The Siren'},
+      {img:'f5b', t:'Circe biedt Odysseus de beker aan', a:'John William Waterhouse', y:'1891', n:'Nog een verleidster uit de Odyssee: de tovenares Circe.', s:'Waterhouse Circe Offering the Cup'}]}
+  ],
+  big:{ img:'dzB', t:'De dame met de eenhoorn: À mon seul désir', a:'Zuidelijke Nederlanden (ontwerp Parijs)', y:'ca. 1500', where:'Musée de Cluny, Parijs', s:'The Lady and the Unicorn',
+    intro:'Zes wandtapijten, vol bloemen, dieren en geheimen. Vijf ervan gaan over de zintuigen. Dit zesde tapijt is het raadselachtigste. Ga op zoek.',
+    details:[
+      {d:'Links houdt een <b>leeuw</b> een vaandel vast, rechts een <b>eenhoorn</b>. Op het vaandel staan drie <b>halve manen</b>.', q:'Wat is dat vaandel?', opts:['Het wapen van de familie die het bestelde','Het wapen van de koning van Frankrijk','Het teken van de stad waar het geweven is'], c:0,
+        e:'De drie halve manen zijn het wapen van de familie <b>Le Viste</b>, rijke Lyonese ambtenaren aan het Franse hof. Zo zette de opdrachtgever zijn naam in het tapijt.'},
+      {d:'De vijf andere tapijten tonen de dame die proeft, luistert, kijkt, ruikt en voelt.', q:'Waar gaat de reeks over?', opts:['Over de vijf zintuigen','Over de vijf werelddelen','Over de vijf seizoenen'], c:0,
+        e:'Smaak, gehoor, gezicht, reuk en tast: de <b>vijf zintuigen</b>. Je kent ze uit de les over allegorie. Dit zesde tapijt is anders: het lijkt erover te gaan wat je met die zintuigen doet.'},
+      {d:'Boven de tent staat in gouden letters <i>À mon seul désir</i>.', q:'Wat betekent die tekst?', opts:['Naar mijn enige verlangen','Voor mijn enige liefde','Uit mijn eigen wil'], c:0,
+        e:'<i>À mon seul désir</i> betekent "<b>naar mijn enige verlangen</b>". Wat dat verlangen is, weet niemand zeker. Misschien de liefde, misschien een hoger, geestelijk verlangen.'},
+      {d:'De dame legt een <b>halssnoer</b> in een kistje dat haar dienstmeid openhoudt (of haalt het eruit).', q:'Hoe lezen veel kenners dit gebaar?', opts:['Ze doet afstand van aardse pracht en genot','Ze kiest het mooiste sieraad voor het feest','Ze betaalt haar dienstmeid voor haar werk'], c:0,
+        e:'Veel kenners zien hier het <b>afzien van zinnelijk genot</b>: na vijf zintuigen kiest ze met haar vrije wil voor iets hogers. Anderen denken dat ze het juweel juist pakt. Dat het raadsel blijft, maakt het tapijt beroemd.'},
+      {d:'De rode achtergrond is bezaaid met <b>bloemetjes</b>, konijntjes, hondjes en vogels.', q:'Hoe heet zo’n achtergrond?', opts:['Millefleurs: duizend bloemen','Grisaille: grijs in grijs','Trompe-l’oeil: bedrieg het oog'], c:0,
+        e:'<b>Millefleurs</b> betekent "duizend bloemen": een achtergrond vol kleine planten en dieren, typisch voor wandtapijten rond 1500. Het maakt van de scène een paradijselijke tuin.'}
+    ],
+    story:'<p>De tapijten werden in 1841 herontdekt in een kasteel in de Creuse, vochtig en deels aangevreten door muizen. De schrijfster George Sand schreef er vol bewondering over, en zo werden ze beroemd. Sinds 1882 hangen ze in Parijs.</p><p>Kijk nog eens naar de eenhoorn: in alle zes de tapijten is hij er, trouw naast de dame. Alles wat je deze les leerde, kuisheid, trouw, verleiding, komt in dit ene raadsel samen.</p>'
+  }
+},
+{ title:"Deel 2 · Les 6 — Kleur, gebaar en plaats", sub:"Wat kleur, handen en plek in een schilderij vertellen",
+  q:[
+  { icon:null, name:'Het blauw van Maria',
+    in:{img:'dz12', t:'Maria in gebed', a:'Sassoferrato', y:'1640–1650', where:'National Gallery, Londen', s:'Sassoferrato Virgin in Prayer'},
+    question:'Maria draagt bijna altijd een diepblauwe mantel. Waarom kreeg juist zij dat blauw?',
+    opts:['Ultramarijn was duurder dan goud: het kostbaarste voor de belangrijkste','Blauw was de goedkoopste verf: zo bleef het schilderij betaalbaar','Blauw was de kleur van rouw: Maria treurt al om haar zoon'], c:0,
+    exp:'Het mooiste blauw, <b>ultramarijn</b>, werd gemaakt van de halfedelsteen <b>lapis lazuli</b>, die van ver uit Afghanistan kwam. Het was soms duurder dan goud. In contracten stond zelfs hoeveel ultramarijn er voor Maria’s mantel gebruikt moest worden. Zo kreeg de belangrijkste vrouw de kostbaarste kleur. Blauw is bovendien de kleur van de <b>hemel</b>: Maria als koningin van de hemel.',
+    also:[
+      {img:'q17', t:'Madonna del Cardellino', a:'Rafaël', y:'ca. 1505–1506', n:'Een rode jurk en een blauwe mantel: de vaste kleuren van Maria.', s:'Raphael Madonna del Cardellino'},
+      {img:'x2a', t:'De tenhemelopneming van Maria', a:'Annibale Carracci', y:'1600–1601', n:'Ook als ze ten hemel stijgt: het blauw blijft haar herkenningsteken.', s:'Carracci Assumption Cerasi'}]},
+  { icon:null, name:'Rood en blauw',
+    in:{img:'dz13', t:'De tenhemelopneming van Maria (Assunta)', a:'Titiaan', y:'1516–1518', where:'Santa Maria Gloriosa dei Frari, Venetië', s:'Titian Assunta Frari'},
+    question:'Maria draagt hier een rode jurk onder haar blauwe mantel. Hoe wordt die combinatie vaak gelezen?',
+    opts:['Rood voor haar menselijke liefde, blauw voor de hemel','Rood voor de zonde, blauw voor de vergeving daarvan','Rood voor de lente, blauw voor de winter erna'], c:0,
+    exp:'Rood en blauw samen worden vaak gelezen als <b>aarde en hemel</b>: rood voor het menselijke, de <b>liefde</b> en het leven, blauw voor het <b>hemelse</b>. Maria is een mens die tot de hemel wordt opgenomen, dus ze draagt allebei. Rood heeft verder twee kanten: <b>liefde</b> en <b>bloed</b>. Daarom dragen martelaren en ook de apostel Johannes vaak rood.',
+    also:[
+      {img:'q2', t:'Annunciatie', a:'Leonardo da Vinci', y:'ca. 1472–1475', n:'Ook bij Leonardo: een rode jurk en een blauwe mantel.', s:'Leonardo Annunciation Uffizi'},
+      {img:'s4b2', t:'Madonna in het groen', a:'Rafaël', y:'1505–1506', n:'Rood en blauw, met het landschap als hemel en aarde erachter.', s:'Raphael Madonna of the Meadow'}]},
+  { icon:null, name:'De zegenende hand',
+    in:{img:'dz14', t:'Salvator Mundi', a:'Antonello da Messina', y:'1465', where:'National Gallery, Londen', s:'Antonello Salvator Mundi'},
+    question:'Christus heft zijn rechterhand op, met twee vingers omhoog. Wat doet hij?',
+    opts:['Hij zegent wie naar hem kijkt','Hij telt tot twee voor het oordeel','Hij vraagt de kijker om stilte'], c:0,
+    exp:'Twee of drie opgeheven vingers zijn het gebaar van de <b>zegen</b>. De titel <i>Salvator Mundi</i> betekent "<b>Redder van de wereld</b>". Hij zegent jou, de kijker: zo werd het schilderij een voorwerp voor gebed. Let op handen: in oude kunst vertelt een <b>gebaar</b> vaak meer dan een gezicht.',
+    also:[]},
+  { icon:null, name:'De vinger op de lippen',
+    in:{img:'dz16', t:'De luistervink', a:'Nicolaes Maes', y:'1657', where:'Dordrechts Museum', s:'Nicolaes Maes Eavesdropper'},
+    question:'Een vrouw op de trap legt haar vinger op haar lippen en kijkt ons aan. Wat vraagt ze van ons?',
+    opts:['Stil zijn: ze maakt ons medeplichtig aan haar geheim','Opstaan: ze wil dat we meteen naar beneden komen','Proeven: ze nodigt ons uit voor het eten'], c:0,
+    exp:'De <b>vinger op de lippen</b> betekent: <b>stil</b>. Ze luistert stiekem een vrijend stel in de keuken af en vraagt ons haar niet te verraden. Zo maakt Maes ons tot <b>medeplichtige</b>. Het gebaar is eeuwenoud: al de Grieks-Egyptische god Harpocrates werd zo afgebeeld, als god van de stilte en het geheim.',
+    also:[]},
+  { icon:null, name:'Groot is belangrijk',
+    in:{img:'s4a2', t:'Maestà', a:'Duccio', y:'1308–1311', where:'Museo dell’Opera del Duomo, Siena', s:'Duccio Maesta'},
+    question:'Maria is veel groter dan alle engelen en heiligen om haar heen. Waarom schilderde Duccio dat zo?',
+    opts:['Grootte laat zien hoe belangrijk iemand is','Maria zat dichter bij de schilder dan de rest','Duccio kende de regels van perspectief niet goed'], c:0,
+    exp:'Dit heet <b>betekenisperspectief</b> (of hiërarchische schaal): wie belangrijk is, wordt <b>groot</b> geschilderd, wie minder belangrijk is klein. Het gaat niet om afstand, maar om rang. Daarom zijn schenkers vaak piepklein naast de heiligen. Pas in de renaissance, met het echte perspectief, werd grootte vooral een kwestie van dichtbij of ver weg.',
+    also:[
+      {img:'xB', t:'Het Lam Gods', a:'Hubert en Jan van Eyck', y:'1432', n:'God troont boven alles uit, groter dan Maria en Johannes naast hem.', s:'Ghent Altarpiece'}]}
+  ],
+  big:{ img:'dzC', t:'Het Laatste Oordeel', a:'Rogier van der Weyden', y:'1443–1451', where:'Hôtel-Dieu, Beaune', s:'Rogier van der Weyden Beaune Altarpiece',
+    intro:'Een enorm altaarstuk over het einde der tijden. Kleur, gebaar en plaats vertellen hier samen één verhaal. Ga op zoek.',
+    details:[
+      {d:'In het midden staat de aartsengel <b>Michaël</b> met een <b>weegschaal</b>, met in elke schaal een klein mensje.', q:'Wat doet Michaël?', opts:['Hij weegt de zielen: het goede tegen het kwade','Hij verdeelt het brood onder de armen','Hij meet de tijd tot het einde van de wereld'], c:0,
+        e:'Michaël is de <b>zielenweger</b>. Op het oordeel weegt hij het goede en het kwade van ieder mens. Zo verbeeldt Rogier rechtvaardigheid: niemand ontsnapt aan de weegschaal.'},
+      {d:'Bij het hoofd van Christus zie je links een <b>lelie</b> en rechts een <b>zwaard</b>.', q:'Wat betekenen ze?', opts:['Genade voor de geredden, straf voor de verdoemden','Vrede in de lente, oorlog in de herfst','Maria aan de ene kant, Petrus aan de andere'], c:0,
+        e:'De <b>lelie</b> wijst naar de geredden: <b>genade</b>. Het <b>zwaard</b> wijst naar de verdoemden: <b>straf</b>. Zelfs de plek van een symbool vertelt dus iets.'},
+      {d:'Links (voor ons) lopen mensen naar een <b>gouden poort</b>; rechts storten ze in een donkere afgrond.', q:'Waarom de hemel juist aan die kant?', opts:['Het is de rechterhand van Christus: de plek van eer','Links was in de middeleeuwen de kant van het licht','De schilder wilde de hel naast het raam hebben'], c:0,
+        e:'Wat voor ons links is, is voor Christus <b>rechts</b>. Zijn <b>rechterhand</b> is de plek van eer en redding; links van hem gaan de verdoemden. Die regel zie je in bijna elk Laatste Oordeel.'},
+      {d:'Naast Christus knielen <b>Maria</b> en <b>Johannes de Doper</b>, met gevouwen handen.', q:'Wat doen zij?', opts:['Ze pleiten bij Christus voor de mensen','Ze wachten zelf nog op hun eigen oordeel','Ze danken voor de val van de verdoemden'], c:0,
+        e:'Dit heet een <b>deësis</b>: Maria en Johannes bidden als voorspraak voor de mensheid. Hun gevouwen handen zijn het gebaar van smeken. Let ook op de grootte: Christus troont boven hen uit.'},
+      {d:'Het altaarstuk hing in een <b>ziekenhuis</b>, aan het eind van de grote zaal met de bedden.', q:'Waarom juist daar?', opts:['Zieken konden het vanuit bed zien en voor hun ziel bidden','In het ziekenhuis was het licht het mooist','Het was te groot voor de kerk ernaast'], c:0,
+        e:'Kanselier Nicolas Rolin stichtte het Hôtel-Dieu in Beaune voor arme zieken. Vanuit hun bed keken ze naar het oordeel: een oproep om hun ziel voor te bereiden, en tegelijk troost.'}
+    ],
+    story:'<p>Rolin en zijn vrouw Guigone de Salins laten zich op de buitenluiken knielend afbeelden. Op feestdagen ging het altaarstuk open, en zagen de zieken de volle kleurenpracht.</p><p>Je hebt nu alle gereedschap van Deel 2: verhalen, dieren, heiligen, allegorieën, fabelwezens, en de grammatica van kleur, gebaar en plaats. Daarmee kun je bijna elk oud schilderij lezen.</p>'
+  }
 }
+
 ];
 
 const DEUGD_ROUNDS = [
@@ -3696,7 +3810,9 @@ const MIX_BADGES = [
   {name:'Beeldverteller', icon:'grapes', txt:'Goden, bloemen, dieren en heldinnen: je leest nu verhalen in elk detail.'},
   {name:'Natuurkenner', icon:'rose', txt:'Planten en dieren hebben geen geheimen meer.'},
   {name:'Verhalenlezer', icon:'lamb', txt:'Je herkent de verhalen van het Nieuwe Testament en de heiligen.'},
-  {name:'Allegorist', icon:'mirror', txt:'Je doorziet personificaties en emblemen.'}];
+  {name:'Allegorist', icon:'mirror', txt:'Je doorziet personificaties en emblemen.'},
+  {name:'Fabelkenner', icon:'peacock', txt:'Eenhoorn, pelikaan, feniks en sirene: je kent de wonderwezens.'},
+  {name:'Beeldlezer', icon:'painting', txt:'Kleur, gebaar en plaats vertellen jou het verhaal.'}];
 const DEUGD_BADGES = [
   {name:'Deugdzoeker', icon:'scales', txt:'Je herkent de deugden en hoofdzonden aan hun attributen.'},
   {name:'Ripa-lezer', icon:'owl', txt:'Je kunt een personificatie uit Ripa’s Iconologia ontcijferen.'},
@@ -13423,7 +13539,7 @@ const kennerStarted = () => (typeof KENNER_ROUNDS!=='undefined')&&KENNER_ROUNDS.
 const isOpen = t => t==='basis'||t==='tech'||(t==='kenner'&&(kennerStarted()||(st.mile&&st.mile['kenner|unl'])))||t==='hg'||(TRACKS[t]&&TRACKS[t].museum)||basisDone()||st.beta||!!(st.unl&&st.unl[t]);
 function chooseTrack(t){ if(!isOpen(t)) return; setTrack(t); home(); }
 const ROUTE_GROUPS = [
-  {id:'symb', ic:'🎨', t:'Symboliek in de kunst', s:'In de volgorde van Jouw route: eerst leren kijken, dan de drie verhalenboeken, dan tijd en stijl, verdieping en meesterschap.', tr:['basis','tech','bijbel','myth','heilig','mix','n4','deugden','ge','n3','kenner','n5']},
+  {id:'symb', ic:'🎨', t:'Symboliek in de kunst', s:'In de volgorde van Jouw route: eerst leren kijken, dan de drie verhalenboeken, dan tijd en stijl, verdieping en meesterschap.', tr:['basis','tech','bijbel','myth','heilig','mix','n3','n4','deugden','ge','kenner','n5']},
   {id:'hg', ic:'🦁', t:'Hollandse glorie', s:'Kunst- en vaderlandse geschiedenis in acht lessen, van de middeleeuwen tot nu. Rembrandt is je gids.', tr:['hg']},
   {id:'mus', ic:'🏛️', t:'Musea', s:'Bereid je museumbezoek voor: de topstukken en hun symboliek. Musea door het hele land.', tr:['rijks','maur',...EXTRA_MUSEUMS.map(m=>m.id)]}];
 function trackBar(t){ const R=TRACKS[t].rounds, n=R.length, d=trackProgress(t), started=R.some((_,r)=>roundDone(r,t)>0); return {n,d,started,pct:Math.round(d/n*100)}; }
@@ -13759,7 +13875,7 @@ function finalView(){
     <div class="fsteps">${['Wie ben ik?','Koppelen','Tijdlijn','Uitslag'].map((x,k)=>`<span class="${F.stage===k?'cur':F.stage>k?'done':''}">${k+1}. ${x}</span>`).join('')}</div>`;
   if(F.stage===1){
     const done=Object.keys(F.pairs).length===F.m.length;
-    h+=`<p class="muted">Zes willekeurige symbolen uit de vier lessen. Tik links een symbool aan en dan rechts de juiste betekenis.</p>
+    h+=`<p class="muted">Zes willekeurige symbolen uit de lessen. Tik links een symbool aan en dan rechts de juiste betekenis.</p>
       <div class="match"><div class="mcol">${F.m.map((x,k)=>`<button class="mitem left ${k in F.pairs?'ok':''} ${finSel===k?'sel':''}" ${k in F.pairs?'disabled':''} onclick="finSel=${k};finalView()"><img src="${P(Q(x).in.img)}" alt=""><span>${Q(x).name}</span></button>`).join('')}</div>
       <div class="mcol">${F.order.map(k=>{const paired=Object.values(F.pairs).includes(k); return `<button class="mitem right ${paired?'ok':''}" id="fr${k}" ${paired?'disabled':''} onclick="finTry(${k})">${shortAns(Q(F.m[k]))}</button>`;}).join('')}</div></div>`;
     if(done) h+=`<div class="card center" id="fb"><div class="verdict ok">Alles gekoppeld!</div><p>${F.miss} misser${F.miss===1?'':'s'} · score <b>${Math.max(0,F.m.length-F.miss)} / ${F.m.length}</b></p><button class="btn primary" onclick="finToTl()">Door naar de tijdlijn 🕰️ →</button></div>`;
