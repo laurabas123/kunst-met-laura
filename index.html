@@ -4849,12 +4849,12 @@ function cameoNote(ok){ if(st.quiet) return; const g=camGuide();
 function cameoFlush(){ if(!CAM.pend||st.quiet) return; if(!['q','kq','big','sym'].includes(st.view)) return;
   try{ const v=st.view; if((v==='q'||v==='kq')&&(st.i in res(st.r,curT()))) return; if(v==='big'&&st.bigStep>=0&&(st.bigStep in bres(st.r))) return; if(v==='sym'&&(!SYMQ||SYMQ.a!==null)) return; }catch(e){} if(st.view==='big'&&st.bigStep>=0&&TR(st.r)&&st.bigStep>=TR(st.r).big.details.length) return;
   if(document.querySelector('.lb')) return; const p=CAM.pend; CAM.pend=null; cameoShow(p.g,p.type); }
-function cameoShow(g,type,prefix){ const G=GUIDES[g]; if(!G||notiOn()) return; document.querySelectorAll('.cameo').forEach(x=>x.remove());
+function cameoShow(g,type,prefix){ if(type!=='zoom'&&document.querySelector('.fm-four')&&!document.getElementById('fb')){ type='zoom'; g=GUIDES.laura?'laura':g; } const G=GUIDES[g]; if(!G||notiOn()) return; /* vergelijkvraag: altijd de zoomtip, geen weetje */ document.querySelectorAll('.cameo').forEach(x=>x.remove());
   let txt='', tag='', dur=5200;
   if(type==='fact'){ const i=nextFact(g); if(i<0){ type='praise'; } else { st.cards=st.cards||{}; st.cards[g+':'+i]=Date.now(); txt=(prefix||'')+GLINES[g].facts[i]; tag='Weetje · nieuwe kaart in je album!'; dur=9000; bondAdd(g,1); } }
   if(type==='praise'){ txt=nmF(nextLine(g,'praise')); tag=''; }
   if(type==='enc'){ txt=nmF(nextLine(g,'enc')); tag=''; dur=6000; }
-  if(type==='zoom'){ txt='Wil je een schilderij beter bekijken? <b>Tik er twee keer op</b>, dan zoom je in. Eén keer tikken is je antwoord.'; tag='Tip'; dur=7000;  try{ voxPlay('guides','zoom'); }catch(e){} }
+  if(type==='zoom'){ txt='Wil je een schilderij van dichtbij bekijken? <b>Tik er twee keer snel op</b> om in te zoomen. Tik je één keer, dan kies je dat schilderij als antwoord.'; tag='Tip'; dur=7000;  try{ voxPlay('guides','zoom'); }catch(e){} }
   bondAdd(g,1); save();
   const d=document.createElement('div'); d.className='cameo'; d.setAttribute('role','status');
   d.innerHTML=`<div class="cm-fig">${G.svg(0,true)}</div><div class="cm-b"><div class="cm-n">${G.name}${tag?` <span class="cm-tag">${tag}</span>`:''}</div><div class="cm-t">${txt}</div></div>`;
@@ -6057,7 +6057,7 @@ function tapAt(e,x,y,r,fn,c){ const b=e.currentTarget.getBoundingClientRect(); c
 function cmpSet(Q,item){ const tk=new Set([...toks(item.opts[item.c]||''),...toks(Q.name||'')]); const pool=[]; for(const t of [...new Set([curT(),'basis'])]){ TRACKS[t].rounds.forEach((R,r)=>{ if(!R||R.soon) return; R.q.forEach(q=>{ if(q===Q||!q.in||q.in.img===Q.in.img) return; const ot=toks(q.opts[q.c]||''); let ov=0; ot.forEach(w=>{ if(tk.has(w)&&w.length>3) ov++; }); const qt=toks((q.name||'')+' '+(q.question||'')); [...toks(Q.name||'')].forEach(w=>{ if(w.length>3&&[...qt].some(x=>x.startsWith(w.slice(0,4)))) ov++; }); if(!ov) pool.push(q.in); }); }); }
   const rr=rng(hashS('cmp4'+Q.in.img)); const pick=[]; const P2=pool.slice(); while(pick.length<3&&P2.length){ pick.push(P2.splice(Math.floor(rr()*P2.length),1)[0]); }
   const all=[Q.in,...pick]; for(let i=all.length-1;i>0;i--){ const j=Math.floor(rr()*(i+1)); [all[i],all[j]]=[all[j],all[i]]; } return all; }
-function cmpHTML(Q,other,a,item){ const A=cmpSet(Q,item); if(a===null&&(st.zoomTip||0)<3&&window._zoomTipQ!==qKey()){ window._zoomTipQ=qKey(); st.zoomTip=(st.zoomTip||0)+1; setTimeout(()=>{ if(document.querySelector('.fm-four')&&!document.getElementById('fb')) try{ cameoShow(GUIDES.laura?'laura':camGuide(),'zoom'); }catch(e){} },900); }
+function cmpHTML(Q,other,a,item){ const A=cmpSet(Q,item); if(a===null&&window._zoomTipQ!==qKey()){ window._zoomTipQ=qKey(); st.zoomTip=(st.zoomTip||0)+1; setTimeout(()=>{ if(document.querySelector('.fm-four')&&!document.getElementById('fb')) try{ cameoShow(GUIDES.laura?'laura':camGuide(),'zoom'); }catch(e){} },900); }
   return `<div class="fm-cmp"><p class="fm-p">Op welk van deze vier schilderijen staat een symbool voor <b>${mythOpt(item.opts[item.c]).replace(/^./,c=>c.toLowerCase())}</b>?</p><div class="fm-four">${A.map((w,k)=>{ const good=w===Q.in; const cls=a===null?'':good?'ok':'dim';
     return `<button class="fm-pic ${cls}" onclick="${a!==null?`lb('${w.img}','${artLbCap(w)}')`:`cmpTap(this,${good?item.c:(item.c===0?1:0)},'${w.img}','${artLbCap(w)}')`}">${a===null?`<span class="fm-zm" onclick="event.stopPropagation();lb('${w.img}','${artLbCap(w)}')" aria-label="Vergroten">⤢</span>`:''}<img src="${P(w.img)}" alt="">${a!==null?`<small>${w.t}</small>`:''}</button>`; }).join('')}</div></div>`; }
 let _cmpT=null,_cmpEl=null;
