@@ -4825,6 +4825,7 @@ function cameoShow(g,type,prefix){ const G=GUIDES[g]; if(!G||notiOn()) return; d
   if(type==='fact'){ const i=nextFact(g); if(i<0){ type='praise'; } else { st.cards=st.cards||{}; st.cards[g+':'+i]=Date.now(); txt=(prefix||'')+GLINES[g].facts[i]; tag='Weetje · nieuwe kaart in je album!'; dur=9000; bondAdd(g,1); } }
   if(type==='praise'){ txt=nmF(nextLine(g,'praise')); tag=''; }
   if(type==='enc'){ txt=nmF(nextLine(g,'enc')); tag=''; dur=6000; }
+  if(type==='zoom'){ txt='Wil je een schilderij beter bekijken? <b>Tik er twee keer op</b>, dan zoom je in. Eén keer tikken is je antwoord.'; tag='Tip'; dur=7000; }
   bondAdd(g,1); save();
   const d=document.createElement('div'); d.className='cameo'; d.setAttribute('role','status');
   d.innerHTML=`<div class="cm-fig">${G.svg(0,true)}</div><div class="cm-b"><div class="cm-n">${G.name}${tag?` <span class="cm-tag">${tag}</span>`:''}</div><div class="cm-t">${txt}</div></div>`;
@@ -5927,7 +5928,7 @@ const FMT_PILOT={
      qtap:{2:{x:88,y:66,r:10,p:'Op dit schilderij staat een symbool voor <b>trouw in het huwelijk</b>. Waar zie je het? Tik erop.'}}, btap:{2:{x:9,y:50,r:8,p:'Ergens in deze kamer ligt iets uit het verre zuiden dat zo duur was dat alleen rijke kooplieden het konden betalen: een echt <b>statussymbool</b>. Wat is het? Tik erop.'}}},
   1:{q:['tf','abc','tap','cmp','pair'], b:['tf','abc','tap','tf','abc'],
      qtap:{2:{x:46,y:84,r:11,p:'Maria staat op een symbool van haar <b>zuiverheid</b>. Waar zie je het? Tik erop.'}}, btap:{2:{x:62,y:67,r:6,p:'Holbein verstopte op dit schilderij een verwijzing naar de <b>Reformatie</b>, de grote geloofsstrijd van zijn tijd. Waar zit die? Tik erop.'}}},
-  2:{q:['tf','abc','tap','cmp','pair'], b:['tf','abc','tap','abc'],
+  2:{q:['tf','abc','tap','cmp','abc'], b:['tf','abc','tap','tf'],
      qtap:{2:{x:12,y:40,r:15,p:'Deze heilige herken je aan haar <b>attribuut</b>: het voorwerp dat bij haar verhaal hoort. Waar zie je het? Tik erop.'}}, btap:{2:{x:33,y:37,r:8,boxes:[[15,24,48,66],[48,27,66,60]],p:'<b>Zo de ouden zongen, zo piepen de jongen.</b> Wie geeft de kinderen hier het slechte voorbeeld? Tik op die persoon.'}}},
   3:{q:['tf','abc','tap','cmp','tap'], b:['tap','abc','tf','tf','abc'],
      qtap:{4:{x:44,y:49,r:6,boxes:[[38,42,64,60]],p:'Op dit schilderij staat iets dat voor <b>liefde en verlangen</b> staat. Waar zie je het? Tik erop.'},2:{x:66,y:75,r:10,p:'Op dit schilderij staat een symbool voor <b>vergankelijkheid</b>: niets duurt eeuwig. Waar zie je het? Tik erop.'}}, btap:{0:{x:47,y:74,r:6,p:'Ergens op dit schilderij <b>bedriegt een vrouw haar man</b>, letterlijk uitgebeeld als spreekwoord. Waar? Tik op haar.'}}}};
@@ -5952,8 +5953,8 @@ function tapAt(e,x,y,r,fn,c){ const b=e.currentTarget.getBoundingClientRect(); c
 function cmpSet(Q,item){ const tk=toks(item.opts[item.c]||''); const pool=[]; for(const t of ['basis']){ TRACKS[t].rounds.forEach((R,r)=>{ if(!R||R.soon) return; R.q.forEach(q=>{ if(q===Q||!q.in||q.in.img===Q.in.img) return; const ot=toks(q.opts[q.c]||''); let ov=0; ot.forEach(w=>{ if(tk.has(w)&&w.length>3) ov++; }); if(!ov) pool.push(q.in); }); }); }
   const rr=rng(hashS('cmp4'+Q.in.img)); const pick=[]; const P2=pool.slice(); while(pick.length<3&&P2.length){ pick.push(P2.splice(Math.floor(rr()*P2.length),1)[0]); }
   const all=[Q.in,...pick]; for(let i=all.length-1;i>0;i--){ const j=Math.floor(rr()*(i+1)); [all[i],all[j]]=[all[j],all[i]]; } return all; }
-function cmpHTML(Q,other,a,item){ const A=cmpSet(Q,item);
-  return `<div class="fm-cmp"><p class="fm-p">Op welk van deze vier schilderijen staat een symbool voor <b>${mythOpt(item.opts[item.c]).replace(/^./,c=>c.toLowerCase())}</b>?</p>${a===null?'<p class="fm-hint2">Dubbeltik op een schilderij om het te vergroten. Eén keer tikken is je antwoord.</p>':''}<div class="fm-four">${A.map((w,k)=>{ const good=w===Q.in; const cls=a===null?'':good?'ok':'dim';
+function cmpHTML(Q,other,a,item){ const A=cmpSet(Q,item); if(a===null&&(st.zoomTip||0)<3&&window._zoomTipQ!==qKey()){ window._zoomTipQ=qKey(); st.zoomTip=(st.zoomTip||0)+1; setTimeout(()=>{ if(document.querySelector('.fm-four')&&!document.getElementById('fb')) try{ cameoShow(GUIDES.laura?'laura':camGuide(),'zoom'); }catch(e){} },900); }
+  return `<div class="fm-cmp"><p class="fm-p">Op welk van deze vier schilderijen staat een symbool voor <b>${mythOpt(item.opts[item.c]).replace(/^./,c=>c.toLowerCase())}</b>?</p><div class="fm-four">${A.map((w,k)=>{ const good=w===Q.in; const cls=a===null?'':good?'ok':'dim';
     return `<button class="fm-pic ${cls}" onclick="${a!==null?`lb('${w.img}','${artLbCap(w)}')`:`cmpTap(this,${good?item.c:(item.c===0?1:0)},'${w.img}','${artLbCap(w)}')`}">${a===null?`<span class="fm-zm" onclick="event.stopPropagation();lb('${w.img}','${artLbCap(w)}')" aria-label="Vergroten">⤢</span>`:''}<img src="${P(w.img)}" alt="">${a!==null?`<small>${w.t}</small>`:''}</button>`; }).join('')}</div></div>`; }
 let _cmpT=null,_cmpEl=null;
 function cmpTap(el,v,img,cap){ if(_cmpT&&_cmpEl===el){ clearTimeout(_cmpT); _cmpT=null; _cmpEl=null; lb(img,cap); return; } clearTimeout(_cmpT); _cmpEl=el; el.classList.add('pend'); _cmpT=setTimeout(()=>{ _cmpT=null; _cmpEl=null; answer(v); },320); }
