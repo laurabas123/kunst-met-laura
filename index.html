@@ -561,6 +561,21 @@ body:has(.fm-tf:not(.done)) .context{padding-top:8px;padding-bottom:8px}
 .fm-stack + .fm-tf .fm-btn{padding:13px}
 body:has(.fm-stack) .detail-n{display:inline-block;margin:6px 10px 6px 0}body:has(.fm-stack) .fm-tag{margin-bottom:6px}
 body:has(.fm-stack) h2{font-size:1.45rem;margin-bottom:6px}
+/* ABC: alles op één scherm */
+@media(max-width:899px){
+body:has(.opts.open) .photo img{max-height:min(24svh,240px)!important;min-height:0!important}
+body:has(.opts.open) .photo{padding:6px!important}
+body:has(.opts.open) .photo .zoom{display:none}
+body:has(.opts.open) .context{margin-top:6px;padding:6px 12px!important;font-size:.82rem;line-height:1.35}
+body:has(.opts.open) h2{font-size:1.4rem;margin:2px 0 6px}
+body:has(.opts.open) .fade>p{margin:8px 0;font-size:.98rem!important;line-height:1.45}
+body:has(.opts.open) .opts{gap:7px;margin-top:6px}body:has(.opts.open) .opt{padding:10px 12px;min-height:0}
+body:has(.opts.open) .detail-n{margin:4px 0}
+body:has(.opts.open) .progress{margin:6px 0}
+body:has(.opts.open) .mini+.card{margin-top:6px!important;padding:10px 12px;font-size:.88rem;line-height:1.4}
+body:has(.opts.open) .mini+.card+p{margin:8px 0 4px;font-size:.98rem!important}
+body:has(.opts.open):has(.detail-n) .photo img{max-height:min(20svh,200px)!important}
+}
 .hk-eb{display:none}
 @media(min-width:900px){
  .hk-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px;align-items:center;margin:4px 0 18px}
@@ -13743,7 +13758,7 @@ function optSet(item,key){ const d=diffOf()||'m', c=item.c, corr=item.opts[c], c
   for(const w of wr){ if(o.length>=3) break; if(!o.includes(w)) o.push(w); } o=o.slice(0,3);
   const r=rng(hashS(key+'#'+d)); for(let i=o.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [o[i],o[j]]=[o[j],o[i]]; } return o; }
 const HELP={};
-function optsHtml(item,key,a,fn){ const o=optSet(item,key), hid=HELP[key]; return `<div class="opts">${o.map((x,k)=>{ if(a===null&&hid===k) return '';
+function optsHtml(item,key,a,fn){ const o=optSet(item,key), hid=HELP[key]; return `<div class="opts${a===null?' open':''}">${o.map((x,k)=>{ if(a===null&&hid===k) return '';
     let cls=''; if(a!==null){ if(x.orig===item.c) cls='ok'; else if(a>=100?k===a-100:x.orig===a) cls='bad'; }
     return `<button class="opt ${cls}" ${a!==null?'disabled':''} onclick="${fn}(${x.orig>=0?x.orig:100+k})"><span class="l">${L[k]}</span><span>${mythOpt(x.txt)}</span></button>`;}).join('')}</div>
   `; }
