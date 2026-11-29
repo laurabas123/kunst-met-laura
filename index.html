@@ -448,12 +448,16 @@ b,strong{font-weight:800}
 .bn-btn{width:100%;margin-top:8px;border-color:rgba(215,180,106,.6)!important}
 .bn-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);margin:6px 0 12px;overflow:hidden}.bn-bar i{display:block;height:100%;background:var(--gold);transition:width .25s linear}
 .bn-img img{max-height:34vh;object-fit:contain}.bn-name{margin:10px 0 0;text-align:center}
+.hx:has(.fm-tf:not(.done)) .photo img,div:has(> .fm-tf:not(.done)) .photo img,body:has(.fm-tf:not(.done)) .photo img{max-height:min(26vh,260px)!important;min-height:110px!important}
+body:has(.fm-tf:not(.done)) .context{padding-top:8px;padding-bottom:8px}
+.fm-split{display:grid;grid-template-columns:40% 1fr;gap:10px;align-items:start}.fm-split .mini{margin:0}.fm-split .photo{padding:6px!important}.fm-split .photo img{max-height:200px!important;min-height:0!important;width:100%;object-fit:cover}.fm-split .card{margin:0;padding:12px;font-size:.9rem;line-height:1.4}.fm-split .photo .fav,.fm-split .photo .zoomhint{display:none}
+.fm-tf .fm-stmt{padding:12px 14px;margin:8px 0}.fm-tf .fm-ask{margin:2px 0 8px}
 .fm-tag{display:inline-block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2);border:1px solid rgba(215,180,106,.45);border-radius:99px;padding:3px 10px;margin:0 0 10px}
 .fm-p{font-size:1.05rem;margin:4px 0 12px}
 .fm-stmt{font-size:1.15rem;font-weight:600;padding:18px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);margin:12px 0;text-align:center}.fm-stmt small{display:block;font-weight:400;font-size:.88rem;margin-top:6px;color:var(--muted)}
 .fm-stmt.ok{border-color:#5fae6a}.fm-stmt.bad{border-color:#c0574f}
 .fm-tfb{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fm-tfb .btn{padding:16px;font-size:1.05rem;font-weight:700}.fm-yes{border-color:#5fae6a!important}.fm-no{border-color:#c0574f!important}
-.fm-tapimg{position:relative;border-radius:12px;overflow:hidden;cursor:crosshair;line-height:0}.fm-tapimg img{width:100%;display:block}.fm-tapimg.done{cursor:zoom-in}
+.fm-tap{text-align:center}.fm-tap .fm-p{text-align:left}.fm-tapimg{position:relative;display:inline-block;max-width:100%;border-radius:12px;overflow:hidden;cursor:crosshair;line-height:0;vertical-align:top}.fm-tapimg img{display:block;max-width:100%;width:auto;max-height:min(52vh,560px);height:auto}.fm-tapimg.done{cursor:zoom-in}
 .fm-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;font-size:.8rem;line-height:1.4;padding:4px 10px;border-radius:99px;pointer-events:none}
 .fm-ring{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border:3px solid #f2d16b;border-radius:50%;box-shadow:0 0 0 3px rgba(0,0,0,.4),0 0 18px #f2d16b;animation:fmPulse 1.2s ease-in-out infinite alternate}
 @keyframes fmPulse{to{transform:translate(-50%,-50%) scale(1.08)}}
@@ -757,7 +761,7 @@ body.has-nav #nav{display:flex}body.has-nav .wrap{padding-bottom:96px}
 .nxbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(13,19,34,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(210,174,98,.25);animation:nxin .25s ease-out}
 .nxbar.ok{border-top-color:rgba(127,174,122,.6)}.nxbar .nx-v{font-weight:700;font-size:.95rem;color:var(--muted,#9aa3b8)}.nxbar.ok .nx-v{color:#8fc48a}
 .nxbar .btn{margin:0;min-width:58%;padding:14px 18px;font-size:1rem}
-.nxbar .nx-v:empty{display:none}.nxbar .btn{flex:1;max-width:520px;margin:0 auto}
+.nxbar .nx-v:empty{display:none}.nxbar .btn.nx-back{flex:0 0 54px;min-width:54px;max-width:54px;height:52px;padding:0!important;margin:0;font-size:1.5rem;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:99px}.nxbar .btn{flex:1;max-width:520px;margin:0 auto}
 body:has(.nxbar) .wrap,body:has(.nxbar) .dq{padding-bottom:110px}.nxbar.bad .nx-v{color:#e0a07a}
 @keyframes nxin{from{transform:translateY(100%)}to{transform:none}}@media (prefers-reduced-motion:reduce){.nxbar{animation:none}}
 .sp-yn{display:flex;gap:10px;margin-top:10px}.sp-yn .btn{flex:1;margin:0;justify-content:center;text-align:center}
@@ -5830,6 +5834,7 @@ function fmtVerdict(f,good,item,key){ const pe=window._pairErr||0;
   if(f==='cmp') return good?'Goed gezien!':'Net niet. Het was het andere schilderij.';
   if(f==='tf') return good?'Goed gezien!':'Net niet.';
   return good?'Goed gezien!':'Net niet.'; }
+function fmtScroll(){ setTimeout(()=>{ const b=document.querySelector('.fm-tf:not(.done) .fm-tfb,.fm-tapimg:not(.done),.fm-four,.fm-pair:not(.done)'); if(!b) return; const r=b.getBoundingClientRect(); if(r.bottom>innerHeight-8){ const top=document.querySelector('.fm-tag'); const maxUp=top?top.getBoundingClientRect().top-8:r.bottom; scrollBy({top:Math.min(r.bottom-innerHeight+16,maxUp),behavior:'smooth'}); } },120); }
 /* combo: goed op rij */
 function comboNote(ok){ if(!ok){ st._combo=0; return; } st._combo=(st._combo||0)+1; const c=st._combo; if(c>=3&&c%2===1){ xpAdd(5); setTimeout(()=>{ toast(`🔥 ${c} op rij! +5 XP`); },350); } }
 let KF_STILL=false;
@@ -13578,7 +13583,7 @@ const GODMAP=(()=>{ const m={}; GODPAIR.forEach(([r,g])=>{ m[r]=g; if(!m[g]) m[g
 const GODRE=new RegExp('\\b('+Object.keys(GODMAP).sort((a,b)=>b.length-a.length).join('|')+')\\b(?!\\s*\\()(?![a-zà-ÿ])');
 function mythNm(o){ if(typeof o!=='string'||/\((Zeus|Hera|Poseidon|Hades|Demeter|Hestia|Ares|Aphrodite|Hephaistos|Athena|Artemis|Hermes|Dionysos|Eros|Kronos|Eos|Persephone|Herakles|Odysseus|Selene|Jupiter|Juno|Neptunus|Pluto|Ceres|Vesta|Mars|Venus|Vulcanus|Minerva|Diana|Mercurius|Bacchus|Cupido|Amor|Saturnus|Aurora|Proserpina|Hercules|Ulysses|Luna)\b/.test(o)) return o; return o.replace(GODRE,(n)=>`${n} (${GODMAP[n]})`); }
 const mythOpt = o => (st.t==='myth'||(typeof curT==='function'&&curT()==='myth')) ? mythNm(o) : o;
-const nextBar=(lbl,fn,ok)=>`<div class="nxbar ${ok===true?'ok':ok===false?'bad':''}"><span class="nx-v"></span><button class="btn primary" onclick="${fn}">${lbl}</button></div>`;
+const nextBar=(lbl,fn,ok,back)=>`<div class="nxbar ${ok===true?'ok':ok===false?'bad':''}">${back?`<button class="btn nx-back" onclick="${back}" aria-label="Vorige vraag">‹</button>`:''}<span class="nx-v"></span><button class="btn primary" onclick="${fn}">${lbl}</button></div>`;
 const bottomNav = () => `<div class="bnav"><button class="btn" onclick="nav(-1)">‹ Vorige</button><button class="btn primary" onclick="nav(1)">Volgende ›</button></div>`;
 
 const DIFFS={b:{n:'Makkelijk',ic:'🌱',s:'3 antwoorden, waarvan er één duidelijk niet past. Toch moet je goed kijken.'},m:{n:'Gemiddeld',ic:'🎨',s:'3 antwoorden die allemaal kunnen kloppen. Alleen wie het symbool kent, weet het zeker.'},g:{n:'Moeilijk',ic:'🎓',s:'3 antwoorden die allemaal kunnen kloppen, en geen hulp van maker, jaartal of museum. Voor echte kenners.'}};
@@ -13654,7 +13659,7 @@ function question(){ window.ROUND_END=false;
   let h = `<div>${topBar()}
     <h2>${a===null?`Vraag ${st.i+1}`:`${st.i+1}. ${Q.name}`}</h2>${FM?FM.head:''}
     ${!showPh?'':Q.learn?`<div class="mini qmix">${photo(a===null?{...Q.in,t:'Titel volgt na je antwoord'}:Q.in,Q.icon,a!==null&&Q.pin)}${learnCard(Q.learn,a!==null)}</div>`:photo(a===null?{...Q.in,t:'Titel volgt na je antwoord'}:Q.in,Q.icon,a!==null&&Q.pin)}
-    ${!showPh&&a===null?'':`<div class="context"><div>${a===null&&diffOf()==='g'?'<b class="muted">🔒 Maker, titel en museum zie je na je antwoord</b>':a===null?`<b>${Q.in.a}</b><div class="meta muted">🔒 Titel volgt na je antwoord</div><div class="meta mus">${Q.in.where}</div>`:artCapHTML(Q.in)}</div></div>`}
+    ${(!showPh||fmtOf('q',st.r,st.i)==='tf')&&a===null?'':`<div class="context"><div>${a===null&&diffOf()==='g'?'<b class="muted">🔒 Maker, titel en museum zie je na je antwoord</b>':a===null?`<b>${Q.in.a}</b><div class="meta muted">🔒 Titel volgt na je antwoord</div><div class="meta mus">${Q.in.where}</div>`:artCapHTML(Q.in)}</div></div>`}
     ${FM&&!FM.q&&a===null?'':`<p style="margin-top:14px;font-size:1.05rem">${Q.question}</p>`}
     ${FM?FM.body:optsHtml(Q,qKey(),a,'answer')}`;
   if(a!==null){
@@ -13667,9 +13672,9 @@ function question(){ window.ROUND_END=false;
       <div class="works">${Q.also.map(w=>`<div class="work"><div class="th" onclick="lb('${w.img}','${artLbCap(w)}')"><img src="${P(w.img)}" alt="${esc(w.t)}" loading="lazy"></div><div class="txt">${artCapHTML(w)}<div class="note">${linkTerms(w.n,used)}</div></div>${favBtn({...w,where:whereOf(w.img,w.t)},true)}</div>`).join('')}</div>
       ${termBox(ids)}
       <div class="row"><button class="btn small" onclick="delete res(st.r)[st.i];question()">↺ opnieuw</button></div>
-    </div>${nextBar(st.i<ROUNDS[st.r].q.length-1?'Volgende vraag →':'Door naar de eindtoets ★','nav(1)',good)}`;
+    </div>${nextBar(st.i<ROUNDS[st.r].q.length-1?'Volgende vraag →':'Door naar de eindtoets ★','nav(1)',good,'nav(-1)')}`;
   }
-  $(h+bottomNav()+'</div>');
+  $(h+(a!==null?'':bottomNav())+'</div>'); fmtScroll();
 }
 function answer(k){ const wasA=(st.i in res(st.r,curT())); res(st.r,curT())[st.i]=k; try{ const ok=k===TR(st.r,curT()).q[st.i].c; cameoNote(ok); if(!wasA){ if(ok) try{ sfx('correct'); }catch(e){} firstMark(K(st.r,curT())+'|q|'+st.i,ok); ansReward(ok,'q'); } }catch(e){} question(); setTimeout(()=>{const c=document.getElementById('fb'); c&&c.scrollIntoView({behavior:'smooth',block:'start'});},80); }
 
@@ -13688,12 +13693,13 @@ function big(){
     const D=B.details[st.bigStep], a=(st.bigStep in bres(st.r))?bres(st.r)[st.bigStep]:null;
     h += `<div class="progress"><i style="width:${(st.bigStep)/n*100}%"></i></div>
       <p class="detail-n">Detail ${st.bigStep+1} van ${n}</p>${(()=>{ const FB=fmtB(B,D,a); if(FB&&FB.body.includes('fm-tap')) return FB.head+(a!==null?`<div class="card" style="margin-top:6px"><p style="margin:0">🔍 ${D.d}</p></div>`:'')+FB.body;
+      if(FB&&a===null) return `${FB.head}<div class="fm-split"><div class="mini">${photo(B)}</div><div class="card"><p style="margin:0">🔍 ${D.d}</p></div></div><p style="font-size:1.02rem;margin:10px 0 6px"><b>${D.q}</b></p>${FB.body}`;
       return `${FB?FB.head:''}<div class="mini">${photo(B)}</div>
       <div class="card" style="margin-top:6px"><p style="margin:0">🔍 ${D.d}</p></div>
       <p style="font-size:1.05rem"><b>${D.q}</b></p>
       ${FB?FB.body:optsHtml(D,bKey(),a,'bigAnswer')}`; })()}`;
     if(a!==null) h += `<div class="card" id="fb"><div class="verdict ${a===D.c?'ok':'bad'}">${(()=>{ const f=fmtOf('b',st.r,st.bigStep); return f?fmtVerdict(f,a===D.c,D,bKey()):(a===D.c?'Klopt!':'Bijna. Het juiste antwoord is '+corrL(D,bKey())+'.'); })()}</div><p>${linkTerms(D.e)}</p>${termBox(termsIn(D.d+' '+D.e))}
-      </div>${nextBar(st.bigStep<n-1?'Volgend detail →':(!ROUNDS[st.r+1]||ROUNDS[st.r+1].soon?'Les afronden →':`Door naar les ${st.r+2} →`),st.bigStep<n-1||!ROUNDS[st.r+1]||ROUNDS[st.r+1].soon?'nav(1)':'bigDone()',a===D.c)}`;
+      </div>${nextBar(st.bigStep<n-1?'Volgend detail →':(!ROUNDS[st.r+1]||ROUNDS[st.r+1].soon?'Les afronden →':`Door naar les ${st.r+2} →`),st.bigStep<n-1||!ROUNDS[st.r+1]||ROUNDS[st.r+1].soon?'nav(1)':'bigDone()',a===D.c,'nav(-1)')}`;
   } else { window.ROUND_END=true;
     const sc=roundScore(st.r);
     const done=roundComplete(st.r);
@@ -13727,7 +13733,7 @@ function big(){
       <div class="row" style="justify-content:center;margin-top:12px">${[['b','Te moeilijk'],['m','Precies goed'],['g','Te makkelijk']].map(([k,t])=>`<button class="btn ${k==='m'?'primary':''}" onclick="diffAnswer('${k}')">${t}</button>`).join('')}</div></div>`;
   }
   const bd=st.bigStep>=0&&st.bigStep<n&&(st.bigStep in bres(st.r));
-  $(h+`<div class="bnav"><button class="btn" onclick="nav(-1)">‹ 1 vraag terug</button>${bd?`<button class="btn" onclick="hub()">Terug naar het hoofdmenu</button>`:`<button class="btn primary" onclick="hub()">Terug naar het hoofdmenu</button>`}</div>`+'</div>');
+  $(h+(bd?'':`<div class="bnav"><button class="btn" onclick="nav(-1)">‹ Vorige</button>${st.bigStep>=n?`<button class="btn primary" onclick="hub()">Naar het hoofdmenu</button>`:''}</div>`)+'</div>'); fmtScroll();
 }
 function bigAnswer(k){ const wasA=(st.bigStep in bres(st.r)); bres(st.r)[st.bigStep]=k; try{ const ok=k===TR(st.r).big.details[st.bigStep].c; cameoNote(ok); if(!wasA){ if(ok) try{ sfx('correct'); }catch(e){} firstMark(K(st.r,st.t)+'|b|'+st.bigStep,ok); ansReward(ok,'b'); } }catch(e){} big(); setTimeout(()=>{const c=document.getElementById('fb'); c&&c.scrollIntoView({behavior:'smooth',block:'start'});},80); }
 
