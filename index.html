@@ -1003,6 +1003,15 @@ body:has(.nxbar) .wrap,body:has(.nxbar) .dq{padding-bottom:110px}.nxbar.bad .nx-
 .round.plocked{opacity:.5}
 .dip-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.dip-mini{display:flex;gap:12px;align-items:center;text-align:left;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,rgba(232,199,122,.16),rgba(232,199,122,.05));border:1px solid rgba(232,199,122,.45);color:inherit;font:inherit;cursor:pointer}.dip-mini b{display:block}.dip-mini small{color:var(--muted,#9aa3b8)}
 .dip-mini-s{width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d9534f,#8e1f1b);color:#f7e3b0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700}
+
+/* extreem hoge of brede schilderijen groter tonen */
+.art-tall{max-height:min(50svh,480px)!important;min-height:0!important}
+.photo:has(.art-tall){padding:8px!important}
+.photo.has-wide,.fm-pic1.has-wide{padding:6px!important;overflow-x:auto;overflow-y:hidden;justify-content:flex-start!important;display:block!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.photo.has-wide::-webkit-scrollbar,.fm-pic1.has-wide::-webkit-scrollbar{display:none}
+.has-wide .ph-pinw{max-width:none!important}
+.art-wide{height:min(40svh,330px)!important;max-height:none!important;min-height:0!important;max-width:none!important;width:auto!important;object-fit:contain}
+.wide-hint{position:sticky;left:50%;display:inline-block;transform:translateX(-50%);margin-top:6px;font-size:.75rem;line-height:1.2;color:#f3e6c4;background:rgba(10,14,26,.75);padding:3px 10px;border-radius:99px;pointer-events:none;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1521,6 +1530,15 @@ function keepView(){ st.view='keep'; save(); const c=rcode();
   </div>`); keepBackup(); }
 function keepAsk(){ const d=document.createElement('div'); d.className='kpm'; d.innerHTML=`<div class="hx-list" style="padding:18px;gap:10px;max-width:360px;margin:auto"><b>Voortgang terughalen</b><small class="muted">Vul je herstelcode in. Die vind je in de app onder Jij → Voortgang bewaren.</small><input id="rcin" class="ob-input" placeholder="ABCD-EFGH-JKLM" maxlength="16" style="text-transform:uppercase"><button class="btn primary" onclick="keepEnter()">Haal mijn voortgang op</button><button class="btn small" onclick="this.closest('.kpm').remove()">Annuleren</button></div>`; d.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(5,8,18,.8);display:flex;align-items:center;padding:20px'; document.body.appendChild(d); }
 
+
+/* ---------- extreem hoge of brede schilderijen: groter tonen ---------- */
+function fitArtImg(im){ if(!im||im.dataset.fit) return; const go=()=>{ const w=im.naturalWidth, h=im.naturalHeight; if(!w||!h||w<40) return; im.dataset.fit='1'; const r=h/w, box=im.closest('.photo,.fm-pic1'); if(!box) return;
+    if(r>1.6){ im.classList.add('art-tall'); im.style.setProperty('max-height','min(48svh,460px)','important'); im.style.setProperty('min-height','0','important'); }
+    else if(r<0.5){ im.classList.add('art-wide'); ['max-height','max-width','min-height'].forEach(k=>im.style.setProperty(k,k==='min-height'?'0':'none','important')); im.style.setProperty('height','min(40svh,330px)','important'); im.style.setProperty('width','auto','important'); box.classList.add('has-wide'); if(!box.querySelector('.wide-hint')){ const t=document.createElement('span'); t.className='wide-hint'; t.textContent='← veeg om het hele werk te zien →'; box.appendChild(t); }
+      requestAnimationFrame(()=>{ box.scrollLeft=Math.max(0,(box.scrollWidth-box.clientWidth)/2); }); } };
+  if(!im.dataset.fitL){ im.dataset.fitL='1'; im.addEventListener('load',go); } if(im.complete&&im.naturalWidth) go(); }
+function fitArt(){ try{ document.querySelectorAll('#app .photo img, #app .fm-pic1 img').forEach(fitArtImg); }catch(e){} }
+try{ new MutationObserver(()=>fitArt()).observe(document.getElementById('app'),{childList:true,subtree:true}); }catch(e){}
 /* ---------- Alle voortgang wissen (met 30 dagen terugzetten) ---------- */
 const RESET_KEEP=['rcode','uid','utok','name','fname','sound','aFx','aMus','aVx','voice','quiet','onb','introDone','introSkip','wowDone','moment','goal','diff','diffAsked','beta','first','opens','friends','groups','waTap','zoomTip','vcHint'];
 function resetOld(){ try{ const t=+localStorage.getItem('kml-voor-reset-t')||0; if(!t||Date.now()-t>30*864e5||!localStorage.getItem('kml-voor-reset')) return null; return {t, d:new Date(t).toLocaleDateString('nl-NL',{day:'numeric',month:'long'})}; }catch(e){ return null; } }
