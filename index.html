@@ -5555,9 +5555,49 @@ Object.assign(BG,(()=>{ const sv=inner=>`<svg viewBox="0 0 360 440" preserveAspe
   const frames=(col,sw,extra='')=>F3.map(([x,y,w,h])=>`<rect x="${x-sw}" y="${y-sw}" width="${w+2*sw}" height="${h+2*sw}" fill="${col}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#2a2420"/>${extra?extra(x,y,w,h):''}`).join('');
   const plaque=(x,y,w,h)=>`<rect x="${x+w/2-12}" y="${y+h+14}" width="24" height="7" rx="1" fill="#efe6d2" opacity=".85"/>`;
   return {
-  mus_hall: sv(`<rect width="360" height="440" fill="#e9e1d2"/><rect width="360" height="26" fill="#d8ccb4"/><path d="M0 26 H360" stroke="#c9b48a" stroke-width="3"/>
-    ${[['#5a1e2a','#c9a24e'],['#c8875a','#e6d3b0'],['#4a1018','#d4a63a'],['#e6e8ea','#9aa6b0'],['#e8efd8','#f2c84a']].map(([c,a],i)=>{ const x=12+i*70; return `<rect x="${x-4}" y="146" width="64" height="188" fill="#cdbf9f"/><rect x="${x}" y="152" width="56" height="182" fill="${c}"/><rect x="${x+16}" y="196" width="24" height="30" fill="${a}" opacity=".85"/><rect x="${x+14}" y="122" width="28" height="18" rx="3" fill="#3a3028"/><text x="${x+28}" y="135.5" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#e8d08a">${i+1}</text>`; }).join('')}
-    <circle cx="180" cy="62" r="20" fill="#f6efdc" opacity=".9"/><path d="M180 26 V42" stroke="#8a7a5a" stroke-width="2"/>${persp('#b9a988','#8f7f60')}`),
+  mus_hall: sv(`<defs>
+      <linearGradient id="mhWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a141c"/><stop offset=".55" stop-color="#7a1f27"/><stop offset="1" stop-color="#4a1016"/></linearGradient>
+      <linearGradient id="mhVault" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ecd2"/><stop offset="1" stop-color="#c9b28a"/></linearGradient>
+      <linearGradient id="mhCol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9cdb6"/><stop offset=".45" stop-color="#fbf6ea"/><stop offset="1" stop-color="#b9ab90"/></linearGradient>
+      <linearGradient id="mhGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d58a"/><stop offset=".5" stop-color="#c9973a"/><stop offset="1" stop-color="#8a6420"/></linearGradient>
+      <linearGradient id="mhFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a22"/><stop offset="1" stop-color="#1e1612"/></linearGradient>
+      <linearGradient id="mhBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient>
+      <linearGradient id="mhShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      ${[['m','#5a1e2a','#a0503a'],['r','#c8875a','#f0c890'],['b','#3a0c12','#8a3a2a'],['n','#cfd6dc','#ffffff'],['i','#dfe9cf','#fff6c8']].map(([k,a,b])=>`<radialGradient id="mhD${k}" cx=".5" cy=".55" r=".7"><stop offset="0" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></radialGradient>`).join('')}
+    </defs>
+    <rect width="360" height="440" fill="url(#mhWall)"/>
+    <!-- gewelf met daklicht -->
+    <path d="M0 0 H360 V58 Q180 22 0 58Z" fill="url(#mhVault)"/>
+    ${Array.from({length:9},(_,i)=>`<path d="M${i*45} 0 L${180+(i-4)*16} 34" stroke="#b39566" stroke-width="1.2" opacity=".7"/>`).join('')}
+    <path d="M110 0 H250 L222 30 H138Z" fill="#dff0fb" opacity=".85"/>${[124,152,180,208,236].map(x=>`<path d="M${x} 0 L${180+(x-180)*.6} 30" stroke="#9fb8c8" stroke-width="1"/>`).join('')}<path d="M118 10 H242 M128 20 H232" stroke="#9fb8c8" stroke-width="1"/>
+    <path d="M0 58 Q180 22 360 58" fill="none" stroke="url(#mhGold)" stroke-width="5"/>
+    <rect y="58" width="360" height="14" fill="#e8dcc0"/><path d="M0 72 H360" stroke="url(#mhGold)" stroke-width="3"/>
+    ${Array.from({length:30},(_,i)=>`<rect x="${i*12+2}" y="61" width="7" height="8" fill="#cbb994"/>`).join('')}
+    <!-- lichtbundels uit het daklicht -->
+    <path d="M140 30 L60 330 L130 330 L170 30Z" fill="url(#mhBeam)" opacity=".5"/><path d="M190 30 L230 330 L300 330 L220 30Z" fill="url(#mhBeam)" opacity=".4"/>
+    <!-- vijf zaaldeuren met een doorkijk -->
+    ${[['m','MIDDELEEUWEN'],['r','RENAISSANCE'],['b','BAROK'],['n','NEOCLASSICISME'],['i','IMPRESSIONISME']].map(([k,t],i)=>{ const x=10+i*70, w=60, top=150, bot=304, cx=x+w/2;
+      return `<path d="M${x-5} ${bot} V${top} A${w/2+5} ${w/2+5} 0 0 1 ${x+w+5} ${top} V${bot}Z" fill="url(#mhGold)"/>
+      <path d="M${x} ${bot} V${top} A${w/2} ${w/2} 0 0 1 ${x+w} ${top} V${bot}Z" fill="url(#mhD${k})"/>
+      <path d="M${x} ${bot} L${x+9} ${bot-26} H${x+w-9} L${x+w} ${bot}Z" fill="#000" opacity=".22"/><path d="M${x+9} ${bot-26} H${x+w-9}" stroke="#000" stroke-opacity=".25"/>
+      <path d="M${x} ${bot} V${top} L${x+9} ${top+8} V${bot-26}Z" fill="#000" opacity=".2"/><path d="M${x+w} ${bot} V${top} L${x+w-9} ${top+8} V${bot-26}Z" fill="#000" opacity=".28"/>
+      <path d="M${x+10} ${top+14} A${w/2-10} ${w/2-10} 0 0 1 ${x+w-10} ${top+14}" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="6"/>
+      <rect x="${cx-15}" y="${top+38}" width="30" height="38" fill="#c9a24e"/><rect x="${cx-12}" y="${top+41}" width="24" height="32" fill="#2a2420"/>
+      <circle cx="${cx}" cy="${top-26}" r="3" fill="#f3d58a"/>
+      <rect x="${x+2}" y="${top-12}" width="${w-4}" height="10" rx="1.5" fill="#1c1410" stroke="#c9a24e" stroke-width=".8"/>
+      <text x="${cx}" y="${top-4.6}" text-anchor="middle" font-family="Georgia,serif" font-size="${t.length>11?5.2:6}" letter-spacing=".3" fill="#f3d58a">${t}</text>
+      <text x="${cx}" y="${top-34}" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#f3d58a">${['I','II','III','IV','V'][i]}</text>`; }).join('')}
+    <!-- marmeren zuilen -->
+    ${[2,72,142,212,282,352].map(x=>`<rect x="${x-5}" y="96" width="16" height="210" fill="url(#mhCol)"/><rect x="${x-8}" y="90" width="22" height="8" fill="#efe4cc"/><rect x="${x-9}" y="86" width="24" height="5" fill="url(#mhGold)"/><rect x="${x-8}" y="300" width="22" height="8" fill="#e2d6bc"/>${[1,5,9].map(d=>`<path d="M${x-3+d} 100 V298" stroke="#c9bca2" stroke-width=".8"/>`).join('')}`).join('')}
+    <!-- gepolijste marmeren vloer -->
+    <rect y="306" width="360" height="134" fill="url(#mhFloor)"/>
+    ${(()=>{ let o=''; const rows=[[306,322],[322,344],[344,374],[374,414],[414,440]]; rows.forEach(([y1,y2],r)=>{ for(let i=-7;i<7;i++){ if((i+r)%2) continue; const X=(t,yy)=>180+t*44*((yy-280)/60); o+=`<path d="M${X(i,y1)} ${y1} L${X(i+1,y1)} ${y1} L${X(i+1,y2)} ${y2} L${X(i,y2)} ${y2}Z" fill="#e9e0cf" opacity=".9"/>`; } }); return o; })()}
+    <path d="M150 306 L120 440 H240 L210 306Z" fill="#8a1a22" opacity=".85"/><path d="M150 306 L120 440 M210 306 L240 440" stroke="#c9a24e" stroke-width="1.5"/>
+    <rect y="306" width="360" height="60" fill="url(#mhShine)"/>
+    ${[10,80,220,290].map(x=>`<rect x="${x+20}" y="312" width="20" height="10" fill="#fff6d8" opacity=".12"/>`).join('')}
+    <!-- koperen paaltjes met rood koord -->
+    ${[[18,96],[264,342]].map(([a,b])=>{ const p=[a,(a+b)/2,b]; return p.map(x=>`<rect x="${x-1.6}" y="330" width="3.2" height="40" fill="url(#mhGold)"/><circle cx="${x}" cy="330" r="3.6" fill="#f3d58a"/><ellipse cx="${x}" cy="371" rx="7" ry="2.4" fill="#8a6420"/>`).join('')+`<path d="M${p[0]} 334 Q${(p[0]+p[1])/2} 352 ${p[1]} 334 Q${(p[1]+p[2])/2} 352 ${p[2]} 334" fill="none" stroke="#a0141e" stroke-width="3"/>`; }).join('')}
+    `),
   mus_med: sv(`<rect width="360" height="440" fill="#2c2630"/><rect y="230" width="360" height="100" fill="#4a1a24"/><path d="M0 230 H360" stroke="#c9a24e" stroke-width="2" opacity=".7"/>
     ${[[110,40],[230,40]].map(([x,y])=>`<path d="M${x} ${y+60} V${y+22} Q${x+10} ${y} ${x+20} ${y+22} V${y+60}Z" fill="#1c3a6a"/><rect x="${x}" y="${y+30}" width="10" height="14" fill="#b3122e" opacity=".8"/><rect x="${x+10}" y="${y+40}" width="10" height="14" fill="#2f7a4a" opacity=".8"/><circle cx="${x+10}" cy="${y+20}" r="4" fill="#f2c84a" opacity=".85"/>`).join('')}
     ${frames('#c9a24e',6,(x,y,w,h)=>`<path d="M${x-6} ${y-6} L${x+w/2} ${y-34} L${x+w+6} ${y-6}Z" fill="#c9a24e"/><path d="M${x+6} ${y-8} L${x+w/2} ${y-26} L${x+w-6} ${y-8}Z" fill="#8a6a28"/>`)}
@@ -5584,7 +5624,7 @@ Object.assign(BG,(()=>{ const sv=inner=>`<svg viewBox="0 0 360 440" preserveAspe
     <rect x="150" y="300" width="60" height="8" rx="3" fill="#8a6a4a"/><rect x="154" y="308" width="4" height="22" fill="#6a4a2a"/><rect x="202" y="308" width="4" height="22" fill="#6a4a2a"/>
     ${persp('#d9c9a4','#b8a47a')}`)
   }; })());
-Object.assign(WALLF,{ mus_med:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_ren:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_bar:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_neo:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_imp:[[22,112,78,98],[141,98,78,112],[260,112,78,98]] });
+Object.assign(WALLF,{ mus_hall:[[28,191,24,32],[98,191,24,32],[168,191,24,32],[238,191,24,32],[308,191,24,32]], mus_med:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_ren:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_bar:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_neo:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_imp:[[22,112,78,98],[141,98,78,112],[260,112,78,98]] });
 { const _bl=window.bundleLoaded; window.bundleLoaded=id=>{ try{ _bl&&_bl(id); }catch(e){} try{ document.querySelectorAll('image[data-pk]').forEach(im=>{ const u=P(im.dataset.pk); if(u&&u!==BLANK) im.setAttribute('href',u); }); }catch(e){} }; }
 
 /* ---------- extra personages ---------- */
@@ -5814,7 +5854,7 @@ const PRE_LIST = [
   intro:'', outro:'Nu heb je alle vijf de zalen gezien. Twijfel je straks bij een schilderij? Vraag je eerst af: zie ik goud, diepte, drama, marmer of vegen?',
   chapters:[
   { t:'Vijf zalen, vijf stijlen', y:'1250–1900', end:'', beats:[
-    {bg:'mus_hall', mus:'branle', in:'laura', at:'c', s:'laura', x:'Welkom in mijn museum! Voor je aan Stijlen herkennen begint, lopen we samen één rondje. Vijf zalen, vijf stijlen. Herken jij al een paar stijlen?', yn:['Ja, een paar wel','Nee, nog niet echt'], ya:'Mooi! Dan kijken we of je gevoel klopt.', na:'Daar is dit rondje precies voor. Na vijf zalen kijk je al anders.'},
+    {bg:'mus_hall', mus:'branle', wall:['P:s4a3','P:q11','P:gB','P:s4d3','P:s4f1'], in:'laura', at:'c', s:'laura', x:'Welkom in mijn museum! Voor je aan Stijlen herkennen begint, lopen we samen één rondje. Vijf zalen, vijf stijlen. Herken jij al een paar stijlen?', yn:['Ja, een paar wel','Nee, nog niet echt'], ya:'Mooi! Dan kijken we of je gevoel klopt.', na:'Daar is dit rondje precies voor. Na vijf zalen kijk je al anders.'},
     {s:'laura', x:'Per zaal geef ik je maar twee dingen om op te letten, en één ezelsbruggetje. De details komen later, in de cursus.'},
     {s:'laura', x:'We lopen door de tijd: van de middeleeuwen tot het impressionisme. Kom mee, door de eerste deur!'},
 
@@ -5852,7 +5892,7 @@ const PRE_LIST = [
     {art:'P:hg2', t:'Meisje in witte kimono', a:'George Hendrik Breitner', yr:'1894', x:'Ook Amsterdam had zijn impressionisten. Dit werk van Breitner hangt in het Rijksmuseum. Kijk eens hoe los die kimono geschilderd is.'},
     {s:'laura', x:'Mijn ezelsbruggetje: <b>van dichtbij een vlek, van veraf perfect.</b>'},
 
-    {bg:'mus_hall', sfx:'steps', move:'laura', to:'c', s:'laura', x:'En dan sta je weer in de gang. Vijf deuren, vijf woorden: <b>goud, diepte, drama, marmer, vegen</b>.'},
+    {bg:'mus_hall', wall:['P:s4a3','P:q11','P:gB','P:s4d3','P:s4f1'], sfx:'steps', move:'laura', to:'c', s:'laura', x:'En dan sta je weer in de gang. Vijf deuren, vijf woorden: <b>goud, diepte, drama, marmer, vegen</b>.'},
     {s:'laura', x:'Of als verhaal: eerst de hemel, dan de echte wereld, dan het theater, terug naar de oudheid, en tot slot naar buiten.'},
     {q:'Welke volgorde klopt?', o:['Renaissance, middeleeuwen, barok, impressionisme, neoclassicisme','Middeleeuwen, renaissance, barok, neoclassicisme, impressionisme','Middeleeuwen, barok, renaissance, neoclassicisme, impressionisme'], c:1, img:false,
       e:'Goud, diepte, drama, marmer, vegen. Of onthoud de beginletters: <b>M</b>ijn <b>R</b>eis <b>B</b>egint <b>N</b>u <b>I</b>n het museum.'},
