@@ -4231,7 +4231,7 @@ const GUIDES = {
   durer:{name:'Albrecht Dürer', role:'schilder en graveur, 1471–1528', svg:(s,h,c)=>charSVG(CHARS.durer,s,h,c)},
   zeus:{name:'Zeus', role:'oppergod van de Olympus', svg:(s,h,c)=>charSVG(CHARS.zeus,s,h,c)}
 };
-function guideOf(t=st.t){ if(t==='basis') return 'laura'; if(t==='hg') return 'rembrandt'; if(t==='mix'||t==='n3'||t==='n4'||t==='n5'||t==='tech') return 'laura';
+function guideOf(t=st.t){ if(t==='basis') return 'laura'; if(t==='hg') return 'rembrandt'; if(t==='mix'||t==='n3'||t==='n4'||t==='n5'||t==='tech'||t==='stijl') return 'laura';
   if(t==='myth') return 'zeus'; if(['deugden','bijbel','heilig','ge','kenner'].includes(t)) return 'catharina'; return 'gala'; }
 const GHELLO = {
   laura: nm=>`Hoi${nm}! Ik ben <b>Laura</b> en ik neem je mee door de basis van de symboliek. Na deze cursus kijk je nooit meer hetzelfde naar een schedel, een lelie of een hondje.`,
@@ -6122,6 +6122,14 @@ FMT_T.mix[4]={q:['tf','tap','abc','cmp','tf','abc','pair'], b:['tf','abc','tf','
   qtap:{1:{x:56,y:66,r:6,boxes:[[49,59,63,73]],p:'Elizabeth draagt een sieraad met een vogel die zijn jongen voedt. <b>Waar?</b> Tik erop.'}}, btap:{}};
 FMT_T.mix[5]={q:['tf','abc','tap','cmp','tf','abc','pair'], b:['tf','abc','tf','abc','tf'],
   qtap:{2:{x:45,y:65,r:7,boxes:[[38,54,55,81]],p:'Christus zegent de kijker met een gebaar. <b>Waar zie je dat?</b> Tik erop.'}}, btap:{}};
+FMT_T.stijl={
+  0:{q:['abc','abc','tf','cmp','abc','tf'], b:['tf','abc','tf','abc','tf']},
+  1:{q:['abc','abc','tf','cmp','abc','tf'], b:['abc','tf','abc','tf','abc']},
+  2:{q:['abc','tap','tf','cmp','abc','tf'], b:['tf','abc','tf','abc','tf'], qtap:{1:{x:73,y:45,r:7,boxes:[[62,32,84,62]],p:'Christus roept Mattheüs vanuit de schaduw, met een wijzend gebaar. <b>Tik op Christus.</b>'}}},
+  3:{q:['abc','abc','tf','cmp','abc','tf'], b:['tf','abc','tf','abc','tf']},
+  4:{q:['abc','abc','tf','cmp','abc','tf'], b:['abc','tf','abc','tf','abc']},
+  5:{q:['abc','tap','tf','cmp','abc','tf'], b:['tf','abc','tf','abc','tf'], qtap:{1:{x:84,y:45,r:9,boxes:[[74,10,95,90]],p:'Seurat werkte met puntjes pure kleur. Rechts wandelt een dame met een aapje aan de lijn. <b>Tik op haar.</b>'}}},
+  6:{q:['abc','abc','tf','cmp','abc','tf'], b:['tf','abc','tf','abc','tf']}};
 FMT_T.tech={
   0:{q:['tf','abc','tf','pair','abc'], b:['tf','abc','tf','tf','tf']},
   1:{q:['tf','abc','tf','pair','tf'], b:['tf','abc','tf','abc','tap'], btap:{4:{x:20,y:70,r:7,boxes:[[8,60,32,80],[55,60,86,78]],p:'Van Gogh schilderde niet alleen bloemen in volle bloei. Tik op een bloem die al <b>verwelkt</b> is.'}}},
@@ -6197,7 +6205,8 @@ function tapHTML(img,T,a,fn,item){ const mk=T.boxes?T.boxes.map(B=>`<span class=
 function tapAt(e,x,y,r,fn,c){ const b=e.currentTarget.getBoundingClientRect(); const px=(e.clientX-b.left)/b.width*100, py=(e.clientY-b.top)/b.height*100; window._tapXY=[px,py];
   const ar=b.width/b.height, T=window._tapT||{}; const pts=[{x,y,r},...(T.alt||[])]; const ok=pts.some(q=>Math.hypot(px-q.x,(py-q.y)/ar)<=q.r*1.3)||(T.boxes||[]).some(B=>px>=B[0]&&px<=B[2]&&py>=B[1]&&py<=B[3]); window[fn](ok?c:(c===0?1:0)); }
 /* vergelijk twee schilderijen */
-function cmpSet(Q,item){ const tk=new Set([...toks(item.opts[item.c]||''),...toks(Q.name||'')]); const pool=[]; for(const t of [...new Set([curT(),'basis'])]){ TRACKS[t].rounds.forEach((R,r)=>{ if(!R||R.soon) return; R.q.forEach(q=>{ if(q===Q||!q.in||q.in.img===Q.in.img) return; const ot=toks(q.opts[q.c]||''); let ov=0; ot.forEach(w=>{ if(tk.has(w)&&w.length>3) ov++; }); const qt=toks((q.name||'')+' '+(q.question||'')); [...toks(Q.name||'')].forEach(w=>{ if(w.length>3&&[...qt].some(x=>x.startsWith(w.slice(0,4)))) ov++; }); if(!ov) pool.push(q.in); }); }); }
+function imgMeta(k){ if(!window._IMGM){ const M={}; for(const t in TRACKS)(TRACKS[t].rounds||[]).forEach(R=>{ if(!R) return; (R.q||[]).forEach(q=>{ [q.in,...(q.also||[])].forEach(o=>{ if(o&&o.img&&o.t&&!M[o.img]) M[o.img]=o; }); }); if(R.big&&R.big.img&&!M[R.big.img]) M[R.big.img]=R.big; }); window._IMGM=M; } return window._IMGM[k]||{img:k,t:'',a:''}; }
+function cmpSet(Q,item){ if(Q.cmpOther){ const rr=rng(hashS('cmp4'+Q.in.img)); const all=[Q.in,...Q.cmpOther.map(imgMeta)]; for(let i=all.length-1;i>0;i--){ const j=Math.floor(rr()*(i+1)); [all[i],all[j]]=[all[j],all[i]]; } return all; } const tk=new Set([...toks(item.opts[item.c]||''),...toks(Q.name||'')]); const pool=[]; for(const t of [...new Set([curT(),'basis'])]){ TRACKS[t].rounds.forEach((R,r)=>{ if(!R||R.soon) return; R.q.forEach(q=>{ if(q===Q||!q.in||q.in.img===Q.in.img) return; const ot=toks(q.opts[q.c]||''); let ov=0; ot.forEach(w=>{ if(tk.has(w)&&w.length>3) ov++; }); const qt=toks((q.name||'')+' '+(q.question||'')); [...toks(Q.name||'')].forEach(w=>{ if(w.length>3&&[...qt].some(x=>x.startsWith(w.slice(0,4)))) ov++; }); if(!ov) pool.push(q.in); }); }); }
   const rr=rng(hashS('cmp4'+Q.in.img)); const pick=[]; const P2=pool.slice(); while(pick.length<3&&P2.length){ pick.push(P2.splice(Math.floor(rr()*P2.length),1)[0]); }
   const all=[Q.in,...pick]; for(let i=all.length-1;i>0;i--){ const j=Math.floor(rr()*(i+1)); [all[i],all[j]]=[all[j],all[i]]; } return all; }
 function cmpHTML(Q,other,a,item){ const A=cmpSet(Q,item); if(a===null&&window._zoomTipQ!==qKey()){ window._zoomTipQ=qKey(); st.zoomTip=(st.zoomTip||0)+1; setTimeout(()=>{ if(document.querySelector('.fm-four')&&!document.getElementById('fb')) try{ cameoShow(GUIDES.laura?'laura':camGuide(),'zoom'); }catch(e){} },900); }
@@ -7768,6 +7777,7 @@ const THEMES = {
   ge:      {shape:'frame',   rib:['#d2691e','#1b1b1b'], leaf:'#c56a1c'},
   rijks:   {shape:'facade',  rib:['#8a2b1e','#b8913f'], leaf:'#6f8a4a'},
   maur:    {shape:'pediment',rib:['#20503f','#b8913f'], leaf:'#6f8a4a'},
+  stijl:   {shape:'frame',   rib:['#7a2e22','#b8913f','#1e4f7a'], leaf:'#6f8a4a'},
   hg:      {shape:'crest',   rib:['#ae1c28','#f4f4f4','#21468b','#e8742c'], leaf:'#c56a1c'}
 };
 const TH = t => THEMES[t]||THEMES.basis;
@@ -12904,6 +12914,361 @@ const N4_BADGES = [
   {name:'Stormkijker', icon:'bubbles', txt:'Gevoel of werkelijkheid: romantiek en realisme liggen je.'},
   {name:'Stijlkenner', icon:'painting', txt:'Van Duccio tot Kandinsky: je plaatst elk schilderij in zijn tijd.'}];
 
+/* ---------- Route: Stijlen herkennen (7 lessen) ---------- */
+const STIJL_ROUNDS = [
+{ title:"Stijlen · Les 1 — Goud of diepte?", sub:"Middeleeuwen tegenover de vroege renaissance (1250–1500)",
+  q:[
+  { icon:null, name:'Zo herken je het: goud of diepte', in:{img:'s4a2', t:'Maestà', a:'Duccio di Buoninsegna', y:'1308–1311', where:'Museo dell’Opera del Duomo, Siena', s:'Duccio Maesta'},
+    learn:{t:'Goud of diepte?', rows:[['Middeleeuwen (tot ca. 1420)','Een <b>gouden achtergrond</b>, platte figuren zonder gewicht, weinig schaduw. Wie belangrijk is, wordt <b>groter</b> geschilderd.'],['Vroege renaissance (vanaf ca. 1420)','<b>Echte ruimte</b>: lijnen lopen naar één verdwijnpunt. Figuren met gewicht en schaduw, en een <b>lucht</b> of landschap in plaats van goud.'],['De snelste truc','Kijk eerst naar de <b>achtergrond</b>: goud, of een ruimte waar je in zou kunnen lopen?'],['Let op','De overgang ging geleidelijk. Giotto (rond 1305) maakte zijn figuren al zwaar en echt, honderd jaar voor de rest.']]},
+    question:'Maria troont groot tussen rijen heiligen, tegen een gouden achtergrond. Middeleeuwen of renaissance?',
+    opts:['Middeleeuwen: goud, plat en Maria het grootst','Renaissance: diepte en een echte ruimte','Barok: fel licht en drama'], c:0,
+    exp:'Alles verraadt de <b>middeleeuwen</b>: het <b>goud</b> staat voor de hemel, de figuren staan in rijen zonder diepte en Maria is veel groter dan de rest, omdat ze het belangrijkst is.', also:[]},
+  { icon:null, name:'Een gat in de muur', in:{img:'q12c', t:'De Heilige Drievuldigheid', a:'Masaccio', y:'ca. 1427', where:'Santa Maria Novella, Florence', s:'Masaccio Holy Trinity'},
+    question:'Masaccio schilderde op een vlakke kerkmuur een kapel die zo diep lijkt dat mensen dachten dat er een nis was. Welke nieuwe vondst gebruikte hij?',
+    opts:['Het lijnperspectief met één verdwijnpunt','Olieverf in dunne, glanzende lagen','Bladgoud in de achtergrond'], c:0,
+    exp:'Masaccio was een van de eersten die het <b>lijnperspectief</b> van de architect Brunelleschi toepaste: alle lijnen van het gewelf lopen naar <b>één verdwijnpunt</b>, op ooghoogte van de kijker. Zo begint de <b>renaissance</b>: de muur wordt een venster.', also:[{img:'x4b', t:'De kruisiging van Petrus', a:'Masaccio', y:'1426', n:'Ook hier: figuren met gewicht, al staat er nog goud achter.', s:'Masaccio Crucifixion of Peter'}]},
+  { icon:null, name:'De eerste stap', in:{img:'s4a1', t:'De Judaskus', a:'Giotto di Bondone', y:'ca. 1305', where:'Cappella degli Scrovegni, Padua', s:'Giotto Kiss of Judas'},
+    question:'Giotto werkte rond 1305, nog in de middeleeuwen. Toch is er iets nieuws. Wat?',
+    opts:['Zijn figuren hebben gewicht en echte emoties','Hij schilderde als eerste met olieverf','Hij liet het goud uit al zijn werken weg'], c:0,
+    exp:'Giotto’s figuren zijn <b>zwaar en echt</b>: ze staan met beide voeten op de grond en je ziet hun gevoel. Judas en Christus kijken elkaar recht aan. Daarom noemen we Giotto de <b>voorloper van de renaissance</b>, al is zijn ruimte nog smal en zijn hemel nog blauw-plat.', also:[]},
+  { icon:null, name:'Nog middeleeuws?', in:{img:'s4a4', t:'Het Wilton-diptiek', a:'onbekende meester', y:'ca. 1395–1399', where:'National Gallery, Londen', s:'Wilton Diptych'},
+    cmpP:'Welk van deze vier werken is nog <b>middeleeuws</b>?', cmpOther:['q12','q11','s4b2'],
+    question:'Welk werk is nog middeleeuws?', opts:['Het Wilton-diptiek: goud en geen diepte','Een werk met een echt landschap','Een werk met een plein in perspectief'], c:0,
+    exp:'Het <b>Wilton-diptiek</b> (rond 1395) heeft een gouden achtergrond, engelen in rijen en vrijwel geen ruimte. De andere drie hebben een lucht, een landschap of een plein in perspectief: <b>renaissance</b>.', also:[]},
+  { icon:null, name:'Lucht in plaats van goud', in:{img:'q12', t:'De doop van Christus', a:'Piero della Francesca', y:'ca. 1450', where:'National Gallery, Londen', s:'Piero della Francesca Baptism'},
+    question:'Hoe zie je dat dit een renaissanceschilderij is?',
+    opts:['Een echt landschap met lucht, en figuren als stevige zuilen','Een gouden hemel met engelen in rijen','Gedraaide, uitgerekte lichamen in felle kleuren'], c:0,
+    exp:'Piero schildert een <b>helder landschap</b> met een blauwe lucht, en zijn figuren staan rustig en stevig, bijna als zuilen. Alles is in <b>evenwicht</b> en meetkundig opgebouwd: typisch <b>renaissance</b>.', also:[]},
+  { icon:null, name:'Welke eeuw?', in:{img:'s4a3', t:'Annunciatie met twee heiligen', a:'Simone Martini', y:'1333', where:'Uffizi, Florence', s:'Simone Martini Annunciation'},
+    question:'Goud, spitsbogen en slanke, golvende figuren. Uit welke eeuw komt dit?',
+    opts:['De 14e eeuw (1300–1399)','De 16e eeuw (1500–1599)','De 17e eeuw (1600–1699)'], c:0,
+    exp:'Goud, <b>spitsbogen</b> en sierlijke lijnen zijn kenmerken van de <b>gotiek</b>, in Italië vooral in de <b>14e eeuw</b>. Simone Martini schilderde dit in 1333 in Siena.', also:[]},
+  { icon:null, name:'Koppel: kenmerk en werk', in:{img:'s4a4', t:'', a:'', y:'', s:''}, question:'Koppel elk werk aan zijn kenmerk.', opts:['Alles goed gekoppeld','Niet goed gekoppeld'], c:0,
+    pairIds:[1,2,3,4], pairR:{1:'Eén verdwijnpunt',2:'Gewicht en emotie, al rond 1305',3:'Goud en geen diepte',4:'Echt landschap met lucht'},
+    pairP:'Welk kenmerk hoort bij welk werk? Tik eerst op een werk en daarna op het kenmerk.',
+    exp:'<b>Masaccio</b>: één verdwijnpunt. <b>Giotto</b>: gewicht en emotie, al rond 1305. <b>Wilton-diptiek</b>: goud zonder diepte. <b>Piero</b>: een echt landschap met lucht.', also:[]}
+  ],
+  big:{ img:'q11', t:'De overhandiging van de sleutels aan Petrus', a:'Pietro Perugino', y:'1481–1482', where:'Sixtijnse Kapel, Vaticaan', s:'Perugino Delivery of the Keys',
+    intro:'Een plein, een tempel en twee triomfbogen: een les in renaissance. Ga op zoek.',
+    details:[
+      {d:'Het plein is betegeld met lijnen die allemaal naar het gebouw in het midden lopen.', q:'Waar komen die lijnen samen?', opts:['Bij de deur van de tempel: het verdwijnpunt','Bij de voeten van Petrus','Nergens: ze lopen evenwijdig'], c:0,
+        e:'Alle lijnen lopen naar de <b>deur van de tempel</b>: het <b>verdwijnpunt</b>. Zo trekt Perugino je blik door het hele plein. Dit is lijnperspectief op zijn best.'},
+      {d:'Christus geeft Petrus twee sleutels, een gouden en een zilveren.', q:'Wat betekenen ze?', opts:['De macht in de hemel en op aarde','Rijkdom en armoede','Het Oude en het Nieuwe Testament'], c:0,
+        e:'De sleutels staan voor de macht om te <b>binden en te ontbinden</b>, in de <b>hemel</b> en op <b>aarde</b>. In de kapel van de paus is dat een duidelijke boodschap: de paus is de opvolger van Petrus.'},
+      {d:'Links en rechts staan twee <b>triomfbogen</b>.', q:'Waar komen die vandaan?', opts:['Uit de Romeinse oudheid, die de renaissance liet herleven','Uit de gotische kathedralen van Frankrijk','Uit het Byzantijnse rijk in het oosten'], c:0,
+        e:'Renaissance betekent <b>wedergeboorte</b>: van de kunst van de <b>oudheid</b>. De bogen lijken op de boog van Constantijn in Rome.'},
+      {d:'De figuren vooraan zijn groot; de mensjes op het plein heel klein.', q:'Waarom zijn ze zo klein?', opts:['Omdat ze verder weg staan: perspectief, geen rang','Omdat ze minder belangrijk zijn','Omdat het kinderen zijn'], c:0,
+        e:'In de middeleeuwen betekende klein: minder belangrijk. In de renaissance betekent klein: <b>verder weg</b>. Dat is precies het verschil dat je in deze les leert.'},
+      {d:'Het fresco hangt in de <b>Sixtijnse Kapel</b>, tussen werken van Botticelli en Ghirlandaio.', q:'Wie liet de kapel versieren?', opts:['Paus Sixtus IV','Keizer Karel V','Lorenzo de’ Medici'], c:0,
+        e:'Paus <b>Sixtus IV</b>, naar wie de kapel heet, haalde rond 1481 de beste schilders van Italië naar Rome. Michelangelo maakte later het plafond.'}
+    ],
+    story:'<p>Perugino was de leermeester van Rafaël. Zijn heldere pleinen en rustige figuren zie je terug in Rafaëls vroege werk.</p><p>Kijk voortaan bij elk oud schilderij eerst naar de achtergrond: goud of ruimte? Dan zit je meestal al goed.</p>'
+  }
+},
+{ title:"Stijlen · Les 2 — Noord tegenover Zuid", sub:"Vlaamse precisie tegenover Italiaanse harmonie (15e eeuw)",
+  q:[
+  { icon:null, name:'Zo herken je het: noord of zuid', in:{img:'b1', t:'Het Arnolfini-portret', a:'Jan van Eyck', y:'1434', where:'National Gallery, Londen', s:'Arnolfini Portrait'},
+    learn:{t:'Noord of zuid?', rows:[['Noord (Vlaanderen, 15e eeuw)','<b>Olieverf</b> in dunne lagen, ontelbare details, glanzend metaal en stof. Vaak een binnenkamer of een stadje. Mensen zijn echt, niet ideaal.'],['Zuid (Italië, 15e eeuw)','<b>Ideale schoonheid</b>, perspectief en klassieke gebouwen. Lichamen naar antieke beelden en verhalen uit de oudheid.'],['De snelste truc','Zie je elk haartje en elke glans? Noord. Zie je zuilen, tempels of een godin? Zuid.'],['Ze leerden van elkaar','Italianen bewonderden de Vlaamse olieverf; Vlamingen namen later het perspectief over.']]},
+    question:'Hoe zie je dat het Arnolfini-portret uit het noorden komt?',
+    opts:['Ontelbare details en glans: kroonluchter, spiegel, hondje','Antieke tempels en goden uit de oudheid','Een gouden achtergrond met engelen'], c:0,
+    exp:'Van Eyck schildert elk detail: het koper van de <b>kroonluchter</b>, de bolle <b>spiegel</b>, de haartjes van het <b>hondje</b>. Die precisie en glans zijn typisch voor de <b>Vlaamse primitieven</b>.', also:[]},
+  { icon:null, name:'Een godin uit zee', in:{img:'m2', t:'De geboorte van Venus', a:'Sandro Botticelli', y:'ca. 1484–1486', where:'Uffizi, Florence', s:'Botticelli Birth of Venus'},
+    question:'Waarom is dit een typisch Italiaans werk?',
+    opts:['Een godin uit de oudheid, zo mooi als een antiek beeld','Een Vlaamse binnenkamer vol details','Een donkere achtergrond met fel licht'], c:0,
+    exp:'Botticelli schildert een verhaal uit de <b>oudheid</b>: Venus die uit zee wordt geboren. Haar houding komt van antieke beelden en haar schoonheid is <b>ideaal</b>, niet echt. Zo’n naakte godin was in het noorden toen ondenkbaar.', also:[]},
+  { icon:null, name:'Glans als echt', in:{img:'n1', t:'Madonna met kanunnik Joris van der Paele', a:'Jan van Eyck', y:'1436', where:'Groeningemuseum, Brugge', s:'Van Eyck Van der Paele'},
+    question:'Hoe kreeg Van Eyck die glans op de wapenrusting en het tapijt?',
+    opts:['Met dunne, doorschijnende lagen olieverf','Met echt goud en zilver in de verf','Door met een naald lichtpuntjes uit te krassen'], c:0,
+    exp:'Van Eyck bouwde zijn verf op uit <b>dunne, doorschijnende lagen olieverf</b>. Het licht gaat door de lagen heen en kaatst terug: zo lijkt metaal echt te glanzen. In de wapenrusting van Sint-Joris zie je zelfs een weerspiegeling van de schilder.', also:[]},
+  { icon:null, name:'Uit Italië', in:{img:'q2', t:'Annunciatie', a:'Leonardo da Vinci', y:'ca. 1472–1475', where:'Uffizi, Florence', s:'Leonardo Annunciation'},
+    cmpP:'Welk van deze vier werken komt uit <b>Italië</b>?', cmpOther:['q2a','k5a','n3_3'],
+    question:'Welk werk komt uit Italië?', opts:['Leonardo’s Annunciatie: klassieke ruimte en zacht landschap','Een Vlaams werk vol details','Een Vlaams werk in een binnenkamer'], c:0,
+    exp:'<b>Leonardo</b> zet de engel en Maria in een tuin met een klassiek gebouw en een wazig, diep landschap. De andere drie zijn <b>Vlaams</b>: Memling, Rogier van der Weyden en Petrus Christus.', also:[]},
+  { icon:null, name:'Tranen tot in detail', in:{img:'k5a', t:'De kruisafneming', a:'Rogier van der Weyden', y:'ca. 1435', where:'Museo del Prado, Madrid', s:'Rogier van der Weyden Descent from the Cross'},
+    question:'Rogier zet de figuren in een smalle gouden kast. Wat maakt het toch noordelijk en echt?',
+    opts:['Tranen, stoffen en verdriet tot in het kleinste detail','Klassieke tempels op de achtergrond','Losse, zichtbare penseelstreken'], c:0,
+    exp:'Kijk naar de <b>tranen</b> op de wangen, de plooien van de stof, de handen. Rogier schildert <b>verdriet</b> zo echt dat je het voelt. Dat is de kracht van het noorden: de zichtbare werkelijkheid, tot in elk detail.', also:[]},
+  { icon:null, name:'Ruïnes uit de oudheid', in:{img:'q16', t:'Sint-Sebastiaan', a:'Andrea Mantegna', y:'ca. 1457–1459', where:'Kunsthistorisches Museum, Wenen', s:'Mantegna Saint Sebastian Vienna'},
+    question:'Mantegna zet de heilige tussen Romeinse ruïnes. Waarom?',
+    opts:['Italiaanse schilders keken terug naar de oudheid: dat is renaissance','Om te laten zien dat Rome in oorlog was','Omdat ruïnes makkelijk te schilderen waren'], c:0,
+    exp:'De <b>renaissance</b> wilde de oudheid laten herleven. Mantegna bestudeerde Romeinse ruïnes en zette ze in zijn werk; hij signeerde zelfs in het Grieks op de zuil. Dat is typisch <b>zuidelijk</b>.', also:[]},
+  { icon:null, name:'Koppel: kenmerk en werk', in:{img:'b1', t:'', a:'', y:'', s:''}, question:'Koppel elk werk aan zijn kenmerk.', opts:['Alles goed gekoppeld','Niet goed gekoppeld'], c:0,
+    pairIds:[1,2,4,5], pairR:{1:'Een godin uit de oudheid',2:'Glans van olieverf',4:'Tranen tot in detail',5:'Romeinse ruïnes'},
+    pairP:'Welk kenmerk hoort bij welk werk? Tik eerst op een werk en daarna op het kenmerk.',
+    exp:'<b>Botticelli</b>: een godin uit de oudheid (zuid). <b>Van Eyck</b>: de glans van olieverf (noord). <b>Rogier</b>: tranen tot in detail (noord). <b>Mantegna</b>: Romeinse ruïnes (zuid).', also:[]}
+  ],
+  big:{ img:'xB', t:'Het Lam Gods', a:'Hubert en Jan van Eyck', y:'1432', where:'Sint-Baafskathedraal, Gent', s:'Ghent Altarpiece',
+    intro:'Het beroemdste werk van het noorden. Kijk of je de Vlaamse stijl in elk paneel herkent.',
+    details:[
+      {d:'In het midden staat een <b>lam</b> op een altaar; uit zijn borst stroomt bloed in een kelk.', q:'Wie is het lam?', opts:['Christus, die zich opoffert','Johannes de Doper','Het volk van Gent'], c:0,
+        e:'Het <b>Lam Gods</b> is Christus, die zijn bloed geeft voor de mensen. Van rondom komen heiligen, profeten en pelgrims het aanbidden.'},
+      {d:'Boven staan <b>Adam en Eva</b>, levensgroot en naakt, met rimpels en haartjes.', q:'Wat was daar zo nieuw aan?', opts:['Zo echt had nog niemand het menselijk lichaam geschilderd','Ze zijn nagemaakt van antieke beelden','Ze zijn helemaal in goud uitgevoerd'], c:0,
+        e:'Geen ideale goden, maar <b>echte mensen</b>, met een zonverbrande hand en een bolle buik. Dat is het verschil met Botticelli’s Venus.'},
+      {d:'In het gras kun je tientallen <b>plantensoorten</b> herkennen.', q:'Wat zegt dat over de noordelijke stijl?', opts:['Hij richt zich op de zichtbare werkelijkheid, tot in elk detail','Hij richt zich op ideale schoonheid','Hij is snel en schetsmatig geschilderd'], c:0,
+        e:'Botanici hebben meer dan veertig soorten herkend. Die <b>precisie</b> is het kenmerk van het noorden.'},
+      {d:'In de lijst staat een gedicht dat <b>Hubert</b> en <b>Jan van Eyck</b> noemt.', q:'Wat vertelt het?', opts:['Hubert begon, Jan maakte het af in 1432','Het werd in Italië geschilderd','Het is een kopie van een ouder werk'], c:0,
+        e:'Volgens het gedicht begon <b>Hubert</b>, "groter dan wie ook", en voltooide zijn broer <b>Jan</b> het werk in 1432.'},
+      {d:'Het altaarstuk werd vaker gestolen dan bijna elk ander kunstwerk.', q:'Welk paneel is nog altijd zoek?', opts:['De Rechtvaardige Rechters','Het Lam','Adam en Eva'], c:0,
+        e:'In 1934 werd het paneel van de <b>Rechtvaardige Rechters</b> gestolen. Het is nooit teruggevonden; er hangt nu een kopie.'}
+    ],
+    story:'<p>Italiaanse kopers waren dol op Vlaamse schilderijen: ze bewonderden de glans en de details. Omgekeerd trokken Vlaamse schilders later naar Italië om perspectief en de oudheid te leren.</p><p>Zo groeiden noord en zuid naar elkaar toe. Maar het verschil blijft een handige eerste vraag: details of ideaal?</p>'
+  }
+},
+{ title:"Stijlen · Les 3 — 16e of 17e eeuw?", sub:"Renaissance en maniërisme tegenover barok",
+  q:[
+  { icon:null, name:'Zo herken je het: rust of drama', in:{img:'s4b2', t:'Madonna in het groen', a:'Rafaël', y:'1505–1506', where:'Kunsthistorisches Museum, Wenen', s:'Raphael Madonna of the Meadow'},
+    learn:{t:'16e of 17e eeuw?', rows:[['16e eeuw: hoogrenaissance','<b>Rust en evenwicht</b>. Figuren in een piramidevorm, zacht en gelijkmatig licht, ideale schoonheid.'],['16e eeuw: maniërisme','Na 1520: <b>uitgerekte</b>, gedraaide lichamen, vreemde kleuren en volle, onrustige composities.'],['17e eeuw: barok','<b>Drama</b>: fel licht uit het donker (clair-obscur), diagonalen en beweging, een moment midden in de actie. In Holland: stille, precieze interieurs.'],['De snelste truc','Kijk naar het licht: gelijkmatig? 16e eeuw. Een schijnwerper in het donker? 17e eeuw.']]},
+    question:'Waaraan zie je dat dit uit de 16e eeuw komt?',
+    opts:['Een rustige piramidevorm en zacht, gelijk licht','Fel licht uit een pikdonkere ruimte','Losse penseelstreken die je duidelijk ziet'], c:0,
+    exp:'Maria en de kinderen vormen samen een <b>piramide</b>; het licht is zacht en overal gelijk. Alles is in <b>evenwicht</b>. Dat is de <b>hoogrenaissance</b> van Rafaël.', also:[]},
+  { icon:null, name:'Een schijnwerper in het donker', in:{img:'s4c3', t:'De roeping van Mattheüs', a:'Caravaggio', y:'1599–1600', where:'San Luigi dei Francesi, Rome', s:'Caravaggio Calling of Saint Matthew'},
+    question:'Een bundel licht valt schuin door het donker op Mattheüs. Uit welke eeuw komt dit?',
+    opts:['17e eeuw: barok (Caravaggio, rond 1600)','15e eeuw: vroege renaissance','19e eeuw: realisme'], c:0,
+    exp:'Het felle licht uit het donker, <b>clair-obscur</b>, is Caravaggio’s handtekening en het begin van de <b>barok</b>. Christus wijst vanuit de schaduw naar Mattheüs; het licht volgt zijn hand.', also:[]},
+  { icon:null, name:'Een veel te lange hals', in:{img:'s4c2', t:'Madonna met de lange hals', a:'Parmigianino', y:'1534–1540', where:'Uffizi, Florence', s:'Parmigianino Madonna with the Long Neck'},
+    question:'Maria heeft een onnatuurlijk lange hals en het kind op haar schoot is enorm. Welke stijl?',
+    opts:['Maniërisme: elegant overdreven, 16e eeuw','Barok: drama en licht, 17e eeuw','Gotiek: goud en spitsbogen, 14e eeuw'], c:0,
+    exp:'Na Rafaël en Michelangelo zochten schilders iets nieuws: ze <b>rekten</b> figuren uit en draaiden ze in sierlijke bochten. Dat heet <b>maniërisme</b>, van <i>maniera</i>: stijl, manier.', also:[]},
+  { icon:null, name:'Welke is barok?', in:{img:'m4a', t:'Judith onthoofdt Holofernes', a:'Artemisia Gentileschi', y:'ca. 1620', where:'Uffizi, Florence', s:'Artemisia Gentileschi Judith'},
+    cmpP:'Welk van deze vier werken is <b>barok</b> (17e eeuw)?', cmpOther:['q17','s4c1','n3_13b'],
+    question:'Welk werk is barok?', opts:['Artemisia’s Judith: geweld, fel licht en een donkere achtergrond','Een rustige madonna van Rafaël','Een maniëristische kruisafneming'], c:0,
+    exp:'<b>Artemisia Gentileschi</b> schildert het gruwelijkste moment, in fel licht tegen een zwarte achtergrond: pure <b>barok</b>. De andere drie zijn 16e-eeuws: Rafaël, Pontormo en Titiaan.', also:[]},
+  { icon:null, name:'Zwevende figuren', in:{img:'s4c1', t:'De kruisafneming', a:'Pontormo', y:'1525–1528', where:'Santa Felicita, Florence', s:'Pontormo Deposition'},
+    question:'Geen kruis, geen ruimte, felroze en hemelsblauwe kleuren en figuren die lijken te zweven. Wat is dit?',
+    opts:['Maniërisme','Barok','Rococo'], c:0,
+    exp:'Pontormo laat alles weg wat houvast geeft: er is geen grond, geen kruis, geen diepte. De kleuren zijn <b>onnatuurlijk</b> fel. Dit is <b>maniërisme</b>: onrustig, elegant en vreemd.', also:[]},
+  { icon:null, name:'Alles in beweging', in:{img:'f2', t:'Perseus bevrijdt Andromeda', a:'Peter Paul Rubens', y:'ca. 1620–1622', where:'Hermitage, Sint-Petersburg', s:'Rubens Perseus Andromeda'},
+    question:'Wat maakt dit werk van Rubens typisch barok?',
+    opts:['Beweging, diagonalen en volle, warme lichamen','Strakke lijnen en koele kleuren','Een gouden achtergrond zonder ruimte'], c:0,
+    exp:'Bij Rubens beweegt alles: een steigerend paard, wapperende mantels, putti die rondvliegen. De compositie is één grote <b>diagonaal</b>, de kleuren zijn <b>warm</b> en de lichamen vol. Dat is <b>barok</b>.', also:[]},
+  { icon:null, name:'Koppel: kenmerk en werk', in:{img:'s4c3', t:'', a:'', y:'', s:''}, question:'Koppel elk werk aan zijn kenmerk.', opts:['Alles goed gekoppeld','Niet goed gekoppeld'], c:0,
+    pairIds:[1,2,4,5], pairR:{1:'Een schijnwerper in het donker',2:'Een uitgerekte, elegante hals',4:'Zwevende figuren in felroze',5:'Diagonalen en warme lichamen'},
+    pairP:'Welk kenmerk hoort bij welk werk? Tik eerst op een werk en daarna op het kenmerk.',
+    exp:'<b>Caravaggio</b> en <b>Rubens</b> zijn barok (17e eeuw); <b>Parmigianino</b> en <b>Pontormo</b> zijn maniërisme (16e eeuw).', also:[]}
+  ],
+  big:{ img:'gB', t:'De Nachtwacht', a:'Rembrandt', y:'1642', where:'Rijksmuseum, Amsterdam', s:'The Night Watch',
+    intro:'Het beroemdste barokschilderij van Nederland. Zoek de kenmerken die je net hebt geleerd.',
+    details:[
+      {d:'Een meisje in goudgeel licht loopt tussen de schutters; aan haar riem hangt een <b>kip</b> met grote klauwen.', q:'Waarom die klauwen?', opts:['De klauw was het embleem van de schutterij, de Kloveniers','Ze brengt het avondeten','Het is een offer voor geluk'], c:0,
+        e:'De <b>klauw</b> was het teken van de <b>Kloveniers</b>, de schutterij van dit gezelschap. Het meisje is een soort levende mascotte.'},
+      {d:'De hand van kapitein Banninck Cocq werpt een <b>schaduw</b> op de jas van zijn luitenant.', q:'Wat laat Rembrandt daarmee zien?', opts:['Hoe echt en ruimtelijk zijn licht is','Dat de kapitein de luitenant slaat','Dat het nacht is'], c:0,
+        e:'Die ene schaduw maakt de ruimte <b>echt</b>: je voelt dat de hand naar voren komt. Licht en schaduw zijn in de barok de belangrijkste gereedschappen.'},
+      {d:'Iedereen beweegt: musketten worden geladen, een trom roffelt, een vaandel gaat omhoog.', q:'Waarom is dat barok?', opts:['Een moment vol actie in plaats van een stil groepsportret','Omdat alle figuren even groot zijn','Omdat het in pastelkleuren is'], c:0,
+        e:'Andere schutterstukken waren nette rijen gezichten. Rembrandt maakt er een <b>toneel</b> van, midden in de beweging. Dat is <b>barok</b>.'},
+      {d:'Het schilderij heet <i>De Nachtwacht</i>.', q:'Is het nacht?', opts:['Nee: het is overdag, maar de vernis werd donker','Ja, de schutters lopen nachtwacht','Het is schemering bij zonsopgang'], c:0,
+        e:'De naam kwam pas later, toen oude <b>vernis</b> het doek donker had gemaakt. Rembrandt schilderde een tafereel <b>overdag</b>.'},
+      {d:'In 1715 werd het doek aan alle kanten <b>bijgesneden</b>.', q:'Waarom?', opts:['Het moest passen op een muur in het stadhuis','Het was beschadigd door brand','Rembrandt wilde het kleiner'], c:0,
+        e:'Bij de verhuizing naar het stadhuis op de Dam paste het niet. Er ging vooral links een flinke strook af, met twee figuren erop.'}
+    ],
+    story:'<p>Rembrandt leerde het clair-obscur van Caravaggio, via schilders uit Utrecht die in Rome waren geweest. Zo reisde de barok van Italië naar Holland.</p><p>Twijfel je tussen de 16e en 17e eeuw? Kijk naar het licht.</p>'
+  }
+},
+{ title:"Stijlen · Les 4 — Barok, rococo of classicisme?", sub:"Van drama naar pastel naar marmer (1600–1820)",
+  q:[
+  { icon:null, name:'Zo herken je het: drie stijlen', in:{img:'y3a', t:'Diana na de jacht', a:'François Boucher', y:'1745', where:'Musée Cognacq-Jay, Parijs', s:'Boucher Diana after the Hunt'},
+    learn:{t:'Barok, rococo of classicisme?', rows:[['Barok (17e eeuw)','Diep donker en fel licht, drama, zware kleuren, grote gebaren.'],['Rococo (ca. 1720–1780)','<b>Pastel</b>: roze, lichtblauw, crème. Speelse liefde in parken, krullen, luchtige toetsen. Kunst voor plezier.'],['Classicisme (ca. 1780–1820)','<b>Strakke lijnen</b>, helden uit de oudheid, ernst en deugd, gladde verf alsof het marmer is.'],['De snelste truc','Donker en dramatisch: barok. Roze en speels: rococo. Strak en ernstig: classicisme.']]},
+    question:'Zachte huid, roze en crème, een godin die uitrust. Welke stijl?',
+    opts:['Rococo','Barok','Classicisme'], c:0,
+    exp:'Boucher was de schilder van de <b>rococo</b>: zachte <b>pastelkleuren</b>, mooie lichamen en een luchtige sfeer. Zelfs een jachtgodin wordt een lieflijk plaatje.', also:[]},
+  { icon:null, name:'Een eed met gestrekte arm', in:{img:'s4d3', t:'De eed der Horatii', a:'Jacques-Louis David', y:'1784', where:'Musée du Louvre, Parijs', s:'David Oath of the Horatii'},
+    question:'Drie broers zweren met gestrekte arm trouw aan Rome. Strak, ernstig, een Romeins decor. Welke stijl?',
+    opts:['Classicisme','Rococo','Barok'], c:0,
+    exp:'David schildert een verhaal uit de <b>oudheid</b>, in <b>strakke lijnen</b> en heldere vormen: drie bogen, drie broers, drie zwaarden. De boodschap is <b>deugd</b>: je leven geven voor je land. Dat is <b>classicisme</b>.', also:[]},
+  { icon:null, name:'Een droom van liefde', in:{img:'s4d2', t:'De inscheping naar Cythera', a:'Antoine Watteau', y:'1717', where:'Musée du Louvre, Parijs', s:'Watteau Embarkation for Cythera'},
+    question:'Wat maakt dit werk van Watteau rococo?',
+    opts:['Zachte kleuren en geliefden in een droomlandschap','Helden die sterven voor hun land','Fel licht in een donkere kerk'], c:0,
+    exp:'Watteau schildert verliefde stelletjes op weg naar het eiland van Venus, in een <b>wazig, gouden licht</b>. Geen helden en geen drama: alleen liefde en plezier. Hij was de eerste schilder van de <b>rococo</b>.', also:[]},
+  { icon:null, name:'Welke is rococo?', in:{img:'n3_11b', t:'Het gestolen kusje', a:'Jean-Honoré Fragonard', y:'1788', where:'Hermitage, Sint-Petersburg', s:'Fragonard The Stolen Kiss'},
+    cmpP:'Welk van deze vier werken is <b>rococo</b>?', cmpOther:['s4d4','q16c','s4d5'],
+    question:'Welk werk is rococo?', opts:['Het gestolen kusje: een speels liefdesmoment in zijde','Een strenge held uit de revolutie','Een donkere barokheilige'], c:0,
+    exp:'<b>Fragonard</b> schildert een stiekeme kus en glanzende zijde: <b>rococo</b>. De andere drie: David’s Marat (classicisme), Reni’s Sebastiaan (barok) en Ingres’ Odalisk (classicisme).', also:[]},
+  { icon:null, name:'Kaal en stil', in:{img:'s4d4', t:'De dood van Marat', a:'Jacques-Louis David', y:'1793', where:'Koninklijke Musea voor Schone Kunsten, Brussel', s:'David Death of Marat'},
+    question:'Een vermoorde revolutionair in zijn bad, tegen een lege achtergrond. Waarom zo kaal?',
+    opts:['Alle aandacht moet naar de held: classicistische eenvoud','De schilder had geen tijd om af te maken','In de rococo hield men van lege muren'], c:0,
+    exp:'David laat alles weg wat afleidt: de bovenste helft is <b>leeg</b>. Marat ligt er als een gestorven Christus. Die <b>soberheid</b> en ernst zijn typisch voor het <b>classicisme</b>, al leende David het licht van de barok.', also:[]},
+  { icon:null, name:'Stil en eerlijk', in:{img:'v3', t:'Het kaartenhuis', a:'Jean-Siméon Chardin', y:'ca. 1737', where:'National Gallery, Londen', s:'Chardin House of Cards'},
+    question:'Chardin werkte in de tijd van de rococo, maar schilderde stille, eerlijke taferelen. Wat betekent het kaartenhuis?',
+    opts:['Hoe wankel en vergankelijk alles is','Dat de jongen gaat gokken','Dat hij later architect wordt'], c:0,
+    exp:'Een <b>kaartenhuis</b> valt bij de minste zucht om: een beeld van <b>vergankelijkheid</b>, net als een zeepbel. Chardin laat zien dat niet alle 18e-eeuwse kunst roze en speels was.', also:[]},
+  { icon:null, name:'Koppel: kenmerk en werk', in:{img:'s4d3', t:'', a:'', y:'', s:''}, question:'Koppel elk werk aan zijn kenmerk.', opts:['Alles goed gekoppeld','Niet goed gekoppeld'], c:0,
+    pairIds:[1,2,3,4], pairR:{1:'Een eed in strakke lijnen',2:'Een droomlandschap vol liefde',3:'Een stiekeme kus in zijde',4:'Kaal en stil, alle aandacht naar de held'},
+    pairP:'Welk kenmerk hoort bij welk werk? Tik eerst op een werk en daarna op het kenmerk.',
+    exp:'<b>David</b> (twee keer): classicisme. <b>Watteau</b> en <b>Fragonard</b>: rococo.', also:[]}
+  ],
+  big:{ img:'s4d1', t:'De schommel', a:'Jean-Honoré Fragonard', y:'1767', where:'Wallace Collection, Londen', s:'Fragonard The Swing',
+    intro:'Het bekendste rococoschilderij ter wereld, vol knipogen. Ga op zoek.',
+    details:[
+      {d:'Een jonge vrouw zwiert hoog op een schommel; haar roze <b>muiltje</b> vliegt door de lucht.', q:'Waar staat het wegvliegende muiltje voor?', opts:['Verloren onschuld: een ondeugende knipoog','Haast: ze moet snel naar huis','Armoede: ze heeft maar één schoen'], c:0,
+        e:'Een verloren schoentje was een bekende <b>erotische knipoog</b>: de onschuld vliegt weg.'},
+      {d:'Linksonder ligt een jongeman in de struiken die omhoog kijkt.', q:'Wie bestelde dit schilderij?', opts:['Een baron die zichzelf en zijn minnares wilde laten zien','De koning van Frankrijk','Een bisschop'], c:0,
+        e:'Een rijke baron wilde zichzelf laten schilderen terwijl hij zijn <b>minnares</b> bewonderde. Een andere schilder weigerde de opdracht; Fragonard nam haar aan.'},
+      {d:'Een beeld van <b>Cupido</b> houdt een vinger voor zijn lippen.', q:'Wat betekent dat?', opts:['Sst: dit is een geheim liefdesspel','Hij heeft honger','Hij wijst naar de hemel'], c:0,
+        e:'De <b>vinger op de lippen</b> ken je uit Deel 2: <b>stil</b>. Cupido houdt het geheim.'},
+      {d:'Alles is roze, zachtgroen en goud, met losse, luchtige toetsen.', q:'Welke stijl?', opts:['Rococo','Classicisme','Barok'], c:0,
+        e:'Pastel, plezier en luchtigheid: <b>rococo</b> in optima forma.'},
+      {d:'Een paar jaar later, na de Franse Revolutie, raakte deze kunst uit de mode.', q:'Wat kwam ervoor in de plaats?', opts:['Het strenge classicisme van David','De gotiek','Het impressionisme'], c:0,
+        e:'De revolutie vond de rococo te frivool en te adellijk. Het strenge, deugdzame <b>classicisme</b> van David nam het over. Fragonard stierf arm en vergeten.'}
+    ],
+    story:'<p>In vijftig jaar sloeg de smaak twee keer om: van het zware drama van de barok naar de speelse rococo, en daarna naar het ernstige classicisme.</p><p>Let op het onderwerp: liefde en plezier wijzen naar rococo, helden en deugd naar classicisme.</p>'
+  }
+},
+{ title:"Stijlen · Les 5 — Romantiek of realisme?", sub:"Gevoel tegenover werkelijkheid (1800–1870)",
+  q:[
+  { icon:null, name:'Zo herken je het: gevoel of werkelijkheid', in:{img:'s4e1', t:'De wandelaar boven de nevelzee', a:'Caspar David Friedrich', y:'ca. 1818', where:'Kunsthalle, Hamburg', s:'Wanderer above the Sea of Fog'},
+    learn:{t:'Romantiek of realisme?', rows:[['Romantiek (ca. 1800–1850)','<b>Gevoel</b> staat voorop: overweldigende natuur, storm en maanlicht, eenzame figuren, drama en verlangen.'],['Realisme (ca. 1840–1870)','<b>Gewone mensen</b> en hun werk, zonder iets mooier te maken. Aardetinten, eerlijk en onopgesmukt.'],['De snelste truc','Word je meegesleept door storm of verlangen? Romantiek. Zie je een boer, een arbeider of een begrafenis zoals die echt was? Realisme.'],['Waarom die omslag?','Na 1848 wilden schilders de echte wereld laten zien, ook de armoede.']]},
+    question:'Een eenzame man kijkt van een rots uit over een zee van nevel. Welke stijl?',
+    opts:['Romantiek','Realisme','Rococo'], c:0,
+    exp:'De mens tegenover een <b>overweldigende natuur</b>, op de rug gezien zodat jij met hem meekijkt: dit is het beeld van de <b>romantiek</b>. Het gaat om gevoel en verlangen naar het oneindige.', also:[]},
+  { icon:null, name:'Werk op het land', in:{img:'s4e4', t:'De arenleesters', a:'Jean-François Millet', y:'1857', where:'Musée d’Orsay, Parijs', s:'Millet The Gleaners'},
+    question:'Drie vrouwen rapen de laatste aren op na de oogst. Welke stijl?',
+    opts:['Realisme: gewone, arme mensen bij zwaar werk','Romantiek: storm en grootse natuur','Classicisme: helden uit de oudheid'], c:0,
+    exp:'Millet geeft drie <b>arme boerinnen</b> het formaat dat vroeger voor helden was. Ze buigen zich over de grond, terwijl achter hen de rijke oogst ligt. Dat is <b>realisme</b>: de werkelijkheid zonder opsmuk.', also:[]},
+  { icon:null, name:'Twee mannen en de maan', in:{img:'n3_9', t:'Twee mannen die de maan beschouwen', a:'Caspar David Friedrich', y:'1819–1820', where:'Galerie Neue Meister, Dresden', s:'Friedrich Two Men Contemplating the Moon'},
+    question:'Waarom is dit een romantisch schilderij?',
+    opts:['Stilte, maanlicht en verlangen naar het oneindige','Gewone mensen bij hun dagelijkse werk','Strakke lijnen en een Romeinse held'], c:0,
+    exp:'Friedrich schildert geen gebeurtenis, maar een <b>stemming</b>: twee figuren die in stilte naar de maan kijken. Het gaat om gevoel, verlangen en de natuur als iets heiligs: <b>romantiek</b>.', also:[]},
+  { icon:null, name:'Welke is realisme?', in:{img:'s4e5', t:'Een begrafenis in Ornans', a:'Gustave Courbet', y:'1849–1850', where:'Musée d’Orsay, Parijs', s:'Courbet A Burial at Ornans'},
+    cmpP:'Welk van deze vier werken is <b>realisme</b>?', cmpOther:['s4e2','l4c','n3_18a'],
+    question:'Welk werk is realisme?', opts:['Courbets begrafenis: gewone dorpsmensen op ware grootte','Delacroix’ Vrijheid','Turners storm'], c:0,
+    exp:'<b>Courbet</b> schilderde een gewone begrafenis in zijn dorp, met de echte inwoners, op een doek van zeven meter. Critici waren woedend: zo’n formaat was voor helden! De andere drie zijn <b>romantiek</b>.', also:[]},
+  { icon:null, name:'De vrouw met de vlag', in:{img:'s4e2', t:'De Vrijheid leidt het volk', a:'Eugène Delacroix', y:'1830', where:'Musée du Louvre, Parijs', s:'Delacroix Liberty Leading the People'},
+    question:'Een vrouw met een vlag stormt over de barricades. Is zij een echte vrouw?',
+    opts:['Nee, ze is de personificatie van de Vrijheid','Ja, een bekende Parijse heldin','Ja, Delacroix’ eigen moeder'], c:0,
+    exp:'Ze is <b>de Vrijheid</b> zelf, met de Frygische muts van de bevrijde slaaf. Echte straatvechters om haar heen, een allegorische vrouw in het midden: dat mengsel van <b>werkelijkheid en gevoel</b> maakt dit <b>romantiek</b>.', also:[]},
+  { icon:null, name:'De natuur is sterker', in:{img:'l4c', t:'Een storm (schipbreuk)', a:'William Turner', y:'1823', where:'British Museum, Londen', s:'Turner Storm Shipwreck'},
+    question:'Golven, wind en een schip dat bijna vergaat. Welke stijl?',
+    opts:['Romantiek: de natuur is sterker dan de mens','Realisme: zo zag een gewone werkdag eruit','Classicisme: strak en helder'], c:0,
+    exp:'Turner laat je de <b>kracht van de natuur</b> voelen: alles wervelt en de mens is nietig. Dat gevoel van ontzag heette toen het <b>sublieme</b>, een kernwoord van de <b>romantiek</b>.', also:[]},
+  { icon:null, name:'Koppel: kenmerk en werk', in:{img:'s4e1', t:'', a:'', y:'', s:''}, question:'Koppel elk werk aan zijn kenmerk.', opts:['Alles goed gekoppeld','Niet goed gekoppeld'], c:0,
+    pairIds:[1,2,3,4], pairR:{1:'Zwaar werk op het land',2:'Stilte en maanlicht',3:'Een gewone dorpsbegrafenis',4:'De Vrijheid als vrouw'},
+    pairP:'Welk kenmerk hoort bij welk werk? Tik eerst op een werk en daarna op het kenmerk.',
+    exp:'<b>Millet</b> en <b>Courbet</b>: realisme. <b>Friedrich</b> en <b>Delacroix</b>: romantiek.', also:[]}
+  ],
+  big:{ img:'s4e3', t:'Het vlot van de Medusa', a:'Théodore Géricault', y:'1818–1819', where:'Musée du Louvre, Parijs', s:'The Raft of the Medusa',
+    intro:'Een waargebeurde ramp, geschilderd als een heldenepos. Romantiek op zijn heftigst.',
+    details:[
+      {d:'Overlevenden van een schipbreuk drijven op een gammel vlot.', q:'Was dit echt gebeurd?', opts:['Ja: in 1816 werden 150 mensen op een vlot achtergelaten','Nee, het is een verhaal uit de Bijbel','Nee, Géricault verzon het'], c:0,
+        e:'Het fregat <b>Méduse</b> liep in 1816 vast. De officieren namen de sloepen; ongeveer 150 mensen bleven op een vlot achter. Na dertien dagen waren er nog vijftien over.'},
+      {d:'Helemaal bovenaan zwaait een man met een doek naar een piepklein schip aan de horizon.', q:'Wat drukt dat uit?', opts:['Hoop na wanhoop','Afscheid van het vaderland','Een teken om aan te vallen'], c:0,
+        e:'Het hele schilderij stijgt op naar die ene man: van <b>dood en wanhoop</b> linksonder naar <b>hoop</b> rechtsboven.'},
+      {d:'De lichamen vormen samen een <b>piramide</b> die naar rechtsboven opstijgt.', q:'Wat doet die opbouw?', opts:['Het oog klimt van dood naar hoop','Het maakt het vlot stabieler','Het verbergt de doden'], c:0,
+        e:'Géricault gebruikt de klassieke piramide, maar maakt er een <b>diagonaal vol drama</b> van. Zo combineert hij strakke opbouw met romantisch gevoel.'},
+      {d:'Géricault bezocht ziekenhuizen en mortuaria om lichamen te bestuderen.', q:'Waarom?', opts:['Hij wilde de dood zo echt mogelijk schilderen','Hij was eigenlijk arts','Hij zocht modellen voor portretten'], c:0,
+        e:'Hij sprak overlevenden, liet een model van het vlot bouwen en bestudeerde zieken en doden. Het verhaal is romantisch, de details zijn bijna <b>realistisch</b>.'},
+      {d:'Het doek is meer dan <b>zeven meter</b> breed.', q:'Waarom zo groot?', opts:['Zulke formaten waren voor helden; Géricault gaf gewone slachtoffers die eer','Het was bedoeld als zeil','Het moest een kerkmuur bedekken'], c:0,
+        e:'Een enorm formaat was voorbehouden aan geschiedenis en helden. Géricault gaf het aan <b>gewone slachtoffers</b> van een schandaal: een politiek statement.'}
+    ],
+    story:'<p>Géricault was 27 toen hij dit schilderde. Het schilderij zette de romantiek in Frankrijk op de kaart.</p><p>Romantiek en realisme liggen dicht bij elkaar. Vraag je af: wil de schilder dat ik iets <b>voel</b>, of dat ik iets <b>zie</b> zoals het is?</p>'
+  }
+},
+{ title:"Stijlen · Les 6 — Impressionisme en wat erna kwam", sub:"Monet en Renoir tegenover Seurat, Van Gogh en Cézanne (1870–1915)",
+  q:[
+  { icon:null, name:'Zo herken je het: indruk of uitdrukking', in:{img:'s4f1', t:'Impressie, opkomende zon', a:'Claude Monet', y:'1872', where:'Musée Marmottan Monet, Parijs', s:'Monet Impression Sunrise'},
+    learn:{t:'Impressionisme of erna?', rows:[['Impressionisme (ca. 1870–1890)','<b>Buiten</b> schilderen, het licht van één moment, losse toetsen naast elkaar, nauwelijks zwart. Het moderne leven: cafés, dansfeesten, stations.'],['Post-impressionisme (ca. 1885–1905)','Elk op een eigen manier verder: <b>Seurat</b> met stipjes, <b>Van Gogh</b> met gevoel en dikke wervelende verf, <b>Cézanne</b> met vlakjes en blokvormen.'],['Daarna: modern','Rond 1910 laten schilders het onderwerp los: vormen breken (kubisme) of verdwijnen helemaal (abstract).'],['De snelste truc','Licht en een vluchtig moment? Impressionisme. Een sterke eigen handschrift, stipjes of blokjes? Erna.']]},
+    question:'Een haven in de ochtendnevel, geschilderd in een paar snelle toetsen. Welke stijl?',
+    opts:['Impressionisme','Realisme','Romantiek'], c:0,
+    exp:'Monet wilde de <b>indruk</b> van één moment vangen: nevel, een oranje zon, rimpelend water. Een criticus spotte met de titel <i>Impressie</i>, en zo kreeg de hele beweging haar naam: <b>impressionisme</b>.', also:[]},
+  { icon:null, name:'Allemaal stipjes', in:{img:'s4f5', t:'Een zondagmiddag op het eiland La Grande Jatte', a:'Georges Seurat', y:'1884–1886', where:'Art Institute of Chicago', s:'Seurat La Grande Jatte'},
+    question:'Van dichtbij bestaat het hele schilderij uit kleine puntjes pure kleur. Hoe heet die techniek?',
+    opts:['Pointillisme','Fresco','Sfumato'], c:0,
+    exp:'Seurat zette <b>puntjes</b> pure kleur naast elkaar; je oog mengt ze van een afstand. Dat heet <b>pointillisme</b>. Waar de impressionisten snel en vrij werkten, rekende Seurat alles wetenschappelijk uit. Rechts zie je een dame met een aapje aan de lijn.', also:[]},
+  { icon:null, name:'Gevoel in de verf', in:{img:'ka1', t:'Weg met cipres en ster', a:'Vincent van Gogh', y:'1890', where:'Kröller-Müller Museum, Otterlo', s:'Van Gogh Road with Cypress and Star'},
+    question:'Wat doet Van Gogh anders dan de impressionisten?',
+    opts:['Hij schildert zijn gevoel: wervelende lijnen en dikke verf','Hij schildert alleen in zijn atelier, met veel zwart','Hij werkt met bladgoud, zoals in de middeleeuwen'], c:0,
+    exp:'Van Gogh leerde de lichte kleuren van de impressionisten, maar wilde meer: <b>gevoel</b> uitdrukken. Zijn cipres kronkelt als een vlam, de lucht wervelt en de verf ligt er <b>dik</b> op. Dat is <b>post-impressionisme</b>.', also:[]},
+  { icon:null, name:'Welke is van Van Gogh?', in:{img:'kaB', t:'Caféterras bij nacht', a:'Vincent van Gogh', y:'1888', where:'Kröller-Müller Museum, Otterlo', s:'Van Gogh Cafe Terrace at Night'},
+    cmpP:'Welk van deze vier werken is van <b>Van Gogh</b>, die na de impressionisten kwam?', cmpOther:['s4f1','s4f3','s4e4'],
+    question:'Welk werk is van Van Gogh?', opts:['Het caféterras: felle geel en blauw, sterren als bloemen','Monets haven in de nevel','Een balletles van Degas'], c:0,
+    exp:'Het <b>caféterras</b> met zijn felgele luifel en sterren als bloemen is van <b>Van Gogh</b>. Daarnaast: Monet en Degas (impressionisme) en Millet (realisme).', also:[]},
+  { icon:null, name:'Een berg van blokjes', in:{img:'s4f4', t:'De Mont Sainte-Victoire', a:'Paul Cézanne', y:'1902–1904', where:'Philadelphia Museum of Art', s:'Cezanne Mont Sainte-Victoire'},
+    question:'Cézanne bouwt de berg op uit vlakjes kleur. Waarom is hij zo belangrijk?',
+    opts:['Hij baande de weg naar het kubisme en de moderne kunst','Hij vond de olieverf uit','Hij schilderde als laatste nog met goud'], c:0,
+    exp:'Cézanne zag de natuur als <b>cilinders, bollen en kegels</b>. Zijn vlakjes kleur bouwen een landschap op als een bouwwerk. Picasso noemde hem "de vader van ons allemaal": zonder Cézanne geen <b>kubisme</b>.', also:[]},
+  { icon:null, name:'Een moment, als een foto', in:{img:'s4f3', t:'De balletles', a:'Edgar Degas', y:'1871–1874', where:'Musée d’Orsay, Parijs', s:'Degas The Dance Class'},
+    question:'Degas schildert danseressen die wachten, krabben en geeuwen, alsof hij een foto maakt. Welke stijl?',
+    opts:['Impressionisme','Classicisme','Barok'], c:0,
+    exp:'Degas zoekt het <b>vluchtige moment</b> en snijdt figuren af aan de rand, zoals in een foto. Geen heldenpose maar het gewone moderne leven: <b>impressionisme</b>.', also:[]},
+  { icon:null, name:'Koppel: kenmerk en werk', in:{img:'s4f1', t:'', a:'', y:'', s:''}, question:'Koppel elk werk aan zijn kenmerk.', opts:['Alles goed gekoppeld','Niet goed gekoppeld'], c:0,
+    pairIds:[1,2,4,5], pairR:{1:'Stipjes pure kleur',2:'Wervelende, dikke verf',4:'Vlakjes en blokjes',5:'Een moment, als een foto'},
+    pairP:'Welk kenmerk hoort bij welk werk? Tik eerst op een werk en daarna op het kenmerk.',
+    exp:'<b>Seurat</b>: stipjes. <b>Van Gogh</b>: wervelingen. <b>Cézanne</b>: blokjes. <b>Degas</b>: een moment, als een foto.', also:[]}
+  ],
+  big:{ img:'s4f2', t:'Bal in de Moulin de la Galette', a:'Pierre-Auguste Renoir', y:'1876', where:'Musée d’Orsay, Parijs', s:'Renoir Bal du moulin de la Galette',
+    intro:'Een zondagmiddag in Parijs. Zoek alles wat dit schilderij impressionistisch maakt.',
+    details:[
+      {d:'Overal vallen vlekjes zonlicht door de bladeren op jassen en jurken.', q:'Hoe schilderde Renoir dat licht?', opts:['Met losse toetsen roze, geel en blauw, vrijwel zonder zwart','Met dunne, glanzende lagen olieverf','Met bladgoud'], c:0,
+        e:'Renoir zet <b>losse toetsen</b> licht naast elkaar. Zelfs de schaduwen zijn <b>blauw en paars</b>, niet zwart.'},
+      {d:'Geen plechtige gebeurtenis: gewone Parijzenaars dansen op zondag.', q:'Waarom zo’n onderwerp?', opts:['Impressionisten schilderden het moderne leven van hun eigen tijd','Hij kreeg opdracht van de kerk','Het was een koninklijk bal'], c:0,
+        e:'Geen goden of helden, maar het <b>moderne leven</b>: dansen, drinken, flirten. Renoir liet vrienden en buurtgenoten poseren.'},
+      {d:'De randen van de figuren vervagen, alsof ze bewegen.', q:'Wat wilde Renoir vangen?', opts:['Een vluchtig moment, een indruk','Een strak portret voor de eeuwigheid','Een droom'], c:0,
+        e:'Het gaat om de <b>indruk</b> van een moment: muziek, beweging, flikkerend licht.'},
+      {d:'Grote delen schilderde hij ter plekke, buiten.', q:'Wat maakte dat makkelijker?', opts:['Verf in tubes, nieuw in de 19e eeuw','Elektrisch licht','Kleurenfotografie'], c:0,
+        e:'Dankzij <b>verf in tubes</b> konden schilders hun ezel overal neerzetten. Renoir liet het grote doek elke dag naar de Moulin brengen.'},
+      {d:'Critici vonden zulke schilderijen eerst onaf en slordig.', q:'Waar komt de naam impressionisme vandaan?', opts:['Van spot op Monets schilderij Impressie, opkomende zon','Van een Italiaans woord voor licht','Van een club in Londen'], c:0,
+        e:'In 1874 schreef een criticus spottend over "impressionisten", naar Monets <i>Impressie</i>. De schilders namen het scheldwoord over.'}
+    ],
+    story:'<p>Twintig jaar later gingen jongere schilders verder dan het licht van het moment: Seurat met wetenschap, Van Gogh met gevoel, Cézanne met vorm.</p><p>Uit hun werk groeide de moderne kunst, tot Kandinsky en Mondriaan het onderwerp helemaal loslieten.</p>'
+  }
+},
+{ title:"Stijlen · Les 7 — De meesterproef", sub:"Alle stijlen door elkaar: plaats elk werk in zijn tijd",
+  q:[
+  { icon:null, name:'Zo pak je het aan: vijf vragen', in:{img:'q14b', t:'Maria met Kind en de heilige Anna', a:'Leonardo da Vinci', y:'ca. 1503–1519', where:'Musée du Louvre, Parijs', s:'Leonardo Virgin and Child with Saint Anne'},
+    learn:{t:'Zo plaats je elk werk', rows:[['1. De achtergrond','Goud? Middeleeuwen. Een diepe ruimte of landschap? Vanaf de renaissance. Losse vlekken? 19e eeuw of later.'],['2. Het licht','Gelijkmatig en zacht? Renaissance. Een schijnwerper in het donker? Barok. Buitenlicht? Impressionisme.'],['3. De figuren','Plat? Middeleeuwen. Ideaal en rustig? Renaissance. Uitgerekt? Maniërisme. Strak als marmer? Classicisme.'],['4. De verf en de kleur','Glad als glas of zichtbare toetsen? Pastel, aardetinten of fel en onnatuurlijk?'],['5. Het onderwerp','Heiligen, helden, liefde in een park, gewone mensen of het moderne leven?']]},
+    question:'Wat kijk je bij een onbekend werk als eerste?',
+    opts:['De achtergrond: goud, diepte of losse vlekken?','De lijst eromheen','Het naambordje ernaast'], c:0,
+    exp:'De <b>achtergrond</b> verraadt het snelst de grote periode. Daarna verfijn je met licht, figuren, verf en onderwerp. Leonardo’s zachte, wazige landschap (<i>sfumato</i>) zegt bijvoorbeeld meteen: renaissance.', also:[]},
+  { icon:null, name:'Een stralende hemelvaart', in:{img:'dz13', t:'De tenhemelopneming van Maria (Assunta)', a:'Titiaan', y:'1516–1518', where:'Santa Maria Gloriosa dei Frari, Venetië', s:'Titian Assunta'},
+    question:'Maria stijgt op in een gouden licht, de apostelen strekken hun armen uit. Uit welke tijd?',
+    opts:['16e eeuw: Venetiaanse renaissance','14e eeuw: gotiek','18e eeuw: rococo'], c:0,
+    exp:'Titiaan combineert de <b>evenwichtige opbouw</b> van de renaissance met warme, gloeiende <b>Venetiaanse kleur</b>. Er zit al veel beweging in, een voorbode van de barok, maar dit is <b>1516</b>.', also:[]},
+  { icon:null, name:'Extase in marmer', in:{img:'s4c5', t:'De extase van de heilige Teresa', a:'Gian Lorenzo Bernini', y:'1647–1652', where:'Santa Maria della Vittoria, Rome', s:'Bernini Ecstasy of Saint Teresa'},
+    question:'Een heilige in vervoering, een engel met een pijl, licht van boven als een toneel. Welke stijl?',
+    opts:['Barok','Renaissance','Classicisme'], c:0,
+    exp:'Bernini maakt van een kapel een <b>theater</b>: verborgen licht valt van boven op het beeld, opzij zitten toeschouwers in loges. Drama, gevoel en beweging, zelfs in marmer: pure <b>barok</b>.', also:[]},
+  { icon:null, name:'Welke is het jongst?', in:{img:'s4f6', t:'Compositie VII', a:'Wassily Kandinsky', y:'1913', where:'Tretjakovgalerij, Moskou', s:'Kandinsky Composition VII'},
+    cmpP:'Welk van deze vier werken is het <b>jongst</b>?', cmpOther:['s4e1','s4d5','q11'],
+    question:'Welk werk is het jongst?', opts:['Kandinsky’s Compositie VII: helemaal abstract','Friedrichs wandelaar','Ingres’ Odalisk'], c:0,
+    exp:'<b>Kandinsky</b> (1913) heeft geen herkenbaar onderwerp meer: kleur en vorm spreken zelf. De rest: Friedrich (ca. 1818), Ingres (1814) en Perugino (1481).', also:[]},
+  { icon:null, name:'Goud en glans', in:{img:'x5', t:'De heilige Lucas tekent de Madonna', a:'Rogier van der Weyden', y:'ca. 1435–1440', where:'Museum of Fine Arts, Boston', s:'Rogier van der Weyden Saint Luke Drawing the Virgin'},
+    question:'Ontelbare details, glanzende stoffen en een stad in de verte. Uit welke tijd?',
+    opts:['15e eeuw: Vlaamse primitieven','17e eeuw: barok','19e eeuw: romantiek'], c:0,
+    exp:'De precisie, de glans van olieverf en het doorkijkje naar een stadje verraden de <b>Vlaamse primitieven</b> van de <b>15e eeuw</b>. Lucas, beschermheilige van de schilders, tekent Maria.', also:[]},
+  { icon:null, name:'Glad als marmer', in:{img:'s4d5', t:'La Grande Odalisque', a:'Jean-Auguste-Dominique Ingres', y:'1814', where:'Musée du Louvre, Parijs', s:'Ingres Grande Odalisque'},
+    question:'Een gladde, koele huid, strakke lijnen en een oosterse droomwereld. Welke stijl?',
+    opts:['Classicisme, met een romantisch tintje','Impressionisme','Gotiek'], c:0,
+    exp:'Ingres was een leerling van David: <b>strakke lijnen</b> en verf zo glad dat je geen toets ziet. Maar zijn onderwerp, een harem in het Oosten, is een <b>romantische droom</b>. En haar rug heeft een paar wervels te veel.', also:[]},
+  { icon:null, name:'Koppel: werk en eeuw', in:{img:'dz13', t:'', a:'', y:'', s:''}, question:'Koppel elk werk aan zijn eeuw.', opts:['Alles goed gekoppeld','Niet goed gekoppeld'], c:0,
+    pairIds:[1,2,4,5], pairR:{1:'16e eeuw',2:'17e eeuw',4:'15e eeuw',5:'19e eeuw'},
+    pairP:'Uit welke eeuw komt elk werk? Tik eerst op een werk en daarna op de eeuw.',
+    exp:'<b>Rogier</b>: 15e eeuw. <b>Titiaan</b>: 16e eeuw. <b>Bernini</b>: 17e eeuw. <b>Ingres</b>: 19e eeuw.', also:[]}
+  ],
+  big:{ img:'he4', t:'De kunstgalerij van Jan Gildemeester', a:'Adriaan de Lelie', y:'1794–1795', where:'Rijksmuseum, Amsterdam', s:'Adriaan de Lelie Gildemeester',
+    intro:'Een Amsterdamse verzamelaar laat zijn kunstzaal zien. Kijk als een echte kenner.',
+    details:[
+      {d:'De muren hangen vol schilderijen, van de vloer tot het plafond.', q:'Hoe noemen we zo’n ophanging?', opts:['Een salonophanging: dicht op elkaar, van vloer tot plafond','Eén werk per zaal, zoals nu','Een veilingopstelling'], c:0,
+        e:'In de 18e en 19e eeuw hing men schilderijen <b>dicht op elkaar</b>, lijst aan lijst. Het idee van één werk op een witte wand is pas van de 20e eeuw.'},
+      {d:'Veel werken aan de muur zijn Hollandse landschappen en genrestukken.', q:'Uit welke eeuw komen die vooral?', opts:['De 17e eeuw, de Gouden Eeuw','De 14e eeuw','De 19e eeuw'], c:0,
+        e:'Verzamelaars rond 1800 waren dol op de <b>Gouden Eeuw</b>: Hollandse landschappen, interieurs en stillevens.'},
+      {d:'Bezoekers bekijken een schilderij op een ezel en praten erover.', q:'Wat doen ze?', opts:['Werken vergelijken en beoordelen: kennerschap','Ze schilderen het na','Ze verkopen kaartjes'], c:0,
+        e:'Dit is precies wat jij nu doet: <b>kijken, vergelijken en plaatsen</b>. Dat heet kennerschap.'},
+      {d:'Het schilderij zelf is van 1794–1795.', q:'Welke stijl hoort bij die tijd?', opts:['Classicisme','Gotiek','Impressionisme'], c:0,
+        e:'Rond 1795 was het <b>classicisme</b> in de mode: helder, rustig en precies. De zaal zelf is ook strak en symmetrisch.'},
+      {d:'Je hebt nu alle stijlen van goud tot abstract gezien.', q:'Wat is de snelste eerste vraag bij een onbekend werk?', opts:['Hoe ziet de achtergrond eruit?','Hoe groot is de lijst?','Wat kost het?'], c:0,
+        e:'Begin bij de <b>achtergrond</b>, kijk dan naar licht, figuren, verf en onderwerp. Met die vijf vragen plaats je bijna elk werk.'}
+    ],
+    story:'<p>Jan Gildemeester was een rijke koopman en een van de grootste verzamelaars van Amsterdam. Veel van zijn schilderijen hangen nu in musea.</p><p>Gefeliciteerd: je herkent nu de stijlen van zeven eeuwen. Test jezelf met Raad de eeuw.</p>'
+  }
+}
+];
+const STIJL_BADGES = [
+  {name:'Gouddetective', icon:'dove', txt:'Goud of diepte: je ziet waar de renaissance begint.'},
+  {name:'Noorderling', icon:'loupe', txt:'Vlaamse glans of Italiaanse harmonie: jij ziet het verschil.'},
+  {name:'Lichtlezer', icon:'moon', txt:'Rust of drama: 16e en 17e eeuw haal je niet meer door elkaar.'},
+  {name:'Salonkenner', icon:'tulip', txt:'Barok, rococo of classicisme: je herkent ze in één oogopslag.'},
+  {name:'Stormkijker', icon:'bubbles', txt:'Gevoel of werkelijkheid: romantiek en realisme liggen je.'},
+  {name:'Toetslezer', icon:'painting', txt:'Stipjes, wervelingen of blokjes: je kent de modernen.'},
+  {name:'Stijlherkenner', icon:'mirror', txt:'Van Duccio tot Kandinsky: je plaatst elk werk in zijn tijd.'}];
+
 const HEIL_ROUNDS = [
 { title:"Heiligen · Les 1 — Martelaren en hun werktuigen", sub:"Catharina, Barbara, Laurentius, Stefanus en Sebastiaan",
   q:[
@@ -13599,12 +13964,15 @@ const TRACKS = {
   maur:{id:'maur', museum:true, ribbon:'Museumkenner', name:'Museum: Mauritshuis', eyebrow:'Museum · Mauritshuis, Den Haag', title:'Het Mauritshuis', rank:'Kenner van het Mauritshuis', grand:'Mauritsgids', icon:'finch',
     desc:'Het Meisje met de parel, Het puttertje, De stier en De anatomische les, plus de verhalen en interieurs in het Haagse paleisje. Zo sta je straks niet alleen te kijken, maar ook te lezen.',
     rounds:MAUR_ROUNDS, badges:MAUR_BADGES},
+  stijl:{id:'stijl', ribbon:'Stijlen herkennen', name:'Route: Stijlen herkennen', eyebrow:'Route · Stijlen herkennen', title:'Stijlen herkennen', rank:'Stijlherkenner', grand:'Stijlkenner', icon:'painting',
+    desc:'Zeven lessen waarin je stijlen leert herkennen die mensen vaak verwarren: goud of diepte, noord of zuid, 16e of 17e eeuw, rococo of classicisme, romantiek of realisme, impressionisme of erna. Met een meesterproef.',
+    rounds:STIJL_ROUNDS, badges:STIJL_BADGES},
   hg:{id:'hg', ribbon:'Hollandse glorie', name:'Cursus: Hollandse glorie', eyebrow:'Cursus · Kunst- en vaderlandse geschiedenis', title:'Hollandse glorie', rank:'Kenner van de Hollandse kunstgeschiedenis', grand:'Historicus', icon:'tulip',
     desc:'Acht niveaus, van de middeleeuwen tot nu: Bosch, de Opstand, de Gouden Eeuw, de Pruikentijd, de Haagse School, Van Gogh en Mondriaan. Kunstgeschiedenis en vaderlandse geschiedenis in één route.',
     rounds:HG_ROUNDS, badges:HG_BADGES}
 };
 for(const m of EXTRA_MUSEUMS){ TRACKS[m.id]=m; if(m.theme) THEMES[m.id]=m.theme; }
-const TRACK_ORDER = ['basis','kenner','mix','n3','deugden','bijbel','myth','ge','hg','rijks','maur',...EXTRA_MUSEUMS.map(m=>m.id)];
+const TRACK_ORDER = ['basis','kenner','mix','n3','deugden','bijbel','myth','ge','hg','stijl','rijks','maur',...EXTRA_MUSEUMS.map(m=>m.id)];
 let ROUNDS = BASIS_ROUNDS, BADGES = BASIS_BADGES;
 function setTrack(id){ if(!TRACKS[id]) id='basis'; st.t=id; ROUNDS=TRACKS[id].rounds; BADGES=TRACKS[id].badges; if(TRACKS[id].bundle) ensureBundle(TRACKS[id].bundle); }
 const trackDone = t => TRACKS[t].rounds.every((_,r)=>roundComplete(r,t));
@@ -13620,11 +13988,12 @@ function grandModal(t){ const ok=trackDone(t); const d=document.createElement('d
    </div><button class="btn primary lbclose">Sluiten</button>`;
   d.onclick=()=>d.remove(); document.body.appendChild(d); }
 const kennerStarted = () => (typeof KENNER_ROUNDS!=='undefined')&&KENNER_ROUNDS.some((K,r)=>K&&!K.soon&&Object.keys(res(r,'kenner')).length);
-const isOpen = t => t==='basis'||t==='tech'||(t==='kenner'&&(kennerStarted()||(st.mile&&st.mile['kenner|unl'])))||t==='hg'||(TRACKS[t]&&TRACKS[t].museum)||basisDone()||st.beta||!!(st.unl&&st.unl[t]);
+const isOpen = t => t==='basis'||t==='tech'||(t==='kenner'&&(kennerStarted()||(st.mile&&st.mile['kenner|unl'])))||t==='hg'||t==='stijl'||(TRACKS[t]&&TRACKS[t].museum)||basisDone()||st.beta||!!(st.unl&&st.unl[t]);
 function chooseTrack(t){ if(!isOpen(t)) return; setTrack(t); home(); }
 const ROUTE_GROUPS = [
   {id:'symb', ic:'🎨', t:'Symboliek in de kunst', s:'In de volgorde van Jouw route: eerst leren kijken, dan de drie verhalenboeken, dan tijd en stijl, verdieping en meesterschap.', tr:['basis','tech','bijbel','myth','heilig','mix','n3','n4','deugden','ge','kenner','n5']},
   {id:'hg', ic:'🦁', t:'Hollandse glorie', s:'Kunst- en vaderlandse geschiedenis in acht lessen, van de middeleeuwen tot nu. Rembrandt is je gids.', tr:['hg']},
+  {id:'stijl', ic:'🖼️', t:'Stijlen herkennen', s:'Zeven lessen om stijlen uit elkaar te houden, met geheugensteuntjes en een meesterproef. Laura is je gids.', tr:['stijl']},
   {id:'mus', ic:'🏛️', t:'Musea', s:'Bereid je museumbezoek voor: de topstukken en hun symboliek. Musea door het hele land.', tr:['rijks','maur',...EXTRA_MUSEUMS.map(m=>m.id)]}];
 function trackBar(t){ const R=TRACKS[t].rounds, n=R.length, d=trackProgress(t), started=R.some((_,r)=>roundDone(r,t)>0); return {n,d,started,pct:Math.round(d/n*100)}; }
 function routeCard(t){ const T=TRACKS[t], done=trackDone(t), b=trackBar(t), lock=!isOpen(t);
@@ -13671,7 +14040,7 @@ function paths(){
   $(`<div>
     <div class="hdr" style="margin-top:4px"><button class="chip" onclick="hub()">‹ Hoofdmenu</button><button class="chip gold" onclick="openFav('paths')">♥ ${favCount()||''}</button></div>
     <h1 style="margin:10px 0 10px">${pathMode==='mus'?'Kies een museum':'Kies een cursus'}</h1>
-    ${pathMode==='mus'?segNote('mus')+tilesHtml('mus'):['symb','hg'].map(g=>{ const G=ROUTE_GROUPS.find(x=>x.id===g); return `<h2 class="hx-h" style="margin-top:18px">${G.ic} ${G.t}</h2><p class="muted" style="font-size:.84rem;margin:-2px 2px 10px">${G.s}</p>${g==='symb'?segNote(g):''}${tilesHtml(g)}`; }).join('')}
+    ${pathMode==='mus'?segNote('mus')+tilesHtml('mus'):['symb','hg','stijl'].map(g=>{ const G=ROUTE_GROUPS.find(x=>x.id===g); return `<h2 class="hx-h" style="margin-top:18px">${G.ic} ${G.t}</h2><p class="muted" style="font-size:.84rem;margin:-2px 2px 10px">${G.s}</p>${g==='symb'?segNote(g):''}${tilesHtml(g)}`; }).join('')}
     <div class="row" style="margin-top:16px;justify-content:center"><button class="chip gold" onclick="openFav('paths')">♥ Mijn museum${favCount()?' ('+favCount()+')':''}</button><button class="chip" onclick="glossary()">📖 Begrippenlijst</button><button class="chip" onclick="startIntro('paths')">🎓 Startcursus</button></div>
     ${betaToggle()}
   </div>`);
@@ -14158,7 +14527,7 @@ function diffSheet(t=st.t){ const d=document.createElement('div'); d.className='
    <div class="bnav"><button class="btn primary" onclick="this.closest('.lb').remove()">Sluiten</button></div></div>`;
   d.onclick=()=>d.remove(); document.body.appendChild(d); }
 function learnCard(L,done){ const body=`<dl class="lc-rows">${L.rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`;
-  return done?`<details class="card lcard"><summary>📜 Bronkaart: ${L.t}</summary>${body}</details>`:`<div class="card lcard"><div class="lc-h">📜 Bronkaart</div><h3 class="serif" style="margin:2px 0 8px">${L.t}</h3>${body}<p class="muted" style="font-size:.85rem;margin:8px 0 0">Lees de kaart, bekijk het voorbeeld en beantwoord dan de vraag.</p></div>`; }
+  return done?`<details class="card lcard"><summary>${curT()==='stijl'?'🖼️ Stijlkaart':'📜 Bronkaart'}: ${L.t}</summary>${body}</details>`:`<div class="card lcard"><div class="lc-h">${curT()==='stijl'?'🖼️ Stijlkaart':'📜 Bronkaart'}</div><h3 class="serif" style="margin:2px 0 8px">${L.t}</h3>${body}<p class="muted" style="font-size:.85rem;margin:8px 0 0">Lees de kaart, bekijk het voorbeeld en beantwoord dan de vraag.</p></div>`; }
 function lc2Pack(){ const rail=document.querySelector('.lc2-rail'); if(!rail||innerWidth>=900) return;
   const cards=[...rail.querySelectorAll(':scope>.lc2-card')]; if(!cards.length) return;
   const bar=document.querySelector('.nxbar'), avail=Math.max(220, innerHeight-rail.getBoundingClientRect().top-(bar?bar.offsetHeight:0)-56);
@@ -14180,7 +14549,7 @@ function question(){ window.ROUND_END=false;
   if(Q.type) return kennerRender(Q,a,T);
   if(a!==null&&fbVar()&&!['pair','cmp'].includes(fmtOf('q',st.r,st.i))) return fbView(Q,a);
   window.LREAD=window.LREAD||{};
-  if(Q.learn&&a===null&&!LREAD[qKey()]){ const L=Q.learn; $(`<div>${topBar()}<div class="lc2"><div class="lc2-hd"><div class="lc2-img" onclick="lb('${Q.in.img}','${artLbCap(Q.in)}')"><img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt=""></div><div><div class="lc-h">📜 Bronkaart</div><h2 class="serif">${L.t}</h2></div></div>
+  if(Q.learn&&a===null&&!LREAD[qKey()]){ const L=Q.learn; $(`<div>${topBar()}<div class="lc2"><div class="lc2-hd"><div class="lc2-img" onclick="lb('${Q.in.img}','${artLbCap(Q.in)}')"><img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt=""></div><div><div class="lc-h">${curT()==='stijl'?'🖼️ Stijlkaart':'📜 Bronkaart'}</div><h2 class="serif">${L.t}</h2></div></div>
    <div class="lc2-rail" onscroll="lc2Dots(this)">${L.rows.map(r=>`<div class="lc2-card"><b>${r[0]}</b><p>${r[1]}</p></div>`).join('')}</div>
    <div class="lc2-dots"></div></div>${nextBar('Naar de vraag →',"LREAD[qKey()]=1;question();scrollTo(0,0)",null,st.i>0?'nav(-1)':null)}</div>`); scrollTo(0,0); requestAnimationFrame(lc2Pack); return; }
   if(a===null) window._tapXY=null; const FM=fmtQ(Q,a), showPh=!FM||FM.photo||(a!==null&&FM.after);
@@ -14424,7 +14793,7 @@ try{ if(localStorage.getItem('kml-statskey')&&/[?&]stats=/.test(location.search)
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){}
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='1796027873';
+const BUILD='1796029752';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); if(m&&m[1]!==BUILD&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>location.reload(); document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
