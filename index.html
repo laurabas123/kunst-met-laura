@@ -5554,6 +5554,15 @@ Object.assign(BG,(()=>{ const sv=inner=>`<svg viewBox="0 0 360 440" preserveAspe
   const checker=(a,b,y=330)=>{ let o=`<rect y="${y}" width="360" height="${440-y}" fill="${a}"/>`; const rows=[[y,y+20],[y+20,y+46],[y+46,y+80],[y+80,y+124]]; rows.forEach(([y1,y2],r)=>{ for(let i=-6;i<6;i++){ if((i+r)%2) continue; const x=(t,yy)=>180+(t*60)*((yy-y+30)/140); o+=`<path d="M${x(i,y1)} ${y1} L${x(i+1,y1)} ${y1} L${x(i+1,y2)} ${y2} L${x(i,y2)} ${y2}Z" fill="${b}"/>`; } }); return o; };
   const frames=(col,sw,extra='')=>F3.map(([x,y,w,h])=>`<rect x="${x-sw}" y="${y-sw}" width="${w+2*sw}" height="${h+2*sw}" fill="${col}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#2a2420"/>${extra?extra(x,y,w,h):''}`).join('');
   const plaque=(x,y,w,h)=>`<rect x="${x+w/2-12}" y="${y+h+14}" width="24" height="7" rx="1" fill="#efe6d2" opacity=".85"/>`;
+  const G=(id,a,b,c)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+  const GH=(id,a,b,c)=>`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+  const shine=(y=330,o=.2)=>`<rect y="${y}" width="360" height="70" fill="url(#mShine)" opacity="${o*5}"/>`;
+  const shineDef=`<linearGradient id="mShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
+  const ropes=(gold,rope='#a0141e')=>[[14,92],[268,346]].map(([a,b])=>{ const p=[a,(a+b)/2,b]; return p.map(x=>`<rect x="${x-1.5}" y="342" width="3" height="36" fill="${gold}"/><circle cx="${x}" cy="342" r="3.4" fill="#f3d58a"/><ellipse cx="${x}" cy="379" rx="6.5" ry="2.2" fill="#6a4a18"/>`).join('')+`<path d="M${p[0]} 346 Q${(p[0]+p[1])/2} 362 ${p[1]} 346 Q${(p[1]+p[2])/2} 362 ${p[2]} 346" fill="none" stroke="${rope}" stroke-width="2.8"/>`; }).join('');
+  const labels=(c='#efe6d2')=>F3.map(([x,y,w,h])=>`<rect x="${x+w+8}" y="${y+h-10}" width="10" height="7" rx="1" fill="${c}" opacity=".9"/><path d="M${x+w+9.5} ${y+h-7.5} h7 M${x+w+9.5} ${y+h-5.5} h5" stroke="#6a5a4a" stroke-width=".6"/>`).join('');
+  const reflect=(cols,y=330)=>F3.map(([x,yy,w,h],i)=>`<rect x="${x+6}" y="${y+4}" width="${w-12}" height="18" fill="${cols[i%cols.length]}" opacity=".12"/>`).join('');
+  const sideWalls=(c,o=.35)=>`<path d="M0 0 L22 30 V330 L0 360Z M360 0 L338 30 V330 L360 360Z" fill="${c}" opacity="${o}"/>`;
+  const bigFrames=(gid,sw,orn)=>F3.map(([x,y,w,h])=>`<rect x="${x-sw-2}" y="${y-sw-2}" width="${w+2*sw+4}" height="${h+2*sw+4}" fill="#000" opacity=".28" transform="translate(3 4)"/><rect x="${x-sw}" y="${y-sw}" width="${w+2*sw}" height="${h+2*sw}" fill="url(#${gid})"/><rect x="${x-sw/2}" y="${y-sw/2}" width="${w+sw}" height="${h+sw}" fill="none" stroke="#fff3c8" stroke-opacity=".35" stroke-width="1"/><rect x="${x-1.5}" y="${y-1.5}" width="${w+3}" height="${h+3}" fill="#3a2a14"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#2a2420"/>${orn?orn(x,y,w,h):''}`).join('');
   return {
   mus_hall: sv(`<defs>
       <linearGradient id="mhWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a141c"/><stop offset=".55" stop-color="#7a1f27"/><stop offset="1" stop-color="#4a1016"/></linearGradient>
@@ -5598,31 +5607,85 @@ Object.assign(BG,(()=>{ const sv=inner=>`<svg viewBox="0 0 360 440" preserveAspe
     <!-- koperen paaltjes met rood koord -->
     ${[[18,96],[264,342]].map(([a,b])=>{ const p=[a,(a+b)/2,b]; return p.map(x=>`<rect x="${x-1.6}" y="330" width="3.2" height="40" fill="url(#mhGold)"/><circle cx="${x}" cy="330" r="3.6" fill="#f3d58a"/><ellipse cx="${x}" cy="371" rx="7" ry="2.4" fill="#8a6420"/>`).join('')+`<path d="M${p[0]} 334 Q${(p[0]+p[1])/2} 352 ${p[1]} 334 Q${(p[1]+p[2])/2} 352 ${p[2]} 334" fill="none" stroke="#a0141e" stroke-width="3"/>`; }).join('')}
     `),
-  mus_med: sv(`<rect width="360" height="440" fill="#2c2630"/><rect y="230" width="360" height="100" fill="#4a1a24"/><path d="M0 230 H360" stroke="#c9a24e" stroke-width="2" opacity=".7"/>
-    ${[[110,40],[230,40]].map(([x,y])=>`<path d="M${x} ${y+60} V${y+22} Q${x+10} ${y} ${x+20} ${y+22} V${y+60}Z" fill="#1c3a6a"/><rect x="${x}" y="${y+30}" width="10" height="14" fill="#b3122e" opacity=".8"/><rect x="${x+10}" y="${y+40}" width="10" height="14" fill="#2f7a4a" opacity=".8"/><circle cx="${x+10}" cy="${y+20}" r="4" fill="#f2c84a" opacity=".85"/>`).join('')}
-    ${frames('#c9a24e',6,(x,y,w,h)=>`<path d="M${x-6} ${y-6} L${x+w/2} ${y-34} L${x+w+6} ${y-6}Z" fill="#c9a24e"/><path d="M${x+6} ${y-8} L${x+w/2} ${y-26} L${x+w-6} ${y-8}Z" fill="#8a6a28"/>`)}
-    ${[[8,300],[344,300]].map(([x,y])=>`<rect x="${x-3}" y="${y}" width="6" height="30" fill="#efe6d2"/><ellipse cx="${x}" cy="${y-6}" rx="4" ry="7" fill="#f7c24a"><animate attributeName="ry" values="7;5.5;7.5;6;7" dur="1.6s" repeatCount="indefinite"/></ellipse>`).join('')}
-    ${persp('#3a3236','#5a4a46')}<ellipse cx="120" cy="372" rx="26" ry="7" fill="#1c3a6a" opacity=".35"/><ellipse cx="240" cy="372" rx="26" ry="7" fill="#b3122e" opacity=".25"/>`),
-  mus_ren: sv(`<rect width="360" height="440" fill="#c8875a"/><rect y="0" width="360" height="30" fill="#e6d3b0"/>
-    ${[6,122,240,350].map(x=>`<rect x="${x-6}" y="30" width="16" height="300" fill="#e6d3b0"/><rect x="${x-9}" y="30" width="22" height="8" fill="#f2e6cc"/>`).join('')}
-    ${F3.map(([x,y,w,h])=>`<path d="M${x-10} ${y-8} V${y-14} A${w/2+10} ${w/2+10} 0 0 1 ${x+w+10} ${y-14} V${y-8}" fill="none" stroke="#e6d3b0" stroke-width="6"/>`).join('')}
-    ${frames('#d8b45a',3,plaque)}${checker('#efe4cc','#8a5a3a')}`),
-  mus_bar: sv(`<rect width="360" height="440" fill="#4a1018"/>${Array.from({length:60},(_,i)=>`<path d="M${(i%10)*40+20} ${Math.floor(i/10)*55+10} l8 12 l-8 12 l-8 -12Z" fill="#5c1822" opacity=".9"/>`).join('')}
-    <path d="M0 0 H360 V26 Q300 46 240 26 Q180 50 120 26 Q60 46 0 26Z" fill="#7a1420"/><path d="M0 0 V200 Q14 120 30 0Z M360 0 V200 Q346 120 330 0Z" fill="#6a1018"/>
-    ${F3.map(([x,y,w,h])=>`<path d="M${x+w/2-10} 0 L${x-14} ${y+h+40} L${x+w+14} ${y+h+40} L${x+w/2+10} 0Z" fill="#fff3c8" opacity=".12"/>`).join('')}
-    ${frames('#d4a63a',9,(x,y,w,h)=>[[x-9,y-9],[x+w+9,y-9],[x-9,y+h+9],[x+w+9,y+h+9]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="6" fill="#e8c060"/>`).join('')+`<rect x="${x-9}" y="${y-9}" width="${w+18}" height="${h+18}" fill="none" stroke="#8a6420" stroke-width="2"/>`)}
-    <path d="M180 0 V40" stroke="#c9a24e" stroke-width="2"/><ellipse cx="180" cy="48" rx="26" ry="8" fill="#c9a24e"/>${[-20,-7,7,20].map(d=>`<circle cx="${180+d}" cy="40" r="3" fill="#fff3c8"/>`).join('')}
-    ${checker('#1a1414','#e8e0d0')}`),
-  mus_neo: sv(`<rect width="360" height="440" fill="#e3e7ea"/><rect width="360" height="28" fill="#c9d0d6"/>
-    <path d="${Array.from({length:18},(_,i)=>{ const x=i*20; return `M${x} 22 V8 H${x+14} V18 H${x+6} V14`; }).join(' ')}" stroke="#7d8a96" stroke-width="2" fill="none"/>
-    ${[8,124,236,352].map(x=>`<rect x="${x-7}" y="34" width="14" height="296" fill="#f4f6f7"/>${[0,4,8].map(d=>`<path d="M${x-4+d} 40 V326" stroke="#cfd6dc" stroke-width="1"/>`).join('')}<rect x="${x-11}" y="30" width="22" height="8" fill="#fafbfb"/><rect x="${x-11}" y="322" width="22" height="8" fill="#fafbfb"/>`).join('')}
-    ${frames('#2a2a2a',3,(x,y,w,h)=>`<rect x="${x-6}" y="${y-6}" width="${w+12}" height="${h+12}" fill="none" stroke="#b9a46a" stroke-width="1.5"/>`)}
-    ${persp('#d6dbdf','#b6bec4')}`),
-  mus_imp: sv(`<rect width="360" height="440" fill="#e8efd8"/><rect width="360" height="34" fill="#dfe7f0"/>${[40,120,200,280].map(x=>`<rect x="${x}" y="4" width="66" height="26" fill="#bcd8ee" stroke="#ffffff" stroke-width="3"/>`).join('')}
-    ${[[60,250],[200,180],[300,270],[140,300]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="24" ry="10" fill="#fff6c8" opacity=".5"><animate attributeName="opacity" values=".15;.55;.25;.5;.15" dur="${5+i}s" repeatCount="indefinite"/></ellipse>`).join('')}
-    ${frames('#fbf8f0',6,(x,y,w,h)=>`<rect x="${x-6}" y="${y-6}" width="${w+12}" height="${h+12}" fill="none" stroke="#d8cdb4" stroke-width="1"/>`)}
-    <rect x="150" y="300" width="60" height="8" rx="3" fill="#8a6a4a"/><rect x="154" y="308" width="4" height="22" fill="#6a4a2a"/><rect x="202" y="308" width="4" height="22" fill="#6a4a2a"/>
-    ${persp('#d9c9a4','#b8a47a')}`)
+  mus_med: sv(`<defs>${shineDef}${G('mdWall','#2a2430','#3a3240','#26202a')}${G('mdGold','#f3d58a','#c9973a','#7a5418')}${G('mdGlow','#ffe9a8','#ffcf6a','#ffcf6a')}
+      <radialGradient id="mdHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>
+    <rect width="360" height="440" fill="url(#mdWall)"/>
+    ${Array.from({length:14},(_,r)=>Array.from({length:8},(_,c)=>`<rect x="${c*48-(r%2?24:0)}" y="${r*26}" width="46" height="24" fill="none" stroke="#1c1820" stroke-width="1.2"/>`).join('')).join('')}
+    <path d="M0 0 H360 V40 Q270 6 180 40 Q90 6 0 40Z" fill="#1a1620"/><path d="M0 40 Q90 6 180 40 Q270 6 360 40" fill="none" stroke="#5a5060" stroke-width="5"/>
+    <path d="M180 40 V0 M90 23 V0 M270 23 V0" stroke="#5a5060" stroke-width="3"/>
+    ${[[106,120],[226,240]].map(([x])=>`<path d="M${x} 240 V96 Q${x+14} 54 ${x+28} 96 V240Z" fill="#14101a" stroke="#5a5060" stroke-width="3"/>
+      ${[['#1c3a8a',0,0],['#b3122e',1,0],['#d8a628',0,1],['#2f7a4a',1,1],['#b3122e',0,2],['#1c3a8a',1,2],['#2f7a4a',0,3],['#d8a628',1,3],['#1c3a8a',0,4],['#b3122e',1,4]].map(([c,cx,cy])=>`<rect x="${x+3+cx*11.5}" y="${100+cy*27}" width="10.5" height="25" fill="${c}" opacity=".9"/>`).join('')}
+      <circle cx="${x+14}" cy="82" r="7" fill="#d8a628" opacity=".9"/><path d="M${x+14} 96 V240 M${x} 150 H${x+28}" stroke="#14101a" stroke-width="1.5"/>`).join('')}
+    <ellipse cx="120" cy="368" rx="34" ry="8" fill="#1c3a8a" opacity=".35"/><ellipse cx="240" cy="368" rx="34" ry="8" fill="#b3122e" opacity=".3"/>
+    <path d="M106 240 L84 370 H156 L134 240Z M226 240 L204 370 H276 L254 240Z" fill="#ffe9a8" opacity=".06"/>
+    ${bigFrames('mdGold',7,(x,y,w,h)=>`<path d="M${x-9} ${y-7} L${x+w/2} ${y-40} L${x+w+9} ${y-7}Z" fill="url(#mdGold)"/><path d="M${x+4} ${y-9} L${x+w/2} ${y-31} L${x+w-4} ${y-9}Z" fill="#5a3a12"/><path d="M${x-9} ${y-7} V${y-18} M${x+w+9} ${y-7} V${y-18}" stroke="url(#mdGold)" stroke-width="4"/><circle cx="${x+w/2}" cy="${y-42}" r="3" fill="#f3d58a"/>`)}
+    ${labels('#d8ccb4')}
+    ${[[14,272],[346,272]].map(([x,y])=>`<circle cx="${x}" cy="${y-14}" r="22" fill="url(#mdHalo)"/><rect x="${x-2}" y="${y}" width="4" height="70" fill="#5a4a3a"/><rect x="${x-8}" y="${y-2}" width="16" height="4" fill="#8a6a3a"/><rect x="${x-3}" y="${y-22}" width="6" height="20" fill="#f4ecd8"/><ellipse cx="${x}" cy="${y-27}" rx="3.5" ry="6" fill="#ffcf6a"><animate attributeName="ry" values="6;4.5;6.5;5;6" dur="1.4s" repeatCount="indefinite"/></ellipse>`).join('')}
+    <rect y="330" width="360" height="110" fill="#3a3436"/>${(()=>{ let o=''; [[330,346],[346,368],[368,398],[398,440]].forEach(([y1,y2],r)=>{ for(let i=-6;i<7;i++){ const X=(t,yy)=>180+(t+(r%2?.5:0))*50*((yy-300)/70); o+=`<path d="M${X(i,y1)} ${y1} L${X(i,y2)} ${y2}" stroke="#262022" stroke-width="1.4"/>`; } o+=`<path d="M0 ${y1} H360" stroke="#262022" stroke-width="1.4"/>`; }); return o; })()}
+    ${shine(330,.12)}${ropes('url(#mdGold)')}`),
+
+  mus_ren: sv(`<defs>${shineDef}${G('rnWall','#d0905e','#c27f50','#a8683e')}${G('rnGold','#f6dc96','#d0a24a','#8a6420')}${GH('rnStone','#8a9096','#b8bec2','#7a8086')}
+      <radialGradient id="rnSun" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff4d0" stop-opacity=".6"/><stop offset="1" stop-color="#fff4d0" stop-opacity="0"/></radialGradient></defs>
+    <rect width="360" height="440" fill="url(#rnWall)"/>
+    <rect width="360" height="44" fill="#ece0c4"/>${Array.from({length:9},(_,i)=>`<rect x="${i*40+4}" y="6" width="32" height="30" fill="#ddcca6"/><rect x="${i*40+10}" y="12" width="20" height="18" fill="#cbb68a"/><circle cx="${i*40+20}" cy="21" r="3" fill="#b89a5a"/>`).join('')}
+    <circle cx="180" cy="22" r="18" fill="#fff8e0" stroke="#b8bec2" stroke-width="4"/><path d="M180 4 V40 M162 22 H198" stroke="#b8bec2" stroke-width="1.5"/>
+    <path d="M150 40 L100 330 H260 L210 40Z" fill="url(#rnSun)" opacity=".7"/>
+    <path d="M0 44 H360" stroke="url(#rnStone)" stroke-width="6"/><rect y="48" width="360" height="10" fill="#e6d6b4"/><path d="M0 58 H360" stroke="#9aa0a4" stroke-width="2"/>
+    ${[0,120,240,360].map(x=>`<rect x="${x-9}" y="58" width="18" height="272" fill="url(#rnStone)"/><rect x="${x-13}" y="58" width="26" height="9" fill="#c8ced2"/><rect x="${x-12}" y="320" width="24" height="10" fill="#9aa0a4"/>`).join('')}
+    ${F3.map(([x,y,w,h])=>`<path d="M${x-12} 330 V${y-6} A${w/2+12} ${w/2+12} 0 0 1 ${x+w+12} ${y-6} V330" fill="#b87648" stroke="url(#rnStone)" stroke-width="7"/><path d="M${x+w/2} ${y-w/2-18} v8" stroke="#8a9096" stroke-width="5"/>`).join('')}
+    ${bigFrames('rnGold',4,(x,y,w,h)=>`<rect x="${x-4}" y="${y-4}" width="${w+8}" height="${h+8}" fill="none" stroke="#fff3c8" stroke-opacity=".5" stroke-width=".8" stroke-dasharray="2 2"/>`)}
+    ${labels()}
+    ${checker('#efe4cc','#7a4a2e')}${reflect(['#d0a24a'])}${shine(330,.14)}${ropes('url(#rnGold)','#7a1420')}`),
+
+  mus_bar: sv(`<defs>${shineDef}${G('brWall','#3a0c12','#5a1420','#36090f')}${G('brGold','#ffe49a','#d4a63a','#7a5410')}${G('brVel','#9a1824','#6a0e18','#3a060c')}${G('brSky','#7ab0e0','#c8e0f4','#f4e8d0')}
+      <radialGradient id="brSpot" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff3c8" stop-opacity=".5"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></radialGradient></defs>
+    <rect width="360" height="440" fill="url(#brWall)"/>
+    ${Array.from({length:66},(_,i)=>{ const x=(i%11)*34+(Math.floor(i/11)%2?17:0), y=Math.floor(i/11)*48+70; return `<path d="M${x} ${y} q6 -10 0 -20 q-6 10 0 20 M${x-9} ${y-10} q9 4 18 0" stroke="#7a1e2a" stroke-width="1.4" fill="none" opacity=".8"/>`; }).join('')}
+    <rect width="360" height="62" fill="url(#brSky)"/><ellipse cx="90" cy="34" rx="40" ry="12" fill="#fff" opacity=".85"/><ellipse cx="250" cy="26" rx="46" ry="13" fill="#fff" opacity=".8"/><ellipse cx="180" cy="44" rx="30" ry="9" fill="#fff6e0" opacity=".7"/>
+    <circle cx="180" cy="20" r="10" fill="#ffe49a" opacity=".9"/>
+    <path d="M0 62 H360" stroke="url(#brGold)" stroke-width="10"/>${Array.from({length:24},(_,i)=>`<path d="M${i*15+3} 66 q4 6 8 0" stroke="#7a5410" stroke-width="1.4" fill="none"/>`).join('')}
+    <path d="M0 0 V330 Q10 200 6 66 Q40 120 58 66Z" fill="url(#brVel)"/><path d="M360 0 V330 Q350 200 354 66 Q320 120 302 66Z" fill="url(#brVel)"/>
+    <path d="M0 66 Q60 112 120 66 Q180 112 240 66 Q300 112 360 66" fill="none" stroke="#7a0e18" stroke-width="16"/><path d="M0 66 Q60 112 120 66 Q180 112 240 66 Q300 112 360 66" fill="none" stroke="url(#brGold)" stroke-width="2.5"/>
+    ${[56,304].map(x=>`<path d="M${x} 66 v18" stroke="#d4a63a" stroke-width="2"/><path d="M${x-5} 84 h10 l-2 14 h-6Z" fill="#d4a63a"/>`).join('')}
+    ${F3.map(([x,y,w,h])=>`<path d="M${x+w/2-8} 62 L${x-16} 330 H${x+w+16} L${x+w/2+8} 62Z" fill="url(#brSpot)" opacity=".55"/>`).join('')}
+    ${bigFrames('brGold',10,(x,y,w,h)=>[[x-10,y-10],[x+w+10,y-10],[x-10,y+h+10],[x+w+10,y+h+10]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="7" fill="url(#brGold)"/><circle cx="${a}" cy="${b}" r="3" fill="#7a5410"/>`).join('')+`<path d="M${x+w/2-14} ${y-10} q14 -14 28 0" fill="url(#brGold)"/><path d="M${x+w/2-10} ${y+h+10} q10 10 20 0" fill="url(#brGold)"/>`)}
+    ${labels('#e8d8b0')}
+    <path d="M180 66 V84" stroke="#d4a63a" stroke-width="2"/><ellipse cx="180" cy="92" rx="30" ry="8" fill="url(#brGold)"/>${[-26,-13,0,13,26].map(d=>`<path d="M${180+d} 92 v8" stroke="#fff" stroke-opacity=".7"/><circle cx="${180+d}" cy="${102}" r="2" fill="#fffbe8"/><circle cx="${180+d}" cy="86" r="2.6" fill="#fff3c8"><animate attributeName="opacity" values="1;.6;1" dur="${2+Math.abs(d)/13}s" repeatCount="indefinite"/></circle>`).join('')}<path d="M164 100 Q180 120 196 100" fill="none" stroke="#fffbe8" stroke-opacity=".6"/>
+    ${checker('#16100e','#ece2d0')}${reflect(['#d4a63a'])}${shine(330,.18)}${ropes('url(#brGold)')}`),
+
+  mus_neo: sv(`<defs>${shineDef}${G('noWall','#e9edf0','#dfe4e8','#cfd6dc')}${GH('noCol','#d8dde0','#ffffff','#c2c9ce')}${G('noGold','#f0dca0','#c8a85a','#8a7034')}
+      <radialGradient id="noLight" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".7"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs>
+    <rect width="360" height="440" fill="url(#noWall)"/>
+    <rect width="360" height="56" fill="#f4f6f7"/>${Array.from({length:8},(_,i)=>`<rect x="${i*46+4}" y="6" width="38" height="38" fill="#e4e9ec"/><rect x="${i*46+10}" y="12" width="26" height="26" fill="#d6dde2"/><circle cx="${i*46+23}" cy="25" r="5" fill="#f4f6f7" stroke="#bcc6cc"/>`).join('')}
+    <path d="M150 0 H210 L240 330 H120Z" fill="url(#noLight)" opacity=".6"/>
+    <rect y="50" width="360" height="16" fill="#f8f9fa"/><path d="M0 50 H360 M0 66 H360" stroke="#aab4bc" stroke-width="1.5"/>
+    <path d="${Array.from({length:30},(_,i)=>{ const x=i*12; return `M${x} 63 V53 H${x+9} V60 H${x+4} V57`; }).join(' ')}" stroke="#7d8a96" stroke-width="1.3" fill="none"/>
+    <path d="M120 94 L180 70 L240 94Z" fill="#f4f6f7" stroke="#aab4bc" stroke-width="2"/><path d="M136 90 L180 76 L224 90Z" fill="#e4e9ec"/>
+    ${[6,120,240,354].map(x=>`<rect x="${x-9}" y="76" width="18" height="250" fill="url(#noCol)"/>${[-6,-2,2,6].map(d=>`<path d="M${x+d} 82 V322" stroke="#c4ccd2" stroke-width=".8"/>`).join('')}<path d="M${x-14} 76 q-4 -6 2 -9 q6 3 2 9Z M${x+14} 76 q4 -6 -2 -9 q-6 3 -2 9Z" fill="#f4f6f7" stroke="#aab4bc"/><rect x="${x-13}" y="70" width="26" height="6" fill="#f8f9fa" stroke="#aab4bc" stroke-width=".8"/><rect x="${x-13}" y="320" width="26" height="10" fill="#e9edf0" stroke="#aab4bc" stroke-width=".8"/>`).join('')}
+    ${bigFrames('noGold',3,(x,y,w,h)=>`<rect x="${x-7}" y="${y-7}" width="${w+14}" height="${h+14}" fill="none" stroke="#2a2a2a" stroke-width="1.2"/>`)}
+    ${labels('#ffffff')}
+    ${[[100,232],[260,232]].map(()=>'').join('')}
+    <g transform="translate(0 36)"><rect x="166" y="262" width="28" height="64" fill="url(#noCol)" stroke="#aab4bc"/><rect x="162" y="256" width="36" height="7" fill="#f4f6f7" stroke="#aab4bc"/>
+    <path d="M160 256 Q160 240 170 236 L174 230 H186 L190 236 Q200 240 200 256Z" fill="url(#noCol)" stroke="#b4bec6"/><path d="M174 230 V222 H186 V230" fill="#f4f6f7" stroke="#b4bec6"/><ellipse cx="180" cy="212" rx="9" ry="11.5" fill="url(#noCol)" stroke="#b4bec6"/><path d="M171 208 q9 -12 18 0 q-2 -10 -9 -11 q-7 1 -9 11Z" fill="#e4e9ec" stroke="#b4bec6"/><path d="M170 210 q-3 -6 2 -9 M190 210 q3 -6 -2 -9" stroke="#8fae6a" stroke-width="2" fill="none"/><path d="M176 216 h2 M182 216 h2 M179 219 v3" stroke="#aab4bc" stroke-width=".8"/><path d="M168 246 q12 6 24 0" stroke="#c4ccd2" fill="none"/></g>
+    ${checker('#eef1f3','#d2d9de')}${reflect(['#c8a85a'])}${shine(330,.22)}${ropes('url(#noGold)','#2a3a5a')}`),
+
+  mus_imp: sv(`<defs>${shineDef}${G('imWall','#eef3e2','#e4ecd4','#d6e0c4')}${G('imSky','#bfe0f6','#e6f4fb','#f6fbfd')}${G('imWood','#c89a64','#b07e4a','#8a5e34')}${G('imGold','#f3e0a8','#d0b066','#9a7a3a')}</defs>
+    <rect width="360" height="440" fill="url(#imWall)"/>
+    <path d="M0 0 H360 V70 Q180 -6 0 70Z" fill="url(#imSky)"/>
+    ${Array.from({length:13},(_,i)=>`<path d="M${i*30} 0 L${180+(i-6)*20} ${70-Math.abs(i-6)*3}" stroke="#5a6a6a" stroke-width="1.6"/>`).join('')}
+    ${[14,30,48].map(y=>`<path d="M0 ${y+40-y*.2} Q180 ${y-12} 360 ${y+40-y*.2}" fill="none" stroke="#5a6a6a" stroke-width="1.4"/>`).join('')}
+    <path d="M0 70 Q180 -6 360 70" fill="none" stroke="#4a5858" stroke-width="5"/>
+    <circle cx="180" cy="36" r="17" fill="#f6f0dc" stroke="url(#imGold)" stroke-width="4"/>${Array.from({length:12},(_,i)=>{ const a=i*Math.PI/6; return `<circle cx="${180+12*Math.sin(a)}" cy="${36-12*Math.cos(a)}" r="1" fill="#4a4a4a"/>`; }).join('')}<path d="M180 36 V26 M180 36 L187 39" stroke="#2a2a2a" stroke-width="1.6"/>
+    <path d="M0 70 H360" stroke="#c8d2b8" stroke-width="2"/>
+    ${Array.from({length:6},(_,i)=>`<path d="M${30+i*60} 70 L${-10+i*72} 330 L${30+i*72} 330 L${60+i*60} 70Z" fill="#fffbe0" opacity=".1"/>`).join('')}
+    ${[[60,250],[200,190],[300,280],[140,300],[250,140]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="26" ry="10" fill="#fff6c8" opacity=".4"><animate attributeName="opacity" values=".12;.5;.2;.45;.12" dur="${5+i}s" repeatCount="indefinite"/></ellipse>`).join('')}
+    ${bigFrames('imGold',7,(x,y,w,h)=>`<rect x="${x-4}" y="${y-4}" width="${w+8}" height="${h+8}" fill="none" stroke="#fffbe8" stroke-width="1.5"/>`)}
+    ${labels('#ffffff')}
+    ${[[10,300],[350,300]].map(([x,y])=>`<path d="M${x-10} ${y} h20 l-3 28 h-14Z" fill="#b86a3a"/><path d="M${x} ${y} q-24 -24 -30 -10 M${x} ${y} q-14 -34 -18 -40 M${x} ${y} q4 -40 2 -46 M${x} ${y} q16 -32 22 -36 M${x} ${y} q24 -18 30 -8" stroke="#3a7a3a" stroke-width="4" fill="none" stroke-linecap="round"/>`).join('')}
+    <rect y="330" width="360" height="110" fill="url(#imWood)"/>${(()=>{ let o=''; for(let r=0;r<6;r++){ const y=330+r*r*3.2+r*6; for(let i=-8;i<9;i++){ const X=180+i*24*(1+r*.35); o+=`<path d="M${X} ${y} l${10*(1+r*.3)} ${6+r*2} M${X+12*(1+r*.35)} ${y} l${-10*(1+r*.3)} ${6+r*2}" stroke="#7a5030" stroke-width="1" opacity=".55"/>`; } } return o; })()}
+    ${shine(330,.16)}
+    <rect x="150" y="318" width="60" height="9" rx="3" fill="#6a4a2a"/><rect x="150" y="306" width="60" height="5" rx="2" fill="#7a5a3a"/><rect x="154" y="327" width="4" height="22" fill="#4a3018"/><rect x="202" y="327" width="4" height="22" fill="#4a3018"/>`)
+
   }; })());
 Object.assign(WALLF,{ mus_hall:[[28,191,24,32],[98,191,24,32],[168,191,24,32],[238,191,24,32],[308,191,24,32]], mus_med:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_ren:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_bar:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_neo:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_imp:[[22,112,78,98],[141,98,78,112],[260,112,78,98]] });
 { const _bl=window.bundleLoaded; window.bundleLoaded=id=>{ try{ _bl&&_bl(id); }catch(e){} try{ document.querySelectorAll('image[data-pk]').forEach(im=>{ const u=P(im.dataset.pk); if(u&&u!==BLANK) im.setAttribute('href',u); }); }catch(e){} }; }
@@ -5790,7 +5853,8 @@ const TRACKS_MUS = {
   gagliarde:{t:'Gaillarde', c:'Pierre Attaingnant, ca. 1530', p:'Metzner (CC BY 3.0)'},
   branle:{t:'Branle gay', c:'Pierre Attaingnant, ca. 1530', p:'Metzner (CC BY 3.0)'},
   marseillaise:{t:'La Marseillaise', c:'Claude Joseph Rouget de Lisle, 1792', p:'United States Navy Band (publiek domein)'},
-  frescobaldi:{t:'Toccata terza', c:'Girolamo Frescobaldi, 1615', p:'Sylvia Kind (CC BY-SA 2.0)'}
+  frescobaldi:{t:'Toccata terza', c:'Girolamo Frescobaldi, 1615', p:'Sylvia Kind (CC BY-SA 2.0)'},
+  arabesque:{t:'Arabesque nr. 2', c:'Claude Debussy, 1891', p:'José Iturbi, piano; restauratie Bob Varney (publiek domein, Internet Archive)'}
 };
 const STORY_MUS = { cara:{main:['frescobaldi','orfeo','gagliarde'],sad:'ninfa'}, medici:{main:['josquin','gagliarde','palestrina','branle','susato'],sad:'palestrina'}, leo:{main:['josquin','branle','palestrina','gagliarde','susato'],sad:'palestrina'}, louis:{main:['bourree','loure','gavotte'],feast:'gavotte'}, rem:{main:['loure','frescobaldi','orfeo'],sad:'ninfa'}, rubens:{main:['orfeo','frescobaldi','gagliarde'],sad:'ninfa'}, zeus:{main:['palestrina','orfeo','josquin'],sad:'ninfa'}, pre_bijbel:{main:['palestrina','josquin'],sad:'palestrina'}, vincent:{main:['gymnopedie','gymno3'],sad:'gymno3'} };
 const MUS_VOL = .32;
@@ -5854,16 +5918,16 @@ const PRE_LIST = [
   intro:'', outro:'Nu heb je alle vijf de zalen gezien. Twijfel je straks bij een schilderij? Vraag je eerst af: zie ik goud, diepte, drama, marmer of vegen?',
   chapters:[
   { t:'Vijf zalen, vijf stijlen', y:'1250–1900', end:'', beats:[
-    {bg:'mus_hall', mus:'branle', wall:['P:s4a3','P:q11','P:gB','P:s4d3','P:s4f1'], in:'laura', at:'c', s:'laura', x:'Welkom in mijn museum! Voor je aan Stijlen herkennen begint, lopen we samen één rondje. Vijf zalen, vijf stijlen. Herken jij al een paar stijlen?', yn:['Ja, een paar wel','Nee, nog niet echt'], ya:'Mooi! Dan kijken we of je gevoel klopt.', na:'Daar is dit rondje precies voor. Na vijf zalen kijk je al anders.'},
+    {bg:'mus_hall', mus:'gagliarde', wall:['P:s4a3','P:q11','P:gB','P:s4d3','P:s4f1'], in:'laura', at:'c', s:'laura', x:'Welkom in mijn museum! Voor je aan Stijlen herkennen begint, lopen we samen één rondje. Vijf zalen, vijf stijlen. Herken jij al een paar stijlen?', yn:['Ja, een paar wel','Nee, nog niet echt'], ya:'Mooi! Dan kijken we of je gevoel klopt.', na:'Daar is dit rondje precies voor. Na vijf zalen kijk je al anders.'},
     {s:'laura', x:'Per zaal geef ik je maar twee dingen om op te letten, en één ezelsbruggetje. De details komen later, in de cursus.'},
     {s:'laura', x:'We lopen door de tijd: van de middeleeuwen tot het impressionisme. Kom mee, door de eerste deur!'},
 
-    {bg:'mus_med', sfx:'steps', move:'laura', to:'l', mus:'gagliarde', wall:['P:s4a2','P:s4a3','P:s4a4'], s:'laura', x:'Zaal 1: de <b>middeleeuwen</b>, ongeveer 1250 tot 1450. Kijk eens om je heen. Wat valt je als eerste op?'},
+    {bg:'mus_med', sfx:'steps', move:'laura', to:'l', wall:['P:s4a2','P:s4a3','P:s4a4'], s:'laura', x:'Zaal 1: de <b>middeleeuwen</b>, ongeveer 1250 tot 1450. Kijk eens om je heen. Wat valt je als eerste op?'},
     {art:'P:s4a3', t:'Annunciatie met twee heiligen', a:'Simone Martini en Lippo Memmi', yr:'1333', x:'Goud! Geen lucht, geen landschap. Het verhaal speelt zich af in de hemel, niet op aarde. Een engel komt Maria vertellen dat ze een kind krijgt.'},
     {art:'P:s4a2', t:'Maestà', a:'Duccio di Buoninsegna', yr:'1308–1311', x:'Het tweede kenmerk: alles is <b>plat</b>. Er is nauwelijks diepte, en wie belangrijk is, wordt gewoon groter geschilderd. Kijk hoe Maria boven iedereen uittorent.'},
     {s:'laura', x:'Waarom zo? Het ging niet om hoe de wereld eruitziet, maar om wat heilig is. Mijn ezelsbruggetje: <b>goud en plat? Middeleeuws, dat is dat!</b>'},
 
-    {bg:'mus_ren', mus:'susato', sfx:'steps', move:'laura', to:'r', wall:['P:q11','P:s4b2','P:m2'], s:'laura', x:'Zaal 2: de <b>renaissance</b>, van ongeveer 1400 tot 1600. Merk je het verschil? Het goud is weg.'},
+    {bg:'mus_ren', mus:'josquin', sfx:'steps', move:'laura', to:'r', wall:['P:q11','P:s4b2','P:m2'], s:'laura', x:'Zaal 2: de <b>renaissance</b>, van ongeveer 1400 tot 1600. Merk je het verschil? Het goud is weg.'},
     {art:'P:q11', t:'De overhandiging van de sleutels aan Petrus', a:'Pietro Perugino', yr:'1481–1482', x:'Het eerste kenmerk: <b>diepte</b>. Volg de lijnen in de tegelvloer. Ze lopen allemaal naar één punt in de verte, bij de deur van de tempel. Dat heet perspectief.'},
     {s:'laura', x:'Het tweede kenmerk: <b>rust en evenwicht</b>. Links en rechts houden elkaar in balans, alsof de schilder alles met een liniaal heeft afgemeten.'},
     {art:'P:s4b2', t:'Madonna in het groen', a:'Rafaël', yr:'1505–1506', x:'Zie je de driehoek? Maria vormt de top, de twee kinderen de hoeken. Rustiger kan bijna niet. En ze zitten in een echt landschap, als mensen van vlees en bloed.'},
@@ -5871,7 +5935,7 @@ const PRE_LIST = [
     {q:'Welke zaal hoort dit schilderij bij?', img:'P:q12', o:['Middeleeuwen','Renaissance'], c:1,
       e:'Een echte lucht, een landschap tot ver in de verte en een rustige, evenwichtige opstelling: <b>renaissance</b>. Het is <i>De doop van Christus</i> van Piero della Francesca, rond 1450.'},
 
-    {bg:'mus_bar', mus:'bourree', sfx:'steps', move:'laura', to:'l', wall:['P:gB','P:s4c3','P:q20a'], s:'laura', x:'Zaal 3: de <b>barok</b>, ongeveer 1600 tot 1750. Net was alles kalm en in balans. Hier? Drama!'},
+    {bg:'mus_bar', mus:'frescobaldi', sfx:'steps', move:'laura', to:'l', wall:['P:gB','P:s4c3','P:q20a'], s:'laura', x:'Zaal 3: de <b>barok</b>, ongeveer 1600 tot 1750. Net was alles kalm en in balans. Hier? Drama!'},
     {art:'P:s4c3', t:'De roeping van Mattheüs', a:'Caravaggio', yr:'1599–1600', x:'Het eerste kenmerk: <b>licht in het donker</b>. Een felle bundel licht valt de donkere kamer binnen, als een spotlight. Christus wijst, en Mattheüs denkt: bedoelt hij mij?'},
     {s:'laura', x:'Het tweede kenmerk: <b>beweging</b>. Schuine lijnen, grote gebaren, een moment dat even stilstaat. Barok is eigenlijk een filmposter.'},
     {art:'P:gB', t:'De Nachtwacht', a:'Rembrandt', yr:'1642', x:'Ook in Holland. In het Rijksmuseum marcheert deze schutterij zo op je af. Kijk naar het meisje in het licht, midden tussen de mannen in het donker.'},
@@ -5886,7 +5950,7 @@ const PRE_LIST = [
     {q:'Even terug in de tijd. Weet je nog wat je in de allereerste zaal zag?', o:['Licht in het donker en veel beweging','Goud en platte figuren','Zuilen en Romeinse helden'], c:1, img:false,
       e:'Goed onthouden! De middeleeuwen herken je aan <b>goud en plat</b>. Licht in het donker hoort bij de barok, zuilen en helden bij het neoclassicisme.'},
 
-    {bg:'mus_imp', mus:'branle', sfx:'steps', move:'laura', to:'l', wall:['P:s4f1','P:s4f2','P:hg2'], s:'laura', x:'Zaal 5, de laatste: het <b>impressionisme</b>, ongeveer 1870 tot 1900. Ramen open, zon naar binnen!'},
+    {bg:'mus_imp', mus:'arabesque', sfx:'steps', move:'laura', to:'l', wall:['P:s4f1','P:s4f2','P:hg2'], s:'laura', x:'Zaal 5, de laatste: het <b>impressionisme</b>, ongeveer 1870 tot 1900. Ramen open, zon naar binnen!'},
     {art:'P:s4f1', t:'Impressie, opkomende zon', a:'Claude Monet', yr:'1872', x:'Het eerste kenmerk: <b>losse vegen</b>. Van dichtbij lijkt het rommelig, van veraf zie je een haven bij zonsopgang. Dit schilderij gaf de stroming zelfs haar naam.'},
     {art:'P:s4f2', t:'Bal in de Moulin de la Galette', a:'Pierre-Auguste Renoir', yr:'1876', x:'Het tweede kenmerk: <b>zonlicht en het leven van nu</b>. Licht dat door de bomen valt, mensen die dansen in Parijs. Een snapshot, net als een foto met je telefoon.'},
     {art:'P:hg2', t:'Meisje in witte kimono', a:'George Hendrik Breitner', yr:'1894', x:'Ook Amsterdam had zijn impressionisten. Dit werk van Breitner hangt in het Rijksmuseum. Kijk eens hoe los die kimono geschilderd is.'},
