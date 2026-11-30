@@ -1516,6 +1516,25 @@ function keepView(){ st.view='keep'; save(); const c=rcode();
   </div>`); keepBackup(); }
 function keepAsk(){ const d=document.createElement('div'); d.className='kpm'; d.innerHTML=`<div class="hx-list" style="padding:18px;gap:10px;max-width:360px;margin:auto"><b>Voortgang terughalen</b><small class="muted">Vul je herstelcode in. Die vind je in de app onder Jij → Voortgang bewaren.</small><input id="rcin" class="ob-input" placeholder="ABCD-EFGH-JKLM" maxlength="16" style="text-transform:uppercase"><button class="btn primary" onclick="keepEnter()">Haal mijn voortgang op</button><button class="btn small" onclick="this.closest('.kpm').remove()">Annuleren</button></div>`; d.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(5,8,18,.8);display:flex;align-items:center;padding:20px'; document.body.appendChild(d); }
 
+/* ---------- Alle voortgang wissen (met 30 dagen terugzetten) ---------- */
+const RESET_KEEP=['rcode','uid','utok','name','fname','sound','aFx','aMus','aVx','voice','quiet','onb','introDone','introSkip','wowDone','moment','goal','diff','diffAsked','beta','first','opens','friends','groups','waTap','zoomTip','vcHint'];
+function resetOld(){ try{ const t=+localStorage.getItem('kml-voor-reset-t')||0; if(!t||Date.now()-t>30*864e5||!localStorage.getItem('kml-voor-reset')) return null; return {t, d:new Date(t).toLocaleDateString('nl-NL',{day:'numeric',month:'long'})}; }catch(e){ return null; } }
+function resetBox(title,txt,yes,yesFn){ const d=document.createElement('div'); d.className='kpm'; d.innerHTML=`<div class="hx-list" style="padding:18px;gap:12px;max-width:360px;margin:auto"><b style="font-size:1.1rem">${title}</b><small class="muted" style="line-height:1.5">${txt}</small><button class="btn primary" style="background:#b3402e;border-color:#b3402e" onclick="this.closest('.kpm').remove();${yesFn}">${yes}</button><button class="btn small" onclick="this.closest('.kpm').remove()">Annuleren</button></div>`; d.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(5,8,18,.8);display:flex;align-items:center;padding:20px'; document.body.appendChild(d); }
+function resetAsk(){ resetBox('Alle voortgang wissen?','Je lessen, punten, badges, reeksen, oorkondes, verhalen en kaartjes gaan terug naar 0. Je naam, geluidsinstellingen en herstelcode blijven bewaard. Vanaf nu wordt je nieuwe voortgang weer gewoon opgeslagen.<br><br>Spijt? Je kunt je oude voortgang nog 30 dagen terugzetten via Hulp en instellingen.','Ja, wis alles','resetDo()'); }
+function resetDo(){ const old=JSON.stringify(st);
+  try{ localStorage.setItem('kml-voor-reset',old); localStorage.setItem('kml-voor-reset-t',String(Date.now())); }catch(e){}
+  try{ idbSet('voorReset',old); }catch(e){}
+  const keep={}; RESET_KEEP.forEach(k=>{ if(st[k]!==undefined) keep[k]=st[k]; });
+  st=Object.assign({ view:'home', t:'basis', r:0, i:0, bigStep:-1, results:{}, bigRes:{}, match:{}, who:{}, tl:{} }, keep);
+  resumeFrom=null; st.updated=Date.now(); save(); try{ keepBackup(); }catch(e){}
+  try{ auStopMusic&&auStopMusic(); }catch(e){}
+  toast('Alles gewist. Je begint weer bij 0.'); home(); }
+function resetUndoAsk(){ const o=resetOld(); if(!o) return; resetBox('Vorige voortgang terugzetten?','Je krijgt je voortgang terug zoals die was op '+o.d+', vlak voor het wissen. Wat je sindsdien hebt gespeeld, verdwijnt dan.','Ja, zet terug','resetUndo()'); }
+function resetUndo(){ let o=null; try{ o=JSON.parse(localStorage.getItem('kml-voor-reset')); }catch(e){} if(!o) return toast('Er is geen oude voortgang gevonden.');
+  o.rcode=st.rcode||o.rcode; o.saved=Date.now(); o.updated=Date.now(); o.view='home';
+  try{ localStorage.removeItem('kml-voor-reset'); localStorage.removeItem('kml-voor-reset-t'); }catch(e){}
+  toast('Je oude voortgang wordt teruggezet…'); keepApply(JSON.stringify(o)); }
+
 /* ---------- Vraag het Laura: orakel dat zoekt in symbolen en begrippen ---------- */
 const ORSTOP=new Set('waar wat wie hoe stond staat staan stonden voor betekent betekende betekenis betekenen symbool symbolen symboliek de het een ook alweer weer in op van bij is was zijn dat dit die je jij ik mij me eigenlijk nou nog kunst schilderij schilderijen op met en of als er'.split(' '));
 const orNorm=t=>(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ');
@@ -7793,6 +7812,7 @@ function meView(){ st.view='me'; save(); const I=xpInfo(), alive=st.dqLast===dqD
       ${row('💬','Vraag het Laura','Zoek op wat een symbool betekent','oracleView()')}
       ${row('✉️','Stel Laura een vraag','Over kunst, de app of een idee','askLaura()')}
       ${row('🔐','Voortgang bewaren','Je persoonlijke link en herstelcode','keepView()')}
+      ${row('🧹','Alle voortgang wissen','Opnieuw beginnen bij 0','resetAsk()')}${resetOld()?row('↩️','Vorige voortgang terugzetten','Van vóór het wissen, '+resetOld().d,'resetUndoAsk()'):''}
       ${row('🎓','Startcursus','De 8 basisbegrippen',"introPrev='start';startIntro('paths')")}
       ${row('📖','Begrippenlijst','Alle termen op een rij','glossary()')}
       ${row('ℹ️','Over deze app','Bronnen, muziek en makers','creditsView()')}${(()=>{try{return localStorage.getItem('kml-statskey')}catch(e){return null}})()?row('📊','Statistieken','Waar haken gebruikers af?','statsView()'):''}
