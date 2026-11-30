@@ -1539,6 +1539,91 @@ function fitArtImg(im){ if(!im||im.dataset.fit) return; const go=()=>{ const w=i
   if(!im.dataset.fitL){ im.dataset.fitL='1'; im.addEventListener('load',go); } if(im.complete&&im.naturalWidth) go(); }
 function fitArt(){ try{ document.querySelectorAll('#app .photo img, #app .fm-pic1 img').forEach(fitArtImg); }catch(e){} }
 try{ new MutationObserver(()=>fitArt()).observe(document.getElementById('app'),{childList:true,subtree:true}); }catch(e){}
+/* ---------- Goden oefenen (Mythologie): 7 vragen per ronde, max 3 rondes per dag ---------- */
+const GODS=[
+ {id:'zeus', g:'Zeus', r:'Jupiter', h:'Herken hem aan zijn <b>bliksemschicht</b>, zijn <b>adelaar</b> en zijn troon: de oppergod met een volle baard.', w:[
+   {img:'godjup', t:'Jupiter en Thetis', a:'Jean-Auguste-Dominique Ingres', y:'1811', where:'Musée Granet, Aix-en-Provence', pin:{x:52,y:6}},
+   {img:'y4', t:'Jupiter slingert bliksemschichten naar de ondeugden', a:'Paolo Veronese', y:'1554–1556', where:'Louvre, Parijs', pin:{x:50,y:10}}]},
+ {id:'hera', g:'Hera', r:'Juno', h:'Herken haar aan de <b>pauw</b> en haar koninklijke kroon. Ze is de vrouw van Zeus.', w:[
+   {img:'godjuno', t:'Juno en Argus', a:'Peter Paul Rubens', y:'ca. 1610', where:'Wallraf-Richartz-Museum, Keulen', pin:{x:68,y:12}},
+   {img:'y4c', t:'Jupiter en Juno', a:'Annibale Carracci', y:'ca. 1597–1600', where:'Palazzo Farnese, Rome', pin:{x:30,y:4}}]},
+ {id:'poseidon', g:'Poseidon', r:'Neptunus', h:'Herken hem aan zijn <b>drietand</b>, de zee en vaak paarden of zeewezens om hem heen.', w:[
+   {img:'y1', t:'Andrea Doria als Neptunus', a:'Agnolo Bronzino', y:'ca. 1540–1550', where:'Pinacoteca di Brera, Milaan'},
+   {img:'y1a', t:'Neptunus biedt Venetië de rijkdommen van de zee aan', a:'Giovanni Battista Tiepolo', y:'ca. 1748–1750', where:'Dogenpaleis, Venetië', pin:{x:28,y:18}}]},
+ {id:'demeter', g:'Demeter', r:'Ceres', h:'Herken haar aan de <b>korenaren</b> en de <b>sikkel</b>: de godin van de oogst en de landbouw.', w:[
+   {img:'godceres', t:'Ceres (De zomer)', a:'Antoine Watteau', y:'ca. 1717–1718', where:'National Gallery of Art, Washington'}]},
+ {id:'athena', g:'Athena', r:'Minerva', h:'Herken haar aan haar <b>helm</b>, <b>speer</b> en schild, soms met een <b>uil</b>: de godin van wijsheid en verstandige strijd.', w:[
+   {img:'yy72', t:'Pallas en de centaur', a:'Sandro Botticelli', y:'ca. 1482', where:'Uffizi, Florence', pin:{x:56,y:12}},
+   {img:'t5c', t:'Minerva verjaagt de ondeugden', a:'Andrea Mantegna', y:'1502', where:'Louvre, Parijs', pin:{x:16,y:50}}]},
+ {id:'apollo', g:'Apollo', r:'Apollo', h:'Herken hem aan de <b>lauwerkrans</b>, de <b>lier</b> of zijn stralende, jeugdige schoonheid: de god van licht, muziek en poëzie.', w:[
+   {img:'zB', t:'Apollo en Daphne', a:'Gian Lorenzo Bernini', y:'1622–1625', where:'Galleria Borghese, Rome', pin:{x:37,y:18}},
+   {img:'yy83', t:'De smidse van Vulcanus', a:'Diego Velázquez', y:'1630', where:'Prado, Madrid', pin:{x:21,y:13}}]},
+ {id:'artemis', g:'Artemis', r:'Diana', h:'Herken haar aan de <b>maansikkel</b> in haar haar, pijl en boog en jachthonden: de godin van de jacht.', w:[
+   {img:'z2', t:'Diana en Actaeon', a:'Titiaan', y:'1556–1559', where:'National Gallery of Scotland, Edinburgh', pin:{x:86,y:32}},
+   {img:'mb3', t:'Diana en haar nimfen', a:'Johannes Vermeer', y:'ca. 1653–1654', where:'Mauritshuis, Den Haag', pin:{x:38,y:24}}]},
+ {id:'ares', g:'Ares', r:'Mars', h:'Herken hem aan zijn <b>helm</b> en <b>wapenrusting</b>: de god van de oorlog, vaak naast Venus.', w:[
+   {img:'godmars', t:'Mars', a:'Diego Velázquez', y:'ca. 1638', where:'Prado, Madrid'},
+   {img:'t2', t:'Venus en Mars', a:'Sandro Botticelli', y:'ca. 1485', where:'National Gallery, Londen', pin:{x:72,y:25}}]},
+ {id:'afrodite', g:'Afrodite', r:'Venus', h:'Herken haar aan haar schoonheid en naaktheid, de <b>schelp</b>, <b>rozen</b>, een spiegel of Cupido naast haar: de godin van de liefde.', w:[
+   {img:'m2', t:'De geboorte van Venus', a:'Sandro Botticelli', y:'ca. 1484–1486', where:'Uffizi, Florence'},
+   {img:'q3', t:'Venus van Urbino', a:'Titiaan', y:'1538', where:'Uffizi, Florence'}]},
+ {id:'hefaistos', g:'Hefaistos', r:'Vulcanus', h:'Herken hem aan het <b>aambeeld</b>, de <b>hamer</b> en de smidse: de smid van de goden.', w:[
+   {img:'yy83', t:'De smidse van Vulcanus', a:'Diego Velázquez', y:'1630', where:'Prado, Madrid', pin:{x:42,y:16}}]},
+ {id:'hermes', g:'Hermes', r:'Mercurius', h:'Herken hem aan zijn <b>gevleugelde helm</b> of sandalen en de <b>staf met slangen</b>: de boodschapper van de goden.', w:[
+   {img:'y2a', t:'Mercurius en Argus', a:'Peter Paul Rubens', y:'ca. 1635–1638', where:'Gemäldegalerie Alte Meister, Dresden', pin:{x:25,y:27}}]},
+ {id:'dionysos', g:'Dionysos', r:'Bacchus', h:'Herken hem aan de <b>druiven</b>, de <b>wijnbeker</b> en de krans van wijnranken: de god van wijn en feest.', w:[
+   {img:'m1', t:'Bacchus', a:'Caravaggio', y:'ca. 1596', where:'Uffizi, Florence'},
+   {img:'yB', t:'Bacchus en Ariadne', a:'Titiaan', y:'1520–1523', where:'National Gallery, Londen', pin:{x:34,y:28}}]},
+ {id:'hades', g:'Hades', r:'Pluto', h:'Herken hem aan zijn baard en kroon, de driekoppige hond <b>Cerberus</b> en de ontvoering van Persephone: de heerser van de onderwereld.', w:[
+   {img:'godpluto', t:'De ontvoering van Proserpina', a:'Gian Lorenzo Bernini', y:'1621–1622', where:'Galleria Borghese, Rome (foto 19e eeuw, Rijksmuseum)', pin:{x:35,y:18}}]},
+ {id:'eros', g:'Eros', r:'Cupido', h:'Herken hem als een gevleugeld jongetje met <b>pijl en boog</b>: de god van de verliefdheid.', w:[
+   {img:'q18b', t:'Cupido die zeepbellen blaast', a:'Rembrandt', y:'1634', where:'Liechtenstein, The Princely Collections, Wenen'},
+   {img:'n5a', t:'Cupido met een vlinder', a:'William-Adolphe Bouguereau', y:'1888', where:'privécollectie'}]},
+ {id:'persephone', g:'Persephone', r:'Proserpina', h:'Herken haar aan de <b>granaatappel</b>: omdat ze daarvan at in de onderwereld, moet ze daar elk jaar een deel van de tijd blijven.', w:[
+   {img:'godpros', t:'Proserpina', a:'Dante Gabriel Rossetti', y:'1874', where:'Tate Britain, Londen'}]}
+];
+const GOD_N=7, GOD_MAX=3;
+const godName=G=>G.g===G.r?G.g:`${G.g} (${G.r})`;
+let GQ=null;
+function godDay(){ const d=dqDay(); if(!st.godP||st.godP.day!==d) st.godP={day:d,n:0}; return st.godP; }
+function godLeft(){ return Math.max(0,GOD_MAX-godDay().n); }
+function godCard(){ const left=godLeft();
+  return `<div class="round pre-round" onclick="godStart()"><div class="num">⚡</div><div><div class="t">Goden oefenen</div><div class="s">Herken alle goden · ${GOD_N} vragen per ronde</div></div><span class="badge ${left?'':'bdone'}">${left?`${left} van ${GOD_MAX} rondes`:'morgen weer'}</span></div>`; }
+function godNextGod(){ st.godDeck=(st.godDeck||[]).filter(id=>GODS.some(G=>G.id===id)); if(!st.godDeck.length){ st.godDeck=GODS.map(G=>G.id).sort(()=>Math.random()-.5); } const id=st.godDeck.shift(); return GODS.find(G=>G.id===id); }
+function godStart(){ if(!godLeft()) return godLocked(); const qs=[];
+  for(let i=0;i<GOD_N;i++){ const G=godNextGod(), W=G.w[Math.floor(Math.random()*G.w.length)];
+    const wrong=GODS.filter(x=>x.id!==G.id).sort(()=>Math.random()-.5).slice(0,3); const opts=[G,...wrong].sort(()=>Math.random()-.5);
+    qs.push({G,W,opts,a:null}); }
+  GQ={qs,i:0,ok:0}; save(); godView(); }
+function godLocked(){ $(`<div><div class="hdr"><button class="chip" onclick="home()">‹ Mythologie</button></div>
+  <div class="card center" style="margin-top:20px"><div style="font-size:2.4rem">⚡</div><h2 style="margin:6px 0">Genoeg goden voor vandaag</h2>
+  <p class="muted">Je hebt vandaag alle ${GOD_MAX} rondes gespeeld. Morgen kun je weer oefenen. Zo blijft het beter hangen.</p>
+  <button class="btn primary" onclick="home()">Terug naar Mythologie</button></div></div>`); }
+function godView(){ if(!GQ) return home(); st.view='gods'; const Q=GQ.qs[GQ.i], a=Q.a, W=Q.W;
+  const o={img:W.img, t:a===null?'Titel volgt na je antwoord':W.t, a:W.a, where:W.where};
+  $(`<div>
+    <div class="hdr"><button class="chip" onclick="GQ=null;home()">✕ Stoppen</button><span class="muted" style="font-size:.85rem">Vraag ${GQ.i+1} van ${GOD_N}</span></div>
+    <div class="progress"><i style="width:${(GQ.i+(a===null?0:1))/GOD_N*100}%"></i></div>
+    <div class="eyebrow" style="margin-top:8px">⚡ Goden oefenen</div>
+    <div class="mini">${photo(o,null,W.pin||null)}</div>
+    <p class="muted" style="margin:6px 2px 4px;font-size:.88rem">${a===null?`<b>${W.a}</b> · ${W.where}`:`<b>${W.a}</b>, <i>${W.t}</i> (${W.y}) · ${W.where}`}</p>
+    <p style="font-size:1.05rem;margin:4px 0 8px"><b>${W.pin?'Welke god of godin wijst het pijltje aan?':'Welke god of godin zie je hier?'}</b></p>
+    <div class="opts${a===null?' open':''}">${Q.opts.map((G,k)=>{ let cls=''; if(a!==null){ if(G.id===Q.G.id) cls='ok'; else if(k===a) cls='bad'; }
+      return `<button class="opt ${cls}" ${a!==null?'disabled':''} onclick="godAnswer(${k})"><span class="l">${L[k]}</span><span>${godName(G)}</span></button>`; }).join('')}</div>
+    ${a!==null?`<div class="fbx ${Q.opts[a].id===Q.G.id?'ok':'bad'}" id="fb"><div class="fbx-head"><span class="fbx-ic">${Q.opts[a].id===Q.G.id?'✓':'✗'}</span><b>${Q.opts[a].id===Q.G.id?'Goed gezien!':'Bijna. Het is '+godName(Q.G)+'.'}</b></div><p class="fbx-exp"><b>${godName(Q.G)}</b>: ${Q.G.h.charAt(0).toLowerCase()+Q.G.h.slice(1)}</p></div>
+      <div class="bnav"><button class="btn primary" onclick="godNext()">${GQ.i<GOD_N-1?'Volgende god →':'Bekijk je score →'}</button></div>`:''}
+  </div>`); }
+function godAnswer(k){ const Q=GQ.qs[GQ.i]; if(Q.a!==null) return; Q.a=k; const ok=Q.opts[k].id===Q.G.id; if(ok){ GQ.ok++; try{ xpAdd(5,'god herkend'); }catch(e){} }
+  try{ if(ok) sfx('correct'); }catch(e){} godView(); setTimeout(()=>{ const f=document.getElementById('fb'); if(f) f.scrollIntoView({behavior:'smooth',block:'center'}); },60); }
+function godNext(){ if(GQ.i<GOD_N-1){ GQ.i++; godView(); window.scrollTo(0,0); return; }
+  const P0=godDay(); P0.n++; st.godBest=Math.max(st.godBest||0,GQ.ok); save(); const left=godLeft(), ok=GQ.ok; GQ=null;
+  $(`<div><div class="hdr"><button class="chip" onclick="home()">‹ Mythologie</button></div>
+    <div class="card center award" style="margin-top:16px"><div class="eyebrow">Goden oefenen</div>
+    <div class="serif" style="font-size:2.4rem;color:var(--gold2)">${ok} / ${GOD_N}</div>
+    <p>${ok===GOD_N?'Foutloos! Jij kent de Olympus op je duimpje.':ok>=5?'Mooi! Je herkent de meeste goden al.':'Goed bezig. Met elke ronde herken je ze sneller.'}</p>
+    <p class="muted">${left?`Je kunt vandaag nog ${left} ${left===1?'ronde':'rondes'} spelen.`:'Dit was je laatste ronde voor vandaag. Morgen kun je weer oefenen.'}</p>
+    ${left?`<button class="btn primary" onclick="godStart()">Nog een ronde</button>`:''}<button class="btn" style="margin-top:8px" onclick="home()">Terug naar Mythologie</button></div></div>`); window.scrollTo(0,0); }
+
 /* ---------- Alle voortgang wissen (met 30 dagen terugzetten) ---------- */
 const RESET_KEEP=['rcode','uid','utok','name','fname','sound','aFx','aMus','aVx','voice','quiet','onb','introDone','introSkip','wowDone','moment','goal','diff','diffAsked','beta','first','opens','friends','groups','waTap','zoomTip','vcHint'];
 function resetOld(){ try{ const t=+localStorage.getItem('kml-voor-reset-t')||0; if(!t||Date.now()-t>30*864e5||!localStorage.getItem('kml-voor-reset')) return null; return {t, d:new Date(t).toLocaleDateString('nl-NL',{day:'numeric',month:'long'})}; }catch(e){ return null; } }
@@ -14660,6 +14745,7 @@ function home(){
         <button class="btn primary" onclick="paths()">Kies je vervolg →</button></div>`:''}
     <div class="rounds" style="margin-top:12px">
     ${PRE_OF(st.t)?`<div class="round pre-round" onclick="preStart('${st.t}')"><div class="num">✦</div><div><div class="t">Voorkenniscursus</div><div class="s">${PRE_OF(st.t).sub} · ${PRE_OF(st.t).min||3} minuten</div></div><span class="badge ${(st.pre||{})[st.t]==='done'?'bdone':''}">${(st.pre||{})[st.t]==='done'?'✓ gedaan':'aanbevolen'}</span></div>`:''}
+    ${st.t==='myth'?godCard():''}
     ${ROUNDS.map((R,r)=> R.soon ? `<div class="round soon">
         <div class="num">${['I','II','III','IV','V','VI','VII','VIII','IX','X'][r]}</div>
         <div><div class="t">${R.title.replace(/^.*? — /,'')}</div><div class="s">${R.sub} · daarna: <i>${R.big.t}</i></div><div class="soon-tag">Binnenkort</div></div></div>` : `<div class="round" onclick="openRound(${r})">
