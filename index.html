@@ -604,7 +604,7 @@ body:has(.opts.open):has(.detail-n) .photo img{max-height:min(31svh,310px)!impor
 .lc2-card{flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;padding:18px;border-radius:16px;background:var(--panel2,rgba(255,255,255,.05));border:1px solid rgba(215,180,106,.25);min-height:170px}.lc2-card>b{display:block;color:var(--gold2);margin-bottom:6px}.lc2-card p b{display:inline;color:inherit}
 @media(min-width:900px){.lc2{max-width:820px;margin:0 auto}.lc2-img{flex-basis:220px}.lc2-rail{display:grid;grid-template-columns:1fr 1fr;overflow:visible}.lc2-card{min-height:0;padding:14px 16px}.lc2-card p{font-size:.95rem;line-height:1.45}.lc2-card:last-child:nth-child(odd){grid-column:1/-1}.lc2-img img{aspect-ratio:16/9}.lc2-hd{margin:2px 0 10px}.lc2-dots{display:none!important}}.lc2-card p{margin:0;font-size:1.02rem;line-height:1.55}
 .fv-pic{position:relative}.fv-vd{position:absolute;z-index:3;top:10px;left:10px;padding:5px 12px;border-radius:999px;font-weight:700;font-size:.9rem;line-height:1.2;box-shadow:0 2px 8px rgba(0,0,0,.45)}.fv-vd.ok{background:#4f9a62;color:#fff}.fv-vd.bad{background:#c0574a;color:#fff}.fv-wr{color:#e58b7f;display:block;margin-bottom:2px}
-.fv-h{white-space:nowrap;font-size:min(1.65rem,5.9vw)!important}.fv-ic{flex:none}
+.fv-h.short{white-space:nowrap;font-size:min(1.65rem,5.9vw)!important}.fv-ic{flex:none}
 .fv-roomy .fv-cap{font-size:.88rem!important;margin:6px 0 16px!important}.fv-roomy .fv-ans{font-size:1.65rem!important;line-height:1.15!important;margin:0 8px 12px!important}.fv-roomy .fv-exp{font-size:1.04rem!important;line-height:1.6!important;text-align:left!important;margin:0!important;padding:14px 16px 14px 18px;background:rgba(255,255,255,.04);border-radius:12px;border-left:3px solid #c9a45c}.fv-roomy .fbx-redo{margin-top:16px!important}.fv-roomy .fv-wr{display:block;text-align:center;font-weight:600;font-size:.9rem;margin:0 0 6px}
 .lc2-img img{object-position:50% 12%}.lc2-hd>div:last-child{min-width:0;flex:1}.lc2-hd h2{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
 .fsc{position:relative;height:190px;margin:-6px -6px 12px;overflow:hidden;border-radius:14px}.fsc-wall{position:absolute;inset:0;background:linear-gradient(#3a2f45,#2a2236 70%,#1b1724);}
@@ -618,6 +618,8 @@ body:has(.opts.open):has(.detail-n) .photo img{max-height:min(31svh,310px)!impor
 @keyframes fscIn{to{transform:translate(-50%,0);opacity:1}}@keyframes fscSpot{to{opacity:1}}@keyframes fscBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes fscTw{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
 @media(prefers-reduced-motion:reduce){.fsc *{animation:none!important;opacity:1!important;transform:none!important}.fsc-fr{transform:translateX(-50%)!important}}
 .vupd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:9999;background:#d7b46a;color:#1b1f2e;border:0;border-radius:999px;padding:10px 18px;font:600 .92rem inherit;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.ew-fb{background:rgba(255,255,255,.04);border:1px solid rgba(215,180,106,.35);border-radius:14px;padding:12px;margin:4px 0 14px}.ew-fb-h{display:flex;gap:10px;align-items:flex-start}.ew-fb-h p{margin:0;line-height:1.45}.ew-fb-av{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#2a3558;display:flex;justify-content:center}.ew-fb-av svg{width:44px;height:auto}
+.ew-fb-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.ew-fb-c b{display:block;color:var(--gold2);margin-top:6px}.ew-fb-c small{color:var(--muted,#aab)}.ew-fb-c ul{margin:6px 0 0;padding-left:16px;font-size:.88rem;line-height:1.35}.ew-fb-c li{margin-bottom:4px}.ew-fb-img{aspect-ratio:4/3;border-radius:8px;overflow:hidden;cursor:zoom-in}.ew-fb-img img{width:100%;height:100%;object-fit:cover}
 .lc2-rail.packed{gap:0;align-items:flex-start}.lc2-page{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;padding-right:2px}.lc2-page .lc2-card{flex:none;padding:12px 15px}.lc2-page .lc2-card>b{margin-bottom:3px}.lc2-page .lc2-card p{margin:0;line-height:1.4;font-size:.97rem}
 .lc2-hint{margin-left:auto;display:flex;align-items:center;gap:6px;background:rgba(215,180,106,.12);border:1px solid rgba(215,180,106,.4);border-radius:999px;padding:3px 12px 3px 3px;color:var(--gold2);font:inherit;font-size:.85rem;cursor:pointer;transition:opacity .3s}.lc2-hint.gone{opacity:0;pointer-events:none}
 .lc2-av{width:30px;height:30px;border-radius:50%;overflow:hidden;background:#2a3558;display:flex;align-items:flex-start;justify-content:center}.lc2-av svg{width:30px;height:auto}
@@ -1306,7 +1308,7 @@ const BASIS_ROUNDS = [
 },
 { title:"Les 5 — Waar komen de verhalen vandaan?", sub:"De Bijbel, Ovidius, de Gulden Legende, Ripa en de embleemboeken",
   q:[
-    {icon:null, name:'Bron 1: de Bijbel', in:{img:'br1', t:'De Gutenbergbijbel', a:'Johannes Gutenberg', y:'ca. 1455', where:'New York Public Library', s:''}, learn:{t:'De Bijbel', rows:[['Wat is het?','Het heilige boek van joden en christenen. Eigenlijk een hele bibliotheek: tientallen boeken in één band.'],['Twee delen','Het <b>Oude Testament</b> gaat over de tijd vóór Christus: de schepping, Adam en Eva, Noach, Abraham, Mozes en koning David. Het <b>Nieuwe Testament</b> vertelt over Jezus, Maria en de apostelen.'],['Waarom zoveel schilderijen?','De kerk was eeuwenlang de grootste opdrachtgever. Een altaarstuk liet de verhalen zien aan mensen die vaak niet konden lezen.'],['Zo herken je het','Christus, Maria, engelen, apostelen, aartsvaders met lange baarden, een kruis of een ark.']]}, question:'Je ziet een schilderij van Noach, Mozes of koning David. Uit welk deel van de Bijbel komt het verhaal?', opts:['Uit het Oude Testament: de tijd vóór Christus','Uit het Nieuwe Testament: het leven van Jezus','Uit de Gulden Legende: de levens van heiligen'], c:0, exp:'Noach, Mozes en David leefden lang vóór Christus, dus komen ze uit het <b>Oude Testament</b>. Zie je Jezus, Maria of de apostelen, dan zit je in het <b>Nieuwe Testament</b>. Op de foto zie je een van de eerste gedrukte Bijbels, van Gutenberg (rond 1455).', also:[]},
+    {icon:null, name:'Bron 1: de Bijbel', in:{img:'br1', t:'De Gutenbergbijbel', a:'Johannes Gutenberg', y:'ca. 1455', where:'New York Public Library', s:''}, learn:{t:'De Bijbel', rows:[['Wat is het?','Het heilige boek van joden en christenen. Eigenlijk een hele bibliotheek: tientallen boeken in één band.'],['Twee delen','Het <b>Oude Testament</b> gaat over de tijd vóór Christus: de schepping, Adam en Eva, Noach, Abraham, Mozes en koning David. Het <b>Nieuwe Testament</b> vertelt over Jezus, Maria en de apostelen.'],['Waarom zie je de Bijbel zo vaak?','De kerk was eeuwenlang de grootste opdrachtgever. Een altaarstuk liet de verhalen zien aan mensen die vaak niet konden lezen.'],['Zo herken je het','Christus, Maria, engelen, apostelen, aartsvaders met lange baarden, een kruis of een ark.']]}, question:'Je ziet een schilderij van Noach, Mozes of koning David. Uit welk deel van de Bijbel komt het verhaal?', opts:['Uit het Oude Testament: de tijd vóór Christus','Uit het Nieuwe Testament: het leven van Jezus','Uit de Gulden Legende: de levens van heiligen'], c:0, exp:'Noach, Mozes en David leefden lang vóór Christus, dus komen ze uit het <b>Oude Testament</b>. Zie je Jezus, Maria of de apostelen, dan zit je in het <b>Nieuwe Testament</b>. Op de foto zie je een van de eerste gedrukte Bijbels, van Gutenberg (rond 1455).', also:[]},
     { icon:null, name:'Toepassen: welk verhaal?',
     in:{img:'j2b', t:'Mozes slaat water uit de rots', a:'Bartolomé Esteban Murillo', y:'ca. 1666–1670', where:'Hospital de la Caridad, Sevilla', s:'Murillo Moses water from the rock'},
     question:'Een man met een staf staat bij een rots waar water uit stroomt. Om hem heen vult een dorstig volk kruiken en kannen. Uit welke bron komt dit verhaal?',
@@ -1582,10 +1584,10 @@ load();
 const L = ['A','B','C','D','E'];
 const $ = h => { const a=document.getElementById('app'); a.innerHTML=h; a.firstElementChild&&a.firstElementChild.classList.add('fade'); try{ navUpdate(); }catch(e){} try{ goldDecorate(); }catch(e){} try{ setTimeout(flushDefer,50); }catch(e){} window.scrollTo({top:0,behavior:'smooth'}); save(); setTimeout(()=>{ if(typeof maybeGuide==='function') maybeGuide(); },350); setTimeout(()=>{ try{ cameoFlush(); }catch(e){} },1100); };
 const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
-const P = k => { if(window.IMG&&window.IMG[k]) return window.IMG[k]; if(/^n3_/.test(k)){ ensureBundle('n3'); return BLANK; } if(/^s4[a-f]\d/.test(k)){ ensureBundle('n4'); return BLANK; } if(/^j[jklm](\d|B)$/.test(k)){ ensureBundle('bj2'); return BLANK; } if(/^hl[2479C]$/.test(k)){ ensureBundle('heil'); return BLANK; } if(/^yy[0-9]/.test(k)){ ensureBundle('yy'); return BLANK; } if(/^br[0-9]$/.test(k)||/^dz[0-9B-C]+$/.test(k)){ ensureBundle('bron'); return BLANK; } const m=EXTRA_MUSEUMS.find(m=>m.bre.test(k)); if(!m) return 'img/'+k+'.jpg?v=3';
+const P = k => { if(window.IMG&&window.IMG[k]) return window.IMG[k]; if(/^n3_/.test(k)){ ensureBundle('n3'); return BLANK; } if(/^s4[a-f]\d/.test(k)){ ensureBundle('n4'); return BLANK; } if(/^j[jklm](\d|B)$/.test(k)){ ensureBundle('bj2'); return BLANK; } if(/^hl[2479C]$/.test(k)){ ensureBundle('heil'); return BLANK; } if(/^yy[0-9]/.test(k)){ ensureBundle('yy'); return BLANK; } if(/^br[0-9]$/.test(k)||/^d[zy][0-9B-C]+$/.test(k)){ ensureBundle('bron'); return BLANK; } const m=EXTRA_MUSEUMS.find(m=>m.bre.test(k)); if(!m) return 'img/'+k+'.jpg?v=3';
   const cur=TRACKS[st.t]&&TRACKS[st.t].bundle; if(cur && cur!==m.bundle && BUNDLES[cur]!=='ok') return BLANK; ensureBundle(m.bundle); return BLANK; };
 const BUNDLES={};
-function ensureBundle(id){ if(BUNDLES[id]) return; BUNDLES[id]='loading'; const s=document.createElement('script'); s.src='img/mus_'+id+'.js?v=5'; s.async=true; s.onerror=()=>{BUNDLES[id]=null;}; document.head.appendChild(s); }
+function ensureBundle(id){ if(BUNDLES[id]) return; BUNDLES[id]='loading'; const s=document.createElement('script'); s.src='img/mus_'+id+'.js?v=6'; s.async=true; s.onerror=()=>{BUNDLES[id]=null;}; document.head.appendChild(s); }
 function ensureBundleFor(k){ const m=EXTRA_MUSEUMS.find(m=>m.bre.test(k)); if(m) ensureBundle(m.bundle); }
 window.bundleLoaded = id => { BUNDLES[id]='ok'; try{ document.querySelectorAll('img[data-pk]').forEach(im=>{ const u=P(im.dataset.pk); if(u&&u!==BLANK) im.src=u; }); }catch(e){} if(st.view==='start'){ const y=window.scrollY; hub(); setTimeout(()=>window.scrollTo(0,y),0); } else if(st.view==='mm'){ mmView(); } else if(st.view==='mmm'){ mmMus(st.mmMus); } else if(st.view==='mmw'){ mmWork(st.mmImg); } else if(st.view==='eeuw'&&typeof EW!=='undefined'&&EW){ ewView(); } else if(st.view==='rv'&&typeof RV!=='undefined'&&RV){ rvView(); } else if(['q','big','kq','who','match','tl','final','home','paths','fav'].includes(st.view)){ const y=window.scrollY; render(); setTimeout(()=>window.scrollTo(0,y),0);} };
 ['mix','deugd','bijbel','myth','musea','hg'].forEach(g=>{const s=document.createElement('script');s.src='img/also_'+g+'.js?v=3';s.async=true;document.head.appendChild(s);});
@@ -2173,6 +2175,7 @@ const MIX_ROUNDS = [
     opts:['Hij staat voor kuisheid: alleen een maagd kon hem temmen','Hij staat voor kracht: geen jager kon hem ooit vangen','Hij staat voor rijkdom: zijn hoorn was meer waard dan goud'], c:0,
     exp:'Volgens de middeleeuwse dierenboeken was de <b>eenhoorn</b> zo wild dat geen jager hem kon vangen. Alleen een <b>maagd</b> kon hem temmen: dan legde hij vredig zijn kop in haar schoot. Daarom staat hij voor <b>kuisheid</b> en zuiverheid. Op een portret als dit, waarschijnlijk rond een huwelijk, zegt hij: deze bruid is deugdzaam. Later werd de eenhoorn ook een beeld voor Maria en voor Christus.',
     also:[
+      {img:'dz2', t:'De heilige Justina met de eenhoorn', a:'Moretto da Brescia', y:'ca. 1530', n:'De martelares Justina met een eenhoorn aan haar voeten: haar maagdelijke zuiverheid.', s:'Moretto St Justina unicorn'},
       {img:'dz3', t:'De eenhoorn in gevangenschap (wandtapijt)', a:'Zuidelijke Nederlanden', y:'ca. 1495–1505', n:'Na de jacht ligt de eenhoorn veilig binnen een omheining: een beeld van liefde en trouw.', s:'Unicorn in Captivity Cloisters'},
       {img:'dzB', t:'De dame met de eenhoorn: À mon seul désir', a:'Zuidelijke Nederlanden (ontwerp Parijs)', y:'ca. 1500', n:'In de beroemde wandtapijten in Parijs staat de eenhoorn trouw naast de dame.', s:'Lady and the Unicorn Cluny'}]},
   { icon:null, name:'De pelikaan',
@@ -2191,7 +2194,7 @@ const MIX_ROUNDS = [
     also:[
       {img:'dz7', t:'De feniks in het Aberdeen-bestiarium', a:'Engelse verluchter', y:'ca. 1200', n:'In een middeleeuws dierenboek: de feniks in zijn brandende nest.', s:'Aberdeen Bestiary phoenix'},
       {img:'m1', t:'Bacchus', a:'Caravaggio', y:'ca. 1596', n:'Ter vergelijking: ook de pauw stond voor eeuwig leven, maar dan omdat zijn vlees niet zou bederven.', s:'Caravaggio Bacchus'}]},
-  { icon:null, name:'De salamander',
+  { icon:null, name:'De salamander', cmpP:'Op welk van deze vier werken zie je het dier dat <b>in het vuur kan leven</b>?',
     in:{img:'dz8', t:'Salamanders van Frans I', a:'Franse beeldhouwers', y:'16e eeuw', where:'Kasteel van Chambord', s:'Chambord salamander Francis I'},
     question:'Koning Frans I van Frankrijk liet overal in zijn kastelen een salamander in vlammen uithakken. Wat dacht men van de salamander?',
     opts:['Dat hij in het vuur kon leven zonder te verbranden','Dat hij vuur kon spuwen naar al zijn vijanden','Dat hij het vuur kon voorspellen voor het uitbrak'], c:0,
@@ -2203,6 +2206,7 @@ const MIX_ROUNDS = [
     opts:['Voor dodelijke verleiding: hun gezang lokt je in het verderf','Voor goed nieuws: hun gezang kondigt een veilige haven aan','Voor heimwee: hun gezang doet je denken aan thuis'], c:0,
     exp:'In de <i>Odyssee</i> zingen de <b>sirenen</b> zo mooi dat zeelieden naar hen toe varen en op de rotsen te pletter slaan. Odysseus laat zijn mannen was in hun oren stoppen en zich aan de <b>mast</b> vastbinden, zodat hij kan luisteren zonder toe te geven. Zo werd de sirene een beeld van <b>verleiding</b> die naar de ondergang leidt. Bij de oude Grieken waren het vogels met een vrouwenhoofd, zoals hier; later werden het zeemeerminnen.',
     also:[
+      {img:'dz10', t:'Odysseus en de sirenen', a:'Herbert James Draper', y:'1909', n:'Hier zijn de sirenen al zeemeerminnen geworden die het schip beklimmen.', s:'Draper Ulysses and the Sirens'},
       {img:'dz11', t:'De sirene', a:'John William Waterhouse', y:'ca. 1900', n:'Een sirene met een lier wacht op de rotsen op een drenkeling.', s:'Waterhouse The Siren'},
       {img:'f5b', t:'Circe biedt Odysseus de beker aan', a:'John William Waterhouse', y:'1891', n:'Nog een verleidster uit de Odyssee: de tovenares Circe.', s:'Waterhouse Circe Offering the Cup'}]}
   ],
@@ -2246,8 +2250,9 @@ const MIX_ROUNDS = [
     question:'Christus heft zijn rechterhand op, met twee vingers omhoog. Wat doet hij?',
     opts:['Hij zegent wie naar hem kijkt','Hij telt tot twee voor het oordeel','Hij vraagt de kijker om stilte'], c:0,
     exp:'Twee of drie opgeheven vingers zijn het gebaar van de <b>zegen</b>. De titel <i>Salvator Mundi</i> betekent "<b>Redder van de wereld</b>". Hij zegent jou, de kijker: zo werd het schilderij een voorwerp voor gebed. Let op handen: in oude kunst vertelt een <b>gebaar</b> vaak meer dan een gezicht.',
-    also:[]},
-  { icon:null, name:'De vinger op de lippen',
+    also:[
+      {img:'dz15', t:'Christus zegenend', a:'Hans Memling', y:'1478', n:'Hetzelfde gebaar, recht van voren: een beeld om voor te bidden.', s:'Memling Christ Blessing'}]},
+  { icon:null, name:'De vinger op de lippen', cmpP:'Op welk van deze vier schilderijen vraagt iemand je met een gebaar om <b>stil</b> te zijn?',
     in:{img:'dz16', t:'De luistervink', a:'Nicolaes Maes', y:'1657', where:'Dordrechts Museum', s:'Nicolaes Maes Eavesdropper'},
     question:'Een vrouw op de trap legt haar vinger op haar lippen en kijkt ons aan. Wat vraagt ze van ons?',
     opts:['Stil zijn: ze maakt ons medeplichtig aan haar geheim','Opstaan: ze wil dat we meteen naar beneden komen','Proeven: ze nodigt ons uit voor het eten'], c:0,
@@ -4274,7 +4279,7 @@ function guideModal(g,html){ const G=GUIDES[g]; const d=document.createElement('
   document.body.appendChild(d); }
 function preSayZeus(after){ voxLoad('guides'); const t0=Date.now(); let heard=!after; const iv=setInterval(()=>{ if(!document.querySelector('.guide-box')||Date.now()-t0>45000) return clearInterval(iv); if(VOXSRC) heard=true; if(!window.VOX||!VOX.guides||!VOX.guides.pre_zeus) return; if(heard&&!VOXSRC&&Date.now()-t0>(after?2500:300)){ clearInterval(iv); setTimeout(()=>{ if(document.querySelector('.guide-box')&&!VOXSRC) speak('guides','pre_zeus',true); },after?500:0); } },250); }
 function helloSay(g,n){ n=n||0; voxLoad('guides'); if(window.VOX&&VOX.guides){ const k=g==='zeus'&&st.gseen&&st.gseen['g:catharina']?'hello_zeus2':'hello_'+g; if(VOX.guides[k]){ try{ auResume(); }catch(e){} if(g==='zeus'){ try{ sfx('thunder'); }catch(e){} setTimeout(()=>{ if(document.querySelector('.guide-box')) speak('guides',k,true); },1300); } else speak('guides',k,true); } return; } if(n<30) setTimeout(()=>helloSay(g,n+1),150); }
-function maybeGuide(){ const v=st.view; if(!(v==='q'||v==='big')||!diffOf()||!st.t||document.querySelector('.guide-box')) return;
+function maybeGuide(){ const v=st.view; if(!(v==='q'||v==='big')||!diffOf()||!st.t||document.querySelector('.guide-box')) return; if(document.querySelector('.lb')){ clearTimeout(window._mgT); window._mgT=setTimeout(maybeGuide,700); return; }
   st.gseen=st.gseen||{}; const g=guideOf(), nm=st.name?`, ${st.name}`:''; const parts=[];
   let hi=false; if(!st.gseen['g:'+g]){ parts.push(GHELLO[g](nm)); st.gseen['g:'+g]=1; hi=true; }
   const rk=st.t+'|'+st.r; if(GROUND[rk]&&!st.gseen['r:'+rk]){ parts.push(GROUND[rk](parts.length?'':nm)); st.gseen['r:'+rk]=1; }
@@ -5072,12 +5077,14 @@ function bondLevelUp(k,lv){ const g=k, G=GUIDES[g], L=BOND_LV[lv].n, nm=st.name?
     <button class="btn primary big" onclick="this.closest('.lb').remove()">Dank je, ${G.name.split(' ')[0]}!</button><button class="btn" style="margin-top:8px" onclick="this.closest('.lb').remove();albumView()">Bekijk mijn gidsen</button></div>`;
   qModal(m); try{ sfx(['bell','magic']); }catch(e){} }
 
+/* cursus voltooid: pas na de eindtoets (als die er is) */
+function courseDone(t,delay){ st.mile=st.mile||{}; if(st.mile[t+'|d']) return; st.mile[t+'|d']=1; st.mile[t+'|h']=1; save(); const g=guideOf(t), nm=st.name?`, ${st.name}`:'', B=freshArt([t]); if(t==='basis') setTimeout(()=>{ try{ storyChoiceModal(); }catch(e){} },(delay||0)+1500);
+  return setTimeout(()=>rewardModal(g,'Cursus voltooid!',`Wat een prestatie${nm}! Je hebt <b>${TRACKS[t].title}</b> helemaal afgerond, eindtoets en al. Dit verdient een plek aan de muur.`,B,'guides|done_'+(t==='basis'?'basis':g)),delay||0); }
 /* mijlpalen in een route: les af, halverwege, route voltooid */
 function roundMilestones(r){ const t=st.t, k=t+'|'+r; st.bondR=st.bondR||{}; st.mile=st.mile||{};
   if(!st.bondR[k]){ st.bondR[k]=1; bondAdd(guideOf(t),3); xpAdd(50,'les voltooid'); try{ streakBump(); }catch(e){} try{ goalLesson(); }catch(e){} try{ questEv('round'); }catch(e){} if(!(st.comp&&st.comp.asked)) notiAdd({pri:2,show:()=>setTimeout(()=>{ try{ napoleonScene(); }catch(e){} },600)}); }
   const R=TRACKS[t].rounds.filter(x=>!x.soon), n=R.length, done=TRACKS[t].rounds.filter((x,i)=>!x.soon&&roundComplete(i,t)).length, g=guideOf(t), nm=st.name?`, ${st.name}`:'';
-  if(trackDone(t) && !st.mile[t+'|d']){ st.mile[t+'|d']=1; st.mile[t+'|h']=1; save(); const B=freshArt([t]); if(t==='basis') setTimeout(()=>{ try{ storyChoiceModal(); }catch(e){} },1500);
-    return setTimeout(()=>rewardModal(g,'Cursus voltooid!',`Wat een prestatie${nm}! Je hebt <b>${TRACKS[t].title}</b> helemaal afgerond. Dit verdient een plek aan de muur.${t==='basis'?'<br><br>Maak nu de <b>eindtoets</b>: daarna wacht er nog een speciale beloning op je.':''}`,B,'guides|done_'+(t==='basis'?'basis':g)),1200); }
+  if(trackDone(t) && !st.mile[t+'|d']){ st.mile[t+'|h']=1; save(); if(finPending(t)) return; return courseDone(t,1200); }
   if(n>=4 && done>=Math.ceil(n/2) && !st.mile[t+'|h']){ st.mile[t+'|h']=1; save(); const B=freshArt([t]);
     setTimeout(()=>rewardModal(g,'Halverwege!',`Je bent al halverwege <b>${TRACKS[t].title}</b>${nm}! Als beloning krijg je een meesterwerk voor je eigen museum.`,B,'guides|half_'+g),1200); } }
 
@@ -6092,8 +6099,8 @@ const FMT_PILOT={
      qtap:{2:{x:46,y:84,r:11,p:'Maria staat op een symbool van haar <b>zuiverheid</b>. Waar zie je het? Tik erop.'}}, btap:{2:{x:62,y:67,r:6,p:'Holbein verstopte op dit schilderij een verwijzing naar de <b>Reformatie</b>, de grote geloofsstrijd van zijn tijd. Waar zit die? Tik erop.'}}},
   2:{q:['tf','abc','tap','cmp','abc','pair'], b:['tf','abc','tap','tf'],
      qtap:{2:{x:12,y:40,r:15,p:'Deze heilige herken je aan haar <b>attribuut</b>: het voorwerp dat bij haar verhaal hoort. Waar zie je het? Tik erop.'}}, btap:{2:{x:33,y:37,r:8,boxes:[[15,24,48,66],[48,27,66,60]],p:'<b>Zo de ouden zongen, zo piepen de jongen.</b> Wie geeft de kinderen hier het slechte voorbeeld? Tik op die persoon.'}}},
-  3:{q:['tf','abc','tap','cmp','tap'], b:['tap','abc','tf','tf','abc'],
-     qtap:{4:{x:43,y:47,r:3,boxes:[[39,43,47,52]],p:'De dienstmeid heeft net iets gebracht dat voor <b>liefde en verlangen</b> staat. Wat is het? Tik erop.'},2:{x:66,y:75,r:10,p:'Op dit schilderij staat een symbool voor <b>vergankelijkheid</b>: niets duurt eeuwig. Waar zie je het? Tik erop.'}}, btap:{0:{x:47,y:74,r:6,p:'Ergens op dit schilderij <b>bedriegt een vrouw haar man</b>, letterlijk uitgebeeld als spreekwoord. Waar? Tik op haar.'}}}};
+  3:{q:['tf','abc','tap','cmp','tap','pair'], b:['tap','abc','tf','tf','abc'],
+     qtap:{4:{x:43,y:51,r:6,boxes:[[35,42,52,59]],p:'De dienstmeid heeft net iets gebracht dat voor <b>liefde en verlangen</b> staat. Wat is het? Tik erop.'},2:{x:66,y:75,r:10,p:'Op dit schilderij staat een symbool voor <b>vergankelijkheid</b>: niets duurt eeuwig. Waar zie je het? Tik erop.'}}, btap:{0:{x:47,y:74,r:6,p:'Ergens op dit schilderij <b>bedriegt een vrouw haar man</b>, letterlijk uitgebeeld als spreekwoord. Waar? Tik op haar.'}}}};
 const BIGPINS={b4:{0:{x:47,y:68,l:''},2:{x:53,y:75,l:''},3:{x:6,y:38,l:''}}};
 const FMT_NAME={tf:'Waar of niet waar',abc:'Kies het juiste antwoord',tap:'Zoek en tik',cmp:'Vergelijk',pair:'Koppel'};
 
@@ -6111,6 +6118,10 @@ const FMT_T={mix:{
      qtap:{0:{x:40,y:93,r:8,boxes:[[0,84,86,100]],p:'Fortuna staat op iets dat laat zien hoe <b>wankel het geluk</b> is. Waarop? Tik erop.'}},
      btap:{2:{x:65,y:15,r:7,boxes:[[51,3,79,27]],p:'Ergens hangt het teken van de verdreven Habsburgers: een <b>dubbelkoppige adelaar</b>. Waar? Tik erop.'}}}
 }};
+FMT_T.mix[4]={q:['tf','tap','abc','cmp','tf','abc','pair'], b:['tf','abc','tf','abc','tf'],
+  qtap:{1:{x:56,y:66,r:6,boxes:[[49,59,63,73]],p:'Elizabeth draagt een sieraad met een vogel die zijn jongen voedt. <b>Waar?</b> Tik erop.'}}, btap:{}};
+FMT_T.mix[5]={q:['tf','abc','tap','cmp','tf','abc','pair'], b:['tf','abc','tf','abc','tf'],
+  qtap:{2:{x:45,y:65,r:7,boxes:[[38,54,55,81]],p:'Christus zegent de kijker met een gebaar. <b>Waar zie je dat?</b> Tik erop.'}}, btap:{}};
 FMT_T.tech={
   0:{q:['tf','abc','tf','pair','abc'], b:['tf','abc','tf','tf','tf']},
   1:{q:['tf','abc','tf','pair','tf'], b:['tf','abc','tf','abc','tap'], btap:{4:{x:20,y:70,r:7,boxes:[[8,60,32,80],[55,60,86,78]],p:'Van Gogh schilderde niet alleen bloemen in volle bloei. Tik op een bloem die al <b>verwelkt</b> is.'}}},
@@ -6159,7 +6170,7 @@ function fmtAuto(kind,T,r,i){ const R=TRACKS[T]&&TRACKS[T].rounds[r]; if(!R) ret
   if(m===1) return 'abc'; if(m===2&&T==='basis'&&R.q.length>=4) return 'cmp'; if(m===3&&sym&&R.q.length>=5&&!R.q.some(x=>x.learn)) return 'pair'; return 'tf'; }
 function fmtOf(kind,r,i){ const T=curT(); if(st.t!==T) return null; if(kind==='q'&&st.view!=='q') return null; if(T==='kenner') return null;
   const f=fmtSeq(T,r)[(kind==='q'?'q':'b')+i]; return f&&f!=='abc'?f:null; }
-function fmtRaw(kind,T,r,i){ if(kind==='q'){ const Q=TRACKS[T].rounds[r].q[i]; if(Q&&(Q.pairX||Q.pairIds)) return 'pair'; } let f=fmtBase(kind,T,r,i); if(kind==='q'&&f==='pair') f='abc'; /* eigen vraag blijft ABC; koppelpuzzel komt als extra vraag erachter */
+function fmtRaw(kind,T,r,i){ if(kind==='q'){ const Q=TRACKS[T].rounds[r].q[i]; if(Q&&(Q.pairX||Q.pairIds)) return 'pair'; if(Q&&Q.sym4) return 'abc'; } let f=fmtBase(kind,T,r,i); if(kind==='q'&&f==='pair') f='abc'; /* eigen vraag blijft ABC; koppelpuzzel komt als extra vraag erachter */
   if(f==='tf'&&kind==='q'){ const Q=TRACKS[T].rounds[r].q[i]; if(String(Q&&Q.question||'').replace(/<[^>]+>/g,'').length>150) f='abc'; } return f||'abc'; }
 function fmtBase(kind,T,r,i){ const FP=fmtP(T,r); let f; if(FP) f=(kind==='q'?FP.q:FP.b)[i]; else f=fmtAuto(kind,T,r,i);
   if(f==='tap'){ if(!(FP&&((kind==='q'?FP.qtap:FP.btap)||{})[i])) f='tf'; }
@@ -6190,13 +6201,14 @@ function cmpSet(Q,item){ const tk=new Set([...toks(item.opts[item.c]||''),...tok
   const rr=rng(hashS('cmp4'+Q.in.img)); const pick=[]; const P2=pool.slice(); while(pick.length<3&&P2.length){ pick.push(P2.splice(Math.floor(rr()*P2.length),1)[0]); }
   const all=[Q.in,...pick]; for(let i=all.length-1;i>0;i--){ const j=Math.floor(rr()*(i+1)); [all[i],all[j]]=[all[j],all[i]]; } return all; }
 function cmpHTML(Q,other,a,item){ const A=cmpSet(Q,item); if(a===null&&window._zoomTipQ!==qKey()){ window._zoomTipQ=qKey(); st.zoomTip=(st.zoomTip||0)+1; setTimeout(()=>{ if(document.querySelector('.fm-four')&&!document.getElementById('fb')) try{ cameoShow(GUIDES.laura?'laura':camGuide(),'zoom'); }catch(e){} },900); }
-  return `<div class="fm-cmp"><p class="fm-p">Op welk van deze vier schilderijen staat een symbool voor <b>${mythOpt(item.opts[item.c]).replace(/^./,c=>c.toLowerCase())}</b>?</p><div class="fm-four">${A.map((w,k)=>{ const good=w===Q.in; const cls=a===null?'':good?'ok':'dim';
+  return `<div class="fm-cmp"><p class="fm-p">${item.cmpP||Q.cmpP?(item.cmpP||Q.cmpP):`Op welk van deze vier schilderijen staat een symbool voor <b>${mythOpt(item.opts[item.c]).replace(/^./,c=>c.toLowerCase())}</b>?`}</p><div class="fm-four">${A.map((w,k)=>{ const good=w===Q.in; const cls=a===null?'':good?'ok':'dim';
     return `<button class="fm-pic ${cls}" onclick="${a!==null?`lb('${w.img}','${artLbCap(w)}')`:`cmpTap(this,${good?item.c:(item.c===0?1:0)},'${w.img}','${artLbCap(w)}')`}">${a===null?`<span class="fm-zm" onclick="event.stopPropagation();lb('${w.img}','${artLbCap(w)}')" aria-label="Vergroten">⤢</span>`:''}<img src="${P(w.img)}" alt="">${a!==null?`<small>${w.t}</small>`:''}</button>`; }).join('')}</div></div>`; }
 let _cmpT=null,_cmpEl=null;
 function cmpTap(el,v,img,cap){ if(_cmpT&&_cmpEl===el){ clearTimeout(_cmpT); _cmpT=null; _cmpEl=null; lb(img,cap); return; } clearTimeout(_cmpT); _cmpEl=el; el.classList.add('pend'); _cmpT=setTimeout(()=>{ _cmpT=null; _cmpEl=null; answer(v); },320); }
 /* koppel symbolen aan betekenissen */
 let PAIR=null;
-function pairHTML(R,i,a,item){ const ids=item.pairIds||[...new Set([0,1,i])].slice(0,3); const LT=k=>item.pairIds?R.q[k].in.t:R.q[k].name, RT=k=>item.pairR?item.pairR[k]:R.q[k].opts[R.q[k].c]; const L=ids.map(k=>({k,t:LT(k)})), Rr=ids.map(k=>({k,t:RT(k)}));
+function pairOwn(R){ return R.q.map((q,k)=>k).filter(k=>{ const q=R.q[k]; return !q.pairX&&!q.pairIds&&!q.type&&!q.learn; }); }
+function pairHTML(R,i,a,item){ const OW=pairOwn(R), four=['basis','mix','n3'].includes(curT())&&OW.length>=6; const ids=item.pairIds||(four?[OW[0],OW[1],OW[OW.length-2],OW[OW.length-1]]:[...new Set([0,1,i])].slice(0,3)); const LT=k=>item.pairIds?R.q[k].in.t:R.q[k].name, RT=k=>item.pairR?item.pairR[k]:R.q[k].opts[R.q[k].c]; const L=ids.map(k=>({k,t:LT(k)})), Rr=ids.map(k=>({k,t:RT(k)}));
   const rr=rng(hashS('pair'+st.r)); for(let j=Rr.length-1;j>0;j--){ const m=Math.floor(rr()*(j+1)); [Rr[j],Rr[m]]=[Rr[m],Rr[j]]; }
   if(!PAIR||PAIR.r!==st.r) PAIR={r:st.r,sel:null,done:{},err:0};
   if(a!==null) return `<div class="fm-pair done">${ids.map(k=>`<div class="fm-prow" onclick="lb('${R.q[k].in.img}','${artLbCap(R.q[k].in)}')"><img src="${P(R.q[k].in.img)}" data-pk="${R.q[k].in.img}" alt=""><span><b>${LT(k)}</b><small>${mythOpt(RT(k))}</small></span></div>`).join('')}</div>`;
@@ -6238,7 +6250,7 @@ function qLayout(){ setTimeout(qFit,60); setTimeout(mwFit,60); { const m=documen
 function fbVar(){ return curT()==='kenner'?null:'A1'; }
 function fbView(Q,a){ const V=fbVar(), good=a===Q.c, f=fmtOf('q',st.r,st.i); const vd=fmtVerdict(f,good,Q,qKey()); const used=new Set();
   const W=artWhere(Q.in)||''; const cap=`<b>${Q.in.a||''}</b> · <i>${Q.in.t||''}</i>${W?' · '+String(W).split(',')[0]:''}`;
-  const head=V==='A3'?`<div class="fv-h ${good?'ok':'bad'}">${good?'✓':'✗'} ${vd}</div>`:`<div class="fv-h ${good?'ok':'bad'}"><span class="fv-ic">${good?'✓':'✗'}</span>${vd}</div>`;
+  const head=V==='A3'?`<div class="fv-h ${good?'ok':'bad'}">${good?'✓':'✗'} ${vd}</div>`:`<div class="fv-h ${good?'ok':'bad'}${String(vd).replace(/<[^>]+>/g,'').length<=34?' short':''}"><span class="fv-ic">${good?'✓':'✗'}</span>${vd}</div>`;
   const pic=`<div class="fv-pic ${V==='A3'?'wide':''}" onclick="lb('${Q.in.img}','${artLbCap(Q.in)}')"><span class="fv-vd ${good?'ok':'bad'}">${good?'✓ Goed':'✗ Fout'}</span>${Q.pin?`<span class="ph-pinw"><img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt=""><span class="sa-pin" style="left:${Q.pin.x}%;top:${Q.pin.y}%"><i>${Q.pin.l||''}</i><b></b></span></span>`:`<img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt="">`}</div>`;
   const AL=Q.also||[];
   const also=!AL.length?'':V==='A3'?`<div class="fv-tag">Ook te zien in</div><div class="fv-mos n${Math.min(3,AL.length)}">${AL.slice(0,3).map(w=>`<button onclick="lb('${w.img}','${artLbCap(w)}')"><img src="${P(w.img)}" data-pk="${w.img}" alt="${esc(w.t)}"></button>`).join('')}</div>`
@@ -7278,13 +7290,23 @@ function ewView(){ if(!EW) return hub(); st.view='eeuw'; const x=EW.items[EW.i],
      ${a!==cx&&EW_CUES[ewPeriod((a-1)*100+50)]&&ewPeriod((a-1)*100+50)!==ewPeriod(x.yr)?`<p class="ew-contrast">Jij koos de ${a}e eeuw (${ewPeriod((a-1)*100+50)}). Daar zou je eerder zien: ${EW_CUES[ewPeriod((a-1)*100+50)][0].toLowerCase()}.</p>`:''}</div>
    ${nextBar(EW.i<EW.items.length-1?'Volgende werk →':'Bekijk je score →','ewNext()',a===cx)}`:''}</div>`); }
 function ewSkip(){ if(!EW||EW.ans[EW.i]!==undefined) return; const used=new Set(EW.items.map(x=>x.img)); const alt=ewPool().filter(x=>!used.has(x.img)).sort(()=>Math.random()-.5)[0]; if(!alt) return; EW.items[EW.i]=alt; ewView(); }
-function ewAns(c){ if(!EW||EW.ans[EW.i]!==undefined) return; const x=EW.items[EW.i], cx=Math.floor(x.yr/100)+1; EW.ans[EW.i]=c; const p=c===cx?10:Math.abs(c-cx)===1?5:0; EW.pts+=p; if(p===10){ try{ sfx('correct'); }catch(e){} xpAdd(3); } ewView();
+function ewAns(c){ if(!EW||EW.ans[EW.i]!==undefined) return; const x=EW.items[EW.i], cx=Math.floor(x.yr/100)+1; EW.ans[EW.i]=c; if(c!==cx){ const k=Math.min(c,cx)+'-'+Math.max(c,cx); st.ewMix=st.ewMix||{}; st.ewMix[k]=(st.ewMix[k]||0)+1; EW.mix=EW.mix||{}; EW.mix[k]=(EW.mix[k]||0)+1; } const p=c===cx?10:Math.abs(c-cx)===1?5:0; EW.pts+=p; if(p===10){ try{ sfx('correct'); }catch(e){} xpAdd(3); } ewView();
   setTimeout(()=>{ const f=document.querySelector('.ew .fb'); if(f) f.scrollIntoView({behavior:'smooth',block:'center'}); },60); }
 function ewNext(){ if(EW.i<EW.items.length-1){ EW.i++; ewView(); scrollTo(0,0); } else ewEnd(); }
-function ewEnd(){ const pts=EW.pts, max=EW.items.length*10, best=Math.max(st.ewBest||0,pts), rec=pts>(st.ewBest||0); st.ewBest=best; st.ewPlays=(st.ewPlays||0)+1; save(); EW=null; st.view='ewres';
+function ewEnd(){ const fbk=ewFeedback(EW); const pts=EW.pts, max=EW.items.length*10, best=Math.max(st.ewBest||0,pts), rec=pts>(st.ewBest||0); st.ewBest=best; st.ewPlays=(st.ewPlays||0)+1; save(); EW=null; st.view='ewres';
   $(`<div class="dq rv"><div class="top"><button class="btn small" onclick="hub()">‹ Terug</button></div><div class="center" style="margin:14px 0">
    <div class="eyebrow">Raad de eeuw</div><h2 class="serif" style="margin:6px 0">${pts} van ${max} punten</h2><p class="muted">${rec?'Nieuw record!':'Je record: '+best+' punten.'} ${pts>=80?'Jij plaatst schilderijen als een kenner.':pts>=50?'Goed bezig: je stijlgevoel groeit.':'Tip: Deel 4 · Stijl en tijd leert je de kenmerken van elke periode.'}</p></div>
-   <button class="btn primary big" onclick="ewStart()">Nog een keer</button><button class="btn" style="margin-top:8px;width:100%" onclick="hub()">Terug naar vandaag</button></div>`); }
+   ${fbk}<button class="btn primary big" onclick="ewStart()">Nog een keer</button><button class="btn" style="margin-top:8px;width:100%" onclick="hub()">Terug naar vandaag</button></div>`); }
+/* persoonlijke feedback: welke eeuwen haal je door elkaar? */
+function ewFeedback(E){ try{ const M=st.ewMix||{}, G=(E&&E.mix)||{}; let best=null, bs=0;
+  for(const k in M){ const sc=M[k]+(G[k]||0)*2; if(M[k]>=2&&sc>bs){ bs=sc; best=k; } }
+  const nm=st.name?`, ${st.name}`:'';
+  if(!best){ const wrong=E?E.items.filter((x,i)=>E.ans[i]!==Math.floor(x.yr/100)+1).length:0; if(!wrong) return ''; return `<div class="ew-fb"><div class="ew-fb-h"><span class="ew-fb-av">${lauraSVG(0,true)}</span><p>Mooi gespeeld${nm}! Speel nog een paar rondes: dan zie ik welke eeuwen je door elkaar haalt en geef ik je gerichte geheugensteuntjes.</p></div></div>`; }
+  const [a,b]=best.split('-').map(Number), pool=ewPool(), pickC=c=>{ const items=(E?E.items:[]).filter(x=>Math.floor(x.yr/100)+1===c); const cand=items.length?items:pool.filter(x=>Math.floor(x.yr/100)+1===c); return cand[Math.floor(Math.random()*cand.length)]; };
+  const A=pickC(a), B=pickC(b); if(!A||!B) return '';
+  const col=(x,c)=>{ const per=ewPeriod(x.yr); return `<div class="ew-fb-c"><div class="ew-fb-img" onclick="lb('${x.img}','${String(x.a+' · '+x.t).replace(/'/g,'&#39;')}')"><img src="${P(x.img)}" alt=""></div><b>${c}e eeuw</b><small>${per}</small><ul>${(EW_CUES[per]||[]).map(t=>`<li>${t}</li>`).join('')}</ul></div>`; };
+  return `<div class="ew-fb"><div class="ew-fb-h"><span class="ew-fb-av">${lauraSVG(0,true)}</span><p>Ik zie dat je vaak de <b>${a}e</b> en de <b>${b}e eeuw</b> door elkaar haalt${nm}. Geen zorgen, dat overkomt kenners ook. Let hierop:</p></div><div class="ew-fb-g">${col(A,a)}${col(B,b)}</div><button class="btn" style="width:100%;margin-top:10px" onclick="ewPractice(${a},${b})">Oefen dit in Stijl en tijd →</button></div>`; }catch(e){ return ''; } }
+function ewPractice(a,b){ const T=TRACKS.stijl?'stijl':'n4'; try{ setTrack(T); home(); }catch(e){ hub(); } }
 function ewCard(){ return `<button class="rv-card ew-card" onclick="ewStart()"><span class="rv-ic">⏳</span><span class="rv-tx"><b>Raad de eeuw</b><small>${st.ewBest?'Record: '+st.ewBest+' van 100':'Plaats 10 schilderijen in hun tijd'}</small></span></button>`; }
 
 /* ---------- Museummodus: in het museum kies je een werk en Laura vertelt ---------- */
@@ -7436,8 +7458,70 @@ function lsPopCheck(){ if(st.lauraStory||st.lsPop===dqDay()||(st.lsPopN||0)>=2||
      <button class="btn primary big" onclick="this.closest('.lb').remove();lsStart()">Vertel maar</button><button class="btn small" style="margin-top:8px" onclick="this.closest('.lb').remove()">Een andere keer</button></div>`; qModal?qModal(m):document.body.appendChild(m); },2600); }
 function lsCard(){ if(st.lauraStory||!st.introDone) return ''; return `<button class="rv-card ls-card" onclick="lsStart()"><span class="rv-ic">💛</span><span class="rv-tx"><b>Waarom ik deze app maakte</b><small>Laura vertelt · 2 minuten</small></span></button>`; }
 
+/* vierde symbool per les (basis 1-4, deel 2, deel 3): ABC-vraag, ook in de koppelpuzzel */
+const SYM4={
+'basis|0':{ icon:null, name:'De granaatappel', in:{img:'dy5', t:'Madonna met de granaatappel', a:'Sandro Botticelli', y:'ca. 1487', where:'Galleria degli Uffizi, Florence', s:'Botticelli Madonna of the Pomegranate'},
+  question:'Het Christuskind houdt een opengebroken granaatappel vast, vol rode pitten. Waar staat die vrucht voor?',
+  opts:['Voor de Kerk en de opstanding: veel zaden samen in één schil','Voor rijkdom: alleen rijke families konden hem betalen','Voor de herfst: het schilderij hoorde bij een feest in oktober'], c:0,
+  exp:'De <b>granaatappel</b> heeft honderden zaden binnen één schil. Zo werd hij een beeld van de <b>Kerk</b>: veel gelovigen, één geloof. Het rode sap deed denken aan het <b>bloed</b> van Christus, en via het verhaal van Proserpina, die na een paar granaatpitten elk voorjaar terugkeert uit de onderwereld, ook aan de <b>opstanding</b>. Houdt het kind hem vast, dan weet het al wat er komen gaat.', also:[]},
+'basis|1':{ icon:null, name:'De gebroken kruik', in:{img:'dy4', t:'De gebroken kruik', a:'Jean-Baptiste Greuze', y:'1771', where:'Musée du Louvre, Parijs', s:'Greuze La cruche cassee'},
+  question:'Een meisje met een verfomfaaide jurk houdt een kruik met een groot gat vast. Wat vertelt die gebroken kruik?',
+  opts:['Dat ze haar onschuld kwijt is','Dat ze straf krijgt omdat ze iets liet vallen','Dat de waterput in het dorp droog staat'], c:0,
+  exp:'Een <b>gebroken kruik</b> was een bekend beeld voor <b>verloren maagdelijkheid</b>: wat kapot is, maak je niet meer heel. Greuze geeft extra hints: haar jurk is losgeraakt, de bloemen in haar schort zijn verwelkt. Het lijkt een lief meisje, maar het verhaal is ondeugend. Ook in Hollandse genrestukken betekent een kapotte kruik of eierschaal vaak hetzelfde.', also:[]},
+'basis|2':{ icon:null, name:'De ogen op een schaal', in:{img:'dy7', t:'De heilige Lucia', a:'Francesco del Cossa', y:'ca. 1473–1474', where:'National Gallery of Art, Washington', s:'Francesco del Cossa Saint Lucy'},
+  question:'Deze heilige houdt een takje vast met daaraan twee ogen. Wie is zij?',
+  opts:['De heilige Lucia','De heilige Agatha','De heilige Cecilia'], c:0,
+  exp:'De <b>ogen</b> zijn het attribuut van de heilige <b>Lucia</b>. Volgens de legende werden haar ogen uitgestoken, of rukte ze ze zelf uit om een aanbidder af te schrikken. Haar naam komt van <i>lux</i>, licht, en ze is de beschermheilige van blinden. Let op het verschil: Agatha draagt borsten op een schaal, Cecilia een orgeltje.', also:[]},
+'basis|3':{ icon:null, name:'Het dode vogeltje', in:{img:'dy2', t:'Meisje dat rouwt om haar dode vogel', a:'Jean-Baptiste Greuze', y:'1765', where:'Scottish National Gallery, Edinburgh', s:'Greuze Girl dead canary'},
+  question:'Een meisje treurt om haar dode vogeltje, dat op zijn kooitje ligt. Waar gaat dit schilderij eigenlijk over?',
+  opts:['Over verloren onschuld: een dubbele bodem','Over dierenliefde: ze mist haar huisdier','Over armoede: ze kan geen nieuwe vogel kopen'], c:0,
+  exp:'Op het eerste gezicht is dit een lief verdrietig meisje. Maar een <b>dood of gevlogen vogeltje</b> bij een <b>kooi</b> was in de 17e en 18e eeuw een bekende <b>dubbele bodem</b>: de onschuld is weg. De schrijver Diderot zag het al in 1765 en schreef er een hele pagina over. In het Hollands betekende "vogelen" zelfs vrijen.', also:[]},
+'mix|0':{ icon:null, name:'Cupido met een kaart', in:{img:'dy8', t:'Staande virginaalspeelster', a:'Johannes Vermeer', y:'ca. 1670–1672', where:'National Gallery, Londen', s:'Vermeer Lady Standing at a Virginal'},
+  question:'Achter de vrouw hangt een schilderij van Cupido die één speelkaart omhooghoudt. Wat betekent dat?',
+  opts:['Ware liefde geldt maar voor één geliefde','Liefde is een gok, net als kaartspelen','Liefde brengt je naar verre landen'], c:0,
+  exp:'Vermeer haalde dit beeld uit een <b>embleemboek</b> van Otto van Veen: <b>Cupido</b> houdt een kaartje omhoog met het getal één. Het motto zegt dat volmaakte liefde maar <b>één</b> persoon geldt. Samen met het muziekinstrument (muziek = liefde) maakt het duidelijk: deze vrouw is trouw aan haar geliefde.', also:[]},
+'mix|1':{ icon:null, name:'De ekster', in:{img:'dy6', t:'De ekster op de galg', a:'Pieter Bruegel de Oude', y:'1568', where:'Hessisches Landesmuseum, Darmstadt', s:'Bruegel Magpie on the Gallows'},
+  question:'Op de galg zit een ekster, terwijl boeren eronder dansen. Waar staat de ekster voor?',
+  opts:['Voor roddel en kletspraat','Voor geluk en rijkdom','Voor de ziel die naar de hemel vliegt'], c:0,
+  exp:'De <b>ekster</b> kwettert de hele dag: hij stond voor <b>roddel en kwaadsprekerij</b>. Bruegel speelt met het spreekwoord dat kletsen je aan de galg brengt. Volgens zijn eerste biograaf liet hij dit schilderij na aan zijn vrouw, met de uitleg dat het over kwaadsprekers ging. Linksonder poept iemand bij de galg: zijn mening over roddelaars.', also:[]},
+'mix|2':{ icon:null, name:'De adelaar bij de schrijver', in:{img:'dy3', t:'Johannes op Patmos', a:'Jheronimus Bosch', y:'ca. 1489', where:'Gemäldegalerie, Berlijn', s:'Bosch Saint John on Patmos'},
+  question:'Een man schrijft op een eiland; naast hem staat een adelaar. Wie is hij?',
+  opts:['Johannes de evangelist','Johannes de Doper','De heilige Hiëronymus'], c:0,
+  exp:'Elke evangelist heeft een eigen dier: <b>Mattheüs</b> een engel, <b>Marcus</b> een leeuw, <b>Lucas</b> een stier en <b>Johannes</b> een <b>adelaar</b>, omdat zijn evangelie het hoogst zou "vliegen". Op het eiland <b>Patmos</b> schreef hij het boek Openbaring. Bosch zette rechtsonder een duiveltje met een bril neer dat zijn pennenzak wil stelen.', also:[]},
+'mix|3':{ icon:null, name:'De lantaarn bij daglicht', in:{img:'dy12', t:'Diogenes zoekt een mens', a:'Jacob Jordaens', y:'ca. 1642', where:'Gemäldegalerie Alte Meister, Dresden', s:'Jordaens Diogenes'},
+  question:'Een oude man loopt op klaarlichte dag met een brandende lantaarn over de markt. Wat zoekt hij?',
+  opts:['Een eerlijk mens','Zijn verloren geldbuidel','De weg naar huis'], c:0,
+  exp:'De Griekse filosoof <b>Diogenes</b> liep volgens het verhaal overdag met een <b>lantaarn</b> door Athene: "Ik zoek een mens", een echt eerlijk mens. Niemand voldeed. De lantaarn werd zo een beeld van <b>de zoektocht naar waarheid en deugd</b>. Jordaens maakt er een drukke markt van, vol mensen die zijn grap niet snappen.', also:[]},
+'mix|4':{ icon:null, name:'De sfinx', in:{img:'dy9', t:'Oedipus en de sfinx', a:'Jean-Auguste-Dominique Ingres', y:'1808', where:'Musée du Louvre, Parijs', s:'Ingres Oedipus and the Sphinx'},
+  question:'Een wezen met een leeuwenlijf, vleugels en een vrouwenhoofd stelt Oedipus een vraag. Waar staat de sfinx voor?',
+  opts:['Voor het raadsel en verborgen kennis','Voor kracht in de oorlog','Voor trouw tot de dood'], c:0,
+  exp:'De Griekse <b>sfinx</b> gaf reizigers een <b>raadsel</b>: wat loopt ’s ochtends op vier benen, ’s middags op twee en ’s avonds op drie? Wie het fout had, werd verslonden; kijk maar naar de botten linksonder. Oedipus wist het: de mens. Zo werd de sfinx een beeld van <b>raadsels en verborgen wijsheid</b>.', also:[]},
+'mix|5':{ icon:null, name:'De hand op het hart', in:{img:'dy10', t:'Edelman met de hand op de borst', a:'El Greco', y:'ca. 1580', where:'Museo del Prado, Madrid', s:'El Greco Nobleman with his Hand on his Chest'},
+  question:'Een edelman legt zijn hand plechtig op zijn borst en kijkt ons recht aan. Wat betekent dat gebaar?',
+  opts:['Hij zweert trouw: een eed of belofte','Hij heeft pijn aan zijn hart','Hij groet een vriend op straat'], c:0,
+  exp:'Een <b>hand op het hart</b> is het gebaar van de <b>eed</b>: oprechtheid en trouw. Let op het gouden zwaardgevest: misschien legt deze ridder een gelofte af, bijvoorbeeld bij zijn toetreding tot een ridderorde. Zo zie je weer: één gebaar vertelt het hele verhaal.', also:[]},
+'n3|0':{ icon:null, name:'Twee spiegels', in:{img:'dy11', t:'Vrouw met een spiegel', a:'Titiaan', y:'ca. 1515', where:'Musée du Louvre, Parijs', s:'Titian Woman with a Mirror'},
+  question:'Een man houdt twee spiegels op, zodat de vrouw zich van voren én van achteren ziet. Wat laat Titiaan zien?',
+  opts:['Dat een schilderij alle kanten kan tonen, net als een beeld','Dat de vrouw haar kapper niet vertrouwt','Dat spiegels in Venetië goedkoop waren'], c:0,
+  exp:'Met <b>twee spiegels</b> zien we de vrouw van alle kanten. Daarmee doet Titiaan mee aan een oude wedstrijd, de <i>paragone</i>: beeldhouwers zeiden dat hun kunst beter was omdat je eromheen kon lopen. Titiaan laat zien dat een schilder dat ook kan. Tegelijk is de spiegel een vanitas-teken: schoonheid is vergankelijk.', also:[]},
+'n3|1':{ icon:null, name:'De slang onder de voet', in:{img:'dy1', t:'Madonna dei Palafrenieri', a:'Caravaggio', y:'1605–1606', where:'Galleria Borghese, Rome', s:'Caravaggio Madonna dei Palafrenieri'},
+  question:'In fel licht zetten Maria en het kind samen hun voet op een slang. Wat betekent dat?',
+  opts:['Samen overwinnen ze het kwaad en de zonde','Ze verjagen een gevaarlijk dier uit huis','Ze dansen een oud volksdansje'], c:0,
+  exp:'In Genesis zegt God dat een nakomeling van de vrouw de <b>slang de kop zal vermorzelen</b>. De slang staat voor de <b>zonde</b> en de duivel. Destijds discussieerde men wie dat deed: Maria of Christus. Caravaggio laat ze het <b>samen</b> doen. Het harde licht uit de donkere ruimte maakt het moment extra dramatisch.', also:[]},
+'n3|2':{ icon:null, name:'De grendel', in:{img:'dy13', t:'De grendel', a:'Jean-Honoré Fragonard', y:'ca. 1777', where:'Musée du Louvre, Parijs', s:'Fragonard The Bolt'},
+  question:'Een man schuift de grendel op de deur terwijl hij een vrouw vasthoudt; het bed is al omgewoeld. Waar wijst die grendel op?',
+  opts:['Op verleiding: een liefdesscène met een knipoog','Op een inbraak die nog net mislukt','Op een ruzie over de huur'], c:0,
+  exp:'De <b>grendel</b> die dichtgaat zegt genoeg over wat er komt, en wordt vaak ook als erotische knipoog gelezen. Op het hele schilderij ligt links op tafel ook een <b>appel</b>: de <b>verleiding</b> uit de zondeval. Het omgevallen vaasje en het rommelige bed maken het compleet. Fragonard maakte als tegenhanger een heilig tafereel: aardse tegenover hemelse liefde.', also:[]},
+'n3|3':{ icon:null, name:'Namen in de rotsen', in:{img:'dy14', t:'Napoleon trekt over de Alpen', a:'Jacques-Louis David', y:'1801', where:'Château de Malmaison', s:'David Napoleon Crossing the Alps'},
+  question:'Napoleon op een steigerend paard. In de rotsen staan de namen Hannibal, Karel de Grote en Bonaparte. Waarom?',
+  opts:['Hij zet zichzelf in het rijtje van de grootste veroveraars','Het zijn de namen van zijn drie paarden','Het zijn soldaten die op de tocht stierven'], c:0,
+  exp:'<b>Hannibal</b> en <b>Karel de Grote</b> trokken ook met een leger over de Alpen. Door zijn naam ernaast in de steen te zetten, plaatst Napoleon zich in hun rij: <b>macht in beeld</b>. In werkelijkheid reed hij op een muilezel over een droog pad. Napoleon vroeg David hem "kalm op een wild paard" te schilderen.', also:[]}
+};
+function addSym4(){ try{ for(const k in SYM4){ const [T,r]=k.split('|'), R=TRACKS[T]&&TRACKS[T].rounds[+r]; if(!R||R.q.some(q=>q.name===SYM4[k].name)) continue; let at=R.q.length; while(at>0&&R.q[at-1].pairX) at--; R.q.splice(at,0,{...SYM4[k],sym4:1}); } }catch(e){} }
+
 function addPairX(){ try{ for(const T in TRACKS){ if(T==='kenner'||!TRACKS[T].rounds) continue; TRACKS[T].rounds.forEach((R,r)=>{ if(!R||R.soon||!R.q||R.q.some(q=>q.pairX||q.pairIds)) return;
-    let i=R.q.findIndex((q,k)=>!q.type&&fmtBase('q',T,r,k)==='pair'); if(i<0&&fmtBase('q',T,r,R.q.length)==='pair') i=R.q.length-1; if(i>=0) R.q.push({...R.q[i],pairX:1,also:[]}); }); } }catch(e){} } /* elke koppelpuzzel als extra vraag; de eigen vraag blijft */
+    let has=false; for(let k=0;k<=R.q.length+2;k++){ if((!R.q[k]||!R.q[k].type)&&fmtBase('q',T,r,k)==='pair'){ has=true; break; } } if(!has) return;
+    let src=R.q.length-1; while(src>0&&R.q[src].type) src--; R.q.push({...R.q[src],pairX:1,also:[]}); }); } }catch(e){} } /* elke koppelpuzzel als extra vraag; de eigen vragen blijven */
 function addPairBron(){ try{ const R=TRACKS.basis.rounds[4]; if(!R||R.q.length!==10) return;
   R.q.push({icon:null, name:'Koppel: welke bron?', in:R.q[1].in, question:'Uit welk boek komt elk verhaal?', opts:['Alles goed gekoppeld','Niet goed gekoppeld'], c:0, pairIds:[1,3,5,7], pairR:{1:'De Bijbel',3:'Ovidius’ Metamorfosen',5:'De Gulden Legende',7:'Ripa’s Iconologia'},
     pairP:'Uit welk boek komt elk verhaal? Tik eerst op een schilderij en daarna op de bron.',
@@ -13893,6 +13977,7 @@ function finalView(){
     const ms=Math.max(0,F.m.length-F.miss), wp=F.w.reduce((s,w)=>s+(w.pts||0),0), wmax=F.w.length*4, TL=tlState().end, tn=tlItems().length, ts=TL&&!TL.skipped?TL.score:0, tot=ms+wp+ts, max=F.m.length+wmax+tn, pct=Math.round(tot/max*100);
     const firstScore=!F.score; F.score={tot,max,pct}; if(!F.best||pct>F.best) F.best=pct; save(); if(firstScore&&trackDone(t)) setTimeout(()=>{ try{ finBadgeModal(t); }catch(e){} },700); if(t==='basis'&&trackDone('basis')) setTimeout(kennerUnlockModal,900);
     try{ voxLoad('guides'); }catch(e){}
+    if(trackDone(t)&&!(st.mile||{})[t+'|d']) setTimeout(()=>{ try{ courseDone(t,0); }catch(e){} },2600);
     h+=`<div class="card center award">${finScene(t,pct)}<div class="eyebrow">Uitslag eindtoets</div><div class="score">${tot} / ${max}</div>
       <p>${F.w.length?`Wie ben ik?: <b>${wp}/${wmax}</b> · `:''}Koppelen: <b>${ms}/${F.m.length}</b> · Tijdlijn: <b>${ts}/${tn}</b></p>
       <div class="tier ${pct>=90?'goud':pct>=60?'zilver':'brons'}">${pct}%${F.best>pct?` · beste: ${F.best}%`:''}</div>
@@ -14336,10 +14421,10 @@ async function statsView(days){ days=days||30; st.view='stats'; const key=localS
     <h3>Bezoekers per dag</h3><div class="sday">${(D.days||[]).map(d=>`<div title="${d.d}: ${d.n}"><i style="height:${Math.max(4,Math.round(d.n/Math.max(...D.days.map(x=>x.n))*60))}px"></i></div>`).join('')}</div></div>`); }
 try{ if(localStorage.getItem('kml-statskey')&&/[?&]stats=/.test(location.search)) setTimeout(()=>statsView(),600); }catch(e){}
 
-try{ addPairX(); }catch(e){} try{ addPairBron(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){}
+try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){}
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='1795991650';
+const BUILD='1796027873';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); if(m&&m[1]!==BUILD&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>location.reload(); document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
