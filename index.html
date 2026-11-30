@@ -14238,9 +14238,10 @@ const kennerStarted = () => (typeof KENNER_ROUNDS!=='undefined')&&KENNER_ROUNDS.
 const isOpen = t => t==='basis'||t==='tech'||(t==='kenner'&&(kennerStarted()||(st.mile&&st.mile['kenner|unl'])))||t==='hg'||t==='stijl'||(TRACKS[t]&&TRACKS[t].museum)||basisDone()||st.beta||!!(st.unl&&st.unl[t]);
 function chooseTrack(t){ if(!isOpen(t)) return; setTrack(t); home(); }
 const ROUTE_GROUPS = [
-  {id:'symb', ic:'🎨', t:'Symboliek in de kunst', s:'In de volgorde van Jouw route: eerst leren kijken, dan de drie verhalenboeken, dan tijd en stijl, verdieping en meesterschap.', tr:['basis','tech','bijbel','myth','heilig','mix','n3','n4','deugden','ge','kenner','n5']},
+  {id:'symb', ic:'🎨', t:'Symboliek in de kunst', s:'Eén doorlopende cursus in vijf delen: van de basis tot de kennersblik.', tr:['basis','mix','n3','n4','n5']},
+  {id:'spec', ic:'📚', t:'Specialisaties', s:'Duik dieper in één onderwerp: Bijbelse verhalen, mythologie, heiligen, deugden en ondeugden, en de Gouden Eeuw.', tr:['bijbel','myth','heilig','deugden','ge']},
   {id:'hg', ic:'🦁', t:'Hollandse glorie', s:'Kunst- en vaderlandse geschiedenis in acht lessen, van de middeleeuwen tot nu. Rembrandt is je gids.', tr:['hg']},
-  {id:'stijl', ic:'🖼️', t:'Stijlen herkennen', s:'Zeven lessen om stijlen uit elkaar te houden, met geheugensteuntjes en een meesterproef. Laura is je gids.', tr:['stijl']},
+  {id:'kijk', ic:'🔍', t:'Kunst herkennen', s:'Stijlen uit elkaar houden, goede kunst herkennen en ontdekken hoe een kunstwerk gemaakt is.', tr:['stijl','kenner','tech']},
   {id:'mus', ic:'🏛️', t:'Musea', s:'Bereid je museumbezoek voor: de topstukken en hun symboliek. Musea door het hele land.', tr:['rijks','maur',...EXTRA_MUSEUMS.map(m=>m.id)]}];
 function trackBar(t){ const R=TRACKS[t].rounds, n=R.length, d=trackProgress(t), started=R.some((_,r)=>roundDone(r,t)>0); return {n,d,started,pct:Math.round(d/n*100)}; }
 function routeCard(t){ const T=TRACKS[t], done=trackDone(t), b=trackBar(t), lock=!isOpen(t);
@@ -14249,9 +14250,9 @@ function routeCard(t){ const T=TRACKS[t], done=trackDone(t), b=trackBar(t), lock
       <div class="ptxt"><div class="eyebrow">${T.eyebrow}</div><div class="t">${T.title}</div><div class="s">${T.desc}</div>
       <div class="pbar"><i style="width:${b.pct}%"></i></div>
       <div class="pmeta">${lock?'🔒 Rond eerst de basis af':done?`🏅 ${trackTier(t)} · voltooid`:`${b.d} van ${b.n} ${'lessen'} klaar${st.t===t?' · <b>huidige cursus</b>':''}`}</div></div></button>`; }
-const SHORT={basis:'De basis',kenner:'Goede kunst herkennen',mix:'Deel 2: verdieping',n3:'Deel 3: meesterlijk kijken',deugden:'Deugden & ondeugden',bijbel:'Bijbelse verhalen',myth:'Mythologie',ge:'Gouden Eeuw & Verlichting',hg:'Hollandse glorie',rijks:'Rijksmuseum',maur:'Mauritshuis',km:'Kröller-Müller',cm:'Centraal Museum',bf:'Bonnefanten',rt:'Rijksmuseum Twenthe',hl:'Paleis Het Loo',fm:'Fries Museum',gm:'Groninger Museum',dm:'Drents Museum',zm:'Zeeuws Museum',kr:'Museum Krona'};
+const SHORT={basis:'Deel 1: De basis',n4:'Deel 4: Stijl en tijd',n5:'Deel 5: De kennersblik',heilig:'Heiligen en legenden',stijl:'Stijlen herkennen',tech:'Hoe is het gemaakt?',kenner:'Goede kunst herkennen',mix:'Deel 2: verdieping',n3:'Deel 3: meesterlijk kijken',deugden:'Deugden & ondeugden',bijbel:'Bijbelse verhalen',myth:'Mythologie',ge:'Gouden Eeuw & Verlichting',hg:'Hollandse glorie',rijks:'Rijksmuseum',maur:'Mauritshuis',km:'Kröller-Müller',cm:'Centraal Museum',bf:'Bonnefanten',rt:'Rijksmuseum Twenthe',hl:'Paleis Het Loo',fm:'Fries Museum',gm:'Groninger Museum',dm:'Drents Museum',zm:'Zeeuws Museum',kr:'Museum Krona'};
 const CITY={rijks:'Amsterdam',maur:'Den Haag',km:'Otterlo',cm:'Utrecht',bf:'Maastricht',rt:'Enschede',hl:'Apeldoorn',fm:'Leeuwarden',gm:'Groningen',dm:'Assen',zm:'Middelburg',kr:'Uden'};
-const SEGN={symb:'Symboliek',hg:'Hollandse glorie',mus:'Musea'};
+const SEGN={symb:'Symboliek',spec:'Specialisaties',hg:'Hollandse glorie',kijk:'Kunst herkennen',mus:'Musea'};
 const groupOf=t=>(ROUTE_GROUPS.find(g=>g.tr.includes(t))||ROUTE_GROUPS[0]).id;
 let routeTab=null;
 function tilesHtml(tab){ const g=ROUTE_GROUPS.find(x=>x.id===tab); return `<div class="tiles">${g.tr.map(t=>{ const b=trackBar(t),lock=!isOpen(t),cur=st.t===t,dn=trackDone(t),d=diffOf(t);
@@ -14259,11 +14260,11 @@ function tilesHtml(tab){ const g=ROUTE_GROUPS.find(x=>x.id===tab); return `<div 
       <div class="tn">${SHORT[t]||TRACKS[t].title}</div><div class="tm">${lock?'🔒 Gaat open na De basis':dn?'🏅 voltooid':(CITY[t]?CITY[t]+' · ':'')+b.d+'/'+b.n+(' lessen')}${d&&!lock?' · '+DIFFS[d].ic:''}</div>
       ${lock?'':`<div class="pbar"><i style="width:${b.pct}%"></i></div>`}</button>`; }).join('')}</div>`; }
 const segHtml=(tab,fn)=>`<div class="seg">${ROUTE_GROUPS.filter(g=>fn!=='setRouteTab'||g.id!=='mus').map(g=>`<button class="${g.id===tab?'on':''}" onclick="${fn}('${g.id}')">${g.ic}<br>${SEGN[g.id]}</button>`).join('')}</div>`;
-const segNote=tab=>tab==='symb'?`<p class="muted" style="font-size:.84rem;margin:-4px 2px 10px">Begin met <b>De basis</b>${basisDone()||st.beta?'':'; daarna gaan de verdieping en de specialisaties open'}.</p>`:tab==='mus'?`<p class="muted" style="font-size:.84rem;margin:-4px 2px 10px">Twaalf musea, elk in drie lessen. Ideaal als voorbereiding op een bezoek.</p>`:`<p class="muted" style="font-size:.84rem;margin:-4px 2px 10px">Acht niveaus kunst- en vaderlandse geschiedenis, van de middeleeuwen tot nu.</p>`;
+const segNote=tab=>tab==='spec'?(basisDone()||st.beta?'':`<p class="muted" style="font-size:.84rem;margin:-4px 2px 10px">Gaan open zodra je <b>De basis</b> hebt afgerond.</p>`):tab==='symb'?`<p class="muted" style="font-size:.84rem;margin:-4px 2px 10px">Begin met <b>De basis</b>${basisDone()||st.beta?'':'; daarna gaan de volgende delen en de specialisaties open'}.</p>`:tab==='mus'?`<p class="muted" style="font-size:.84rem;margin:-4px 2px 10px">Twaalf musea, elk in drie lessen. Ideaal als voorbereiding op een bezoek.</p>`:tab==='hg'?`<p class="muted" style="font-size:.84rem;margin:-4px 2px 10px">Acht niveaus kunst- en vaderlandse geschiedenis, van de middeleeuwen tot nu.</p>`:'';
 
 /* ---------- Startscherm: cursus / vrij spelen / museumroute ---------- */
 let pathMode=null; // 'course' | 'mus'
-const SPECS=['deugden','bijbel','myth','ge','kenner'];
+const SPECS=['bijbel','myth','heilig','deugden','ge'];
 function openCourse(){ lauraTip('course'); pathMode='course'; routeTab=(routeTab==='mus'||!routeTab)?(groupOf(st.t||'basis')==='mus'?'symb':groupOf(st.t||'basis')):routeTab; paths(); }
 function openMuseums(){ lauraTip('musea'); pathMode='mus'; routeTab='mus'; paths(); }
 function freePlay(){ lauraTip('free'); st.view='free'; if(symOpen()&&!st.symSeen){ st.symSeen=1; setTimeout(symUnlockedModal,300); } save();
@@ -14287,7 +14288,7 @@ function paths(){
   $(`<div>
     <div class="hdr" style="margin-top:4px"><button class="chip" onclick="hub()">‹ Hoofdmenu</button><button class="chip gold" onclick="openFav('paths')">♥ ${favCount()||''}</button></div>
     <h1 style="margin:10px 0 10px">${pathMode==='mus'?'Kies een museum':'Kies een cursus'}</h1>
-    ${pathMode==='mus'?segNote('mus')+tilesHtml('mus'):['symb','hg','stijl'].map(g=>{ const G=ROUTE_GROUPS.find(x=>x.id===g); return `<h2 class="hx-h" style="margin-top:18px">${G.ic} ${G.t}</h2><p class="muted" style="font-size:.84rem;margin:-2px 2px 10px">${G.s}</p>${g==='symb'?segNote(g):''}${tilesHtml(g)}`; }).join('')}
+    ${pathMode==='mus'?segNote('mus')+tilesHtml('mus'):['symb','spec','hg','kijk'].map(g=>{ const G=ROUTE_GROUPS.find(x=>x.id===g); return `<h2 class="hx-h" style="margin-top:18px">${G.ic} ${G.t}</h2><p class="muted" style="font-size:.84rem;margin:-2px 2px 10px">${G.s}</p>${g==='symb'||g==='spec'?segNote(g):''}${tilesHtml(g)}`; }).join('')}
     <div class="row" style="margin-top:16px;justify-content:center"><button class="chip gold" onclick="openFav('paths')">♥ Mijn museum${favCount()?' ('+favCount()+')':''}</button><button class="chip" onclick="glossary()">📖 Begrippenlijst</button><button class="chip" onclick="startIntro('paths')">🎓 Startcursus</button></div>
     ${betaToggle()}
   </div>`);
