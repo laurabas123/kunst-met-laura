@@ -7875,6 +7875,10 @@ function hub(){ st.view='start'; pathMode=null; save(); setTimeout(()=>{ try{ co
     <div class="hx-top"><div class="hb-mark">Kunst met <i>Laura</i></div><button class="hx-me" onclick="meView()" aria-label="Jouw profiel">${lauraSVG(0,true)}</button></div>
     <h1 class="hx-hello hk-hello">${gr}${st.name?', '+esc(st.name):''}</h1>
     <div class="hk-stats"><button onclick="meView()"><b>${streak}</b> ${streak===1?'dag':'dagen'} op rij</button><span aria-hidden="true">·</span><button onclick="meView()">${I.name}</button><span aria-hidden="true">·</span><button onclick="${ch?'chestOpen()':'meView()'}"><b>${ch}</b> ${ch===1?'kistje':'kistjes'}</button></div>
+    ${(()=>{ const m=/^Les (\d+)/.exec(N.s||''), cta=m?(N.lbl==='Ga verder'?'Verder met les '+m[1]:'Start les '+m[1]):N.lbl, sub=(N.s||'').replace(/^Les \d+ · /,'');
+      return `<div class="hk-hero"><button class="hk-frame" onclick="${N.fn}" aria-label="${esc(cta)}"><span class="hk-gilt"><span class="hk-mat">${N.img?`<img src="${P(N.img)}" data-pk="${N.img}" alt="">`:''}</span></span></button>
+      <div class="hk-side"><span class="hk-eb">Hier ga je verder</span><div class="hk-plaque"><b>${N.t}${m?', les '+m[1]:''}</b>${m&&/ · /.test(N.s)?`<small>${sub}</small>`:(!m?`<small>${N.s}</small>`:'')}</div>
+      <button class="hk-cta" onclick="${N.fn}">${cta}</button></div></div>`; })()}
     <h2 class="hx-h hk-h" style="margin-top:14px">Vandaag</h2>
     <div class="hk-tiles">
       <button class="hk-tile ${dqd?'done':''}" onclick="dqStart()"><span class="hk-gilt sm"><span class="hk-mat"><img src="${P('q1')}" alt=""></span></span><b>Dagquiz</b><small>${dqd?`${st.dq[dqDay()].score}/5 goed`:'5 vragen'}</small></button>
@@ -7882,10 +7886,6 @@ function hub(){ st.view='start'; pathMode=null; save(); setTimeout(()=>{ try{ co
       ${ch?`<button class="hk-tile" onclick="chestOpen()"><span class="hk-gilt sm"><span class="hk-mat hk-ico"><img src="${P('g1')}" alt=""><svg width="46" height="46" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 17h24v14H8z"/><path d="M8 17c0-5 5-8 12-8s12 3 12 8"/><path d="M17 21h6v4h-6z"/><path d="M8 24h9M23 24h9"/></svg></span></span><b>${ch} ${ch===1?'kistje':'kistjes'}</b><small>Open ze</small></button>`
         :`<button class="hk-tile" onclick="freePlay()"><span class="hk-gilt sm"><span class="hk-mat hk-ico"><img src="${P('b3')}" alt="">${ic('practice')}</span></span><b>Oefenen</b><small>Symbolen raden</small></button>`}
     </div>
-    ${(()=>{ const m=/^Les (\d+)/.exec(N.s||''), cta=m?(N.lbl==='Ga verder'?'Verder met les '+m[1]:'Start les '+m[1]):N.lbl, sub=(N.s||'').replace(/^Les \d+ · /,'');
-      return `<div class="hk-hero"><button class="hk-frame" onclick="${N.fn}" aria-label="${esc(cta)}"><span class="hk-gilt"><span class="hk-mat">${N.img?`<img src="${P(N.img)}" data-pk="${N.img}" alt="">`:''}</span></span></button>
-      <div class="hk-side"><span class="hk-eb">Hier ga je verder</span><div class="hk-plaque"><b>${N.t}${m?', les '+m[1]:''}</b>${m&&/ · /.test(N.s)?`<small>${sub}</small>`:(!m?`<small>${N.s}</small>`:'')}</div>
-      <button class="hk-cta" onclick="${N.fn}">${cta}</button></div></div>`; })()}
     ${momentCard()}${goalBar()}
     ${routeCard2()}${dxCard()}${rvCard()}${ewCard()}${mmCard()}
     <div id="top3" style="margin-top:14px">${top3HTML()}</div>
