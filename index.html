@@ -1587,7 +1587,7 @@ const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICT
 const P = k => { if(window.IMG&&window.IMG[k]) return window.IMG[k]; if(/^n3_/.test(k)){ ensureBundle('n3'); return BLANK; } if(/^s4[a-f]\d/.test(k)){ ensureBundle('n4'); return BLANK; } if(/^j[jklm](\d|B)$/.test(k)){ ensureBundle('bj2'); return BLANK; } if(/^hl[2479C]$/.test(k)){ ensureBundle('heil'); return BLANK; } if(/^yy[0-9]/.test(k)){ ensureBundle('yy'); return BLANK; } if(/^br[0-9]$/.test(k)||/^d[zy][0-9B-C]+$/.test(k)){ ensureBundle('bron'); return BLANK; } const m=EXTRA_MUSEUMS.find(m=>m.bre.test(k)); if(!m) return 'img/'+k+'.jpg?v=3';
   const cur=TRACKS[st.t]&&TRACKS[st.t].bundle; if(cur && cur!==m.bundle && BUNDLES[cur]!=='ok') return BLANK; ensureBundle(m.bundle); return BLANK; };
 const BUNDLES={};
-function ensureBundle(id){ if(BUNDLES[id]) return; BUNDLES[id]='loading'; const s=document.createElement('script'); s.src='img/mus_'+id+'.js?v=6'; s.async=true; s.onerror=()=>{BUNDLES[id]=null;}; document.head.appendChild(s); }
+function ensureBundle(id){ if(BUNDLES[id]) return; BUNDLES[id]='loading'; const s=document.createElement('script'); s.src='img/mus_'+id+'.js?v=7'; s.async=true; s.onerror=()=>{BUNDLES[id]=null;}; document.head.appendChild(s); }
 function ensureBundleFor(k){ const m=EXTRA_MUSEUMS.find(m=>m.bre.test(k)); if(m) ensureBundle(m.bundle); }
 window.bundleLoaded = id => { BUNDLES[id]='ok'; try{ document.querySelectorAll('img[data-pk]').forEach(im=>{ const u=P(im.dataset.pk); if(u&&u!==BLANK) im.src=u; }); }catch(e){} if(st.view==='start'){ const y=window.scrollY; hub(); setTimeout(()=>window.scrollTo(0,y),0); } else if(st.view==='mm'){ mmView(); } else if(st.view==='mmm'){ mmMus(st.mmMus); } else if(st.view==='mmw'){ mmWork(st.mmImg); } else if(st.view==='eeuw'&&typeof EW!=='undefined'&&EW){ ewView(); } else if(st.view==='rv'&&typeof RV!=='undefined'&&RV){ rvView(); } else if(['q','big','kq','who','match','tl','final','home','paths','fav'].includes(st.view)){ const y=window.scrollY; render(); setTimeout(()=>window.scrollTo(0,y),0);} };
 ['mix','deugd','bijbel','myth','musea','hg'].forEach(g=>{const s=document.createElement('script');s.src='img/also_'+g+'.js?v=3';s.async=true;document.head.appendChild(s);});
@@ -4265,7 +4265,7 @@ function guideCheer(r){ const g=guideOf(), G=GUIDES[g]||GUIDES.laura, arr=GCHEER
 function preStart(t){ const S=PRE_OF(t); if(!S) return; setTrack(t); storyEnsure(); document.querySelectorAll('.lb').forEach(x=>x.remove()); storyPlay(S.id,0); }
 function preSkip(t){ st.pre=st.pre||{}; st.pre[t]='skip'; save(); document.querySelectorAll('.lb').forEach(x=>x.remove()); openRound(0); }
 function preOffer(){ const t=st.t, S=PRE_OF(t), g=guideOf(t), G=GUIDES[g], nm=st.name?`, ${st.name}`:''; st.gseen=st.gseen||{}; const hello=!st.gseen['g:'+g]?GHELLO[g](nm)+'<br><br>':''; if(hello) setTimeout(()=>helloSay(g),200); if(g==='zeus') preSayZeus(!!hello); st.gseen['g:'+g]=1; save(); storyEnsure();
-  const WHAT={bijbel:'Ik laat je eerst zien hoe je een Bijbels schilderij leest: aan welk moment, welke voorwerpen en welke kleuren herken je het verhaal?', ge:'Rembrandt vertelt je eerst waarom Hollandse schilders huiskamers, stillevens en landschappen schilderden, en wat de dubbele bodem is.', kenner:'Leonardo da Vinci neemt je eerst mee in zijn werkplaats: wie schilderde wat, en wat betekenen woorden als toegeschreven aan, werkplaats van en naar?', hg:'Ik neem je eerst in vogelvlucht mee door zeven eeuwen Nederland, van de middeleeuwen tot Mondriaan.'};
+  const WHAT={bijbel:'Ik laat je eerst zien hoe je een Bijbels schilderij leest: aan welk moment, welke voorwerpen en welke kleuren herken je het verhaal?', ge:'Rembrandt vertelt je eerst waarom Hollandse schilders huiskamers, stillevens en landschappen schilderden, en wat de dubbele bodem is.', kenner:'Leonardo da Vinci neemt je eerst mee in zijn werkplaats: wie schilderde wat, en wat betekenen woorden als toegeschreven aan, werkplaats van en naar?', hg:'Ik neem je eerst in vogelvlucht mee door zeven eeuwen Nederland, van de middeleeuwen tot Mondriaan.', stijl:'Ik neem je eerst mee door mijn museum: vijf zalen, vijf stijlen, van de middeleeuwen tot het impressionisme. In elke zaal krijg je twee kenmerken en een ezelsbruggetje.'};
   const what=WHAT[t]?WHAT[t]:t==='myth'?'Ik neem je eerst mee in wat mythologie eigenlijk is, en we lopen samen langs mijn stamboom. Wie is familie van wie?':'Eerst stel ik je voor aan Cesare Ripa. Zijn boek <i>Iconologia</i> is het spiekboek achter bijna alle deugden en ondeugden die je gaat zien.';
   const d=document.createElement('div'); d.className='lb gl-modal';
   d.innerHTML=`<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${G.svg()}</div><div class="eyebrow center">${G.name} · ${G.role}</div>
@@ -4809,8 +4809,8 @@ let ARTCAP=null;
 function artCap(k){ if(!ARTCAP){ ARTCAP={}; STORIES.forEach(S=>S.chapters.forEach(C=>C.beats.forEach(b=>{ if(b.art&&!ARTCAP[b.art]) ARTCAP[b.art]={t:b.t,a:b.a,yr:b.yr}; }))); } return ARTCAP[k]||{t:'',a:''}; }
 function storyLb(k){ const c=artCap(k); const d=document.createElement('div'); d.className='lb'; d.innerHTML=`<img src="${storyImg(k)}" alt=""><div class="cap"><i>${c.t}</i>${c.a?' · '+c.a:''}${c.yr?', '+c.yr:''}</div><button class="btn primary lbclose">Sluit afbeelding</button><div class="hint">of tik ergens op het scherm</div>`; d.onclick=()=>d.remove(); document.body.appendChild(d); st.waTap=(st.waTap||0)+1; save(); const h=document.querySelector('.wa-hint'); if(h) h.remove(); }
 function wallArts(S,c,b){ const seen=[], all=[]; S.chapters.forEach((C,ci)=>C.beats.forEach((x,bi)=>{ if(x.art&&!x.obj){ all.push(x.art); if(ci<c||(ci===c&&bi<=b)) seen.push(x.art); } })); return [...new Set([...seen.slice().reverse(),...all])]; }
-function wallArtHTML(bg,S,c,b){ const F=WALLF[bg]; if(!F||!window.STIMG) return ''; const L=wallArts(S,c,b); if(!L.length) return '';
-  const imgs=F.slice(0,L.length).map((f,i)=>{ const k=L[i]; const [x,y,w,h]=f; return `<g class="wa" onclick="event.stopPropagation();storyLb('${k}')"><image href="${storyImg(k)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent" class="wa-r"/></g>`; }).join('');
+function wallArtHTML(bg,S,c,b){ const F=WALLF[bg]; if(!F) return ''; const W0=storySceneState(S,c,b).wall; if(!W0&&!window.STIMG) return ''; const L=W0||wallArts(S,c,b); if(!L.length) return '';
+  const imgs=F.slice(0,L.length).map((f,i)=>{ const k=L[i]; const [x,y,w,h]=f; return `<g class="wa" onclick="event.stopPropagation();storyLb('${k}')"><image ${k.startsWith('P:')?`data-pk="${k.slice(2)}"`:''} href="${storyImg(k)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent" class="wa-r"/></g>`; }).join('');
   return `<svg class="wa-svg" viewBox="0 0 360 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${imgs}</svg>${(st.waTap||0)<2?'<div class="wa-hint">👆 Tik op een schilderij om het te bekijken</div>':''}`; }
 
 /* ================= MIJN MUSEUM VULLEN · KUNSTWERK VAN DE DAG · WELKOM-TERUG-KIST ================= */
@@ -5547,6 +5547,46 @@ Object.assign(BG,(()=>{ const sv=inner=>`<svg viewBox="0 0 360 440" preserveAspe
   hall: sv(`<rect width="360" height="440" fill="#2a2240"/><rect y="0" width="360" height="120" fill="#c9a24e"/>${[[20,10,100,90],[130,10,100,90],[240,10,100,90]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#6a5a8a" stroke="#e8d08a" stroke-width="4"/><ellipse cx="${x+50}" cy="${y+45}" rx="26" ry="20" fill="#e8c8a0" opacity=".6"/>`).join('')}${[30,140,250].map(x=>`<rect x="${x}" y="130" width="80" height="190" fill="#3a3258"/>`).join('')}${floor('#5a4a3a','#8a7a5a')}`)
   };})());
 
+/* ---------- museumzalen voor de voorkenniscursus Stijlen herkennen ---------- */
+Object.assign(BG,(()=>{ const sv=inner=>`<svg viewBox="0 0 360 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+  const F3=[[22,112,78,98],[141,98,78,112],[260,112,78,98]];
+  const persp=(c1,c2,y=330)=>`<rect y="${y}" width="360" height="${440-y}" fill="${c1}"/>${Array.from({length:11},(_,i)=>`<path d="M${i*72-180} 440 L${180+(i-5)*14} ${y}" stroke="${c2}" stroke-width="1.4" opacity=".55"/>`).join('')}${[0,22,50,86].map(d=>`<path d="M0 ${y+d+6} H360" stroke="${c2}" opacity=".45"/>`).join('')}`;
+  const checker=(a,b,y=330)=>{ let o=`<rect y="${y}" width="360" height="${440-y}" fill="${a}"/>`; const rows=[[y,y+20],[y+20,y+46],[y+46,y+80],[y+80,y+124]]; rows.forEach(([y1,y2],r)=>{ for(let i=-6;i<6;i++){ if((i+r)%2) continue; const x=(t,yy)=>180+(t*60)*((yy-y+30)/140); o+=`<path d="M${x(i,y1)} ${y1} L${x(i+1,y1)} ${y1} L${x(i+1,y2)} ${y2} L${x(i,y2)} ${y2}Z" fill="${b}"/>`; } }); return o; };
+  const frames=(col,sw,extra='')=>F3.map(([x,y,w,h])=>`<rect x="${x-sw}" y="${y-sw}" width="${w+2*sw}" height="${h+2*sw}" fill="${col}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#2a2420"/>${extra?extra(x,y,w,h):''}`).join('');
+  const plaque=(x,y,w,h)=>`<rect x="${x+w/2-12}" y="${y+h+14}" width="24" height="7" rx="1" fill="#efe6d2" opacity=".85"/>`;
+  return {
+  mus_hall: sv(`<rect width="360" height="440" fill="#e9e1d2"/><rect width="360" height="26" fill="#d8ccb4"/><path d="M0 26 H360" stroke="#c9b48a" stroke-width="3"/>
+    ${[['#5a1e2a','#c9a24e'],['#c8875a','#e6d3b0'],['#4a1018','#d4a63a'],['#e6e8ea','#9aa6b0'],['#e8efd8','#f2c84a']].map(([c,a],i)=>{ const x=12+i*70; return `<rect x="${x-4}" y="146" width="64" height="188" fill="#cdbf9f"/><rect x="${x}" y="152" width="56" height="182" fill="${c}"/><rect x="${x+16}" y="196" width="24" height="30" fill="${a}" opacity=".85"/><rect x="${x+14}" y="122" width="28" height="18" rx="3" fill="#3a3028"/><text x="${x+28}" y="135.5" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#e8d08a">${i+1}</text>`; }).join('')}
+    <circle cx="180" cy="62" r="20" fill="#f6efdc" opacity=".9"/><path d="M180 26 V42" stroke="#8a7a5a" stroke-width="2"/>${persp('#b9a988','#8f7f60')}`),
+  mus_med: sv(`<rect width="360" height="440" fill="#2c2630"/><rect y="230" width="360" height="100" fill="#4a1a24"/><path d="M0 230 H360" stroke="#c9a24e" stroke-width="2" opacity=".7"/>
+    ${[[110,40],[230,40]].map(([x,y])=>`<path d="M${x} ${y+60} V${y+22} Q${x+10} ${y} ${x+20} ${y+22} V${y+60}Z" fill="#1c3a6a"/><rect x="${x}" y="${y+30}" width="10" height="14" fill="#b3122e" opacity=".8"/><rect x="${x+10}" y="${y+40}" width="10" height="14" fill="#2f7a4a" opacity=".8"/><circle cx="${x+10}" cy="${y+20}" r="4" fill="#f2c84a" opacity=".85"/>`).join('')}
+    ${frames('#c9a24e',6,(x,y,w,h)=>`<path d="M${x-6} ${y-6} L${x+w/2} ${y-34} L${x+w+6} ${y-6}Z" fill="#c9a24e"/><path d="M${x+6} ${y-8} L${x+w/2} ${y-26} L${x+w-6} ${y-8}Z" fill="#8a6a28"/>`)}
+    ${[[8,300],[344,300]].map(([x,y])=>`<rect x="${x-3}" y="${y}" width="6" height="30" fill="#efe6d2"/><ellipse cx="${x}" cy="${y-6}" rx="4" ry="7" fill="#f7c24a"><animate attributeName="ry" values="7;5.5;7.5;6;7" dur="1.6s" repeatCount="indefinite"/></ellipse>`).join('')}
+    ${persp('#3a3236','#5a4a46')}<ellipse cx="120" cy="372" rx="26" ry="7" fill="#1c3a6a" opacity=".35"/><ellipse cx="240" cy="372" rx="26" ry="7" fill="#b3122e" opacity=".25"/>`),
+  mus_ren: sv(`<rect width="360" height="440" fill="#c8875a"/><rect y="0" width="360" height="30" fill="#e6d3b0"/>
+    ${[6,122,240,350].map(x=>`<rect x="${x-6}" y="30" width="16" height="300" fill="#e6d3b0"/><rect x="${x-9}" y="30" width="22" height="8" fill="#f2e6cc"/>`).join('')}
+    ${F3.map(([x,y,w,h])=>`<path d="M${x-10} ${y-8} V${y-14} A${w/2+10} ${w/2+10} 0 0 1 ${x+w+10} ${y-14} V${y-8}" fill="none" stroke="#e6d3b0" stroke-width="6"/>`).join('')}
+    ${frames('#d8b45a',3,plaque)}${checker('#efe4cc','#8a5a3a')}`),
+  mus_bar: sv(`<rect width="360" height="440" fill="#4a1018"/>${Array.from({length:60},(_,i)=>`<path d="M${(i%10)*40+20} ${Math.floor(i/10)*55+10} l8 12 l-8 12 l-8 -12Z" fill="#5c1822" opacity=".9"/>`).join('')}
+    <path d="M0 0 H360 V26 Q300 46 240 26 Q180 50 120 26 Q60 46 0 26Z" fill="#7a1420"/><path d="M0 0 V200 Q14 120 30 0Z M360 0 V200 Q346 120 330 0Z" fill="#6a1018"/>
+    ${F3.map(([x,y,w,h])=>`<path d="M${x+w/2-10} 0 L${x-14} ${y+h+40} L${x+w+14} ${y+h+40} L${x+w/2+10} 0Z" fill="#fff3c8" opacity=".12"/>`).join('')}
+    ${frames('#d4a63a',9,(x,y,w,h)=>[[x-9,y-9],[x+w+9,y-9],[x-9,y+h+9],[x+w+9,y+h+9]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="6" fill="#e8c060"/>`).join('')+`<rect x="${x-9}" y="${y-9}" width="${w+18}" height="${h+18}" fill="none" stroke="#8a6420" stroke-width="2"/>`)}
+    <path d="M180 0 V40" stroke="#c9a24e" stroke-width="2"/><ellipse cx="180" cy="48" rx="26" ry="8" fill="#c9a24e"/>${[-20,-7,7,20].map(d=>`<circle cx="${180+d}" cy="40" r="3" fill="#fff3c8"/>`).join('')}
+    ${checker('#1a1414','#e8e0d0')}`),
+  mus_neo: sv(`<rect width="360" height="440" fill="#e3e7ea"/><rect width="360" height="28" fill="#c9d0d6"/>
+    <path d="${Array.from({length:18},(_,i)=>{ const x=i*20; return `M${x} 22 V8 H${x+14} V18 H${x+6} V14`; }).join(' ')}" stroke="#7d8a96" stroke-width="2" fill="none"/>
+    ${[8,124,236,352].map(x=>`<rect x="${x-7}" y="34" width="14" height="296" fill="#f4f6f7"/>${[0,4,8].map(d=>`<path d="M${x-4+d} 40 V326" stroke="#cfd6dc" stroke-width="1"/>`).join('')}<rect x="${x-11}" y="30" width="22" height="8" fill="#fafbfb"/><rect x="${x-11}" y="322" width="22" height="8" fill="#fafbfb"/>`).join('')}
+    ${frames('#2a2a2a',3,(x,y,w,h)=>`<rect x="${x-6}" y="${y-6}" width="${w+12}" height="${h+12}" fill="none" stroke="#b9a46a" stroke-width="1.5"/>`)}
+    ${persp('#d6dbdf','#b6bec4')}`),
+  mus_imp: sv(`<rect width="360" height="440" fill="#e8efd8"/><rect width="360" height="34" fill="#dfe7f0"/>${[40,120,200,280].map(x=>`<rect x="${x}" y="4" width="66" height="26" fill="#bcd8ee" stroke="#ffffff" stroke-width="3"/>`).join('')}
+    ${[[60,250],[200,180],[300,270],[140,300]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="24" ry="10" fill="#fff6c8" opacity=".5"><animate attributeName="opacity" values=".15;.55;.25;.5;.15" dur="${5+i}s" repeatCount="indefinite"/></ellipse>`).join('')}
+    ${frames('#fbf8f0',6,(x,y,w,h)=>`<rect x="${x-6}" y="${y-6}" width="${w+12}" height="${h+12}" fill="none" stroke="#d8cdb4" stroke-width="1"/>`)}
+    <rect x="150" y="300" width="60" height="8" rx="3" fill="#8a6a4a"/><rect x="154" y="308" width="4" height="22" fill="#6a4a2a"/><rect x="202" y="308" width="4" height="22" fill="#6a4a2a"/>
+    ${persp('#d9c9a4','#b8a47a')}`)
+  }; })());
+Object.assign(WALLF,{ mus_med:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_ren:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_bar:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_neo:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_imp:[[22,112,78,98],[141,98,78,112],[260,112,78,98]] });
+{ const _bl=window.bundleLoaded; window.bundleLoaded=id=>{ try{ _bl&&_bl(id); }catch(e){} try{ document.querySelectorAll('image[data-pk]').forEach(im=>{ const u=P(im.dataset.pk); if(u&&u!==BLANK) im.setAttribute('href',u); }); }catch(e){} }; }
+
 /* ---------- extra personages ---------- */
 Object.assign(SC,{
   tomassoni:{name:'Ranuccio Tomassoni', male:1, hairStyle:'short', hair:'#2a1a10', beard:'mous', coat:'#5a2a2a', coatSh:'#3a1a1a', cuff:'#e9dfcc', hose:'#2a1a1a', collar:'shirt'},
@@ -5770,6 +5810,57 @@ const PRE_LIST = [
     {s:'catharina', x:'Klaar? We beginnen met de zeven hoofdzonden, zoals Bruegel ze tekende. Let op de details!'}
   ]}
 ]},
+{ id:'pre_stijl', mood:'renaissance', pre:'stijl', t:'Voorkennis Stijlen herkennen', sub:'Een rondje museum: vijf zalen, vijf stijlen', yrs:'1250–1900', who:'laura', col:'#3a3050', min:5,
+  intro:'', outro:'Nu heb je alle vijf de zalen gezien. Twijfel je straks bij een schilderij? Vraag je eerst af: zie ik goud, diepte, drama, marmer of vegen?',
+  chapters:[
+  { t:'Vijf zalen, vijf stijlen', y:'1250–1900', end:'', beats:[
+    {bg:'mus_hall', mus:'palestrina', in:'laura', at:'c', s:'laura', x:'Welkom in mijn museum! Voor je aan Stijlen herkennen begint, lopen we samen één rondje. Vijf zalen, vijf stijlen. Herken jij al een paar stijlen?', yn:['Ja, een paar wel','Nee, nog niet echt'], ya:'Mooi! Dan kijken we of je gevoel klopt.', na:'Daar is dit rondje precies voor. Na vijf zalen kijk je al anders.'},
+    {s:'laura', x:'Per zaal geef ik je maar twee dingen om op te letten, en één ezelsbruggetje. De details komen later, in de cursus.'},
+    {s:'laura', x:'We lopen door de tijd: van de middeleeuwen tot het impressionisme. Kom mee, door de eerste deur!'},
+
+    {bg:'mus_med', sfx:'steps', move:'laura', to:'l', wall:['P:s4a2','P:s4a3','P:s4a4'], s:'laura', x:'Zaal 1: de <b>middeleeuwen</b>, ongeveer 1250 tot 1450. Kijk eens om je heen. Wat valt je als eerste op?'},
+    {art:'P:s4a3', t:'Annunciatie met twee heiligen', a:'Simone Martini en Lippo Memmi', yr:'1333', x:'Goud! Geen lucht, geen landschap. Het verhaal speelt zich af in de hemel, niet op aarde. Een engel komt Maria vertellen dat ze een kind krijgt.'},
+    {art:'P:s4a2', t:'Maestà', a:'Duccio di Buoninsegna', yr:'1308–1311', x:'Het tweede kenmerk: alles is <b>plat</b>. Er is nauwelijks diepte, en wie belangrijk is, wordt gewoon groter geschilderd. Kijk hoe Maria boven iedereen uittorent.'},
+    {s:'laura', x:'Waarom zo? Het ging niet om hoe de wereld eruitziet, maar om wat heilig is. Mijn ezelsbruggetje: <b>goud en plat? Middeleeuws, dat is dat!</b>'},
+
+    {bg:'mus_ren', mus:'josquin', sfx:'steps', move:'laura', to:'r', wall:['P:q11','P:s4b2','P:m2'], s:'laura', x:'Zaal 2: de <b>renaissance</b>, van ongeveer 1400 tot 1600. Merk je het verschil? Het goud is weg.'},
+    {art:'P:q11', t:'De overhandiging van de sleutels aan Petrus', a:'Pietro Perugino', yr:'1481–1482', x:'Het eerste kenmerk: <b>diepte</b>. Volg de lijnen in de tegelvloer. Ze lopen allemaal naar één punt in de verte, bij de deur van de tempel. Dat heet perspectief.'},
+    {s:'laura', x:'Het tweede kenmerk: <b>rust en evenwicht</b>. Links en rechts houden elkaar in balans, alsof de schilder alles met een liniaal heeft afgemeten.'},
+    {art:'P:s4b2', t:'Madonna in het groen', a:'Rafaël', yr:'1505–1506', x:'Zie je de driehoek? Maria vormt de top, de twee kinderen de hoeken. Rustiger kan bijna niet. En ze zitten in een echt landschap, als mensen van vlees en bloed.'},
+    {s:'laura', x:'Na de hemel komt dus de echte wereld. Mijn ezelsbruggetje: <b>alles in balans? Dat is renaissance.</b>'},
+    {q:'Welke zaal hoort dit schilderij bij?', img:'P:q12', o:['Middeleeuwen','Renaissance'], c:1,
+      e:'Een echte lucht, een landschap tot ver in de verte en een rustige, evenwichtige opstelling: <b>renaissance</b>. Het is <i>De doop van Christus</i> van Piero della Francesca, rond 1450.'},
+
+    {bg:'mus_bar', mus:'frescobaldi', sfx:'steps', move:'laura', to:'l', wall:['P:gB','P:s4c3','P:q20a'], s:'laura', x:'Zaal 3: de <b>barok</b>, ongeveer 1600 tot 1750. Net was alles kalm en in balans. Hier? Drama!'},
+    {art:'P:s4c3', t:'De roeping van Mattheüs', a:'Caravaggio', yr:'1599–1600', x:'Het eerste kenmerk: <b>licht in het donker</b>. Een felle bundel licht valt de donkere kamer binnen, als een spotlight. Christus wijst, en Mattheüs denkt: bedoelt hij mij?'},
+    {s:'laura', x:'Het tweede kenmerk: <b>beweging</b>. Schuine lijnen, grote gebaren, een moment dat even stilstaat. Barok is eigenlijk een filmposter.'},
+    {art:'P:gB', t:'De Nachtwacht', a:'Rembrandt', yr:'1642', x:'Ook in Holland. In het Rijksmuseum marcheert deze schutterij zo op je af. Kijk naar het meisje in het licht, midden tussen de mannen in het donker.'},
+    {s:'laura', x:'Mijn ezelsbruggetje: <b>licht in het duister? Barok in vol luister!</b>'},
+    {q:'En deze? Welke zaal hoort hij bij?', img:'P:f2', o:['Renaissance','Barok'], c:1,
+      e:'Wapperende stoffen, schuine lijnen, iedereen in beweging: <b>barok</b>. Het is <i>Perseus bevrijdt Andromeda</i> van Peter Paul Rubens, rond 1620–1622. Rubens is dé barokschilder uit Antwerpen.'},
+
+    {bg:'mus_neo', mus:'gavotte', sfx:'steps', move:'laura', to:'r', wall:['P:s4d3','P:s4d4','P:s4d5'], s:'laura', x:'Zaal 4: het <b>neoclassicisme</b>, ongeveer 1760 tot 1830. Voel je hoe koel en stil het hier is? Na al dat drama wilden schilders weer orde.'},
+    {art:'P:s4d3', t:'De eed der Horatii', a:'Jacques-Louis David', yr:'1784', x:'Het eerste kenmerk: de <b>oudheid</b>. Zuilen, helmen, Romeinse helden. Drie broers zweren hier dat ze voor hun stad zullen vechten.'},
+    {s:'laura', x:'Het tweede kenmerk: <b>strak en glad</b>. Scherpe lijnen en geen penseelstreek te zien. De figuren lijken van marmer, netjes naast elkaar, als op een toneel.'},
+    {s:'laura', x:'Mijn ezelsbruggetje: <b>zuilen, toga’s, strakke lijn? Dat moet neoclassicisme zijn!</b>'},
+    {q:'Even terug in de tijd. Weet je nog wat je in de allereerste zaal zag?', o:['Licht in het donker en veel beweging','Goud en platte figuren','Zuilen en Romeinse helden'], c:1, img:false,
+      e:'Goed onthouden! De middeleeuwen herken je aan <b>goud en plat</b>. Licht in het donker hoort bij de barok, zuilen en helden bij het neoclassicisme.'},
+
+    {bg:'mus_imp', mus:'gymnopedie', sfx:'steps', move:'laura', to:'l', wall:['P:s4f1','P:s4f2','P:hg2'], s:'laura', x:'Zaal 5, de laatste: het <b>impressionisme</b>, ongeveer 1870 tot 1900. Ramen open, zon naar binnen!'},
+    {art:'P:s4f1', t:'Impressie, opkomende zon', a:'Claude Monet', yr:'1872', x:'Het eerste kenmerk: <b>losse vegen</b>. Van dichtbij lijkt het rommelig, van veraf zie je een haven bij zonsopgang. Dit schilderij gaf de stroming zelfs haar naam.'},
+    {art:'P:s4f2', t:'Bal in de Moulin de la Galette', a:'Pierre-Auguste Renoir', yr:'1876', x:'Het tweede kenmerk: <b>zonlicht en het leven van nu</b>. Licht dat door de bomen valt, mensen die dansen in Parijs. Een snapshot, net als een foto met je telefoon.'},
+    {art:'P:hg2', t:'Meisje in witte kimono', a:'George Hendrik Breitner', yr:'1894', x:'Ook Amsterdam had zijn impressionisten. Dit werk van Breitner hangt in het Rijksmuseum. Kijk eens hoe los die kimono geschilderd is.'},
+    {s:'laura', x:'Mijn ezelsbruggetje: <b>van dichtbij een vlek, van veraf perfect.</b>'},
+
+    {bg:'mus_hall', sfx:'steps', move:'laura', to:'c', s:'laura', x:'En dan sta je weer in de gang. Vijf deuren, vijf woorden: <b>goud, diepte, drama, marmer, vegen</b>.'},
+    {s:'laura', x:'Of als verhaal: eerst de hemel, dan de echte wereld, dan het theater, terug naar de oudheid, en tot slot naar buiten.'},
+    {q:'Welke volgorde klopt?', o:['Renaissance, middeleeuwen, barok, impressionisme, neoclassicisme','Middeleeuwen, renaissance, barok, neoclassicisme, impressionisme','Middeleeuwen, barok, renaissance, neoclassicisme, impressionisme'], c:1, img:false,
+      e:'Goud, diepte, drama, marmer, vegen. Of onthoud de beginletters: <b>M</b>ijn <b>R</b>eis <b>B</b>egint <b>N</b>u <b>I</b>n het museum.'},
+    {q:'De laatste. In welke zaal zou dit schilderij hangen?', img:'P:q20', o:['Middeleeuwen','Renaissance','Barok','Neoclassicisme','Impressionisme'], c:2,
+      e:'Een donkere kamer, licht dat van opzij binnenvalt en glanzende stoffen: <b>barok</b>, in Holland de Gouden Eeuw. Het is <i>De liefdesbrief</i> van Johannes Vermeer, rond 1669–1670. Je vindt hem in het Rijksmuseum.'},
+    {s:'laura', x:'Kijk jou! Je herkent al vijf stijlen. In de cursus leer je ook de stijlen die mensen vaak door elkaar halen, zoals rococo en romantiek. Zie wat anderen missen!'}
+  ]}
+]},
 { id:'pre_myth', pre:'myth', t:'Voorkennis Mythologie', sub:'Wat is mythologie, en wie is familie van wie?', yrs:'de oudheid', who:'zeus', col:'#2c4a7a', mood:'greek',
   intro:'', outro:'Nu ken je mijn familie, sterveling. Zie je een drietand, een helm met vleugeltjes of een adelaar? Dan weet je wie er bedoeld wordt.',
   chapters:[
@@ -5910,7 +6001,7 @@ const PRE_LIST = [
 const storyById = id => STORIES.find(s=>s.id===id)||PRE_LIST.find(s=>s.id===id);
 const PRE_OF = t => PRE_LIST.find(s=>s.pre===t);
 const storyDone = id => (st.story&&st.story[id])||0;
-function storySceneState(S,c,b){ const beats=S.chapters[c].beats; let bg='white', actors={}, order=[], crowd=null, crowdN=8, weather='', props={}, mood=S.mood||'renaissance', emo={};
+function storySceneState(S,c,b){ const beats=S.chapters[c].beats; let bg='white', actors={}, order=[], crowd=null, crowdN=8, weather='', props={}, mood=S.mood||'renaissance', emo={}, wall=null, mus=null;
   for(let i=0;i<=b;i++){ const x=beats[i]; if(!x) break; if(x.bg) bg=x.bg;
     if(x.in){ [].concat(x.in).forEach((id,k)=>{ const at=[].concat(x.at||(k?'r':'l'))[k]||'c'; actors[id]={at}; if(!order.includes(id)) order.push(id); }); }
     if(x.out){ [].concat(x.out).forEach(id=>{ delete actors[id]; order=order.filter(o=>o!==id); delete emo[id]; }); }
@@ -5920,8 +6011,9 @@ function storySceneState(S,c,b){ const beats=S.chapters[c].beats; let bg='white'
     if(x.prop!==undefined){ if(x.prop===null) props={}; else for(const [k,v] of Object.entries(x.prop)){ if(v) props[k]=v; else delete props[k]; } }
     if(x.mood) mood=x.mood;
     if(x.emo) Object.assign(emo,x.emo);
-    if(x.s && x.e) emo[x.s]=x.e; }
-  return {bg,actors,order,crowd,crowdN,weather,props,mood,emo}; }
+    if(x.s && x.e) emo[x.s]=x.e;
+    if(x.wall!==undefined) wall=x.wall; if(x.mus) mus=x.mus; }
+  return {bg,actors,order,crowd,crowdN,weather,props,mood,emo,wall,mus}; }
 const STORY_OPEN=['cara','louis'];
 const STORY_EARN={ medici:{how:'Rond één les af in een specialisatie (Deugden, Bijbelse verhalen, Gouden Eeuw of Goede kunst herkennen). Catharina wacht daar op je.', ok:()=>['deugden','bijbel','ge','kenner','myth'].some(t=>TRACKS[t]&&TRACKS[t].rounds.some((r,i)=>{ try{ return roundComplete(i,t); }catch(e){ return false; } })), go:"setTrack('deugden');openCourse()"},
   rem:{how:'Speel de cursus <b>Hollandse glorie</b> helemaal uit. Rembrandt is daar je gids.', ok:()=>{ try{ return trackDone('hg'); }catch(e){ return false; } }, go:"setTrack('hg');openCourse()"},
@@ -5967,7 +6059,7 @@ function storyIntro(){ const S=storyById(STQ.id), C=S.chapters[STQ.c]; const fir
   $(`<div class="storyv"><div class="hdr"><button class="chip" onclick="STQ=null;storyOpen('${S.id}')">‹ ${S.t}</button><button class="chip snd-btn" onclick="soundPanel()">${auOn()?'🔊':'🔇'}</button></div>
     <div class="stage intro-stage" onclick="storyStart()"><div class="s-bg">${BG[first.bg]||BG.white}</div>
       <div class="curtain cl"></div><div class="curtain cr"></div>
-      <div class="ch-card"><div class="eyebrow">${S.pre?'Voorkenniscursus · 3 minuten':'Hoofdstuk '+(STQ.c+1)+' van '+S.chapters.length}</div><div class="serif ch-t">${C.t}</div><div class="ch-y">${C.y||''}</div><div class="ch-fig">${scSVG(S.who,0,false,true)}</div></div></div>
+      <div class="ch-card"><div class="eyebrow">${S.pre?'Voorkenniscursus · '+(S.min||3)+' minuten':'Hoofdstuk '+(STQ.c+1)+' van '+S.chapters.length}</div><div class="serif ch-t">${C.t}</div><div class="ch-y">${C.y||''}</div><div class="ch-fig">${scSVG(S.who,0,false,true)}</div></div></div>
     <div class="s-ctrl one"><button class="btn primary big" onclick="storyStart()">${S.pre?'Start ▶':'Start het hoofdstuk ▶'}</button></div>${auOn()?`<p class="center muted small" style="margin-top:8px">🔊 Met muziek en geluid. Hoor je niets? Zet het volume hoger.</p>`:`<p class="center muted small" style="margin-top:8px">🔇 Geluid staat uit. Tik rechtsboven op 🔇 om het aan te zetten.</p>`}</div>`);
   setTimeout(()=>{ const el=document.querySelector('.intro-stage'); if(el) el.classList.add('open'); },350); }
 function storyStart(){ if(!STQ) return; auResume(); STQ.intro=false; STQ.b=0; storyView(); }
@@ -6281,7 +6373,8 @@ function keyFlyHTML(k){ if(k==='all') return `<div class="kf-all">${KEY_NAMES.ma
   return `<div class="kf${k.at&&!KF_STILL?' kf-wait':''}" ${k.at?`data-at="${k.at}"`:''}><div class="kf-in">${KEY_SVG(k.n)}<div class="kf-band">${BANDEROL}<b>${k.l||KEY_NAMES[k.n-1]}</b></div></div></div>`; }
 function storyView(still){ const S=storyById(STQ.id), C=S.chapters[STQ.c], beats=C.beats, x=beats[STQ.b]; st.view='story';
   const prev=STQ.b>0?storySceneState(S,STQ.c,STQ.b-1):{actors:{},bg:null,crowd:null,weather:'',props:{},emo:{}}; const cur=storySceneState(S,STQ.c,STQ.b);
-  { const tr=musTrackFor(STQ.id,cur.mood); if(tr){ auStopMusic(); musPlay(tr); } else { try{ musStop(); }catch(e){} auMood(cur.mood); } }
+  if(!S._pf){ S._pf=1; try{ S.chapters.forEach(C2=>C2.beats.forEach(b2=>[b2.art,b2.img].concat(b2.wall||[]).forEach(k=>{ if(typeof k==='string'&&k.startsWith('P:')) P(k.slice(2)); }))); }catch(e){} }
+  { const tr=cur.mus||musTrackFor(STQ.id,cur.mood); if(tr){ auStopMusic(); musPlay(tr); } else { try{ musStop(); }catch(e){} auMood(cur.mood); } }
   if(!still){ if(x.s&&x.x) speak(STQ.id,x.x); else if(x.n) speak(STQ.id,x.n); else if(x.art&&x.x) speak(STQ.id,x.x); else speakStop(); }
   const amb=new Set(); if(/rain|storm/.test(cur.weather)) amb.add('rain'); if(/fire/.test(cur.weather)) amb.add('fire'); if(['sea','storm','naples'].includes(cur.bg)) amb.add('waves'); if(cur.crowd&&!['soldiers','knights','mourn','monks'].includes(cur.crowd)) amb.add('crowd'); if(['vaux','garden'].includes(cur.bg)) amb.add('fountain'); auAmb(amb);
   if(!still){ if(x.sfx) sfx(x.sfx); if(x.crowd&&x.crowd!==prev.crowd&&!x.sfx){ const cs={angry:'angry',cheer:'cheer',audience:'clap',auction:'murmur',court:'murmur',admire:'murmur',soldiers:'drum',militia:'drum',workers:'hammer',church:'murmur'}[x.crowd&&x.crowd.k||x.crowd]; if(cs) sfx(cs); }
@@ -14417,7 +14510,7 @@ function home(){
         <p>${st.t==='basis'?'Je beheerst de basis! Kies nu hoe je verder wilt: Deel 2 met een mix van alles, of meteen een specialisatie.':'Je hebt deze cursus helemaal voltooid. Kies een nieuw pad of speel lessen opnieuw voor een hogere kleur.'}</p>
         <button class="btn primary" onclick="paths()">Kies je vervolg →</button></div>`:''}
     <div class="rounds" style="margin-top:12px">
-    ${PRE_OF(st.t)?`<div class="round pre-round" onclick="preStart('${st.t}')"><div class="num">✦</div><div><div class="t">Voorkenniscursus</div><div class="s">${PRE_OF(st.t).sub} · 3 minuten</div></div><span class="badge ${(st.pre||{})[st.t]==='done'?'bdone':''}">${(st.pre||{})[st.t]==='done'?'✓ gedaan':'aanbevolen'}</span></div>`:''}
+    ${PRE_OF(st.t)?`<div class="round pre-round" onclick="preStart('${st.t}')"><div class="num">✦</div><div><div class="t">Voorkenniscursus</div><div class="s">${PRE_OF(st.t).sub} · ${PRE_OF(st.t).min||3} minuten</div></div><span class="badge ${(st.pre||{})[st.t]==='done'?'bdone':''}">${(st.pre||{})[st.t]==='done'?'✓ gedaan':'aanbevolen'}</span></div>`:''}
     ${ROUNDS.map((R,r)=> R.soon ? `<div class="round soon">
         <div class="num">${['I','II','III','IV','V','VI','VII','VIII','IX','X'][r]}</div>
         <div><div class="t">${R.title.replace(/^.*? — /,'')}</div><div class="s">${R.sub} · daarna: <i>${R.big.t}</i></div><div class="soon-tag">Binnenkort</div></div></div>` : `<div class="round" onclick="openRound(${r})">
