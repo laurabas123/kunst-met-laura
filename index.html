@@ -619,7 +619,7 @@ body:has(.opts.open):has(.detail-n) .photo img{max-height:min(31svh,310px)!impor
 @media(prefers-reduced-motion:reduce){.fsc *{animation:none!important;opacity:1!important;transform:none!important}.fsc-fr{transform:translateX(-50%)!important}}
 .vupd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:9999;background:#d7b46a;color:#1b1f2e;border:0;border-radius:999px;padding:10px 18px;font:600 .92rem inherit;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 .ew-fb{background:rgba(255,255,255,.04);border:1px solid rgba(215,180,106,.35);border-radius:14px;padding:12px;margin:4px 0 14px}.ew-fb-h{display:flex;gap:10px;align-items:flex-start}.ew-fb-h p{margin:0;line-height:1.45}.ew-fb-av{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#2a3558;display:flex;justify-content:center}.ew-fb-av svg{width:44px;height:auto}
-.ew-fb-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.ew-fb-c b{display:block;color:var(--gold2);margin-top:6px}.ew-fb-c small{color:var(--muted,#aab)}.ew-fb-c ul{margin:6px 0 0;padding-left:16px;font-size:.88rem;line-height:1.35}.ew-fb-c li{margin-bottom:4px}.ew-fb-img{aspect-ratio:4/3;border-radius:8px;overflow:hidden;cursor:zoom-in}.ew-fb-img img{width:100%;height:100%;object-fit:cover}
+.ew-fb-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.ew-fb-cap{display:block;font-size:.78rem;color:var(--muted,#aab);margin-top:2px}.ew-fb-c b{display:block;color:var(--gold2);margin-top:6px}.ew-fb-c small{color:var(--muted,#aab)}.ew-fb-c ul{margin:6px 0 0;padding-left:16px;font-size:.88rem;line-height:1.35}.ew-fb-c li{margin-bottom:4px}.ew-fb-img{aspect-ratio:4/3;border-radius:8px;overflow:hidden;cursor:zoom-in}.ew-fb-img img{width:100%;height:100%;object-fit:cover}
 .lc2-rail.packed{gap:0;align-items:flex-start}.lc2-page{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;padding-right:2px}.lc2-page .lc2-card{flex:none;padding:12px 15px}.lc2-page .lc2-card>b{margin-bottom:3px}.lc2-page .lc2-card p{margin:0;line-height:1.4;font-size:.97rem}
 .lc2-hint{margin-left:auto;display:flex;align-items:center;gap:6px;background:rgba(215,180,106,.12);border:1px solid rgba(215,180,106,.4);border-radius:999px;padding:3px 12px 3px 3px;color:var(--gold2);font:inherit;font-size:.85rem;cursor:pointer;transition:opacity .3s}.lc2-hint.gone{opacity:0;pointer-events:none}
 .lc2-av{width:30px;height:30px;border-radius:50%;overflow:hidden;background:#2a3558;display:flex;align-items:flex-start;justify-content:center}.lc2-av svg{width:30px;height:auto}
@@ -792,7 +792,7 @@ body.has-nav #nav{display:flex}body.has-nav .wrap{padding-bottom:96px}
 .sp-tag{display:inline-block;font-size:.72rem;font-weight:700;color:#1d1608;background:#d7b46a;border-radius:999px;padding:2px 8px;margin-bottom:6px}.s-art.obj .sa-frame{background:#f3eee4;border-color:#c9b48a}
 .story-card.locked{filter:grayscale(.85);opacity:.7}.story-card.locked .stc-fig{opacity:.6}
 .sch-list{display:flex;flex-direction:column;gap:8px;margin:10px 0}.sch{display:flex;align-items:center;gap:10px;text-align:left;color:inherit;background:rgba(255,255,255,.05);border:1px solid var(--sc,#d7b46a);border-radius:14px;padding:8px 10px;cursor:pointer}.sch-f{flex:0 0 46px;width:46px;height:46px;border-radius:50%;overflow:hidden;background:#141c33}.sch-f svg{width:100%;height:100%}.sch b{display:block}.sch small{color:var(--muted,#9aa3b8);font-size:.78rem}
-.gold-ban{position:sticky;top:0;z-index:5;margin:0 0 10px;padding:8px 12px;border-radius:12px;background:linear-gradient(90deg,#8a6420,#f6dd97,#8a6420);background-size:200% 100%;color:#1d1608;font-size:.85rem;text-align:center;animation:goldSh 2.4s linear infinite;box-shadow:0 0 18px rgba(246,221,151,.45)}
+.gold-ban{position:sticky;top:0;z-index:5;margin:0 0 6px;padding:5px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:12px;background:linear-gradient(90deg,#8a6420,#f6dd97,#8a6420);background-size:200% 100%;color:#1d1608;font-size:.85rem;text-align:center;animation:goldSh 2.4s linear infinite;box-shadow:0 0 18px rgba(246,221,151,.45)}
 @keyframes goldSh{to{background-position:-200% 0}}#app.goldq .frame{box-shadow:0 0 0 3px #f6dd97,0 0 26px rgba(246,221,151,.55)}
 .chm{background:radial-gradient(circle at 50% 45%,rgba(0,0,0,.55),rgba(0,0,0,.92))}.ch-stage{position:relative;width:240px;height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
 .ch-rays{position:absolute;inset:-60px;background:repeating-conic-gradient(from 0deg,transparent 0 10deg,var(--glow,#9aa3b8) 10deg 14deg);opacity:.0;border-radius:50%;filter:blur(2px);transition:opacity .4s;animation:chSpin 8s linear infinite;mask:radial-gradient(circle,#000 30%,transparent 70%);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%)}
@@ -4552,7 +4552,7 @@ function ansReward(ok,kind){ const gk=goldKey(), gold=GOLD[gk]===true; const wk=
   xpAdd(x, gold?'gouden vraag':(x===20?'boost':'')); }
 function goldDecorate(){ const a=document.getElementById('app'); a.classList.remove('goldq'); const v=st.view; if(!['q','kq','big'].includes(v)) return; if(v==='big'&&!(st.bigStep>=0&&TR(st.r)&&st.bigStep<TR(st.r).big.details.length)) return;
   const answered=(v==='big')?(st.bigStep in bres(st.r)):(st.i in res(st.r,curT())); const k=goldKey(); if(!(k in GOLD)&&answered) return; if(!goldRoll(k)) return;
-  a.classList.add('goldq'); const b=document.createElement('div'); b.className='gold-ban'; b.innerHTML=answered?'✨ Gouden vraag':'✨ <b>Gouden vraag!</b> Goed antwoord = 50 XP en kans op een kistje'; a.prepend(b); if(!answered){ try{ sfx('magic'); }catch(e){} } }
+  a.classList.add('goldq'); const b=document.createElement('div'); b.className='gold-ban'; b.innerHTML=answered?'✨ Gouden vraag':'✨ <b>Gouden vraag:</b> 50 XP + kans op een kistje'; a.prepend(b); if(!answered){ try{ sfx('magic'); }catch(e){} } }
 function goldRoll(key){ if(key in GOLD) return GOLD[key]; GOLD[key]=Math.random()<1/12; return GOLD[key]; }
 const goldKey=()=>`${curT()}|${st.r}|${st.view==='big'?'b'+st.bigStep:st.i}`;
 
@@ -6123,7 +6123,7 @@ FMT_T.mix[4]={q:['tf','tap','abc','cmp','tf','abc','pair'], b:['tf','abc','tf','
 FMT_T.mix[5]={q:['tf','abc','tap','cmp','tf','abc','pair'], b:['tf','abc','tf','abc','tf'],
   qtap:{2:{x:45,y:65,r:7,boxes:[[38,54,55,81]],p:'Christus zegent de kijker met een gebaar. <b>Waar zie je dat?</b> Tik erop.'}}, btap:{}};
 FMT_T.stijl={
-  0:{q:['abc','abc','tf','cmp','abc','tf'], b:['tf','abc','tf','abc','tf']},
+  0:{q:['abc','tap','tf','cmp','abc','tf'], b:['tf','abc','tf','abc','tf'], qtap:{1:{x:50,y:22,r:10,boxes:[[20,13,82,31]],p:'Masaccio liet een vlakke muur diep lijken met een gewelf vol vakjes die naar achteren kleiner worden. <b>Tik op dat gewelf.</b>'}}},
   1:{q:['abc','abc','tf','cmp','abc','tf'], b:['abc','tf','abc','tf','abc']},
   2:{q:['abc','tap','tf','cmp','abc','tf'], b:['tf','abc','tf','abc','tf'], qtap:{1:{x:73,y:45,r:7,boxes:[[62,32,84,62]],p:'Christus roept Mattheüs vanuit de schaduw, met een wijzend gebaar. <b>Tik op Christus.</b>'}}},
   3:{q:['abc','abc','tf','cmp','abc','tf'], b:['tf','abc','tf','abc','tf']},
@@ -7304,18 +7304,25 @@ function ewAns(c){ if(!EW||EW.ans[EW.i]!==undefined) return; const x=EW.items[EW
 function ewNext(){ if(EW.i<EW.items.length-1){ EW.i++; ewView(); scrollTo(0,0); } else ewEnd(); }
 function ewEnd(){ const fbk=ewFeedback(EW); const pts=EW.pts, max=EW.items.length*10, best=Math.max(st.ewBest||0,pts), rec=pts>(st.ewBest||0); st.ewBest=best; st.ewPlays=(st.ewPlays||0)+1; save(); EW=null; st.view='ewres';
   $(`<div class="dq rv"><div class="top"><button class="btn small" onclick="hub()">‹ Terug</button></div><div class="center" style="margin:14px 0">
-   <div class="eyebrow">Raad de eeuw</div><h2 class="serif" style="margin:6px 0">${pts} van ${max} punten</h2><p class="muted">${rec?'Nieuw record!':'Je record: '+best+' punten.'} ${pts>=80?'Jij plaatst schilderijen als een kenner.':pts>=50?'Goed bezig: je stijlgevoel groeit.':'Tip: Deel 4 · Stijl en tijd leert je de kenmerken van elke periode.'}</p></div>
+   <div class="eyebrow">Raad de eeuw</div><h2 class="serif" style="margin:6px 0">${pts} van ${max} punten</h2><p class="muted">${rec?'Nieuw record!':'Je record: '+best+' punten.'} ${pts>=80?'Jij plaatst schilderijen als een kenner.':pts>=50?'Goed bezig: je stijlgevoel groeit.':'Tip: de route Stijlen herkennen leert je de kenmerken van elke periode.'}</p></div>
    ${fbk}<button class="btn primary big" onclick="ewStart()">Nog een keer</button><button class="btn" style="margin-top:8px;width:100%" onclick="hub()">Terug naar vandaag</button></div>`); }
 /* persoonlijke feedback: welke eeuwen haal je door elkaar? */
+const EW_EX={13:{img:'s4a2',p:'middeleeuwen',c:['Gouden achtergrond in plaats van lucht','Platte figuren zonder gewicht','Belangrijke personen veel groter']},
+ 14:{img:'s4a3',p:'gotiek',c:['Goud met spitsbogen en rijke lijsten','Slanke, sierlijk gebogen figuren','Nog nauwelijks echte ruimte']},
+ 15:{img:'b1',p:'vroege renaissance en Vlaamse primitieven',c:['Echte ruimte, vaak met één verdwijnpunt','In het noorden: olieverf en ontelbare details','Heldere kleuren en gelijkmatig licht']},
+ 16:{img:'s4b2',p:'hoogrenaissance en maniërisme',c:['Rust en evenwicht, figuren in een piramide','Zacht licht en wazige verten','Na 1520: uitgerekte, gedraaide lichamen']},
+ 17:{img:'s4c3',p:'barok en Gouden Eeuw',c:['Fel licht uit een donkere ruimte','Drama en beweging, of een stil Hollands interieur','Donkere achtergronden en glanzende stoffen']},
+ 18:{img:'s4d1',p:'rococo en classicisme',c:['Pastelkleuren: roze, lichtblauw, crème','Speelse liefde in parken, luchtige toetsen','Na 1780: strak en ernstig, helden uit de oudheid']},
+ 19:{img:'s4f2',p:'romantiek, realisme en impressionisme',c:['Storm en grote gevoelens, of gewone mensen aan het werk','Later: losse, zichtbare penseelstreken','Buitenlicht en heldere kleuren zonder zwart']},
+ 20:{img:'s4f6',p:'moderne kunst',c:['Vormen vereenvoudigd of in stukken gebroken','Kleur los van de werkelijkheid','Vaak helemaal abstract']}};
 function ewFeedback(E){ try{ const M=st.ewMix||{}, G=(E&&E.mix)||{}; let best=null, bs=0;
   for(const k in M){ const sc=M[k]+(G[k]||0)*2; if(M[k]>=2&&sc>bs){ bs=sc; best=k; } }
   const nm=st.name?`, ${st.name}`:'';
   if(!best){ const wrong=E?E.items.filter((x,i)=>E.ans[i]!==Math.floor(x.yr/100)+1).length:0; if(!wrong) return ''; return `<div class="ew-fb"><div class="ew-fb-h"><span class="ew-fb-av">${lauraSVG(0,true)}</span><p>Mooi gespeeld${nm}! Speel nog een paar rondes: dan zie ik welke eeuwen je door elkaar haalt en geef ik je gerichte geheugensteuntjes.</p></div></div>`; }
   const [a,b]=best.split('-').map(Number), pool=ewPool(), pickC=c=>{ const items=(E?E.items:[]).filter(x=>Math.floor(x.yr/100)+1===c); const cand=items.length?items:pool.filter(x=>Math.floor(x.yr/100)+1===c); return cand[Math.floor(Math.random()*cand.length)]; };
-  const A=pickC(a), B=pickC(b); if(!A||!B) return '';
-  const col=(x,c)=>{ const per=ewPeriod(x.yr); return `<div class="ew-fb-c"><div class="ew-fb-img" onclick="lb('${x.img}','${String(x.a+' · '+x.t).replace(/'/g,'&#39;')}')"><img src="${P(x.img)}" alt=""></div><b>${c}e eeuw</b><small>${per}</small><ul>${(EW_CUES[per]||[]).map(t=>`<li>${t}</li>`).join('')}</ul></div>`; };
-  return `<div class="ew-fb"><div class="ew-fb-h"><span class="ew-fb-av">${lauraSVG(0,true)}</span><p>Ik zie dat je vaak de <b>${a}e</b> en de <b>${b}e eeuw</b> door elkaar haalt${nm}. Geen zorgen, dat overkomt kenners ook. Let hierop:</p></div><div class="ew-fb-g">${col(A,a)}${col(B,b)}</div><button class="btn" style="width:100%;margin-top:10px" onclick="ewPractice(${a},${b})">Oefen dit in Stijl en tijd →</button></div>`; }catch(e){ return ''; } }
-function ewPractice(a,b){ const T=TRACKS.stijl?'stijl':'n4'; try{ setTrack(T); home(); }catch(e){ hub(); } }
+  const col=c=>{ const E2=EW_EX[c]; if(!E2) return ''; const x=imgMeta(E2.img); return `<div class="ew-fb-c"><div class="ew-fb-img" onclick="lb('${x.img}','${String((x.a||'')+' · '+(x.t||'')).replace(/'/g,'&#39;')}')"><img src="${P(x.img)}" alt=""></div><b>${c}e eeuw</b><small>${E2.p}</small><span class="ew-fb-cap">${x.a||''}, <i>${x.t||''}</i></span><ul>${E2.c.map(t=>`<li>${t}</li>`).join('')}</ul></div>`; };
+  return `<div class="ew-fb"><div class="ew-fb-h"><span class="ew-fb-av">${lauraSVG(0,true)}</span><p>Ik zie dat je vaak de <b>${a}e</b> en de <b>${b}e eeuw</b> door elkaar haalt${nm}. Geen zorgen, dat overkomt kenners ook. Let hierop:</p></div><div class="ew-fb-g">${col(a)}${col(b)}</div><button class="btn" style="width:100%;margin-top:10px" onclick="ewPractice(${a},${b})">Oefen dit in Stijlen herkennen →</button></div>`; }catch(e){ return ''; } }
+function ewPractice(a,b){ const r={13:0,14:0,15:1,16:2,17:3,18:4,19:5}[Math.min(a,b)]??6; try{ setTrack('stijl'); go(r,{view:'q',i:0},'stijl'); }catch(e){ try{ setTrack('stijl'); home(); }catch(e2){ hub(); } } }
 function ewCard(){ return `<button class="rv-card ew-card" onclick="ewStart()"><span class="rv-ic">⏳</span><span class="rv-tx"><b>Raad de eeuw</b><small>${st.ewBest?'Record: '+st.ewBest+' van 100':'Plaats 10 schilderijen in hun tijd'}</small></span></button>`; }
 
 /* ---------- Museummodus: in het museum kies je een werk en Laura vertelt ---------- */
@@ -12928,7 +12935,7 @@ const STIJL_ROUNDS = [
     opts:['Het lijnperspectief met één verdwijnpunt','Olieverf in dunne, glanzende lagen','Bladgoud in de achtergrond'], c:0,
     exp:'Masaccio was een van de eersten die het <b>lijnperspectief</b> van de architect Brunelleschi toepaste: alle lijnen van het gewelf lopen naar <b>één verdwijnpunt</b>, op ooghoogte van de kijker. Zo begint de <b>renaissance</b>: de muur wordt een venster.', also:[{img:'x4b', t:'De kruisiging van Petrus', a:'Masaccio', y:'1426', n:'Ook hier: figuren met gewicht, al staat er nog goud achter.', s:'Masaccio Crucifixion of Peter'}]},
   { icon:null, name:'De eerste stap', in:{img:'s4a1', t:'De Judaskus', a:'Giotto di Bondone', y:'ca. 1305', where:'Cappella degli Scrovegni, Padua', s:'Giotto Kiss of Judas'},
-    question:'Giotto werkte rond 1305, nog in de middeleeuwen. Toch is er iets nieuws. Wat?',
+    question:'Giotto, rond 1305: nog middeleeuws. Wat is er toch nieuw?',
     opts:['Zijn figuren hebben gewicht en echte emoties','Hij schilderde als eerste met olieverf','Hij liet het goud uit al zijn werken weg'], c:0,
     exp:'Giotto’s figuren zijn <b>zwaar en echt</b>: ze staan met beide voeten op de grond en je ziet hun gevoel. Judas en Christus kijken elkaar recht aan. Daarom noemen we Giotto de <b>voorloper van de renaissance</b>, al is zijn ruimte nog smal en zijn hemel nog blauw-plat.', also:[]},
   { icon:null, name:'Nog middeleeuws?', in:{img:'s4a4', t:'Het Wilton-diptiek', a:'onbekende meester', y:'ca. 1395–1399', where:'National Gallery, Londen', s:'Wilton Diptych'},
@@ -14793,7 +14800,7 @@ try{ if(localStorage.getItem('kml-statskey')&&/[?&]stats=/.test(location.search)
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){}
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='1796029752';
+const BUILD='1796030560';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); if(m&&m[1]!==BUILD&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>location.reload(); document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
