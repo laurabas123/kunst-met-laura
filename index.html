@@ -1545,7 +1545,8 @@ function fitArtImg(im){ if(!im||im.dataset.fit) return; const go=()=>{ const w=i
       requestAnimationFrame(()=>{ box.scrollLeft=Math.max(0,(box.scrollWidth-box.clientWidth)/2); }); } };
   if(!im.dataset.fitL){ im.dataset.fitL='1'; im.addEventListener('load',go); } if(im.complete&&im.naturalWidth) go(); }
 function fitArt(){ try{ document.querySelectorAll('#app .photo img, #app .fm-pic1 img').forEach(fitArtImg); }catch(e){} }
-try{ new MutationObserver(()=>fitArt()).observe(document.getElementById('app'),{childList:true,subtree:true}); }catch(e){}
+function tfAfterFb(){ const fb=document.querySelector('#app #fb'), t=document.querySelector('#app .fm-tf.done'); if(fb&&t&&!(fb.compareDocumentPosition(t)&Node.DOCUMENT_POSITION_FOLLOWING)) { t.style.marginTop='14px'; fb.after(t); } }
+try{ new MutationObserver(()=>{ fitArt(); tfAfterFb(); }).observe(document.getElementById('app'),{childList:true,subtree:true}); }catch(e){}
 /* ---------- Stijlspotter: elke dag 8 schilderijen, alle stijlen door elkaar, met aandacht voor wat jij verwart ---------- */
 const SPOT_P={
   M:{n:'Middeleeuwen', y:[1100,1450], tip:'goud, plat, wie belangrijk is wordt groot', a:['Giotto','Duccio','Cimabue','Gentile da Fabriano','Gebroeders Van Limburg','Pisanello','Simone Martini','Lorenzo Monaco','Pietro Lorenzetti','Ambrogio Lorenzetti','Sassetta','onbekende Byzantijnse meester']},
