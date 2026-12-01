@@ -6366,6 +6366,13 @@ const KG_ROUNDS = [
   }
 }
 ];
+/* ritme: 4 vragen + eindtoets — per les gaat er één vraag uit */
+const KG_DROP=[2,3,1,3,3,1,1,2];
+KG_ROUNDS.forEach((R,r)=>R.q.splice(KG_DROP[r],1));
+function kgMig(){ if(st.kgQ4) return; st.kgQ4=1; const sh=(o,d)=>{ if(!o) return o; const n={}; Object.keys(o).forEach(k=>{ const i=+k; if(i===d) return; n[i>d?i-1:i]=o[k]; }); return n; };
+  KG_DROP.forEach((d,r)=>{ const k='kg:'+r; if(st.results&&st.results[k]) st.results[k]=sh(st.results[k],d); });
+  if(st.t==='kg'&&st.view==='q'&&typeof st.i==='number'){ const d=KG_DROP[st.r]; if(st.i>d) st.i--; else if(st.i===d) st.i=Math.min(d,3); }
+  try{ save(); }catch(e){} }
 const KG_BADGES = [
   {name:'Iconenkijker', icon:'dove', txt:'Goud, frontaal en heilig: je kent de Byzantijnse wortels.'},
   {name:'Giotto-kenner', icon:'loupe', txt:'Gewicht en gevoel: je ziet waar de kunst begon te voelen.'},
@@ -6856,6 +6863,18 @@ FMT_T.mix[4]={q:['tf','tap','abc','cmp','tf','abc','pair'], b:['tf','abc','tf','
   qtap:{1:{x:56,y:66,r:6,boxes:[[49,59,63,73]],p:'Elizabeth draagt een sieraad met een vogel die zijn jongen voedt. <b>Waar?</b> Tik erop.'}}, btap:{}};
 FMT_T.mix[5]={q:['tf','abc','tap','cmp','tf','abc','pair'], b:['tf','abc','tf','abc','tf'],
   qtap:{2:{x:45,y:65,r:7,boxes:[[38,54,55,81]],p:'Christus zegent de kijker met een gebaar. <b>Waar zie je dat?</b> Tik erop.'}}, btap:{}};
+
+/* Kunstgeschiedenis: vaste vormen per les, met één tikvraag */
+FMT_T.kg=(()=>{ const Q=[['tf','tap','abc','tf'],['tf','tap','tf','abc'],['tf','abc','tap','tf'],['tf','abc','tap','abc'],['tap','tf','abc','tf'],['tap','abc','tf','abc'],['tf','abc','tap','tf'],['tf','abc','tap','abc']];
+  const T={0:{1:{x:22,y:55,r:8,boxes:[[13,25,32,92],[70,25,88,92]],p:'Naast de troon zijn de engelen niet achter maar <b>boven elkaar</b> gezet. Tik op zo’n engel.'}},
+    1:{1:{x:30,y:50,r:6,boxes:[[21,41,39,59]],p:'Joachim en Anna begroeten elkaar heel teder. <b>Tik op het moment van de kus.</b>'}},
+    2:{2:{x:52,y:56,r:6,boxes:[[41,50,64,62]],p:'De groet van de engel staat letterlijk in het goud, van zijn mond naar Maria. <b>Tik op die woorden.</b>'}},
+    3:{2:{x:51,y:68,r:6,boxes:[[45,60,57,76]],p:'Op het veld staat een <b>vogelverschrikker</b>, verkleed als boogschutter. Tik erop.'}},
+    4:{0:{x:5,y:64,r:6,boxes:[[0,52,15,78]],p:'Petrus komt drie keer voor. Links, bij het water, haalt hij een munt uit een vis. <b>Tik op hem.</b>'}},
+    5:{0:{x:56,y:35,r:8,boxes:[[39,22,72,48]],p:'Kleine Cupido’s spelen met de <b>wapens van Mars</b>. Tik op hen.'}},
+    6:{2:{x:57,y:22,r:6,boxes:[[51,14,63,30]],p:'Boven de stad slaat iets in dat het schilderij zijn naam gaf. <b>Tik erop.</b>'}},
+    7:{2:{x:19,y:14,r:7,boxes:[[9,3,31,25]],p:'Eén lamp verlicht fel de donkere ruimte, vol wolken van engelen. <b>Tik op de lamp.</b>'}}};
+  const o={}; KG_ROUNDS.forEach((R,r)=>{ o[r]={q:Q[r], b:R.big.details.map((_,i)=>i%2?'abc':'tf'), qtap:T[r]||{}, btap:{}}; }); return o; })();
 FMT_T.stijl={
   0:{q:['abc','tap','tf','cmp','abc','tf'], b:['tf','abc','tf','abc','tf'], qtap:{1:{x:50,y:22,r:10,boxes:[[20,13,82,31]],p:'Masaccio liet een vlakke muur diep lijken met een gewelf vol vakjes die naar achteren kleiner worden. <b>Tik op dat gewelf.</b>'}}},
   1:{q:['abc','abc','tf','cmp','abc','tf'], b:['abc','tf','abc','tf','abc']},
@@ -15112,7 +15131,7 @@ function finalCard(){ const F=finalState(), ok=(trackDone(st.t)||st.beta)&&!TRAC
   if(!ok) return `<div class="round soon tlcard"><div class="num">🏁</div><div><div class="t">Eindtoets</div><div class="s">Wie ben ik?, koppelen en de tijdlijn, met willekeurige vragen uit alle lessen. Beschikbaar als je alle vier de lessen hebt afgerond.</div></div></div>`;
   return `<button class="round resume tlcard" onclick="finSel=null;${F.score&&F.stage===3?'finalNew();':''}finalView()"><div class="num">🏁</div><div><div class="t">🏁 Eindtoets</div><div class="s">${F.best?`Beste score: ${F.best}% · tik voor een nieuwe eindtoets`:'Wie ben ik?, koppelen en de tijdlijn: dan door naar het volgende level'}</div></div>${F.best?`<span class="badge">${F.best}%</span>`:''}</button>`; }
 
-/* ---------- Navigatie: elke les = 5 vragen, intro, details, verhaal ---------- */
+/* ---------- Navigatie: elke les = 4-5 vragen, intro, details, verhaal ---------- */
 function steps(r){ const n=ROUNDS[r].big.details.length; const s=[]; for(let i=0;i<ROUNDS[r].q.length;i++) s.push({view:'q',i}); for(let b=-1;b<=n;b++) s.push({view:'big',bigStep:b}); if(st.t==='basis'&&KENNER_ROUNDS[r]&&!KENNER_ROUNDS[r].soon){ KENNER_ROUNDS[r].q.forEach((_,i)=>s.push({view:'kq',i})); } return s; }
 function pos(){ const s=steps(st.r); return s.findIndex(x=> x.view===st.view && ((x.view==='q'||x.view==='kq')? x.i===st.i : x.view==='big'? x.bigStep===st.bigStep : true)); }
 function go(r,step,t){ if(t) setTrack(t); if(ROUNDS[r]&&ROUNDS[r].soon) return; st.r=r; Object.assign(st,step); resumeFrom={t:st.t,view:st.view,r:st.r,i:st.i,bigStep:st.bigStep}; render(); }
@@ -15132,7 +15151,7 @@ function nav(d){ const s=steps(st.r); let p=pos()+d;
   if(p<0){ if(st.r>0){ const ps=steps(st.r-1); return go(st.r-1, ps[ps.length-1]); } return; }
   if(p>=s.length) return goNext();
   go(st.r, s[p]); }
-function render(){ const v=st.view; if((v==='q'||v==='big')&&!diffOf()) return diffView(); (v==='q'||v==='kq')?question():v==='big'?big():v==='match'?matchView():v==='who'?whoView():v==='tl'?timeline(st.tlMode):v==='final'?finalView():v==='gloss'?glossary():v==='paths'?paths():v==='onb'?onbView():v==='intro'?introView():v==='introDone'?introDone():v==='introAsk'?introAsk():v==='fav'?favView():v==='sym'?(symOpen()?symRefresh():freePlay()):v==='start'?hub():v==='credits'?creditsView():v==='me'?meView():v==='rv'?(RV?rvView():hub()):v==='eeuw'?(EW?ewView():hub()):v==='dx'?(DX?dxView():hub()):v==='ls'?lsStart():v==='route'?routeView():v==='vq'?(VQ?vqView():hub()):v==='diploma'?icoDiploma():v==='mm'?mmView():v==='mmm'?mmMus(st.mmMus):v==='mmw'?mmWork(st.mmImg):v==='ewres'?hub():v==='rvres'?hub():v==='meter'?meterView():v==='keep'?keepView():v==='oracle'?oracleView():v==='askl'?askLaura():v==='album'?albumView():v==='board'?boardView():v==='ask'?hub():v==='kvd'?kvdView():v==='dqres'?(st.dq&&st.dq[dqDay()]?dqResult(st.dq[dqDay()]):hub()):v==='daily'?hub():v==='stories'?storiesView():v==='storyc'?storyOpen(st.storyId||'cara'):v==='story'?storiesView():v==='free'?freePlay():home(); }
+function render(){ try{ kgMig(); }catch(e){} const v=st.view; if((v==='q'||v==='big')&&!diffOf()) return diffView(); (v==='q'||v==='kq')?question():v==='big'?big():v==='match'?matchView():v==='who'?whoView():v==='tl'?timeline(st.tlMode):v==='final'?finalView():v==='gloss'?glossary():v==='paths'?paths():v==='onb'?onbView():v==='intro'?introView():v==='introDone'?introDone():v==='introAsk'?introAsk():v==='fav'?favView():v==='sym'?(symOpen()?symRefresh():freePlay()):v==='start'?hub():v==='credits'?creditsView():v==='me'?meView():v==='rv'?(RV?rvView():hub()):v==='eeuw'?(EW?ewView():hub()):v==='dx'?(DX?dxView():hub()):v==='ls'?lsStart():v==='route'?routeView():v==='vq'?(VQ?vqView():hub()):v==='diploma'?icoDiploma():v==='mm'?mmView():v==='mmm'?mmMus(st.mmMus):v==='mmw'?mmWork(st.mmImg):v==='ewres'?hub():v==='rvres'?hub():v==='meter'?meterView():v==='keep'?keepView():v==='oracle'?oracleView():v==='askl'?askLaura():v==='album'?albumView():v==='board'?boardView():v==='ask'?hub():v==='kvd'?kvdView():v==='dqres'?(st.dq&&st.dq[dqDay()]?dqResult(st.dq[dqDay()]):hub()):v==='daily'?hub():v==='stories'?storiesView():v==='storyc'?storyOpen(st.storyId||'cara'):v==='story'?storiesView():v==='free'?freePlay():home(); }
 function label(x){ const R=TRACKS[x.t||'basis'].rounds[x.r]; if(!R) return ''; if(x.view==='final') return 'eindtoets'; if(x.view==='match') return 'koppelspel'; if(x.view==='kq') return 'kunstkennersles'; if(x.view==='who') return 'Wie ben ik?'; if(x.view==='tl') return 'tijdlijn'; return x.view==='q' ? `vraag ${x.i+1}: ${R.q[x.i].name.toLowerCase()}` : `meesterwerk: ${R.big.t}`; }
 
 function ctaBtn(){ const rf=resumeFrom&&Number.isInteger(resumeFrom.r)&&(resumeFrom.t||'basis')===st.t&&!roundComplete(resumeFrom.r,st.t)?resumeFrom:null; const W=st.t==='hg'?'niveau':'les';
@@ -15166,7 +15185,7 @@ function home(){
         <div><div class="t">${R.title.replace(/^.*? — /,'')}</div><div class="s">${R.sub} · daarna: <i>${R.big.t}</i></div><div class="soon-tag">Binnenkort</div></div></div>` : `<div class="round" onclick="openRound(${r})">
         <div class="num">${['I','II','III','IV','V','VI','VII','VIII','IX','X'][r]}</div>
         <div><div class="t">${R.title.replace(/^.*? — /,'')}</div><div class="s">${R.sub}</div>
-          <div class="jump">${R.q.map((q,i)=>`<button class="${i in res(r)?(res(r)[i]===q.c?'ok':'bad'):''}" onclick="event.stopPropagation();go(${r},{view:'q',i:${i}})">${i+1}</button>`).join('')}<span class="j-arr">→</span><button class="j-final ${bres(r)&&R.big.details.every((D,i)=>D.bonus||(i in bres(r)))?'ok':''}" onclick="event.stopPropagation();go(${r},{view:'big',bigStep:-1})">★ Eindtoets</button></div><div class="j-note">${st.t==='kg'?'5 vragen':'5 symbolen'}, daarna de eindtoets: <i>${R.big.t}</i></div></div>
+          <div class="jump">${R.q.map((q,i)=>`<button class="${i in res(r)?(res(r)[i]===q.c?'ok':'bad'):''}" onclick="event.stopPropagation();go(${r},{view:'q',i:${i}})">${i+1}</button>`).join('')}<span class="j-arr">→</span><button class="j-final ${bres(r)&&R.big.details.every((D,i)=>D.bonus||(i in bres(r)))?'ok':''}" onclick="event.stopPropagation();go(${r},{view:'big',bigStep:-1})">★ Eindtoets</button></div><div class="j-note">${st.t==='kg'?'4 vragen':'5 symbolen'}, daarna de eindtoets: <i>${R.big.t}</i></div></div>
         <span class="badge ${roundComplete(r)?'bdone':''}">${roundComplete(r)?`✓ klaar · ${roundScore(r)}/${R.q.length} goed`:roundDone(r)?`${roundDone(r)}/${R.q.length} gedaan`:'start'}</span>
       </div>`).join('')}
     </div>
