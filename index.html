@@ -1013,6 +1013,13 @@ body:has(.nxbar) .wrap,body:has(.nxbar) .dq{padding-bottom:110px}.nxbar.bad .nx-
 .art-wide{height:min(40svh,330px)!important;max-height:none!important;min-height:0!important;max-width:none!important;width:auto!important;object-fit:contain}
 .wide-hint{position:sticky;left:50%;display:inline-block;transform:translateX(-50%);margin-top:6px;font-size:.75rem;line-height:1.2;color:#f3e6c4;background:rgba(10,14,26,.75);padding:3px 10px;border-radius:99px;pointer-events:none;white-space:nowrap}
 </style>
+<style id="tf-stack">@media (min-width:900px) and (min-aspect-ratio:1/1){
+.wrap:has(.fade .fm-tf){max-width:860px!important}
+.fade:has(>.photo):has(.fm-tf),.fade:has(>.mini>.photo):has(.fm-tf){display:block!important}
+.fade:has(.fm-tf)>.photo,.fade:has(.fm-tf)>.mini{position:static!important;margin:0 auto 18px!important}
+.fade:has(.fm-tf)>.photo{width:fit-content!important;max-width:100%!important}.fade:has(.fm-tf)>.photo img,.fade:has(.fm-tf)>.mini .photo img{max-height:54vh!important;width:auto!important;max-width:100%;object-fit:contain}
+.fade:has(.fm-tf)>.mini .photo{max-height:none!important}
+}</style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
