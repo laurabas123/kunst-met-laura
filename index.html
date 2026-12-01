@@ -1539,6 +1539,66 @@ function fitArtImg(im){ if(!im||im.dataset.fit) return; const go=()=>{ const w=i
   if(!im.dataset.fitL){ im.dataset.fitL='1'; im.addEventListener('load',go); } if(im.complete&&im.naturalWidth) go(); }
 function fitArt(){ try{ document.querySelectorAll('#app .photo img, #app .fm-pic1 img').forEach(fitArtImg); }catch(e){} }
 try{ new MutationObserver(()=>fitArt()).observe(document.getElementById('app'),{childList:true,subtree:true}); }catch(e){}
+/* ---------- Stijlspotter: elke dag 8 schilderijen, alle stijlen door elkaar, met aandacht voor wat jij verwart ---------- */
+const SPOT_P={
+  M:{n:'Middeleeuwen', y:[1100,1450], tip:'goud, plat, wie belangrijk is wordt groot', a:['Giotto','Duccio','Cimabue','Gentile da Fabriano','Gebroeders Van Limburg','Pisanello','Simone Martini','Lorenzo Monaco','Pietro Lorenzetti','Ambrogio Lorenzetti','Sassetta','onbekende Byzantijnse meester']},
+  IR:{n:'Italiaanse renaissance', y:[1420,1590], tip:'helder licht, perspectief, rust en balans (renaissance poseert)', a:['Titiaan','Rafaël','Sandro Botticelli','Leonardo da Vinci','Michelangelo','Andrea Mantegna','Agnolo Bronzino','Correggio','Paolo Veronese','Pietro Perugino','Piero della Francesca','Masaccio','Antonello da Messina','Lorenzo Lotto','Paolo Uccello','Domenico Ghirlandaio','Parmigianino','Piero di Cosimo','Giovanni Bellini','Fra Angelico','Luca Signorelli','Pontormo','Carlo Crivelli','Vittore Carpaccio','Rosso Fiorentino','Giorgione','Antonio del Pollaiuolo']},
+  NR:{n:'Noordelijke renaissance', y:[1420,1590], tip:'olieverf tot in het kleinste detail, glanzende stoffen, vaak verborgen symbolen', a:['Lucas Cranach de Oude','Albrecht Dürer','Pieter Bruegel de Oude','Hans Holbein de Jonge','Jheronimus Bosch','Hans Memling','Rogier van der Weyden','Jan van Eyck','Gerard David','Hans Baldung Grien','Jan van Scorel','Maarten van Heemskerck','Lucas van Leyden','Hugo van der Goes','Jan Provoost','Pieter Aertsen','Quinten Massys']},
+  B:{n:'Barok', y:[1595,1725], tip:'spotlight in het donker, diagonalen, het spannendste moment (barok beweegt)', a:['Rembrandt','Peter Paul Rubens','Jan Steen','Caravaggio','Frans Hals','Johannes Vermeer','Jacob Jordaens','Gerrit Dou','Annibale Carracci','Jacob van Ruisdael','Guido Reni','Gerard ter Borch','Diego Velázquez','Pieter de Hooch','Hendrick ter Brugghen','Francisco de Zurbarán','Bartolomé Esteban Murillo','Aelbert Cuyp','Judith Leyster','Gian Lorenzo Bernini','Anthony van Dyck','Adriaen van Ostade','Willem Kalf','Artemisia Gentileschi','Frans Snyders','Nicolaes Maes','David Teniers de Jonge','Gabriël Metsu','Gabriel Metsu','Jusepe de Ribera','Gerard van Honthorst','Dirck Hals']},
+  RG:{n:'Rococo tot realisme', y:[1715,1865], tip:'pastel en speelsheid (rococo), strakke helden (classicisme), storm en gevoel (romantiek)', a:['Jean-Siméon Chardin','William Hogarth','Giovanni Battista Tiepolo','Joseph Wright of Derby','Jean-Honoré Fragonard','François Boucher','Antoine Watteau','Jean-Auguste-Dominique Ingres','Jacques-Louis David','Jean-Baptiste Greuze','Jean-François Millet','Caspar David Friedrich','Francisco Goya','Ary Scheffer','Théodore Géricault','Eugène Delacroix']},
+  MB:{n:'De moderne blik', y:[1860,1910], tip:'zichtbare toetsen, licht en kleur, het moderne leven', a:['Vincent van Gogh','Jan Toorop','George Hendrik Breitner','H.W. Mesdag','Georges Seurat','Odilon Redon','Gustave Caillebotte','Édouard Manet','Claude Monet','Pierre-Auguste Renoir','Edgar Degas','James Ensor','Jozef Israëls']}
+};
+const SPOT_N=8;
+let SPOT_POOL=null, SQ=null;
+function spotPool(){ if(SPOT_POOL) return SPOT_POOL; const seen=new Set(), P0={}; Object.keys(SPOT_P).forEach(k=>P0[k]=[]);
+  const add=o=>{ if(!o||!o.img||seen.has(o.img)||!o.a||!o.t) return; const yy=+(String(o.y||'').match(/1[0-9]{3}/)||[0])[0]; if(!yy) return;
+    for(const [k,S] of Object.entries(SPOT_P)){ if(S.a.includes(o.a)&&yy>=S.y[0]&&yy<=S.y[1]&&!/prent|gravure|tekening|kopie|naar |tulp|aquarel|studie|schets|blad uit|ontwerp/i.test(o.t+' '+o.a)){ seen.add(o.img); P0[k].push({img:o.img,t:o.t,a:o.a,y:o.y,where:o.where||''}); return; } } };
+  try{ Object.values(TRACKS).forEach(T=>(T.rounds||[]).forEach(R=>{ (R.q||[]).forEach(q=>{ add(q.in); (q.also||[]).forEach(add); }); if(R.big) add(R.big); })); }catch(e){}
+  SPOT_POOL=P0; return P0; }
+function spotDay(){ const d=dqDay(); if(!st.spot||st.spot.day!==d) st.spot={day:d,done:false}; return st.spot; }
+function spotCard(){ const S=spotDay(); return `<button class="rv-card" onclick="spotStart()"><span class="rv-ic">🔍</span><span class="rv-tx"><b>Stijlspotter</b><small>${S.done?`Vandaag ${S.score}/${SPOT_N} goed · morgen weer`:'90 seconden: 8 schilderijen, welke stijl?'}</small></span></button>`; }
+function spotTopConf(){ return Object.entries(st.spotConf||{}).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>0); }
+function spotStart(){ const S=spotDay(); if(S.done) return spotDone(true); const P0=spotPool(), keys=Object.keys(SPOT_P).filter(k=>P0[k].length);
+  const w={}; keys.forEach(k=>w[k]=1); spotTopConf().slice(0,2).forEach(([pair])=>pair.split('>').forEach(k=>{ if(w[k]) w[k]+=2; }));
+  const pick=()=>{ let r=Math.random()*keys.reduce((s,k)=>s+w[k],0); for(const k of keys){ r-=w[k]; if(r<=0) return k; } return keys[0]; };
+  const used=new Set(), qs=[];
+  for(let i=0;i<SPOT_N;i++){ let k=pick(), it=null; for(let t=0;t<20&&!it;t++){ const c=P0[k][Math.floor(Math.random()*P0[k].length)]; if(!used.has(c.img)) it=c; else if(t>8) k=pick(); }
+    if(!it) continue; used.add(it.img);
+    const conf=spotTopConf().find(([p])=>p.startsWith(k+'>')); let others=keys.filter(x=>x!==k).sort(()=>Math.random()-.5);
+    if(conf){ const c2=conf[0].split('>')[1]; others=[c2,...others.filter(x=>x!==c2)]; }
+    qs.push({k,it,opts:[k,...others.slice(0,3)].sort(()=>Math.random()-.5),a:null}); }
+  SQ={qs,i:0,ok:0,t0:Date.now()}; qs.forEach(q=>{ try{ P(q.it.img); }catch(e){} });
+  let n=0; const wait=()=>{ const ready=qs.slice(0,2).every(q=>{ try{ return P(q.it.img)!==BLANK; }catch(e){ return true; } }); if(ready||n++>25){ SQ.t0=Date.now(); spotView(); } else setTimeout(wait,120); }; wait(); }
+function spotView(){ if(!SQ) return hub(); st.view='spot'; const Q=SQ.qs[SQ.i], a=Q.a, it=Q.it; if(P(it.img)===BLANK&&!Q.w){ Q.w=1; setTimeout(spotView,400); }
+  const o={img:it.img, t:a===null?'Titel volgt na je antwoord':it.t, a:a===null?'':it.a, where:it.where};
+  $(`<div>
+    <div class="hdr"><button class="chip" onclick="SQ=null;hub()">✕ Stoppen</button><span class="muted" style="font-size:.85rem">${SQ.i+1} van ${SQ.qs.length}</span></div>
+    <div class="progress"><i style="width:${(SQ.i+(a===null?0:1))/SQ.qs.length*100}%"></i></div>
+    <div class="eyebrow" style="margin-top:8px">🔍 Stijlspotter</div>
+    <div class="mini">${photo(o,null,null)}</div>
+    <p style="font-size:1.05rem;margin:8px 0"><b>Welke stijl zie je?</b></p>
+    <div class="opts${a===null?' open':''}">${Q.opts.map((k,j)=>{ let cls=''; if(a!==null){ if(k===Q.k) cls='ok'; else if(j===a) cls='bad'; }
+      return `<button class="opt ${cls}" ${a!==null?'disabled':''} onclick="spotAnswer(${j})"><span class="l">${L[j]}</span><span>${SPOT_P[k].n}</span></button>`; }).join('')}</div>
+    ${a!==null?`<div class="fbx ${Q.opts[a]===Q.k?'ok':'bad'}" id="fb"><div class="fbx-head"><span class="fbx-ic">${Q.opts[a]===Q.k?'✓':'✗'}</span><b>${Q.opts[a]===Q.k?'Goed gespot!':'Het is '+SPOT_P[Q.k].n+'.'}</b></div>
+      <p class="fbx-exp"><b>${it.a}</b>, <i>${it.t}</i> (${it.y})${it.where?' · '+it.where:''}.<br>${SPOT_P[Q.k].n}: ${SPOT_P[Q.k].tip}.${Q.opts[a]!==Q.k?`<br><small>${SPOT_P[Q.opts[a]].n} herken je aan: ${SPOT_P[Q.opts[a]].tip}.</small>`:''}</p></div>
+      <div class="bnav"><button class="btn primary" onclick="spotNext()">${SQ.i<SQ.qs.length-1?'Volgende →':'Bekijk je score →'}</button></div>`:''}
+  </div>`); }
+function spotAnswer(j){ const Q=SQ.qs[SQ.i]; if(Q.a!==null) return; Q.a=j; const ok=Q.opts[j]===Q.k;
+  if(ok){ SQ.ok++; try{ sfx('correct'); }catch(e){} try{ xpAdd(3,'stijl gespot'); }catch(e){} }
+  else { st.spotConf=st.spotConf||{}; const key=Q.k+'>'+Q.opts[j]; st.spotConf[key]=(st.spotConf[key]||0)+1; }
+  /* goed na een eerdere verwarring: verwarring zakt langzaam weg */
+  if(ok&&st.spotConf){ Object.keys(st.spotConf).forEach(key=>{ if(key.startsWith(Q.k+'>')&&st.spotConf[key]>0) st.spotConf[key]-=0.5; }); }
+  save(); spotView(); setTimeout(()=>{ const f=document.getElementById('fb'); if(f) f.scrollIntoView({behavior:'smooth',block:'center'}); },60); }
+function spotNext(){ if(SQ.i<SQ.qs.length-1){ SQ.i++; spotView(); window.scrollTo(0,0); return; }
+  const S=spotDay(); S.done=true; S.score=SQ.ok; S.sec=Math.round((Date.now()-SQ.t0)/1000); st.spotDays=(st.spotDays||0)+1; save(); SQ=null; spotDone(false); }
+function spotDone(again){ const S=spotDay(), top=spotTopConf()[0];
+  $(`<div><div class="hdr"><button class="chip" onclick="hub()">‹ Vandaag</button></div>
+    <div class="card center award" style="margin-top:16px"><div class="eyebrow">Stijlspotter</div>
+    <div class="serif" style="font-size:2.4rem;color:var(--gold2)">${S.score} / ${SPOT_N}</div>
+    <p class="muted">${S.sec?`In ${S.sec} seconden. `:''}${again?'Je hebt vandaag al gespot. ':''}Morgen staan er 8 nieuwe schilderijen klaar.</p>
+    ${top?`<div class="card" style="text-align:left;margin-top:10px"><b>Jouw lastigste paar:</b> ${SPOT_P[top[0].split('>')[0]].n} en ${SPOT_P[top[0].split('>')[1]].n}.<br><small class="muted">${SPOT_P[top[0].split('>')[0]].n}: ${SPOT_P[top[0].split('>')[0]].tip}.<br>${SPOT_P[top[0].split('>')[1]].n}: ${SPOT_P[top[0].split('>')[1]].tip}.<br>De Stijlspotter laat dit paar vaker terugkomen.</small></div>`:''}
+    <button class="btn primary" style="margin-top:10px" onclick="setTrack('kg');home()">Naar de cursus Kunstgeschiedenis</button><button class="btn" style="margin-top:8px" onclick="hub()">Terug naar Vandaag</button></div></div>`); window.scrollTo(0,0); }
+
 /* ---------- Goden oefenen (Mythologie): 7 vragen per ronde, max 3 rondes per dag ---------- */
 const GODS=[
  {id:'zeus', g:'Zeus', r:'Jupiter', h:'Herken hem aan zijn <b>bliksemschicht</b>, zijn <b>adelaar</b> en zijn troon: de oppergod met een volle baard.', w:[
@@ -4358,7 +4418,7 @@ const GUIDES = {
   durer:{name:'Albrecht Dürer', role:'schilder en graveur, 1471–1528', svg:(s,h,c)=>charSVG(CHARS.durer,s,h,c)},
   zeus:{name:'Zeus', role:'oppergod van de Olympus', svg:(s,h,c)=>charSVG(CHARS.zeus,s,h,c)}
 };
-function guideOf(t=st.t){ if(t==='basis') return 'laura'; if(t==='hg') return 'rembrandt'; if(t==='mix'||t==='n3'||t==='n4'||t==='n5'||t==='tech'||t==='stijl') return 'laura';
+function guideOf(t=st.t){ if(t==='basis') return 'laura'; if(t==='hg') return 'rembrandt'; if(t==='mix'||t==='n3'||t==='n4'||t==='n5'||t==='tech'||t==='stijl'||t==='kg') return 'laura';
   if(t==='myth') return 'zeus'; if(['deugden','bijbel','heilig','ge','kenner'].includes(t)) return 'catharina'; return 'gala'; }
 const GHELLO = {
   laura: nm=>`Hoi${nm}! Ik ben <b>Laura</b> en ik neem je mee door de basis van de symboliek. Na deze cursus kijk je nooit meer hetzelfde naar een schedel, een lelie of een hondje.`,
@@ -5966,6 +6026,349 @@ function soundPanel(re){ let m=document.querySelector('.snd-lb'); if(!m){ if(re)
   m.innerHTML=`<div class="gl-box snd-box" onclick="event.stopPropagation()"><h3 style="margin:0 0 12px">Geluid</h3>${row('aMus',musOn(),'🎻','Muziek','Muziek uit de tijd van de schilder')}${row('aVx',vxOn(),'🗣️','Stemmen','Laura en de personages lezen voor')}${row('aFx',fxOn(),'✨','Geluidseffecten','Belletjes, regen, vuur en andere geluiden')}<button class="btn primary big" style="margin-top:12px" onclick="this.closest('.lb').remove()">Klaar</button></div>`; }
 
 /* ---------- echte muziek uit de tijd (opnames van Wikimedia Commons) ---------- */
+/* ---------- Cursus Kunstgeschiedenis · Deel 1 Middeleeuwen, Deel 2 Italiaanse renaissance ---------- */
+const KG_ROUNDS = [
+{ title:"Kunstgeschiedenis · Les 1 — Goud en icoon", sub:"De Byzantijnse wortels: goud, frontaal en heilig (1100–1300)",
+  q:[
+  { icon:null, name:'Waarom goud?', in:{img:'kg1d', t:'Maagd van Vladimir', a:'onbekende Byzantijnse meester', y:'begin 12e eeuw', where:'Tretjakovgalerij, Moskou', s:'Virgin of Vladimir icon'},
+    learn:{t:'Zo herken je de vroege middeleeuwen', rows:[['Goud','Een <b>gouden achtergrond</b> in plaats van lucht of landschap: het licht van de hemel.'],['Plat en vast','Figuren staan <b>frontaal</b> of in vaste houdingen, zonder echte ruimte of schaduw.'],['Vaste voorbeelden','Een <b>icoon</b> volgt een eeuwenoud model. Originaliteit was niet het doel, trouw aan het voorbeeld wel.'],['Kijk ook naar','Gouden lijntjes in de plooien van de kleding: een typisch Byzantijns trucje.']]},
+    question:'Maria drukt haar wang tegen die van haar kind, tegen een gouden achtergrond. Waarom koos de maker voor goud?',
+    opts:['Goud staat voor het licht van de hemel: dit is geen aardse ruimte','Goud was goedkoper dan blauwe verf','Zo viel het schilderij minder op in de kerk'], c:0,
+    exp:'Het <b>goud</b> maakt van de achtergrond een stuk <b>hemel</b>. Dit type, waarin Maria haar wang tegen het kind drukt, heet <b>Eleousa</b>: ‘de tedere’. Iconen volgden zulke vaste modellen eeuwenlang.', also:[]},
+  { icon:null, name:'Engelen op een stapel', in:{img:'kg1b', t:'Rucellai-Madonna', a:'Duccio di Buoninsegna', y:'1285', where:'Uffizi, Florence', s:'Duccio Rucellai Madonna'},
+    question:'Naast de troon zweven zes engelen, keurig boven elkaar. Waarom staan ze niet achter elkaar in de ruimte?',
+    opts:['De schilder stapelde ze: hoger betekent verder weg, echte diepte bestond nog niet','Het zijn zes verschillende soorten engelen','De engelen dragen de troon de lucht in'], c:0,
+    exp:'Middeleeuwse schilders kenden nog geen lijnperspectief. Wat <b>verder weg</b> is, zetten ze gewoon <b>hoger</b>. Duccio schilderde dit voor een broederschap in Florence. Eeuwenlang dacht men dat het van Cimabue was.', also:[]},
+  { icon:null, name:'Een lijdende Christus', in:{img:'kg1c', t:'Kruisbeeld', a:'Cimabue', y:'ca. 1265', where:'San Domenico, Arezzo', s:'Cimabue crucifix Arezzo'},
+    question:'Christus hangt in een sterke S-bocht, met zijn hoofd op zijn schouder en zijn ogen dicht. Wat wilde de schilder laten voelen?',
+    opts:['Zijn lijden en menselijkheid: hij is gestorven','Dat Christus danst van vreugde','Dat het kruis te klein was'], c:0,
+    exp:'Oudere kruisbeelden toonden een <b>triomferende</b> Christus met open ogen. Rond 1250 werd de <b>lijdende</b> Christus populair, onder invloed van bedelorden als de franciscanen en dominicanen, die medeleven wilden opwekken. Die S-bocht is gevoel, nog in een middeleeuwse vorm.', also:[]},
+  { icon:null, name:'Goud en plooien', in:{img:'kg1a', t:'Maestà van Santa Trinita', a:'Cimabue', y:'ca. 1280–1290', where:'Uffizi, Florence', s:'Cimabue Maesta Santa Trinita'},
+    question:'Maria’s mantel is versierd met fijne gouden lijntjes langs de plooien. Waar komt dat trucje vandaan?',
+    opts:['Uit de Byzantijnse kunst van Constantinopel','Uit de impressionistische schilderkunst','Uit de Romeinse vloermozaïeken'], c:0,
+    exp:'Die gouden lijntjes kwamen uit de <b>Byzantijnse</b> kunst. Italiaanse schilders noemden deze stijl de <i>maniera greca</i>, de ‘Griekse manier’. Ze laten de stof stralen, maar geven geen echt volume.', also:[]},
+  { icon:null, name:'Welke tijd?', in:{img:'q12', t:'De doop van Christus', a:'Piero della Francesca', y:'ca. 1450', where:'National Gallery, Londen', s:'Piero della Francesca Baptism of Christ'},
+    question:'Een helder landschap, echte bomen en stevige figuren. Hoort dit bij de middeleeuwen?',
+    opts:['Nee: dit is renaissance, met echte ruimte en lucht','Ja: het is een religieus onderwerp, dus middeleeuws','Ja: er staan engelen op'], c:0,
+    exp:'Een religieus onderwerp zegt niets over de tijd: dat bleef eeuwenlang hetzelfde. Kijk naar de <b>vorm</b>. Hier is geen goud, maar een <b>lucht</b>, een <b>landschap</b> met diepte en figuren met <b>gewicht</b>. Dat is de renaissance, waar deel 2 over gaat.', also:[]}
+  ],
+  big:{ img:'kg1a', t:'Maestà van Santa Trinita', a:'Cimabue', y:'ca. 1280–1290', where:'Uffizi, Florence', s:'Cimabue Maesta Santa Trinita',
+    intro:'Een troon vol engelen, vier profeten eronder en een zee van goud. Wat vertelt dit altaarstuk?',
+    details:[
+      {d:'Achter Maria en de engelen is alles <b>goud</b>. Nergens een lucht of een muur.', q:'Waar speelt deze scène zich af?', opts:['In de hemel, buiten tijd en plaats','In een paleis in Florence','In een kerk op zondag'], c:0,
+        e:'Het goud maakt een <b>hemelse</b> ruimte. Niet een plek op aarde, maar de eeuwigheid. Dat is het hart van de middeleeuwse beeldtaal.'},
+      {d:'Maria houdt het kind op haar schoot en wijst met haar hand naar hem.', q:'Wat betekent dat gebaar?', opts:['Zij wijst de weg: Christus is de weg naar het heil','Zij vraagt de kijker om stilte','Zij laat zien dat het kind slaapt'], c:0,
+        e:'Dit type heet <b>Hodegetria</b>, ‘zij die de weg wijst’. Het komt uit Byzantium, net als het goud. Cimabue volgt een eeuwenoud voorbeeld.'},
+      {d:'Onder de troon staan vier mannen met rollen: <b>Jeremia, Abraham, David en Jesaja</b>.', q:'Waarom staan juist zij <i>onder</i> Maria?', opts:['Zij voorspelden Christus: het Oude Testament is het fundament van het Nieuwe','Zij waren de kunstenaars die de troon maakten','Zij zijn de bewakers van het klooster'], c:0,
+        e:'Letterlijk een <b>fundament</b>: de profeten van het Oude Testament dragen de troon van Maria en Christus. Zo legt het altaarstuk de hele heilsgeschiedenis uit, van onder naar boven.'},
+      {d:'De troon heeft trappen en bogen, maar de zijkanten kloppen niet: je ziet tegelijk de voorkant en de zijkant.', q:'Wat zegt dat over de ruimte?', opts:['Cimabue zocht naar diepte, maar kende nog geen perspectief','Hij schilderde expres een kapotte troon','Het is een vergissing van een leerling'], c:0,
+        e:'Cimabue wil al een beetje <b>ruimte</b> suggereren, maar zonder vaste regels. Juist die zoektocht maakt hem een overgangsfiguur.'},
+      {d:'Cimabue was de leermeester van <b>Giotto</b>.', q:'Wat schreef Dante over die twee?', opts:['Cimabue dacht de beste te zijn, maar nu heeft Giotto de roem','Dat Giotto nooit zo goed werd als Cimabue','Dat ze samen de Sixtijnse Kapel schilderden'], c:0,
+        e:'In zijn <i>Goddelijke Komedie</i> schreef Dante dat Cimabue dacht dat hij het veld beheerste, ‘maar nu heeft Giotto de roem’. In de volgende les zie je waarom.'}
+    ],
+    story:'<p>Cimabue staat op de grens: alles is nog goud en vaste vormen, maar hij probeert al ruimte en gevoel te geven. Zijn leerling Giotto zou die stap echt zetten.</p><p>Kijk voortaan eerst naar de achtergrond. Goud betekent bijna altijd: middeleeuwen.</p>'
+  }
+},
+{ title:"Kunstgeschiedenis · Les 2 — Giotto: mensen van vlees en bloed", sub:"De eerste stap naar ruimte en gevoel (ca. 1300–1340)",
+  q:[
+  { icon:null, name:'Zo herken je Giotto', in:{img:'kg2b', t:'De vlucht naar Egypte', a:'Giotto', y:'ca. 1305', where:'Scrovegnikapel, Padua', s:'Giotto Flight into Egypt'},
+    learn:{t:'Wat Giotto veranderde', rows:[['Gewicht','Figuren staan <b>op de grond</b> en hebben een lichaam onder hun kleren.'],['Blauwe lucht','In zijn fresco’s vervangt een <b>blauwe lucht</b> het goud.'],['Gevoel','Gezichten en gebaren tonen <b>emotie</b>: verdriet, tederheid, schrik.'],['Toneel','Elke scène is een klein <b>toneel</b> met een rots of gebouw als decor.']]},
+    question:'Maria zit op een ezel, Jozef loopt mee. Wat is er nieuw vergeleken met de gouden iconen?',
+    opts:['De figuren hebben gewicht en lopen door een landschap','Maria is veel groter dan Jozef','Alles is van goud'], c:0,
+    exp:'Giotto geeft zijn figuren <b>volume en gewicht</b>: ze zitten echt op die ezel en lopen echt over de rotsen. In plaats van goud zie je een <b>blauwe lucht</b>.', also:[]},
+  { icon:null, name:'Een kus bij de poort', in:{img:'kg2c', t:'De ontmoeting bij de Gouden Poort', a:'Giotto', y:'ca. 1305', where:'Scrovegnikapel, Padua', s:'Giotto Meeting Golden Gate'},
+    question:'Joachim en Anna, de ouders van Maria, omhelzen en kussen elkaar. Wat laat Giotto hier zien wat de iconen niet lieten zien?',
+    opts:['Echte menselijke tederheid tussen twee mensen','Dat de stad Jeruzalem heel groot was','Dat ze ruzie hebben'], c:0,
+    exp:'Hun hoofden raken elkaar, hun lichamen smelten samen tot één vorm. Dit is <b>menselijke tederheid</b>, en dat is precies wat Giotto zo nieuw maakte. De kus staat volgens de legende voor de ontvangenis van Maria.', also:[]},
+  { icon:null, name:'Nieuw, maar nog niet helemaal', in:{img:'kg2d', t:'Ognissanti-Madonna', a:'Giotto', y:'ca. 1310', where:'Uffizi, Florence', s:'Giotto Ognissanti Madonna'},
+    question:'Maria zit op een troon met diepte en heeft een zwaar lichaam. Wat verraadt toch nog de middeleeuwen?',
+    opts:['De gouden achtergrond en dat Maria veel groter is dan de rest','De blauwe mantel van Maria','De engelen met bloemen'], c:0,
+    exp:'De troon heeft echte <b>diepte</b> en Maria een echt <b>lichaam</b>: dat is Giotto. Maar het <b>goud</b> en de <b>betekenisschaal</b> (Maria het grootst, want het belangrijkst) zijn nog middeleeuws. Stijlen veranderen geleidelijk.', also:[]},
+  { icon:null, name:'Siena tegenover Florence', in:{img:'kg2e', t:'De roeping van Petrus en Andreas', a:'Duccio di Buoninsegna', y:'1308–1311', where:'National Gallery of Art, Washington', s:'Duccio Calling of Peter and Andrew'},
+    question:'Duccio uit Siena schilderde dit in dezelfde jaren als Giotto. Wat zie je?',
+    opts:['Nog een gouden lucht en sierlijke figuren: Siena bleef langer bij het goud','Een donkere nacht met kaarslicht','Een stad vol huizen in perspectief'], c:0,
+    exp:'De zee is groen, maar de <b>lucht is van goud</b>. Siena bleef langer trouw aan het goud en de <b>sierlijke lijn</b>, Florence koos met Giotto voor gewicht. Twee stijlen, tegelijk.', also:[]},
+  { icon:null, name:'Welke tijd?', in:{img:'kg1e', t:'Madonna del Granduca', a:'Rafaël', y:'ca. 1505', where:'Palazzo Pitti, Florence', s:'Raphael Madonna del Granduca'},
+    question:'Maria met kind, zacht van vorm, tegen een donkere achtergrond. Middeleeuwen of renaissance?',
+    opts:['Renaissance: zachte schaduwen en een natuurlijk lichaam','Middeleeuwen: het is een Madonna, dus middeleeuws','Middeleeuwen: er is geen landschap'], c:0,
+    exp:'Geen goud, maar een <b>donkere</b> achtergrond. De vormen zijn <b>zacht</b> en <b>rond</b>, met schaduwen die het lichaam opbouwen. Dat is de renaissance van Rafaël, tweehonderd jaar na Giotto.', also:[]}
+  ],
+  big:{ img:'kg2a', t:'De bewening van Christus', a:'Giotto', y:'ca. 1305', where:'Scrovegnikapel, Padua', s:'Giotto Lamentation',
+    intro:'Een van de beroemdste fresco’s van de middeleeuwen. Hier begint de kunst te voelen.',
+    details:[
+      {d:'Vooraan zitten twee figuren met hun <b>rug</b> naar ons toe.', q:'Waarom is dat zo bijzonder?', opts:['We kijken mee alsof we er zelf bij zijn','Ze schamen zich voor de kijker','De schilder kon geen gezichten maken'], c:0,
+        e:'Een figuur op zijn rug was ongehoord. Giotto zet ons zo <b>in de ruimte</b>, achter de rouwenden. Wij horen er even bij.'},
+      {d:'In de lucht vliegen tien engelen. Ze trekken aan hun haren en slaan hun handen voor hun gezicht.', q:'Wat drukken ze uit?', opts:['Wanhoop en verdriet, net als de mensen beneden','Vreugde om de opstanding','Ze verjagen boze geesten'], c:0,
+        e:'Zelfs de hemel <b>rouwt</b>. Die wild bewegende engelen zijn pure emotie: zo had nog niemand verdriet geschilderd.'},
+      {d:'Een rots loopt schuin naar beneden, recht naar het hoofd van Christus.', q:'Waarom die schuine lijn?', opts:['Hij leidt je blik naar de kern: Maria en haar dode zoon','Het is een weg naar de stad','Om de engelen te scheiden van de mensen'], c:0,
+        e:'De <b>diagonaal</b> van de rots werkt als een pijl. Je oog glijdt vanzelf naar de twee hoofden linksonder. Giotto stuurt je blik.'},
+      {d:'De lucht is diep <b>blauw</b>. Die kleur was in die tijd duurder dan goud.', q:'Waarvan werd dat blauw gemaakt?', opts:['Van gemalen lapis lazuli uit Afghanistan','Van blauwe bessen','Van kopergroen'], c:0,
+        e:'Echt <b>ultramarijn</b> werd gemaakt van <b>lapis lazuli</b>, gehaald uit Afghanistan, ‘over de zee’. Een blauwe lucht was dus geen bezuiniging: het was luxe.'},
+      {d:'De kapel werd betaald door <b>Enrico Scrovegni</b>, de zoon van een rijke geldschieter.', q:'Waarom liet hij juist een kapel bouwen?', opts:['Om de zonde van woeker van zijn familie goed te maken','Omdat hij priester wilde worden','Om er zelf te kunnen wonen'], c:0,
+        e:'Geld lenen tegen rente gold als zonde. Dante zette Enrico’s vader <b>Reginaldo</b> in de hel bij de woekeraars. De kapel was ook een investering in het hiernamaals.'}
+    ],
+    story:'<p>Giotto bracht gewicht, ruimte en gevoel terug in de kunst, honderd jaar voor de echte renaissance. Daarom noemen velen hem de eerste moderne schilder.</p><p>Toch hoort hij nog bij de middeleeuwen: de onderwerpen, de halo’s en de vlakke achtergronden blijven. Hij opende de deur, anderen liepen erdoor.</p>'
+  }
+},
+{ title:"Kunstgeschiedenis · Les 3 — Siena: goud, verhaal en stad", sub:"Duccio, Simone Martini en de gebroeders Lorenzetti (1300–1350)",
+  q:[
+  { icon:null, name:'Zo herken je Siena', in:{img:'kg3b', t:'De verzoeking van Christus op de berg', a:'Duccio di Buoninsegna', y:'1308–1311', where:'Frick Collection, New York', s:'Duccio Temptation on the Mount'},
+    learn:{t:'De school van Siena', rows:[['Goud','Een <b>gouden lucht</b>, ook in verhalende scènes.'],['Sierlijke lijn','Slanke figuren met <b>golvende</b> randen en verfijnde kleuren.'],['Verhalen','Kleine panelen vertellen een verhaal, vaak op de <b>predella</b>, de onderrand van een altaarstuk.'],['Betekenis gaat voor','Wat belangrijk is, wordt <b>groot</b>; steden en bergen zijn klein.']]},
+    question:'Christus en de duivel staan op een berg, met piepkleine steden aan hun voeten. Waarom zijn die steden zo klein?',
+    opts:['Betekenis gaat voor: de figuren zijn belangrijker dan de steden','De steden liggen heel ver weg in perspectief','Het zijn speelgoedhuisjes'], c:0,
+    exp:'De duivel biedt Christus ‘alle koninkrijken van de wereld’ aan. Duccio maakt die steden klein omdat ze <b>minder belangrijk</b> zijn, niet omdat ze ver weg liggen. Zo werkt <b>betekenisschaal</b>.', also:[]},
+  { icon:null, name:'Een boze moeder', in:{img:'kg3c', t:'Christus teruggevonden in de tempel', a:'Simone Martini', y:'1342', where:'Walker Art Gallery, Liverpool', s:'Simone Martini Christ Discovered in the Temple'},
+    question:'Maria zit met een boek, Jozef wijst naar de jonge Jezus, die met zijn armen over elkaar staat. Wat voor moment is dit?',
+    opts:['Een familieruzie: de ouders zochten hem drie dagen','Een les in lezen','Een gebed voor het eten'], c:0,
+    exp:'In Maria’s boek staat: ‘Zoon, waarom heb je ons dit aangedaan?’ Een heel <b>menselijk</b> moment, met gekwetste ouders en een eigenwijze puber, maar nog steeds op <b>goud</b>, in een gotische lijst.', also:[]},
+  { icon:null, name:'Een kamer achter de lijst', in:{img:'kg3d', t:'De geboorte van Maria', a:'Pietro Lorenzetti', y:'1342', where:'Museo dell’Opera del Duomo, Siena', s:'Pietro Lorenzetti Birth of the Virgin'},
+    question:'De kamer loopt gewoon door achter de pilaren van de lijst. Wat probeert Lorenzetti?',
+    opts:['De lijst te laten voelen als een raam naar een echte kamer','De lijst te versieren met extra goud','Drie losse schilderijen te maken'], c:0,
+    exp:'Een gewaagd experiment: de gotische lijst wordt de <b>voorkant van een huis</b>, en jij kijkt naar binnen. Bijna honderd jaar voor het perspectief van de renaissance zocht Siena al naar echte <b>ruimte</b>.', also:[]},
+  { icon:null, name:'Woorden van goud', in:{img:'s4a3', t:'Annunciatie met twee heiligen', a:'Simone Martini en Lippo Memmi', y:'1333', where:'Uffizi, Florence', s:'Simone Martini Annunciation'},
+    question:'De woorden van de engel staan in reliëf in het goud, van zijn mond naar Maria. Wat zegt dit over het werk?',
+    opts:['Het is kostbaar en heilig: de groet van de engel wordt letterlijk zichtbaar','De schilder vergat een tekstballon','Het is een latere toevoeging'], c:0,
+    exp:'De engel zegt ‘<i>Ave gratia plena</i>’: wees gegroet, vol van genade. De woorden zijn in het goud <b>gegraveerd</b>. Dit is de <b>Annunciatie</b>, een onderwerp dat je door de hele cursus zult zien veranderen.', also:[]},
+  { icon:null, name:'Dezelfde scène, later', in:{img:'q2', t:'Annunciatie', a:'Leonardo da Vinci', y:'ca. 1472–1476', where:'Uffizi, Florence', s:'Leonardo Annunciation'},
+    question:'Hetzelfde onderwerp als bij Simone Martini, 140 jaar later. Wat is het grootste verschil?',
+    opts:['Geen goud meer, maar een tuin en een landschap met diepte','Maria is nu veel groter dan de engel','De engel draagt een kroon'], c:0,
+    exp:'Bij Simone Martini: <b>goud</b>, sierlijke lijnen, geen ruimte. Bij Leonardo: een <b>tuin</b>, een muur in perspectief en bergen in de nevel. Hetzelfde verhaal, een totaal andere wereld: de renaissance.', also:[]}
+  ],
+  big:{ img:'kg3a', t:'De gevolgen van goed bestuur in de stad', a:'Ambrogio Lorenzetti', y:'1338–1339', where:'Palazzo Pubblico, Siena', s:'Lorenzetti Effects of Good Government',
+    intro:'Geen heiligen, maar een stad vol leven. Dit fresco hing in de raadszaal van Siena.',
+    details:[
+      {d:'In de straat dansen mensen hand in hand in een kring.', q:'Waar staan die dansers voor?', opts:['Voor vrede en voorspoed onder een goed bestuur','Voor een bruiloft van de burgemeester','Voor een heidens feest'], c:0,
+        e:'Waar goed wordt bestuurd, is er <b>vrede</b> en tijd voor plezier. De dans is het symbool van een stad in harmonie.'},
+      {d:'Overal zie je mensen aan het werk: een schoenmaker, een leraar, bouwvakkers op een dak.', q:'Wat wilde het stadsbestuur hiermee laten zien?', opts:['Dat goed bestuur zorgt voor werk en welvaart','Dat de stad nog niet af was','Dat iedereen te hard moest werken'], c:0,
+        e:'Een politieke boodschap: onder <b>goed bestuur</b> bloeit de economie. Voor het eerst werd het <b>gewone leven</b> zo uitgebreid geschilderd.'},
+      {d:'Buiten de stadspoort zweeft een figuur met een galg en een tekstrol: <b>Securitas</b>, de Veiligheid.', q:'Waarom houdt zij een galg vast?', opts:['Veiligheid betekent ook dat misdadigers gestraft worden','Ze is zelf ter dood veroordeeld','Het is een vlaggenstok'], c:0,
+        e:'Op haar rol staat dat iedereen veilig kan reizen zolang het bestuur rechtvaardig is. De <b>galg</b> laat zien wat er met misdadigers gebeurt. Vrede heeft een prijs.'},
+      {d:'Rechts gaat de stad over in akkers, heuvels en wegen.', q:'Wat is daar zo bijzonder aan?', opts:['Het is een van de eerste echte landschappen in de westerse kunst','Het is een kaart voor reizigers','Het landschap is van goud'], c:0,
+        e:'Lorenzetti schilderde het platteland rond Siena met boeren, jagers en wegen. Een van de eerste <b>landschappen</b> sinds de oudheid, en dat in de middeleeuwen.'},
+      {d:'Tegenover dit fresco hangt het <b>slechte bestuur</b>: een verwoeste stad onder een duivelse tiran.', q:'Waarom hingen deze fresco’s in de raadszaal?', opts:['Zodat de bestuurders zagen wat hun besluiten betekenden','Om bezoekers bang te maken','Omdat er geen ruimte was in de kerk'], c:0,
+        e:'De <b>Negen</b>, het stadsbestuur van Siena, vergaderden tussen deze beelden. Kunst als <b>geweten</b>: kies je voor goed of slecht bestuur?'}
+    ],
+    story:'<p>De Zwarte Dood van 1348 trof Siena hard, en vermoedelijk stierven ook beide gebroeders Lorenzetti. Daarna werd de kunst weer strenger en ouderwetser.</p><p>Toch zie je hier hoe ver de middeleeuwen al waren: landschap, gewone mensen en een politieke boodschap, allemaal vóór de renaissance.</p>'
+  }
+},
+{ title:"Kunstgeschiedenis · Les 4 — Internationale gotiek", sub:"Goud, bloemen en hofleven aan de hoven van Europa (1380–1430)",
+  q:[
+  { icon:null, name:'Zo herken je de internationale gotiek', in:{img:'kg4b', t:'De aanbidding der koningen', a:'Gentile da Fabriano', y:'1423', where:'Uffizi, Florence', s:'Gentile da Fabriano Adoration of the Magi'},
+    learn:{t:'Internationale gotiek', rows:[['Luxe','Veel <b>goud</b>, brokaat, edelstenen en kostbare stoffen.'],['Sierlijk','Slanke figuren met <b>golvende</b> S-lijnen en elegante gebaren.'],['Details','Dieren, bloemen en kleding tot in het kleinste <b>detail</b>.'],['Internationaal','Dezelfde stijl aan de hoven van Parijs, Bourgondië, Praag, Milaan en Engeland.']]},
+    question:'Een stoet met paarden, honden, apen en prachtig geklede koningen. Wat valt hier het meest op?',
+    opts:['De luxe: goud, dure stoffen en een hofstoet','Het donkere drama en het harde licht','De eenvoud en de lege ruimte'], c:0,
+    exp:'De bijbelse koningen lijken op <b>rijke hovelingen</b> van rond 1420. De opdrachtgever, de bankier Palla Strozzi, staat zelf in de stoet. Dit is <b>internationale gotiek</b>: pracht, praal en details.', also:[]},
+  { icon:null, name:'Een boek vol maanden', in:{img:'kg4c', t:'Januari, uit de Très Riches Heures', a:'Gebroeders Van Limburg', y:'ca. 1412–1416', where:'Musée Condé, Chantilly', s:'Tres Riches Heures January'},
+    question:'De hertog van Berry geeft een feestmaal, onder een halve cirkel met sterrenbeelden. Wat voor boek is dit?',
+    opts:['Een getijdenboek: een gebedenboek met een kalender','Een kookboek','Een atlas'], c:0,
+    exp:'Een <b>getijdenboek</b> bevat gebeden voor elk uur van de dag, met een <b>kalender</b> voorin. De makers, de gebroeders <b>Van Limburg</b>, kwamen uit <b>Nijmegen</b>! De hertog zit rechts in het blauw.', also:[]},
+  { icon:null, name:'Echte schaduwen', in:{img:'kg4d', t:'Oktober, uit de Très Riches Heures', a:'Gebroeders Van Limburg', y:'ca. 1412–1416', where:'Musée Condé, Chantilly', s:'Tres Riches Heures October'},
+    question:'Een boer zaait, een vogelverschrikker staat op het veld en achter de rivier ligt het Louvre. Wat is hier nieuw?',
+    opts:['Het dagelijkse leven en echte schaduwen op de grond','Een gouden achtergrond','Grote heiligen in het midden'], c:0,
+    exp:'De boeren werpen <b>schaduwen</b>, een van de eerste keren in de westerse kunst. Ook het <b>alledaagse werk</b> op het land en het echte <b>Louvre</b> van toen zijn heel nieuw. Hier wijst de gotiek al naar de toekomst.', also:[]},
+  { icon:null, name:'Hemelse pracht', in:{img:'kg4e', t:'De kroning van Maria', a:'Lorenzo Monaco', y:'1414', where:'Uffizi, Florence', s:'Lorenzo Monaco Coronation of the Virgin'},
+    question:'Slanke, golvende figuren in felle kleuren, met spitse torentjes op de lijst. Bij welke stijl hoort dit?',
+    opts:['Internationale gotiek','Hoogrenaissance','Barok'], c:0,
+    exp:'De <b>slanke figuren</b>, de <b>golvende</b> plooien, het vele <b>goud</b> en de spitse gotische lijst zijn typisch voor de <b>internationale gotiek</b>, zelfs nog in Florence in 1414.', also:[]},
+  { icon:null, name:'Hetzelfde jaar, een andere wereld', in:{img:'kg4f', t:'De verdrijving uit het paradijs', a:'Masaccio', y:'ca. 1425', where:'Brancaccikapel, Florence', s:'Masaccio Expulsion'},
+    question:'Masaccio schilderde dit vrijwel tegelijk met Gentiles stoet vol goud. Welke stijl is dit?',
+    opts:['Al renaissance: zware lichamen, echt verdriet en licht van één kant','Internationale gotiek: sierlijk en vol goud','Byzantijns: plat en frontaal'], c:0,
+    exp:'Adam en Eva hebben <b>gewicht</b>, werpen <b>schaduw</b> en tonen rauw <b>verdriet</b>. Het licht komt van één kant. Dit is het begin van de <b>renaissance</b>. Twee stijlen, dezelfde stad, dezelfde jaren.', also:[]}
+  ],
+  big:{ img:'kg4a', t:'Het Wilton-diptiek', a:'onbekende meester', y:'ca. 1395–1399', where:'National Gallery, Londen', s:'Wilton Diptych',
+    intro:'Een klein, draagbaar altaartje voor een koning. Elk detail is een boodschap.',
+    details:[
+      {d:'Links knielt koning <b>Richard II</b> van Engeland. Achter hem staan drie heiligen: een met een <b>pijl</b>, een met een <b>ring</b> en een met een <b>lam</b>.', q:'Waarom juist deze drie?', opts:['Het zijn de beschermheiligen van de koning en Engeland','Het zijn zijn drie broers','Ze zijn toevallig gekozen'], c:0,
+        e:'<b>Edmund</b> (pijl), <b>Edward de Belijder</b> (ring) en <b>Johannes de Doper</b> (lam). Twee Engelse koningen-heiligen en Richards persoonlijke beschermheilige. Ze stellen hem voor aan Maria.'},
+      {d:'Richard en alle engelen dragen een speld met een <b>wit hert</b>.', q:'Wat betekent dat hert?', opts:['Het was het persoonlijke embleem van Richard II','Het staat voor de jacht','Het is het symbool van de lente'], c:0,
+        e:'Het <b>witte hert</b> was Richards persoonlijke teken. Dat de engelen het dragen, betekent: de hemel staat aan <b>zijn</b> kant.'},
+      {d:'Een engel houdt een vaandel met een rood kruis. In het bolletje bovenaan zit een piepklein eiland met een kasteel.', q:'Wat stelt dat eiland voor?', opts:['Engeland, dat de koning toevertrouwt aan Maria','Het paradijs','Jeruzalem'], c:0,
+        e:'Bij een restauratie in 1992 werd het minuscule <b>eiland</b> ontdekt. Het vaandel met het kruis van Sint-Joris en dat eiland laten zien: Engeland wordt aan Maria <b>toevertrouwd</b>.'},
+      {d:'De engelen zijn gekleed in stralend <b>blauw</b>.', q:'Waarom zoveel blauw?', opts:['Ultramarijn was kostbaarder dan goud: een koninklijk geschenk aan de hemel','Blauw was de goedkoopste kleur','Het was winter'], c:0,
+        e:'Het diepe blauw is <b>ultramarijn</b> van lapis lazuli. Samen met het goud maakt het dit kleine werk tot een <b>schatkist</b>: typisch internationale gotiek.'},
+      {d:'Het werk bestaat uit twee panelen met scharnieren en past in een reistas.', q:'Waarvoor werd het gebruikt?', opts:['Voor het persoonlijke gebed van de koning, ook op reis','Als deur van een kerk','Als dienblad'], c:0,
+        e:'Een <b>diptiek</b> kon dicht en mee. Op de buitenkant staan het witte hert en het wapen van Richard. Een privéaltaartje dat ook zei: deze koning regeert met steun van de hemel.'}
+    ],
+    story:'<p>De internationale gotiek was de laatste bloei van de middeleeuwen: verfijnd, kostbaar en vol details, van Parijs tot Praag.</p><p>Maar in Florence was op dat moment iets nieuws begonnen. Masaccio en zijn vrienden wilden de wereld laten zien zoals die echt is. Dat is deel 2: de renaissance.</p>'
+  }
+},
+{ title:"Kunstgeschiedenis · Les 5 — Een venster op de wereld", sub:"Perspectief, licht en gewicht in Florence (1420–1470)",
+  q:[
+  { icon:null, name:'Zo herken je de vroege renaissance', in:{img:'kg5b', t:'Het cijnsgeld', a:'Masaccio', y:'ca. 1425', where:'Brancaccikapel, Florence', s:'Masaccio Tribute Money'},
+    learn:{t:'De vroege renaissance', rows:[['Perspectief','Lijnen lopen naar <b>één verdwijnpunt</b>. Het schilderij is een <b>venster</b> op de wereld.'],['Licht','Licht valt van <b>één kant</b> en geeft echte schaduwen.'],['Gewicht','Figuren staan als <b>beelden</b> stevig op de grond.'],['De oudheid','Klassieke <b>zuilen</b>, bogen en beelden komen terug.']]},
+    question:'Petrus komt drie keer voor: in het midden, links bij het water en rechts. Waarom?',
+    opts:['Het verhaal wordt in één ruimte achter elkaar verteld','Het zijn drie verschillende mannen','De schilder kon niet kiezen'], c:0,
+    exp:'Een <b>doorlopend verhaal</b>: Christus vraagt Petrus een munt te halen, Petrus vindt hem in een vis en betaalt de tolenaar. Nieuw is dat alles in één <b>echte ruimte</b> staat, met licht van één kant en het verdwijnpunt bij het hoofd van Christus.', also:[]},
+  { icon:null, name:'Lansen in een raster', in:{img:'kg5c', t:'De slag bij San Romano', a:'Paolo Uccello', y:'ca. 1438–1440', where:'National Gallery, Londen', s:'Uccello Battle of San Romano'},
+    question:'Op de grond liggen gebroken lansen en een gevallen ridder, allemaal netjes in lijnen. Waarom?',
+    opts:['Uccello was bezeten van perspectief: de lansen vormen een raster','Zo vielen lansen nu eenmaal','Het is een kaart van het slagveld'], c:0,
+    exp:'Uccello legde de lansen als <b>perspectieflijnen</b> neer, met een ingekorte ridder ertussen. Volgens de biograaf Vasari bleef hij hele nachten op om aan perspectief te werken. Toch voelt het geheel nog sprookjesachtig, als een toernooi.', also:[]},
+  { icon:null, name:'Annunciatie in rust', in:{img:'kg5d', t:'Annunciatie', a:'Fra Angelico', y:'ca. 1440–1445', where:'Klooster San Marco, Florence', s:'Fra Angelico Annunciation San Marco'},
+    question:'Vergelijk met de Annunciatie van Simone Martini uit les 3. Wat is het grootste verschil?',
+    opts:['Een echte zuilengang met diepte en zacht licht, geen goud','Maria is groter dan het gebouw','De engel heeft geen vleugels'], c:0,
+    exp:'Een <b>zuilengang</b> in perspectief, zacht licht en een stille tuin. De monniken zagen dit fresco elke dag boven aan de trap. Een tekstje onderaan vraagt hen een Weesgegroet te bidden als ze langslopen.', also:[]},
+  { icon:null, name:'Een hertog en profil', in:{img:'kg5e', t:'Dubbelportret van de hertog en hertogin van Urbino', a:'Piero della Francesca', y:'ca. 1473–1475', where:'Uffizi, Florence', s:'Piero della Francesca Duke Duchess Urbino'},
+    question:'Federico da Montefeltro staat streng en profil. Waarom juist van opzij?',
+    opts:['Zo leek het op Romeinse munten, en hij verloor zijn rechteroog bij een toernooi','Omdat hij verlegen was','Zo kon hij naar zijn vrouw kijken, verder niets'], c:0,
+    exp:'Het <b>profiel</b> doet denken aan keizers op <b>antieke munten</b>. En Federico had zijn rechteroog en een deel van zijn neusbrug verloren. Achter de twee ligt een eindeloos <b>landschap</b>: echt renaissance.', also:[]},
+  { icon:null, name:'Welke stijl?', in:{img:'kg5f', t:'De ontmoeting van de heilige Antonius en de heilige Paulus', a:'Sassetta', y:'ca. 1440', where:'National Gallery of Art, Washington', s:'Sassetta Meeting Saint Anthony Paul'},
+    question:'Ook dit werd rond 1440 geschilderd, net als Fra Angelico. Middeleeuwen of renaissance?',
+    opts:['Nog middeleeuws: Antonius komt drie keer voor op een sprookjesachtig pad zonder echte diepte','Renaissance: er is een landschap','Barok: het is donker'], c:0,
+    exp:'Sassetta uit <b>Siena</b> bleef bij de oude manier: een kronkelend pad, kleine bomen en geen echt perspectief. Stijlen lopen <b>door elkaar</b>: let dus altijd op de vorm, niet alleen op het jaartal.', also:[]}
+  ],
+  big:{ img:'kg5a', t:'De geseling van Christus', a:'Piero della Francesca', y:'ca. 1455–1460', where:'Galleria Nazionale delle Marche, Urbino', s:'Piero della Francesca Flagellation',
+    intro:'Het raadselachtigste schilderij van de renaissance. Een les in perspectief én een puzzel.',
+    details:[
+      {d:'De geseling zelf gebeurt <b>klein</b>, achterin. Vooraan staan drie mannen groot, die er niet naar kijken.', q:'Wat is hier vreemd?', opts:['Het hoofdonderwerp staat achteraan en klein: dat is perspectief, geen rang','De drie mannen zijn de beulen','Christus is weggelaten'], c:0,
+        e:'In de middeleeuwen was groot ook belangrijk. Hier betekent klein alleen: <b>verder weg</b>. Wie de drie mannen zijn, weet niemand zeker. Daarover wordt al eeuwen gediscussieerd.'},
+      {d:'De vloer is een patroon van tegels dat precies klopt.', q:'Wat hebben onderzoekers met die vloer gedaan?', opts:['Hem nagetekend als plattegrond: het perspectief is wiskundig exact','Hem als echte vloer gelegd in Urbino','Niets: hij klopt niet'], c:0,
+        e:'Piero was ook <b>wiskundige</b> en schreef een boek over perspectief. Zijn vloer kun je terugrekenen tot een exacte <b>plattegrond</b>.'},
+      {d:'Pilatus zit links op een troon met een vreemde, puntige hoed.', q:'Op wie lijkt die hoed?', opts:['Op die van de Byzantijnse keizer, die in 1438 Italië bezocht','Op die van een bisschop','Op een narrenkap'], c:0,
+        e:'Veel kenners zien in Pilatus de <b>Byzantijnse keizer</b> Johannes VIII. Constantinopel viel in 1453 voor de Turken. Is de geseling van Christus een beeld voor het lijden van de christenen?'},
+      {d:'Christus staat tegen een zuil met een gouden beeldje erop.', q:'Waar komt dat beeldje vandaan?', opts:['Uit de klassieke oudheid: een heidense god of held','Uit de gotiek: een engeltje','Het is een kandelaar'], c:0,
+        e:'Een <b>klassiek</b> beeldje, als van een zonnegod. Christus wordt gegeseld onder een heidens idool: de oude wereld tegenover de nieuwe.'},
+      {d:'Het licht valt rustig en helder op alle figuren, zonder harde schaduwen.', q:'Hoe noem je dat type licht?', opts:['Gelijkmatig, helder licht: typisch renaissance','Spotlicht: typisch barok','Kaarslicht: typisch middeleeuws'], c:0,
+        e:'<b>Rustig, helder licht</b> en figuren als zuilen: dat is de renaissance. Onthoud dit: in de barok wordt het licht later een <b>spotlight</b> in het donker.'}
+    ],
+    story:'<p>Piero schilderde weinig en werd na zijn dood bijna vergeten. Pas in de 20e eeuw werd hij herontdekt: zijn heldere vormen en stilte voelden ineens modern.</p><p>Onthoud zijn werk als het toonbeeld van de vroege renaissance: wiskunde, licht en rust.</p>'
+  }
+},
+{ title:"Kunstgeschiedenis · Les 6 — De oudheid herleeft", sub:"Goden, het naakt en de kunst van het verkorten (1460–1500)",
+  q:[
+  { icon:null, name:'Zo herken je het humanisme in de kunst', in:{img:'kg6b', t:'Venus, Mars en Cupido', a:'Piero di Cosimo', y:'ca. 1505', where:'Gemäldegalerie, Berlijn', s:'Piero di Cosimo Venus Mars Cupid'},
+    learn:{t:'Humanisme en mythologie', rows:[['Mythen','Na eeuwen bijna alleen Bijbelse verhalen komen de <b>Griekse en Romeinse goden</b> terug.'],['Het naakt','Het <b>naakte lichaam</b> wordt weer een beeld van schoonheid, zoals in de oudheid.'],['Voor wie?','Vaak voor <b>privépaleizen</b> van rijke families, zoals de Medici.'],['Diepere laag','Humanisten zochten in de mythen <b>christelijke en filosofische</b> lessen.']]},
+    question:'Mars slaapt, Venus kijkt toe en kleine Cupido’s spelen met zijn harnas. Wat is de boodschap?',
+    opts:['Liefde overwint de oorlog','Oorlog is beter dan liefde','De goden zijn moe van het feest'], c:0,
+    exp:'De oorlogsgod is <b>ontwapend</b> door de liefdesgodin: de putti spelen met zijn wapens. Zulke werken hingen vaak in een slaapkamer, als cadeau bij een <b>huwelijk</b>.', also:[]},
+  { icon:null, name:'Een god in Florentijnse kleren', in:{img:'kg6c', t:'Apollo en Daphne', a:'Antonio del Pollaiuolo (toegeschreven)', y:'ca. 1470–1480', where:'National Gallery, Londen', s:'Pollaiuolo Apollo and Daphne'},
+    question:'Daphnes armen veranderen in laurierbomen. Wat valt op aan de kleding van Apollo?',
+    opts:['Hij draagt kleren uit het Florence van de 15e eeuw','Hij draagt een Romeins harnas','Hij is helemaal naakt'], c:0,
+    exp:'De vroege renaissance trok de goden nog <b>eigentijdse kleren</b> aan. Het landschap met de rivier lijkt op het dal van de Arno. De mythe wordt een verhaal van <b>nu</b>.', also:[]},
+  { icon:null, name:'Met de voeten naar je toe', in:{img:'kg6d', t:'De bewening van de dode Christus', a:'Andrea Mantegna', y:'ca. 1480', where:'Pinacoteca di Brera, Milaan', s:'Mantegna Lamentation of Christ'},
+    question:'Christus ligt met zijn voeten naar ons toe, sterk ingekort. Hoe heet die techniek?',
+    opts:['Verkorting (scorto): een lichaam dat de diepte in loopt','Goudgrond','Clair-obscur'], c:0,
+    exp:'<b>Verkorting</b>: het lichaam loopt de diepte in. Kijk goed: Mantegna maakte de voeten expres <b>kleiner</b> dan ze in werkelijkheid zouden zijn, anders zouden ze het gezicht verbergen. Kunst corrigeert de werkelijkheid.', also:[]},
+  { icon:null, name:'Een eerlijk portret', in:{img:'kg6e', t:'Oude man met zijn kleinzoon', a:'Domenico Ghirlandaio', y:'ca. 1490', where:'Louvre, Parijs', s:'Ghirlandaio Old Man Grandson'},
+    question:'De oude man heeft een vervormde neus. Het kind kijkt hem liefdevol aan. Wat maakt dit typisch renaissance?',
+    opts:['Een eerlijk, menselijk portret met een raam op een landschap','Een gouden achtergrond met een heilige','Een donkere ruimte met fel spotlicht'], c:0,
+    exp:'Ghirlandaio verbergt de huidziekte op de neus niet: het gaat om de <b>echte mens</b>. De blik van het kind maakt het lelijke mooi. Het <b>raam</b> met het landschap is een renaissance-handtekening. Een mooi voorbeeld voor het <b>portret</b>, een onderwerp dat je de hele cursus volgt.', also:[]},
+  { icon:null, name:'Welke stijl?', in:{img:'kg6f', t:'De kroning van Maria', a:'Gentile da Fabriano', y:'ca. 1420', where:'J. Paul Getty Museum, Los Angeles', s:'Gentile da Fabriano Coronation of the Virgin'},
+    question:'Een gouden achtergrond vol versieringen, brokaat en een duif bovenin. Welke stijl?',
+    opts:['Internationale gotiek','Vroege renaissance','Hoogrenaissance'], c:0,
+    exp:'Het patroon van <b>goud en brokaat</b>, de sierlijke lijnen en het ontbreken van ruimte: <b>internationale gotiek</b>, uit les 4. Gentile schilderde dit kort voor zijn aanbidding der koningen.', also:[]}
+  ],
+  big:{ img:'kg6a', t:'Het oculus van de Camera degli Sposi', a:'Andrea Mantegna', y:'1465–1474', where:'Palazzo Ducale, Mantua', s:'Mantegna Camera degli Sposi oculus',
+    intro:'Kijk omhoog! In het plafond van een kamer in Mantua schilderde Mantegna een gat naar de hemel.',
+    details:[
+      {d:'In het midden van het plafond lijkt een rond <b>gat</b> te zitten, met blauwe lucht en wolken.', q:'Wat is daar bijzonder aan?', opts:['Het is een illusie: het plafond is plat, het gat is geschilderd','Er zat echt een gat in het dak','Het is een spiegel'], c:0,
+        e:'Een van de eerste grote <b>illusies</b> van onderen naar boven (<i>di sotto in sù</i>). Het plafond is plat, maar je kijkt zo de hemel in.'},
+      {d:'Op de rand staat een plantenbak met een boompje op een stok. Hij lijkt te kunnen vallen.', q:'Waarom zette Mantegna die bak daar zo wankel?', opts:['Om de kijker te plagen: valt hij op mijn hoofd?','Om de planten water te geven','Het is een vergissing'], c:0,
+        e:'Een grap met de kijker. De bak hangt boven je hoofd. Renaissancekunst is ook <b>spel</b> met wat je denkt te zien.'},
+      {d:'Kleine engeltjes, <b>putti</b>, hangen over de rand en kijken naar beneden. Je ziet ze van onderen.', q:'Welke techniek gebruikt Mantegna hier?', opts:['Verkorting: de figuren worden van onderaf gezien','Goudgrond','Betekenisschaal'], c:0,
+        e:'Dezelfde <b>verkorting</b> als bij zijn dode Christus. Je ziet voetzolen en kinnen: zo zou je echte kinderen boven je zien.'},
+      {d:'Op het gewelf rond het oculus staan portretten van de eerste <b>Romeinse keizers</b>.', q:'Wat wilde de familie Gonzaga daarmee zeggen?', opts:['Dat zij de grootheid van de oudheid voortzetten','Dat ze bang waren voor de keizer','Dat ze uit Rome kwamen'], c:0,
+        e:'De <b>Gonzaga’s</b> spiegelden zich aan de <b>oudheid</b>. De keizers stellen hen gelijk aan Rome. Zo maakten renaissancevorsten hun macht zichtbaar.'},
+      {d:'Mantegna verstopte een kleine afbeelding van <b>zichzelf</b> in de geschilderde versieringen van een pilaster.', q:'Wat zegt dat over de kunstenaar in de renaissance?', opts:['Hij werd een gerespecteerde maker, die zijn werk durfde te signeren','Hij wilde niet herkend worden','Kunstenaars waren altijd beroemd'], c:0,
+        e:'In de middeleeuwen bleven makers vaak anoniem. In de renaissance werd de kunstenaar een <b>geleerde en een ster</b>. Mantegna zette er zelfs een opdrachtsteen met zijn naam en het jaartal 1474 bij.'}
+    ],
+    story:'<p>Mantegna werkte bijna tien jaar aan deze kamer voor Ludovico Gonzaga. Het oculus werd een voorbeeld voor eeuwen van plafondschilderingen, tot diep in de barok.</p><p>Onthoud: de renaissance wil de oudheid laten herleven, en speelt met wat je denkt te zien.</p>'
+  }
+},
+{ title:"Kunstgeschiedenis · Les 7 — Hoogrenaissance: perfect in balans", sub:"Leonardo, Rafaël, Michelangelo, en Venetië kiest voor kleur (1495–1530)",
+  q:[
+  { icon:null, name:'Zo herken je de hoogrenaissance', in:{img:'kg7b', t:'Madonna in de grot', a:'Leonardo da Vinci', y:'ca. 1483–1486', where:'Louvre, Parijs', s:'Leonardo Virgin of the Rocks Louvre'},
+    learn:{t:'De hoogrenaissance', rows:[['Piramide','Figuren vormen samen een stevige <b>driehoek</b>.'],['Sfumato','Zachte, rokerige overgangen tussen licht en donker, zonder harde lijnen.'],['Ideaal','Mensen zijn <b>idealer</b> dan in het echt: volmaakte schoonheid.'],['Rust','Alles is in <b>evenwicht</b>: de figuren poseren, het moment staat stil.']]},
+    question:'Maria, twee kinderen en een engel in een rotsgrot. Welke vorm vormen ze samen?',
+    opts:['Een piramide of driehoek','Een rechte rij','Een grote cirkel rond het kind'], c:0,
+    exp:'Maria’s hoofd is de <b>top</b>, de kinderen en de engel de hoeken. Die <b>piramide</b> geeft rust en stevigheid. Let ook op de zachte overgangen in de gezichten: Leonardo’s <b>sfumato</b>.', also:[]},
+  { icon:null, name:'Rafaëls driehoek', in:{img:'kg7c', t:'Madonna in het groen', a:'Rafaël', y:'1505–1506', where:'Kunsthistorisches Museum, Wenen', s:'Raphael Madonna del Prato'},
+    question:'Wat maakt dit schilderij een schoolvoorbeeld van de hoogrenaissance?',
+    opts:['De rustige driehoek, de zachte vormen en het heldere landschap','Het felle licht in een donkere ruimte','De gouden achtergrond'], c:0,
+    exp:'Weer een <b>piramide</b>, een stil moment en een <b>helder</b> landschap. Niemand beweegt hevig: iedereen <b>poseert</b>. Onthoud dat woord, want het helpt je straks bij de barok.', also:[]},
+  { icon:null, name:'Het volmaakte lichaam', in:{img:'kg7d', t:'De schepping van Adam', a:'Michelangelo', y:'ca. 1511', where:'Sixtijnse Kapel, Vaticaan', s:'Michelangelo Creation of Adam'},
+    question:'Adam is gespierd en volmaakt gebouwd. Waarom schilderde Michelangelo hem zo?',
+    opts:['De mens is het evenbeeld van God: zijn lichaam is ideaal mooi','Adam was een atleet','Omdat het plafond groot was'], c:0,
+    exp:'Voor Michelangelo was het <b>naakte lichaam</b> de mooiste vorm om de schepping te tonen: de mens als <b>evenbeeld van God</b>. Het naakt is een onderwerp dat je de hele cursus zult zien veranderen.', also:[]},
+  { icon:null, name:'Venetië: kleur en sfeer', in:{img:'kg7e', t:'Het onweer (La Tempesta)', a:'Giorgione', y:'ca. 1506–1508', where:'Gallerie dell’Accademia, Venetië', s:'Giorgione The Tempest'},
+    question:'Een soldaat, een vrouw met een kind en een bliksemschicht boven de stad. Wat is het onderwerp?',
+    opts:['Niemand weet het zeker: de sfeer en het landschap zijn de hoofdzaak','Een Bijbels verhaal dat iedereen kent','Een veldslag'], c:0,
+    exp:'Al eeuwen raden kenners naar de betekenis. In <b>Venetië</b> werden <b>kleur, licht en sfeer</b> belangrijker dan het verhaal. Uit röntgenfoto’s blijkt dat er eerst een tweede badende vrouw stond waar nu de soldaat staat.', also:[]},
+  { icon:null, name:'Renaissance of barok?', in:{img:'kg7f', t:'De graflegging', a:'Rafaël', y:'1507', where:'Galleria Borghese, Rome', s:'Raphael Deposition Borghese'},
+    learn:{t:'Renaissance of barok? Vijf kijkvragen', rows:[['Moment','Rust en pose (renaissance) of het spannendste moment, midden in de actie (barok)?'],['Licht','Gelijkmatig en helder of een <b>spotlight</b> in het donker?'],['Compositie','Symmetrie en driehoek of <b>diagonalen</b> die de lijst uit willen?'],['Vorm','Scherpe contouren of vormen die oplossen in licht?'],['Ezelsbrug','<b>Renaissance poseert, barok beweegt.</b>']]},
+    question:'Het lichaam van Christus wordt naar het graf gedragen. Renaissance of barok?',
+    opts:['Renaissance: helder licht, mooi gedrapeerde figuren en een rustig evenwicht','Barok: donker, met een spotlight','Middeleeuwen: goud en plat'], c:0,
+    exp:'Er is beweging, maar alles blijft <b>mooi en in balans</b>, met <b>helder</b> daglicht en een landschap. Rafaël liet de dragers <b>poseren</b>. Caravaggio schilderde hetzelfde onderwerp in 1603: dan staat het lichaam zwaar in een <b>spotlight</b>, tegen een zwarte achtergrond, alsof het uit de lijst komt. Dat zie je in deel 4.', also:[]}
+  ],
+  big:{ img:'kg7a', t:'De school van Athene', a:'Rafaël', y:'1509–1511', where:'Stanza della Segnatura, Vaticaan', s:'Raphael School of Athens',
+    intro:'De grote filosofen van de oudheid bij elkaar, in één zaal. Het hart van de hoogrenaissance.',
+    details:[
+      {d:'In het midden lopen twee mannen: de ene wijst <b>omhoog</b>, de andere houdt zijn hand <b>vlak</b> naar de aarde.', q:'Wie zijn ze, en wat bedoelen ze?', opts:['Plato wijst naar de wereld van de ideeën, Aristoteles naar de echte wereld','Twee pausen die ruzie maken','De architect en de schilder'], c:0,
+        e:'<b>Plato</b> wijst omhoog naar de ideeën, <b>Aristoteles</b> houdt zijn hand boven de aarde: kennis door waarneming. Twee manieren van denken in één gebaar.'},
+      {d:'Plato heeft het gezicht van een beroemde tijdgenoot met een lange witte baard.', q:'Wie zou dat zijn?', opts:['Leonardo da Vinci','Michelangelo','Paus Julius II'], c:0,
+        e:'Volgens de traditie gaf Rafaël Plato het gezicht van <b>Leonardo da Vinci</b>. De denkers van de oudheid krijgen de gezichten van de kunstenaars van zijn eigen tijd.'},
+      {d:'Vooraan zit een man alleen te schrijven, met zijn hoofd op zijn hand. Hij werd er later bij geschilderd.', q:'Wie zou Rafaël als model hebben gebruikt?', opts:['Michelangelo, die toen het plafond van de Sixtijnse Kapel schilderde','Zichzelf','Zijn moeder'], c:0,
+        e:'De somber peinzende <b>Heraclitus</b> zou <b>Michelangelo</b> zijn, die vlakbij aan zijn plafond werkte. Een eerbetoon aan zijn rivaal.'},
+      {d:'Alle lijnen van de gewelven en de vloer lopen naar één punt.', q:'Waar ligt het verdwijnpunt?', opts:['Tussen Plato en Aristoteles, in het midden','Bij de voeten van de schrijvende man','Rechtsonder in de hoek'], c:0,
+        e:'Het <b>verdwijnpunt</b> ligt tussen de twee hoofdpersonen. Je blik wordt naar het hart van het gesprek getrokken: <b>perspectief</b> dient de betekenis.'},
+      {d:'Helemaal rechts kijkt een jongeman met een zwarte baret ons recht aan.', q:'Wie is dat?', opts:['Rafaël zelf','Een bewaker','De paus'], c:0,
+        e:'Rafaël schilderde zichzelf tussen de grote geesten van de geschiedenis. Hij kijkt ons aan: de kunstenaar hoort bij de <b>denkers</b>. Dat is het zelfbewustzijn van de renaissance.'}
+    ],
+    story:'<p>Rafaël was pas zesentwintig toen hij hieraan begon. In de kamer ernaast werkte Michelangelo aan de Sixtijnse Kapel: twee genieën tegelijk op een paar meter afstand.</p><p>De hoogrenaissance duurde kort. Rond 1520 waren Leonardo en Rafaël dood, en zochten jongere kunstenaars nieuwe wegen.</p>'
+  }
+},
+{ title:"Kunstgeschiedenis · Les 8 — Maniërisme: de regels op de schop", sub:"Lange halzen, felle kleuren en onrust (1520–1590)",
+  q:[
+  { icon:null, name:'Zo herken je het maniërisme', in:{img:'kg8b', t:'De visitatie', a:'Pontormo', y:'ca. 1528–1529', where:'San Michele, Carmignano', s:'Pontormo Visitation Carmignano'},
+    learn:{t:'Het maniërisme', rows:[['Uitgerekt','Lange halzen en lichamen, kleine hoofden: <b>elegant</b> maar onnatuurlijk.'],['Gedraaid','Lichamen draaien als een slang (<b>figura serpentinata</b>).'],['Felle kleuren','Zuurroze, appelgroen, oranje: <b>onnatuurlijke</b> kleuren.'],['Onrust','Vreemde ruimtes, volle composities en raadsels. Na de volmaakte balans wilden kunstenaars verrassen.']]},
+    question:'Maria en Elisabet ontmoeten elkaar, in felle roze, groene en oranje gewaden. Wat is er anders dan bij Rafaël?',
+    opts:['Onnatuurlijke kleuren, lange figuren en een ruimte die niet echt klopt','Er is meer goud dan bij Rafaël','Het is donkerder en dramatischer'], c:0,
+    exp:'De figuren zijn <b>lang</b>, de kleuren <b>zuurstok-fel</b> en de straat erachter is een vreemd, smal decor. Pontormo zoekt geen evenwicht meer, maar <b>spanning</b>. Dit is maniërisme.', also:[]},
+  { icon:null, name:'Een wirwar van lijven', in:{img:'kg8c', t:'Mozes verdedigt de dochters van Jethro', a:'Rosso Fiorentino', y:'ca. 1523', where:'Uffizi, Florence', s:'Rosso Fiorentino Moses Jethro'},
+    question:'Naakte lijven liggen over elkaar heen, zonder echte ruimte. Wat wilde Rosso?',
+    opts:['Schokken en verrassen, niet harmonieus vertellen','Een duidelijk en rustig verhaal vertellen','Een landschap tonen'], c:0,
+    exp:'Rosso stapelt lichamen als in een <b>beeldhouwwerk</b>, zonder diepte. Het is spierballen en onrust: de <b>regels</b> van de hoogrenaissance gaan op de schop.', also:[]},
+  { icon:null, name:'Een koel portret', in:{img:'kg8d', t:'Eleonora van Toledo met haar zoon Giovanni', a:'Agnolo Bronzino', y:'ca. 1545', where:'Uffizi, Florence', s:'Bronzino Eleonora of Toledo'},
+    question:'De hertogin kijkt koel en afstandelijk. Haar jurk is tot in elk draadje geschilderd. Wat wil dit portret zeggen?',
+    opts:['Status en macht: de jurk en de pose zijn belangrijker dan het gevoel','Dat ze verdrietig was','Dat ze arm was'], c:0,
+    exp:'Bronzino’s portretten zijn <b>glad, koel en volmaakt</b>, als porselein. Het gaat om <b>status</b>: de dure jurk, de parels, de hertogelijke houding. Vergelijk met Ghirlandaio’s warme grootvader uit les 6.', also:[]},
+  { icon:null, name:'Al bijna barok', in:{img:'kg8e', t:'Het Laatste Avondmaal', a:'Tintoretto', y:'1592–1594', where:'San Giorgio Maggiore, Venetië', s:'Tintoretto Last Supper San Giorgio'},
+    question:'De tafel loopt schuin de diepte in, en licht straalt fel in een donkere ruimte. Welke kenmerken wijzen al vooruit?',
+    opts:['De diagonaal en het licht in het donker: kenmerken van de komende barok','Het goud en de platte figuren van de middeleeuwen','De rust en symmetrie van Leonardo'], c:0,
+    exp:'Vergelijk met Leonardo’s rustige, symmetrische avondmaal. Hier een <b>schuine</b> tafel, <b>beweging</b> en <b>licht in het donker</b>, met spookachtige engelen. Tintoretto is een <b>grensgeval</b>: het maniërisme schuift op naar de barok.', also:[]},
+  { icon:null, name:'Welke stijl?', in:{img:'kg8f', t:'Zelfportret in een bolle spiegel', a:'Parmigianino', y:'ca. 1524', where:'Kunsthistorisches Museum, Wenen', s:'Parmigianino Self-portrait Convex Mirror'},
+    question:'Een jonge schilder met een enorm uitvergrote hand, op een bol stuk hout. Renaissance, maniërisme of barok?',
+    opts:['Maniërisme: een slim spel met vervorming en verrassing','Renaissance: alles is in balans','Barok: spotlight en drama'], c:0,
+    exp:'Parmigianino schilderde zichzelf zoals hij zich zag in een <b>bolle spiegel</b>, op een bol paneel. De hand vooraan is enorm. Dit <b>spel</b> met vervorming is typisch <b>maniërisme</b>. Hij gaf het werk aan de paus om indruk te maken.', also:[]}
+  ],
+  big:{ img:'kg8a', t:'Allegorie met Venus en Cupido', a:'Agnolo Bronzino', y:'ca. 1545', where:'National Gallery, Londen', s:'Bronzino Allegory Venus Cupid',
+    intro:'Een koel, glad en raadselachtig schilderij vol verborgen figuren. Een geschenk van een hertog aan een koning.',
+    details:[
+      {d:'Venus en Cupido omhelzen elkaar in een vreemde, gedraaide houding. Venus pakt ongemerkt een pijl uit zijn koker.', q:'Wat zegt die houding?', opts:['De liefde is hier listig en zinnelijk, niet onschuldig','Moeder en zoon zijn alleen maar lief voor elkaar','Ze dansen'], c:0,
+        e:'De lichamen <b>draaien</b> onnatuurlijk: typisch maniërisme. De liefde is hier <b>bedrieglijk</b>: Venus pikt Cupido’s pijl, hij grijpt haar kroon.'},
+      {d:'Rechts gooit een lachend jongetje rozen. Erachter zit een meisje met een mooi gezicht, maar een <b>slangenstaart</b> en verwisselde handen.', q:'Wie stelt dat meisje voor?', opts:['Het Bedrog: van voren lief, van achteren gevaarlijk','De lente','Een zeemeermin'], c:0,
+        e:'Het <b>Bedrog</b> biedt zoete honing aan, maar heeft een <b>angel</b> in haar staart. Zo gaan genot en bedrog samen. Iconologie uit de humanistische geleerdenwereld.'},
+      {d:'Bovenaan trekt een kale, oude man met vleugels en een <b>zandloper</b> een blauw doek weg.', q:'Wie is hij?', opts:['De Tijd, die alles onthult','Zeus, die de wolken verjaagt','Een bediende'], c:0,
+        e:'<b>Vader Tijd</b> met zijn zandloper onthult de waarheid achter de verleiding. Uiteindelijk komt alles uit.'},
+      {d:'Links schreeuwt een figuur in wanhoop, met zijn handen in zijn haar.', q:'Waarvoor staat hij volgens veel kenners?', opts:['Voor jaloezie of de wanhoop die op de liefde volgt','Voor de vreugde','Voor een toeschouwer die zich vergist'], c:0,
+        e:'Hij staat voor <b>jaloezie of wanhoop</b>. Sommige onderzoekers zien er zelfs de gevolgen van een geslachtsziekte in. De boodschap: genot heeft een schaduwkant.'},
+      {d:'De huid is glad als marmer, de kleuren koel, de ruimte volgestouwd.', q:'Waarom is dit maniërisme en geen hoogrenaissance?', opts:['Gedraaide, uitgerekte lichamen, een volle ruimte zonder diepte en een raadsel in plaats van een helder verhaal','Omdat er geen goud is','Omdat het over goden gaat'], c:0,
+        e:'Geen rustige driehoek en geen open landschap, maar <b>gedraaide</b> lijven, een <b>propvolle</b> ruimte en een <b>puzzel</b> voor kenners. Hertog Cosimo de’ Medici stuurde het naar koning Frans I van Frankrijk: een kunstwerk om te raden en te bewonderen.'}
+    ],
+    story:'<p>Het maniërisme was kunst voor kenners aan de hoven: verfijnd, slim en een beetje koel. Het brak de rust van de hoogrenaissance open.</p><p>Rond 1600 kwam het antwoord uit Rome: Caravaggio en Rubens kozen voor echt drama, licht en beweging. Maar eerst gaan we naar het noorden, naar Van Eyck, Bosch en Bruegel: dat is deel 3.</p>'
+  }
+}
+];
+const KG_BADGES = [
+  {name:'Iconenkijker', icon:'dove', txt:'Goud, frontaal en heilig: je kent de Byzantijnse wortels.'},
+  {name:'Giotto-kenner', icon:'loupe', txt:'Gewicht en gevoel: je ziet waar de kunst begon te voelen.'},
+  {name:'Sienees', icon:'tulip', txt:'Goud, verhaal en een stad in vrede: je kent de school van Siena.'},
+  {name:'Hofkenner', icon:'moon', txt:'Goud, bloemen en hofleven: internationale gotiek herken je meteen.'},
+  {name:'Perspectivist', icon:'painting', txt:'Eén verdwijnpunt, licht van één kant: de vroege renaissance.'},
+  {name:'Humanist', icon:'trident', txt:'Goden, naakt en verkorting: de oudheid herleeft.'},
+  {name:'Harmoniekenner', icon:'bubbles', txt:'Piramide, sfumato en rust: renaissance poseert.'},
+  {name:'Maniërist', icon:'wheel', txt:'Lange halzen en felle kleuren: jij ziet wanneer de regels breken.'}
+];
+
 const TRACKS_MUS = {
   orfeo:{t:'Toccata uit L’Orfeo', c:'Claudio Monteverdi, 1607', p:'Bangkok Baroque Ensemble (CC BY-SA)'},
   ninfa:{t:'Lamento della Ninfa', c:'Claudio Monteverdi, 1638', p:'o.l.v. Trisdee na Patalung (CC BY-SA 3.0)'},
@@ -7887,7 +8290,7 @@ function hub(){ st.view='start'; pathMode=null; save(); setTimeout(()=>{ try{ co
         :`<button class="hk-tile" onclick="freePlay()"><span class="hk-gilt sm"><span class="hk-mat hk-ico"><img src="${P('b3')}" alt="">${ic('practice')}</span></span><b>Oefenen</b><small>Symbolen raden</small></button>`}
     </div>
     ${momentCard()}${goalBar()}
-    ${routeCard2()}${dxCard()}${rvCard()}${ewCard()}${mmCard()}
+    ${routeCard2()}${spotCard()}${dxCard()}${rvCard()}${ewCard()}${mmCard()}
     <div id="top3" style="margin-top:14px">${top3HTML()}</div>
     <button class="hx-ask" onclick="oracleView()"><span class="hx-av">${lauraSVG(0,true)}</span><span class="hx-tx"><b>Vraag het Laura</b><small>Waar stond dat symbool ook alweer voor?</small></span><span class="hx-go">${ORSEND}</span></button>
     <h2 class="hx-h">Ontdek</h2>
@@ -14300,12 +14703,15 @@ const TRACKS = {
   stijl:{id:'stijl', ribbon:'Stijlen herkennen', name:'Route: Stijlen herkennen', eyebrow:'Route · Stijlen herkennen', title:'Stijlen herkennen', rank:'Stijlherkenner', grand:'Stijlkenner', icon:'painting',
     desc:'Zeven lessen waarin je stijlen leert herkennen die mensen vaak verwarren: goud of diepte, noord of zuid, 16e of 17e eeuw, rococo of classicisme, romantiek of realisme, impressionisme of erna. Met een meesterproef.',
     rounds:STIJL_ROUNDS, badges:STIJL_BADGES},
+  kg:{id:'kg', ribbon:'Kunstgeschiedenis', name:'Cursus: Kunstgeschiedenis', eyebrow:'Cursus · Kunstgeschiedenis', title:'Kunstgeschiedenis', rank:'Kenner van de kunstgeschiedenis', grand:'Kunsthistoricus', icon:'painting', parts:['Middeleeuwen','Italiaanse renaissance'],
+    desc:'Zes eeuwen schilderkunst, stijl voor stijl. Deel 1: de middeleeuwen, van goud en iconen tot de internationale gotiek. Deel 2: de Italiaanse renaissance, van perspectief tot maniërisme. In elke les vergelijk je ook met eerdere stijlen. Binnenkort: Noordelijke renaissance, barok, rede en gevoel, en de moderne blik.',
+    rounds:KG_ROUNDS, badges:KG_BADGES},
   hg:{id:'hg', ribbon:'Hollandse glorie', name:'Cursus: Hollandse glorie', eyebrow:'Cursus · Kunst- en vaderlandse geschiedenis', title:'Hollandse glorie', rank:'Kenner van de Hollandse kunstgeschiedenis', grand:'Historicus', icon:'tulip',
     desc:'Acht niveaus, van de middeleeuwen tot nu: Bosch, de Opstand, de Gouden Eeuw, de Pruikentijd, de Haagse School, Van Gogh en Mondriaan. Kunstgeschiedenis en vaderlandse geschiedenis in één route.',
     rounds:HG_ROUNDS, badges:HG_BADGES}
 };
 for(const m of EXTRA_MUSEUMS){ TRACKS[m.id]=m; if(m.theme) THEMES[m.id]=m.theme; }
-const TRACK_ORDER = ['basis','kenner','mix','n3','deugden','bijbel','myth','ge','hg','stijl','rijks','maur',...EXTRA_MUSEUMS.map(m=>m.id)];
+const TRACK_ORDER = ['basis','kenner','mix','n3','deugden','bijbel','myth','ge','hg','kg','stijl','rijks','maur',...EXTRA_MUSEUMS.map(m=>m.id)];
 let ROUNDS = BASIS_ROUNDS, BADGES = BASIS_BADGES;
 function setTrack(id){ if(!TRACKS[id]) id='basis'; st.t=id; ROUNDS=TRACKS[id].rounds; BADGES=TRACKS[id].badges; if(TRACKS[id].bundle) ensureBundle(TRACKS[id].bundle); }
 const trackDone = t => TRACKS[t].rounds.every((_,r)=>roundComplete(r,t));
@@ -14327,7 +14733,7 @@ const ROUTE_GROUPS = [
   {id:'symb', ic:'🎨', t:'Symboliek in de kunst', s:'Eén doorlopende cursus in vijf delen: van de basis tot de kennersblik.', tr:['basis','mix','n3','n4','n5']},
   {id:'spec', ic:'📚', t:'Specialisaties', s:'Duik dieper in één onderwerp: Bijbelse verhalen, mythologie, heiligen, deugden en ondeugden, en de Gouden Eeuw.', tr:['bijbel','myth','heilig','deugden','ge']},
   {id:'hg', ic:'🦁', t:'Hollandse glorie', s:'Kunst- en vaderlandse geschiedenis in acht lessen, van de middeleeuwen tot nu. Rembrandt is je gids.', tr:['hg']},
-  {id:'kijk', ic:'🔍', t:'Kunst herkennen', s:'Stijlen uit elkaar houden, goede kunst herkennen en ontdekken hoe een kunstwerk gemaakt is.', tr:['stijl','kenner','tech']},
+  {id:'kijk', ic:'🔍', t:'Kunst herkennen', s:'Kunstgeschiedenis stijl voor stijl, stijlen uit elkaar houden, goede kunst herkennen en ontdekken hoe een kunstwerk gemaakt is.', tr:['kg','stijl','kenner','tech']},
   {id:'mus', ic:'🏛️', t:'Musea', s:'Bereid je museumbezoek voor: de topstukken en hun symboliek. Musea door het hele land.', tr:['rijks','maur',...EXTRA_MUSEUMS.map(m=>m.id)]}];
 function trackBar(t){ const R=TRACKS[t].rounds, n=R.length, d=trackProgress(t), started=R.some((_,r)=>roundDone(r,t)>0); return {n,d,started,pct:Math.round(d/n*100)}; }
 function routeCard(t){ const T=TRACKS[t], done=trackDone(t), b=trackBar(t), lock=!isOpen(t);
@@ -14336,7 +14742,7 @@ function routeCard(t){ const T=TRACKS[t], done=trackDone(t), b=trackBar(t), lock
       <div class="ptxt"><div class="eyebrow">${T.eyebrow}</div><div class="t">${T.title}</div><div class="s">${T.desc}</div>
       <div class="pbar"><i style="width:${b.pct}%"></i></div>
       <div class="pmeta">${lock?'🔒 Rond eerst de basis af':done?`🏅 ${trackTier(t)} · voltooid`:`${b.d} van ${b.n} ${'lessen'} klaar${st.t===t?' · <b>huidige cursus</b>':''}`}</div></div></button>`; }
-const SHORT={basis:'Deel 1: De basis',n4:'Deel 4: Stijl en tijd',n5:'Deel 5: De kennersblik',heilig:'Heiligen en legenden',stijl:'Stijlen herkennen',tech:'Hoe is het gemaakt?',kenner:'Goede kunst herkennen',mix:'Deel 2: verdieping',n3:'Deel 3: meesterlijk kijken',deugden:'Deugden & ondeugden',bijbel:'Bijbelse verhalen',myth:'Mythologie',ge:'Gouden Eeuw & Verlichting',hg:'Hollandse glorie',rijks:'Rijksmuseum',maur:'Mauritshuis',km:'Kröller-Müller',cm:'Centraal Museum',bf:'Bonnefanten',rt:'Rijksmuseum Twenthe',hl:'Paleis Het Loo',fm:'Fries Museum',gm:'Groninger Museum',dm:'Drents Museum',zm:'Zeeuws Museum',kr:'Museum Krona'};
+const SHORT={basis:'Deel 1: De basis',kg:'Kunstgeschiedenis',n4:'Deel 4: Stijl en tijd',n5:'Deel 5: De kennersblik',heilig:'Heiligen en legenden',stijl:'Stijlen herkennen',tech:'Hoe is het gemaakt?',kenner:'Goede kunst herkennen',mix:'Deel 2: verdieping',n3:'Deel 3: meesterlijk kijken',deugden:'Deugden & ondeugden',bijbel:'Bijbelse verhalen',myth:'Mythologie',ge:'Gouden Eeuw & Verlichting',hg:'Hollandse glorie',rijks:'Rijksmuseum',maur:'Mauritshuis',km:'Kröller-Müller',cm:'Centraal Museum',bf:'Bonnefanten',rt:'Rijksmuseum Twenthe',hl:'Paleis Het Loo',fm:'Fries Museum',gm:'Groninger Museum',dm:'Drents Museum',zm:'Zeeuws Museum',kr:'Museum Krona'};
 const CITY={rijks:'Amsterdam',maur:'Den Haag',km:'Otterlo',cm:'Utrecht',bf:'Maastricht',rt:'Enschede',hl:'Apeldoorn',fm:'Leeuwarden',gm:'Groningen',dm:'Assen',zm:'Middelburg',kr:'Uden'};
 const SEGN={symb:'Symboliek',spec:'Specialisaties',hg:'Hollandse glorie',kijk:'Kunst herkennen',mus:'Musea'};
 const groupOf=t=>(ROUTE_GROUPS.find(g=>g.tr.includes(t))||ROUTE_GROUPS[0]).id;
@@ -14746,12 +15152,13 @@ function home(){
     <div class="rounds" style="margin-top:12px">
     ${PRE_OF(st.t)?`<div class="round pre-round" onclick="preStart('${st.t}')"><div class="num">✦</div><div><div class="t">Voorkenniscursus</div><div class="s">${PRE_OF(st.t).sub} · ${PRE_OF(st.t).min||3} minuten</div></div><span class="badge ${(st.pre||{})[st.t]==='done'?'bdone':''}">${(st.pre||{})[st.t]==='done'?'✓ gedaan':'aanbevolen'}</span></div>`:''}
     ${st.t==='myth'?godCard():''}
+    ${st.t==='kg'?`<div class="round pre-round" onclick="spotStart()"><div class="num">🔍</div><div><div class="t">Stijlspotter</div><div class="s">Elke dag 8 schilderijen, alle stijlen door elkaar · 90 seconden</div></div><span class="badge ${spotDay().done?'bdone':''}">${spotDay().done?'✓ vandaag':'dagelijks'}</span></div>`:''}
     ${ROUNDS.map((R,r)=> R.soon ? `<div class="round soon">
         <div class="num">${['I','II','III','IV','V','VI','VII','VIII','IX','X'][r]}</div>
         <div><div class="t">${R.title.replace(/^.*? — /,'')}</div><div class="s">${R.sub} · daarna: <i>${R.big.t}</i></div><div class="soon-tag">Binnenkort</div></div></div>` : `<div class="round" onclick="openRound(${r})">
         <div class="num">${['I','II','III','IV','V','VI','VII','VIII','IX','X'][r]}</div>
         <div><div class="t">${R.title.replace(/^.*? — /,'')}</div><div class="s">${R.sub}</div>
-          <div class="jump">${R.q.map((q,i)=>`<button class="${i in res(r)?(res(r)[i]===q.c?'ok':'bad'):''}" onclick="event.stopPropagation();go(${r},{view:'q',i:${i}})">${i+1}</button>`).join('')}<span class="j-arr">→</span><button class="j-final ${bres(r)&&R.big.details.every((D,i)=>D.bonus||(i in bres(r)))?'ok':''}" onclick="event.stopPropagation();go(${r},{view:'big',bigStep:-1})">★ Eindtoets</button></div><div class="j-note">5 symbolen, daarna de eindtoets: <i>${R.big.t}</i></div></div>
+          <div class="jump">${R.q.map((q,i)=>`<button class="${i in res(r)?(res(r)[i]===q.c?'ok':'bad'):''}" onclick="event.stopPropagation();go(${r},{view:'q',i:${i}})">${i+1}</button>`).join('')}<span class="j-arr">→</span><button class="j-final ${bres(r)&&R.big.details.every((D,i)=>D.bonus||(i in bres(r)))?'ok':''}" onclick="event.stopPropagation();go(${r},{view:'big',bigStep:-1})">★ Eindtoets</button></div><div class="j-note">${st.t==='kg'?'5 vragen':'5 symbolen'}, daarna de eindtoets: <i>${R.big.t}</i></div></div>
         <span class="badge ${roundComplete(r)?'bdone':''}">${roundComplete(r)?`✓ klaar · ${roundScore(r)}/${R.q.length} goed`:roundDone(r)?`${roundDone(r)}/${R.q.length} gedaan`:'start'}</span>
       </div>`).join('')}
     </div>
@@ -15042,13 +15449,13 @@ function lessonGo(t,r){ try{ auLeave(); }catch(e){} if(st.t!==t) setTrack(t); co
 
 /* ================= SPECIALISATIES IN TWEE DELEN: OORKONDE + SLOT TOT DE VOLGENDE OCHTEND ================= */
 const HALF=4;
-const splitTrack=t=>!!(TRACKS[t]&&TRACKS[t].rounds.length>=8&&['myth','deugden','bijbel','ge'].includes(t));
+const splitTrack=t=>!!(TRACKS[t]&&TRACKS[t].rounds.length>=8&&['myth','deugden','bijbel','ge','kg'].includes(t));
 function partLocked(t,r){ if(!splitTrack(t)||r<HALF) return false; const h=(st.half||{})[t]; if(!h) return true; return dqDay()<=h.day; }
-const DIPLOMA={myth:['Mytholoog','Meester-mytholoog'],deugden:['Deugdenkenner','Meester der deugden'],bijbel:['Bijbelkenner','Meester-bijbelkenner'],ge:['Kenner van de Gouden Eeuw','Meester van de Gouden Eeuw']};
+const DIPLOMA={kg:['Kenner van de middeleeuwen','Kenner van de renaissance'],myth:['Mytholoog','Meester-mytholoog'],deugden:['Deugdenkenner','Meester der deugden'],bijbel:['Bijbelkenner','Meester-bijbelkenner'],ge:['Kenner van de Gouden Eeuw','Meester van de Gouden Eeuw']};
 const dipTitle=(t,l)=>(DIPLOMA[t]||[TRACKS[t].rank,TRACKS[t].grand])[l-1];
 function diplomaCard(t,l,d){ const T=TRACKS[t], G=GUIDES[guideOf(t)], dt=new Date(d.at).toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
   return `<div class="dip"><div class="dip-in"><div class="dip-k">Oorkonde</div><div class="dip-s">Hierbij verklaart Kunst met Laura dat</div><div class="dip-n">${esc(d.name||'deze kunstkenner')}</div><div class="dip-s">de titel heeft behaald van</div><div class="dip-t">${dipTitle(t,l)}</div>
-   <div class="dip-m">${l===1?'Deel 1 van':'De volledige'} specialisatie ${T.title} · ${dt}</div><div class="dip-seal"><span>${l===1?'I':'II'}</span></div><div class="dip-g">${G.svg(0,true)}</div></div></div>`; }
+   <div class="dip-m">${l===1?'Deel 1 van':'De volledige'} ${t==='kg'?'cursus':'specialisatie'} ${T.title} · ${dt}</div><div class="dip-seal"><span>${l===1?'I':'II'}</span></div><div class="dip-g">${G.svg(0,true)}</div></div></div>`; }
 function diplomaModal(t,l){ st.diplomas=st.diplomas||{}; const k=t+l; if(!st.diplomas[k]){ st.diplomas[k]={t,l,at:Date.now(),name:st.name||''}; save(); try{ tr('diploma',k); }catch(e){} }
   const d=st.diplomas[k], title=dipTitle(t,l), m=document.createElement('div'); m.className='lb gl-modal kcel dip-modal';
   const story=t==='myth'&&l===1;
@@ -15066,7 +15473,7 @@ function partLockModal(t){ const h=(st.half||{})[t], G=GUIDES[guideOf(t)], m=doc
 { const W=(n,f)=>{ const o=window[n]; if(typeof o!=='function') return; window[n]=f(o); };
   W('openRound',o=>function(r,...a){ if(partLocked(st.t,r)) return partLockModal(st.t); return o.call(this,r,...a); });
   W('go',o=>function(r,step,t,...a){ if(partLocked(t||st.t,r)) return partLockModal(t||st.t); return o.call(this,r,step,t,...a); });
-  W('home',o=>function(...a){ const res=o.apply(this,a); try{ if(splitTrack(st.t)){ const els=[...document.querySelectorAll('.round:not(.pre-round)')]; els.forEach((el,r)=>{ if(r===HALF) el.insertAdjacentHTML('beforebegin',`<div class="part-h"><b>Deel 2</b><span>${partLocked(st.t,HALF)?((st.half||{})[st.t]?'gaat morgen om 8:00 open':'na je oorkonde van deel 1'):'open'}</span></div>`); if(r===0) el.insertAdjacentHTML('beforebegin',`<div class="part-h"><b>Deel 1</b><span>na les 4: je oorkonde${(st.diplomas||{})[st.t+'1']?' ✓':''}</span></div>`); if(partLocked(st.t,r)){ el.classList.add('plocked'); const b=el.querySelector('.badge'); if(b) b.textContent='🔒'; } }); } }catch(e){} return res; });
+  W('home',o=>function(...a){ const res=o.apply(this,a); try{ if(splitTrack(st.t)){ const els=[...document.querySelectorAll('.round:not(.pre-round)')]; els.forEach((el,r)=>{ if(r===HALF) el.insertAdjacentHTML('beforebegin',`<div class="part-h"><b>Deel 2${(TRACKS[st.t].parts||[])[1]?' · '+TRACKS[st.t].parts[1]:''}</b><span>${partLocked(st.t,HALF)?((st.half||{})[st.t]?'gaat morgen om 8:00 open':'na je oorkonde van deel 1'):'open'}</span></div>`); if(r===0) el.insertAdjacentHTML('beforebegin',`<div class="part-h"><b>Deel 1${(TRACKS[st.t].parts||[])[0]?' · '+TRACKS[st.t].parts[0]:''}</b><span>na les 4: je oorkonde${(st.diplomas||{})[st.t+'1']?' ✓':''}</span></div>`); if(partLocked(st.t,r)){ el.classList.add('plocked'); const b=el.querySelector('.badge'); if(b) b.textContent='🔒'; } }); } }catch(e){} return res; });
   W('meView',o=>function(...a){ const res=o.apply(this,a); try{ const D=Object.entries(st.diplomas||{}); if(D.length){ const box=document.querySelector('.hx-list'); box&&box.insertAdjacentHTML('beforebegin',`<h3 class="rgroup">🏛️ Mijn oorkondes</h3><div class="dip-list">${D.map(([k,d])=>`<button class="dip-mini" onclick="diplomaView('${k}')"><span class="dip-mini-s">${d.l===1?'I':'II'}</span><span><b>${dipTitle(d.t,d.l)}</b><small>${TRACKS[d.t].title} · ${new Date(d.at).toLocaleDateString('nl-NL',{day:'numeric',month:'short'})}</small></span></button>`).join('')}</div>`); } }catch(e){} return res; }); }
 
 /* ================= METEN: anonieme gebruiksdata (alleen op de echte website) ================= */
