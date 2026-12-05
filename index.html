@@ -6118,10 +6118,10 @@ const KG_ROUNDS = [
     story:'<p>Giotto bracht gewicht, ruimte en gevoel terug in de kunst, honderd jaar voor de echte renaissance. Daarom noemen velen hem de eerste moderne schilder.</p><p>Toch hoort hij nog bij de middeleeuwen: de onderwerpen, de halo’s en de vlakke achtergronden blijven. Hij opende de deur, anderen liepen erdoor.</p>'
   }
 },
-{ title:"Kunstgeschiedenis · Les 3 — Siena: goud, verhaal en stad", sub:"Duccio, Simone Martini en de gebroeders Lorenzetti (1300–1350)",
+{ title:"Kunstgeschiedenis · Les 3 — Siena: gotiek, goud en verhaal", sub:"Duccio, Simone Martini en de gebroeders Lorenzetti (1300–1350)",
   q:[
   { icon:null, name:'Zo herken je Siena', in:{img:'kg3b', t:'De verzoeking van Christus op de berg', a:'Duccio di Buoninsegna', y:'1308–1311', where:'Frick Collection, New York', s:'Duccio Temptation on the Mount'},
-    learn:{t:'De school van Siena', rows:[['Goud','Een <b>gouden lucht</b>, ook in verhalende scènes.'],['Sierlijke lijn','Slanke figuren met <b>golvende</b> randen en verfijnde kleuren.'],['Verhalen','Kleine panelen vertellen een verhaal, vaak op de <b>predella</b>, de onderrand van een altaarstuk.'],['Betekenis eerst','Wat belangrijk is, wordt <b>groot</b>; steden en bergen zijn klein.']]},
+    learn:{t:'Siena en de gotiek', rows:[['Wat is gotiek?','<b>Gotiek</b> is de naam voor de late middeleeuwen, ongeveer 1150 tot 1450. Het woord komt uit de bouwkunst: kathedralen met <b>spitsbogen</b>, hoge ramen en glas-in-lood. Schilders namen die vormen over: spitse lijsten, slanke figuren en sierlijke lijnen.'],['Een scheldwoord','Renaissancekunstenaars bedachten de naam als belediging: ‘gotisch’ betekende barbaars, naar het volk van de Goten. Pas later werd het een gewone stijlnaam.'],['Goud','Een <b>gouden lucht</b>, ook in verhalende scènes.'],['Sierlijke lijn','Slanke figuren met <b>golvende</b> randen en verfijnde kleuren.'],['Verhalen','Kleine panelen vertellen een verhaal, vaak op de <b>predella</b>, de onderrand van een altaarstuk.'],['Betekenis eerst','Wat belangrijk is, wordt <b>groot</b>; steden en bergen zijn klein.']]},
     question:'Christus en de duivel staan op een berg, met piepkleine steden aan hun voeten. Waarom zijn die steden zo klein?',
     opts:['Betekenis eerst: de figuren zijn belangrijker dan de steden','De steden liggen heel ver weg in perspectief','Het zijn speelgoedhuisjes'], c:0,
     exp:'De duivel biedt Christus ‘alle koninkrijken van de wereld’ aan. Duccio maakt die steden klein omdat ze <b>minder belangrijk</b> zijn, niet omdat ze ver weg liggen. Zo werkt <b>betekenisschaal</b>.', also:[]},
@@ -6162,7 +6162,7 @@ const KG_ROUNDS = [
 { title:"Kunstgeschiedenis · Les 4 — Internationale gotiek", sub:"Goud, bloemen en hofleven aan de hoven van Europa (1380–1430)",
   q:[
   { icon:null, name:'Zo herken je de internationale gotiek', in:{img:'kg4b', t:'De aanbidding der koningen', a:'Gentile da Fabriano', y:'1423', where:'Uffizi, Florence', s:'Gentile da Fabriano Adoration of the Magi'},
-    learn:{t:'Internationale gotiek', rows:[['Luxe','Veel <b>goud</b>, brokaat, edelstenen en kostbare stoffen.'],['Sierlijk','Slanke figuren met <b>golvende</b> S-lijnen en elegante gebaren.'],['Details','Dieren, bloemen en kleding tot in het kleinste <b>detail</b>.'],['Internationaal','Dezelfde stijl aan de hoven van Parijs, Bourgondië, Praag, Milaan en Engeland.']]},
+    learn:{t:'Internationale gotiek', rows:[['Wat is het?','De <b>laatste fase van de gotiek</b>, ongeveer 1380 tot 1430. ‘Internationaal’ omdat dezelfde verfijnde stijl te zien was aan bijna alle hoven van Europa: Parijs, Bourgondië, Praag, Milaan en Engeland.'],['Luxe','Veel <b>goud</b>, brokaat, edelstenen en kostbare stoffen.'],['Sierlijk','Slanke figuren met <b>golvende</b> S-lijnen en elegante gebaren.'],['Details','Dieren, bloemen en kleding tot in het kleinste <b>detail</b>.'],['Internationaal','Dezelfde stijl aan de hoven van Parijs, Bourgondië, Praag, Milaan en Engeland.']]},
     question:'Een stoet met paarden, honden, apen en prachtig geklede koningen. Wat valt hier het meest op?',
     opts:['De luxe: goud, dure stoffen en een hofstoet','Het donkere drama en het harde licht','De eenvoud en de lege ruimte'], c:0,
     exp:'De bijbelse koningen lijken op <b>rijke hovelingen</b> van rond 1420. De opdrachtgever, de bankier Palla Strozzi, staat zelf in de stoet. Dit is <b>internationale gotiek</b>: pracht, praal en details.', also:[]},
@@ -15314,7 +15314,7 @@ function diffSheet(t=st.t){ const d=document.createElement('div'); d.className='
    <div class="bnav"><button class="btn primary" onclick="this.closest('.lb').remove()">Sluiten</button></div></div>`;
   d.onclick=()=>d.remove(); document.body.appendChild(d); }
 function learnCard(L,done){ const body=`<dl class="lc-rows">${L.rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`;
-  return done?`<details class="card lcard"><summary>${curT()==='stijl'?'🖼️ Stijlkaart':'📜 Bronkaart'}: ${L.t}</summary>${body}</details>`:`<div class="card lcard"><div class="lc-h">${curT()==='stijl'?'🖼️ Stijlkaart':'📜 Bronkaart'}</div><h3 class="serif" style="margin:2px 0 8px">${L.t}</h3>${body}<p class="muted" style="font-size:.85rem;margin:8px 0 0">Lees de kaart, bekijk het voorbeeld en beantwoord dan de vraag.</p></div>`; }
+  return done?`<details class="card lcard"><summary>${['stijl','kg'].includes(curT())?'🖼️ Stijlkaart':'📜 Bronkaart'}: ${L.t}</summary>${body}</details>`:`<div class="card lcard"><div class="lc-h">${['stijl','kg'].includes(curT())?'🖼️ Stijlkaart':'📜 Bronkaart'}</div><h3 class="serif" style="margin:2px 0 8px">${L.t}</h3>${body}<p class="muted" style="font-size:.85rem;margin:8px 0 0">Lees de kaart, bekijk het voorbeeld en beantwoord dan de vraag.</p></div>`; }
 function lc2Pack(){ const rail=document.querySelector('.lc2-rail'); if(!rail||innerWidth>=900) return;
   const cards=[...rail.querySelectorAll(':scope>.lc2-card')]; if(!cards.length) return;
   const bar=document.querySelector('.nxbar'), avail=Math.max(220, innerHeight-rail.getBoundingClientRect().top-(bar?bar.offsetHeight:0)-56);
@@ -15336,7 +15336,7 @@ function question(){ window.ROUND_END=false;
   if(Q.type) return kennerRender(Q,a,T);
   if(a!==null&&fbVar()&&!['pair','cmp'].includes(fmtOf('q',st.r,st.i))) return fbView(Q,a);
   window.LREAD=window.LREAD||{};
-  if(Q.learn&&a===null&&!LREAD[qKey()]){ const L=Q.learn; $(`<div>${topBar()}<div class="lc2"><div class="lc2-hd"><div class="lc2-img" onclick="lb('${Q.in.img}','${artLbCap(Q.in)}')"><img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt=""></div><div><div class="lc-h">${curT()==='stijl'?'🖼️ Stijlkaart':'📜 Bronkaart'}</div><h2 class="serif">${L.t}</h2></div></div>
+  if(Q.learn&&a===null&&!LREAD[qKey()]){ const L=Q.learn; $(`<div>${topBar()}<div class="lc2"><div class="lc2-hd"><div class="lc2-img" onclick="lb('${Q.in.img}','${artLbCap(Q.in)}')"><img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt=""></div><div><div class="lc-h">${['stijl','kg'].includes(curT())?'🖼️ Stijlkaart':'📜 Bronkaart'}</div><h2 class="serif">${L.t}</h2></div></div>
    <div class="lc2-rail" onscroll="lc2Dots(this)">${L.rows.map(r=>`<div class="lc2-card"><b>${r[0]}</b><p>${r[1]}</p></div>`).join('')}</div>
    <div class="lc2-dots"></div></div>${nextBar('Naar de vraag →',"LREAD[qKey()]=1;question();scrollTo(0,0)",null,st.i>0?'nav(-1)':null)}</div>`); scrollTo(0,0); requestAnimationFrame(lc2Pack); return; }
   if(a===null) window._tapXY=null; const FM=fmtQ(Q,a), showPh=!FM||FM.photo||(a!==null&&FM.after);
@@ -15582,7 +15582,7 @@ try{ if(localStorage.getItem('kml-statskey')&&/[?&]stats=/.test(location.search)
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){}
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='1796478091';
+const BUILD='1796478186';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); if(m&&m[1]!==BUILD&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>location.reload(); document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
