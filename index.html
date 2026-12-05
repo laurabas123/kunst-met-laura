@@ -6302,7 +6302,7 @@ const KG_ROUNDS = [
     opts:['Niemand weet het zeker: de sfeer en het landschap zijn de hoofdzaak','Een Bijbels verhaal dat iedereen kent','Een veldslag'], c:0,
     exp:'Al eeuwen raden kenners naar de betekenis. In <b>Venetië</b> werden <b>kleur, licht en sfeer</b> belangrijker dan het verhaal. Uit röntgenfoto’s blijkt dat er eerst een tweede badende vrouw stond waar nu de soldaat staat.', also:[]},
   { icon:null, name:'Renaissance of barok?', in:{img:'kg7f', t:'De graflegging', a:'Rafaël', y:'1507', where:'Galleria Borghese, Rome', s:'Raphael Deposition Borghese'},
-    learn:{t:'Renaissance of barok? Vijf kijkvragen', rows:[['Moment','Rust en pose (renaissance) of het spannendste moment, midden in de actie (barok)?'],['Licht','Gelijkmatig en helder of een <b>spotlicht</b> in het donker?'],['Compositie','Symmetrie en driehoek of <b>diagonalen</b> die de lijst uit willen?'],['Vorm','Scherpe contouren of vormen die oplossen in licht?'],['Ezelsbrug','<b>Renaissance poseert, barok beweegt.</b>']]},
+    learn:{t:'Renaissance of barok?', rows:[['Renaissance (16e eeuw)','• <b>Rust</b>: de figuren poseren, het moment staat stil<br>• <b>Gelijkmatig, helder licht</b><br>• <b>Symmetrie</b> en een stevige driehoek<br>• <b>Scherpe contouren</b>'],['Barok (17e eeuw)','• <b>Actie</b>: het spannendste moment, midden in de beweging<br>• <b>Een spotlicht</b> in het donker<br>• <b>Diagonalen</b> die de lijst uit willen<br>• Vormen die <b>oplossen in licht en schaduw</b>'],['Ezelsbrug','<b>Renaissance poseert, barok beweegt.</b>']]},
     question:'Het lichaam van Christus wordt naar het graf gedragen. Renaissance of barok?',
     opts:['Renaissance: helder licht, mooi gedrapeerde figuren en een rustig evenwicht','Barok: donker, met een spotlicht','Middeleeuwen: goud en plat'], c:0,
     exp:'Er is beweging, maar alles blijft <b>mooi en in balans</b>, met <b>helder</b> daglicht en een landschap. Rafaël liet de dragers <b>poseren</b>. Caravaggio schilderde hetzelfde onderwerp in 1603: dan staat het lichaam zwaar in een <b>spotlicht</b>, tegen een zwarte achtergrond, alsof het uit de lijst komt. Dat zie je in deel 4.', also:[]}
@@ -15582,7 +15582,7 @@ try{ if(localStorage.getItem('kml-statskey')&&/[?&]stats=/.test(location.search)
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){}
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='1796478251';
+const BUILD='1796478335';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); if(m&&m[1]!==BUILD&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>location.reload(); document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
