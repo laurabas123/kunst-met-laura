@@ -621,6 +621,7 @@ body:has(.opts.open):has(.detail-n) .photo img{max-height:min(31svh,310px)!impor
 .ew-fb{background:rgba(255,255,255,.04);border:1px solid rgba(215,180,106,.35);border-radius:14px;padding:12px;margin:4px 0 14px}.ew-fb-h{display:flex;gap:10px;align-items:flex-start}.ew-fb-h p{margin:0;line-height:1.45}.ew-fb-av{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#2a3558;display:flex;justify-content:center}.ew-fb-av svg{width:44px;height:auto}
 .ew-fb-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.ew-fb-cap{display:block;font-size:.78rem;color:var(--muted,#aab);margin-top:2px}.ew-fb-c b{display:block;color:var(--gold2);margin-top:6px}.ew-fb-c small{color:var(--muted,#aab)}.ew-fb-c ul{margin:6px 0 0;padding-left:16px;font-size:.88rem;line-height:1.35}.ew-fb-c li{margin-bottom:4px}.ew-fb-img{aspect-ratio:4/3;border-radius:8px;overflow:hidden;cursor:zoom-in}.ew-fb-img img{width:100%;height:100%;object-fit:cover}
 .fm-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}.fm-btn.duo{background:linear-gradient(180deg,#e2c37a,#c49a4a);color:#1d1608;border:0;border-radius:16px;padding:16px 10px;font:700 1.1rem inherit;text-align:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}.fm-duo.done .fm-btn.duo{cursor:default}.fm-duo.done .ok{background:#4f9a62;color:#fff}.fm-duo.done .bad{background:#c0574a;color:#fff}.fm-duo.done .off{opacity:.45}
+.mitem.left{position:relative;padding-right:40px}.mitem.left small{color:var(--muted,#aab)}.fin-zm{position:absolute;right:8px;top:8px;font-style:normal;font-size:.8rem;opacity:.7;padding:2px 6px;border:1px solid rgba(215,180,106,.4);border-radius:8px}
 .lc2-rail.packed{gap:0;align-items:flex-start}.lc2-page{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;padding-right:2px}.lc2-page .lc2-card{flex:none;padding:12px 15px}.lc2-page .lc2-card>b{margin-bottom:3px}.lc2-page .lc2-card p{margin:0;line-height:1.4;font-size:.97rem}
 .lc2-hint{margin-left:auto;display:flex;align-items:center;gap:6px;background:rgba(215,180,106,.12);border:1px solid rgba(215,180,106,.4);border-radius:999px;padding:3px 12px 3px 3px;color:var(--gold2);font:inherit;font-size:.85rem;cursor:pointer;transition:opacity .3s}.lc2-hint.gone{opacity:0;pointer-events:none}
 .lc2-av{width:30px;height:30px;border-radius:50%;overflow:hidden;background:#2a3558;display:flex;align-items:flex-start;justify-content:center}.lc2-av svg{width:30px;height:auto}
@@ -15108,11 +15109,19 @@ function finGateModal(t){ if(document.querySelector('.fin-gate')) return; if(doc
 function finScene(t,pct){ const R=TRACKS[t].rounds.filter(x=>x&&!x.soon&&x.q&&x.q[0]&&x.q[0].in), pick=[0,1,2].map(k=>R[Math.min(R.length-1,Math.round(k*(R.length-1)/2))]).map((x,k)=>x.q[k%x.q.length].in||x.q[0].in);
   return `<div class="fsc" aria-hidden="true"><div class="fsc-wall">${pick.map((o,k)=>`<i class="fsc-spot" style="left:${15+k*29}%;animation-delay:${.2+k*.35}s"></i><div class="fsc-fr" style="left:${15+k*29}%;animation-delay:${.25+k*.35}s"><img src="${P(o.img)}" alt=""></div>`).join('')}
     <div class="fsc-floor"></div><div class="fsc-rope"></div></div><div class="fsc-laura">${lauraSVG(0,false,pct>=60)}</div>${pct>=60?'<b class="fsc-st s1">✦</b><b class="fsc-st s2">✦</b><b class="fsc-st s3">✦</b>':''}</div>`; }
+/* eindtoets kunstgeschiedenis: koppel schilderij aan stijl */
+const KG_STYLE={'Byzantijns':['0,0','0,1','0,2'],'Giotto':['1,0','1,1','1,2'],'Gotiek (Siena)':['2,0','2,1','2,2','4,3'],'Internationale gotiek':['3,0','3,1','3,2','5,3'],'Vroege renaissance':['0,3','2,3','3,3','4,0','4,1','4,2','5,1','5,2'],'Hoogrenaissance':['1,3','6,0','6,1','6,2','6,3'],'Maniërisme':['7,0','7,1','7,2','7,3']};
+function kgStyleOf(x){ const k=x.r+','+x.i; for(const S in KG_STYLE) if(KG_STYLE[S].includes(k)) return S; return ''; }
+const finAns=x=>st.t==='kg'?kgStyleOf(x):shortAns(ROUNDS[x.r].q[x.i]);
 function finalNew(){ const t=st.t, pool=[];
   ROUNDS.forEach((R,r)=>{ if(R.soon) return; if(t==='basis'&&r>3) return; R.q.forEach((q,i)=>{ if(!q.type&&!q.learn&&!q.pairX&&!q.pairIds&&!/^(Toepassen|Bron\b|Stap\b|Koppel|Waarom|De bedenker)/.test(q.name||'')) pool.push({r,i}); }); }); /* alleen echte symbolen uit de symboollessen */
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
   const ws=(WHO_SETS[t]||[]).map((_,r)=>r).filter(r=>ROUNDS[r]&&!ROUNDS[r].soon); for(let i=ws.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ws[i],ws[j]]=[ws[j],ws[i]];}
   const stems=x=>new Set(shortAns(ROUNDS[x.r].q[x.i]).toLowerCase().replace(/[^a-zà-ÿ ]/g,' ').split(/\s+/).filter(w=>w.length>=6).map(w=>w.slice(0,7)));
+  if(t==='kg'){ const ST=Object.keys(KG_STYLE); for(let i=ST.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ST[i],ST[j]]=[ST[j],ST[i]];}
+    const m=ST.slice(0,6).map(S=>{ const L=KG_STYLE[S]; const [r,i]=L[Math.floor(Math.random()*L.length)].split(',').map(Number); return {r,i}; });
+    const order=m.map((_,k)=>k); for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+    st.final[t]={v:3, m, order, pairs:{}, miss:0, w:ws.slice(0,2).map(r=>({r,shown:1,wrong:[]})), stage:ws.length?0:1, wc:0}; delete tlState(t).end; tlWork=null; return; }
   const m=[], used=new Set(); for(const x of pool){ if(m.length>=6) break; const S=stems(x); if([...S].some(w=>used.has(w))) continue; S.forEach(w=>used.add(w)); m.push(x); }
   for(const x of pool){ if(m.length>=6) break; if(!m.includes(x)) m.push(x); }
   const order=m.map((_,k)=>k); for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
@@ -15120,16 +15129,16 @@ function finalNew(){ const t=st.t, pool=[];
 let finSel=null;
 function finalView(){
   st.view='final';
-  const t=st.t; finalState(); if(!st.final[t].m||st.final[t].v!==2) finalNew();
+  const t=st.t; finalState(); if(!st.final[t].m||st.final[t].v!==(t==='kg'?3:2)) finalNew();
   const F=st.final[t], Q=({r,i})=>ROUNDS[r].q[i];
   let h=`<div><div class="top"><button class="btn small" onclick="quitToStart()">✕ Sluiten</button><button class="btn small" onclick="home()">☰ Overzicht</button></div>
     <div class="eyebrow">${TRACKS[t].name}</div><h2>🏁 Eindtoets</h2>
     <div class="fsteps">${['Wie ben ik?','Koppelen','Tijdlijn','Uitslag'].map((x,k)=>`<span class="${F.stage===k?'cur':F.stage>k?'done':''}">${k+1}. ${x}</span>`).join('')}</div>`;
   if(F.stage===1){
     const done=Object.keys(F.pairs).length===F.m.length;
-    h+=`<p class="muted">Zes willekeurige symbolen uit de lessen. Tik links een symbool aan en dan rechts de juiste betekenis.</p>
-      <div class="match"><div class="mcol">${F.m.map((x,k)=>`<button class="mitem left ${k in F.pairs?'ok':''} ${finSel===k?'sel':''}" ${k in F.pairs?'disabled':''} onclick="finSel=${k};finalView()"><img src="${P(Q(x).in.img)}" alt=""><span>${Q(x).name}</span></button>`).join('')}</div>
-      <div class="mcol">${F.order.map(k=>{const paired=Object.values(F.pairs).includes(k); return `<button class="mitem right ${paired?'ok':''}" id="fr${k}" ${paired?'disabled':''} onclick="finTry(${k})">${shortAns(Q(F.m[k]))}</button>`;}).join('')}</div></div>`;
+    h+=`<p class="muted">${t==='kg'?'Zes schilderijen uit de cursus. Tik links een schilderij aan en dan rechts de stijl waar het bij hoort. Tik op ⤢ om een schilderij te vergroten.':'Zes willekeurige symbolen uit de lessen. Tik links een symbool aan en dan rechts de juiste betekenis.'}</p>
+      <div class="match"><div class="mcol">${F.m.map((x,k)=>`<button class="mitem left ${k in F.pairs?'ok':''} ${finSel===k?'sel':''}" ${k in F.pairs?'disabled':''} onclick="finSel=${k};finalView()"><img src="${P(Q(x).in.img)}" alt="">${t==='kg'?`<span><b>${Q(x).in.a}</b><br><small>${Q(x).in.t}</small></span><i class="fin-zm" onclick="event.stopPropagation();lb('${Q(x).in.img}','${artLbCap(Q(x).in)}')">⤢</i>`:`<span>${Q(x).name}</span>`}</button>`).join('')}</div>
+      <div class="mcol">${F.order.map(k=>{const paired=Object.values(F.pairs).includes(k); return `<button class="mitem right ${paired?'ok':''}" id="fr${k}" ${paired?'disabled':''} onclick="finTry(${k})">${finAns(F.m[k])}</button>`;}).join('')}</div></div>`;
     if(done) h+=`<div class="card center" id="fb"><div class="verdict ok">Alles gekoppeld!</div><p>${F.miss} misser${F.miss===1?'':'s'} · score <b>${Math.max(0,F.m.length-F.miss)} / ${F.m.length}</b></p><button class="btn primary" onclick="finToTl()">Door naar de tijdlijn 🕰️ →</button></div>`;
   } else if(F.stage===0){
     const cur=Math.min(F.wc||0,F.w.length-1); const S=F.w[cur], W=WHO_SETS[t][S.r], done=S.pts!==undefined;
@@ -15596,7 +15605,7 @@ try{ if(localStorage.getItem('kml-statskey')&&/[?&]stats=/.test(location.search)
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){}
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='1796478427';
+const BUILD='1796478695';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); if(m&&m[1]!==BUILD&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>location.reload(); document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
