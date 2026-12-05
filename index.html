@@ -7032,11 +7032,11 @@ function fmtVerdict(f,good,item,key){ const pe=window._pairErr||0;
   return good?'Goed gezien!':'Bijna!'; }
 function fmtScroll(){ setTimeout(()=>{ if(document.getElementById('fb')) return; const b=document.querySelector('.fm-tf:not(.done) .fm-tfb,.fm-tapimg:not(.done),.fm-four,.fm-pair:not(.done)'); if(!b) return; const r=b.getBoundingClientRect(); if(r.bottom>innerHeight-8){ const top=document.querySelector('.fm-tag'); const maxUp=top?top.getBoundingClientRect().top-8:r.bottom; scrollBy({top:Math.min(r.bottom-innerHeight+16,maxUp),behavior:'smooth'}); } },120); }
 /* staande schilderijen: vraag naast het schilderij, zodat het schilderij groter kan */
-function qFit(){ if(innerWidth>=900) return; const o=[...document.querySelectorAll('.opts.open .opt')]; const last=o.at(-1)||document.querySelector('.fm-tf:not(.done) .fm-tfb'); const img=document.querySelector('.fade>.photo img,.fade>.mini>.photo img,.qtall .photo img'); if(!last||!img) return;
+function qFit(){ if(innerWidth>=900) return; const o=[...document.querySelectorAll('.opts.open .opt')]; const last=o.at(-1)||document.querySelector('.fm-tf:not(.done) .fm-tfb')||document.querySelector('.fm-duo:not(.done)'); const img=document.querySelector('.fade>.photo img,.fade>.mini>.photo img,.qtall .photo img'); if(!last||!img) return;
   const bar=document.querySelector('.bnav'); const lim=innerHeight-(bar?Math.min(90,bar.offsetHeight+16):12); const over=last.getBoundingClientRect().bottom+scrollY-lim; if(over>0){ const h=img.getBoundingClientRect().height; img.style.setProperty('max-height',Math.max(150,h-over)+'px','important'); } }
 function mwFit(){ const L=document.querySelector('.mw-meta')||document.querySelector('.mw-lead'), im=document.querySelector('.mw-pic img'), bar=document.querySelector('.nxbar'); if(!L||!im||innerWidth>=900) return; scrollTo(0,0);
   const lim=innerHeight-(bar?bar.offsetHeight:0)-10, over=L.getBoundingClientRect().bottom-lim; if(over>0){ const h=im.getBoundingClientRect().height; im.style.setProperty('max-height',Math.max(160,h-over)+'px','important'); } }
-function qLayout(){ setTimeout(qFit,60); setTimeout(mwFit,60); { const m=document.querySelector('.mw-pic img'); if(m&&!m.complete) m.addEventListener('load',()=>setTimeout(mwFit,30),{once:true}); } const _i=document.querySelector('.fade>.photo img,.fade>.mini>.photo img'); if(_i&&!_i.complete) _i.addEventListener('load',()=>setTimeout(qFit,30),{once:true}); if(innerWidth>=900) return; const ph=document.querySelector('.fade>.photo, .fade>.mini>.photo'); if(!ph||!document.querySelector('.opts.open,.fm-tf:not(.done)')) return;
+function qLayout(){ setTimeout(qFit,60); setTimeout(mwFit,60); { const m=document.querySelector('.mw-pic img'); if(m&&!m.complete) m.addEventListener('load',()=>setTimeout(mwFit,30),{once:true}); } const _i=document.querySelector('.fade>.photo img,.fade>.mini>.photo img'); if(_i&&!_i.complete) _i.addEventListener('load',()=>setTimeout(qFit,30),{once:true}); if(innerWidth>=900) return; const ph=document.querySelector('.fade>.photo, .fade>.mini>.photo'); if(!ph||!document.querySelector('.opts.open,.fm-tf:not(.done),.fm-duo:not(.done)')) return;
   const img=ph.querySelector('img'); const go=()=>{ if(img.naturalWidth&&img.naturalHeight/img.naturalWidth<0.85){ ph.classList.add('wide'); return; } if(!img.naturalWidth||img.naturalHeight/img.naturalWidth<1.9) return; const host=ph.parentElement.classList.contains('mini')?ph.parentElement:ph;
     let q=host.nextElementSibling; while(q&&!(q.tagName==='P'&&!q.classList.length)) { if(q.classList&&(q.classList.contains('opts')||q.classList.contains('fm-tf'))) { q=null; break; } q=q.nextElementSibling; }
     const ctx=host.parentElement.querySelector(':scope>.context'); const w=document.createElement('div'); w.className='qtall'; host.before(w); w.appendChild(host); const side=document.createElement('div'); side.className='qtall-s'; w.appendChild(side); if(ctx) side.appendChild(ctx); if(q) side.appendChild(q); try{ fmtScroll(); }catch(e){} };
@@ -13789,6 +13789,14 @@ const STIJL_ROUNDS = [
     question:'Mantegna zet de heilige tussen Romeinse ruïnes. Waarom?',
     opts:['Italiaanse schilders keken terug naar de oudheid: dat is renaissance','Om te laten zien dat Rome in oorlog was','Omdat ruïnes makkelijk te schilderen waren'], c:0,
     exp:'De <b>renaissance</b> wilde de oudheid laten herleven. Mantegna bestudeerde Romeinse ruïnes en zette ze in zijn werk; hij signeerde zelfs in het Grieks op de zuil. Dat is typisch <b>zuidelijk</b>.', also:[]},
+  { icon:null, name:'Noord of zuid? (1)', duo:['Noord','Zuid'], duoC:0, in:{img:'n3_3', t:'Een goudsmid in zijn winkel', a:'Petrus Christus', y:'1449', where:'Metropolitan Museum of Art, New York', s:'Petrus Christus Goldsmith'},
+    question:'Een goudsmid weegt een ring af voor een verliefd stel. Elk muntje en elke parel glanst. Noord of zuid?',
+    opts:['Noord: precieze details en de glans van olieverf','Zuid: ideale schoonheid en de oudheid'], c:0,
+    exp:'De glans op ringen, munten en parels en een bolle spiegel op de toonbank: typisch <b>Vlaams</b>. Petrus Christus werkte in Brugge, in de lijn van Van Eyck.', also:[]},
+  { icon:null, name:'Noord of zuid? (2)', duo:['Noord','Zuid'], duoC:1, in:{img:'x1', t:'De Visitatie', a:'Domenico Ghirlandaio', y:'1491', where:'Musée du Louvre, Parijs', s:'Ghirlandaio Visitation Louvre'},
+    question:'Maria en Elisabet omhelzen elkaar onder een klassieke boog, met rustige, ideaal mooie figuren. Noord of zuid?',
+    opts:['Zuid: klassieke architectuur en ideale schoonheid','Noord: ontelbare details in een binnenkamer'], c:0,
+    exp:'Een <b>klassieke boog</b>, een helder doorkijkje en <b>ideale</b>, rustige figuren: <b>Italië</b>. Ghirlandaio werkte in Florence, waar de oudheid het grote voorbeeld was.', also:[]},
   { icon:null, name:'Koppel: kenmerk en werk', in:{img:'b1', t:'', a:'', y:'', s:''}, question:'Koppel elk werk aan zijn kenmerk.', opts:['Alles goed gekoppeld','Niet goed gekoppeld'], c:0,
     pairIds:[1,2,4,5], pairR:{1:'Een godin uit de oudheid',2:'Glans van olieverf',4:'Tranen tot in detail',5:'Romeinse ruïnes'},
     pairP:'Welk kenmerk hoort bij welk werk? Tik eerst op een werk en daarna op het kenmerk.',
@@ -15606,7 +15614,7 @@ try{ if(localStorage.getItem('kml-statskey')&&/[?&]stats=/.test(location.search)
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){}
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='1796478939';
+const BUILD='1796479147';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); if(m&&m[1]!==BUILD&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>location.reload(); document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
