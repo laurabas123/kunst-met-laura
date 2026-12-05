@@ -1579,8 +1579,8 @@ function spotStart(){ const S=spotDay(); if(S.done) return spotDone(true); const
     if(conf){ const c2=conf[0].split('>')[1]; others=[c2,...others.filter(x=>x!==c2)]; }
     qs.push({k,it,opts:[k,...others.slice(0,3)].sort(()=>Math.random()-.5),a:null}); }
   SQ={qs,i:0,ok:0,t0:Date.now()}; qs.forEach(q=>{ try{ P(q.it.img); }catch(e){} });
-  let n=0; const wait=()=>{ const ready=qs.slice(0,2).every(q=>{ try{ return P(q.it.img)!==BLANK; }catch(e){ return true; } }); if(ready||n++>25){ SQ.t0=Date.now(); spotView(); } else setTimeout(wait,120); }; wait(); }
-function spotView(){ if(!SQ) return hub(); st.view='spot'; const Q=SQ.qs[SQ.i], a=Q.a, it=Q.it; if(P(it.img)===BLANK&&!Q.w){ Q.w=1; setTimeout(spotView,400); }
+  let n=0; const wait=()=>{ const ready=qs.slice(0,2).every(q=>{ try{ return !isBlank(P(q.it.img)); }catch(e){ return true; } }); if(ready||n++>25){ SQ.t0=Date.now(); spotView(); } else setTimeout(wait,120); }; wait(); }
+function spotView(){ if(!SQ) return hub(); st.view='spot'; const Q=SQ.qs[SQ.i], a=Q.a, it=Q.it; if(isBlank(P(it.img))&&!Q.w){ Q.w=1; setTimeout(spotView,400); }
   const o={img:it.img, t:a===null?'Titel volgt na je antwoord':it.t, a:a===null?'':it.a, where:it.where};
   $(`<div>
     <div class="hdr"><button class="chip" onclick="SQ=null;hub()">✕ Stoppen</button><span class="muted" style="font-size:.85rem">${SQ.i+1} van ${SQ.qs.length}</span></div>
@@ -1781,13 +1781,15 @@ load();
 
 const L = ['A','B','C','D','E'];
 const $ = h => { const a=document.getElementById('app'); a.innerHTML=h; a.firstElementChild&&a.firstElementChild.classList.add('fade'); try{ navUpdate(); }catch(e){} try{ goldDecorate(); }catch(e){} try{ setTimeout(flushDefer,50); }catch(e){} window.scrollTo({top:0,behavior:'smooth'}); save(); setTimeout(()=>{ if(typeof maybeGuide==='function') maybeGuide(); },350); setTimeout(()=>{ try{ cameoFlush(); }catch(e){} },1100); };
-const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
-const P = k => { if(window.IMG&&window.IMG[k]) return window.IMG[k]; if(/^n3_/.test(k)){ ensureBundle('n3'); return BLANK; } if(/^s4[a-f]\d/.test(k)){ ensureBundle('n4'); return BLANK; } if(/^j[jklm](\d|B)$/.test(k)){ ensureBundle('bj2'); return BLANK; } if(/^hl[2479C]$/.test(k)){ ensureBundle('heil'); return BLANK; } if(/^yy[0-9]/.test(k)){ ensureBundle('yy'); return BLANK; } if(/^br[0-9]$/.test(k)||/^d[zy][0-9B-C]+$/.test(k)){ ensureBundle('bron'); return BLANK; } const m=EXTRA_MUSEUMS.find(m=>m.bre.test(k)); if(!m) return 'img/'+k+'.jpg?v=3';
-  const cur=TRACKS[st.t]&&TRACKS[st.t].bundle; if(cur && cur!==m.bundle && BUNDLES[cur]!=='ok') return BLANK; ensureBundle(m.bundle); return BLANK; };
+const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='; const isBlank=u=>typeof u==='string'&&u.startsWith(BLANK);
+/* afbeeldingen die nog op een bundel wachten, bijwerken zodra die binnen is */
+function fixPending(){ try{ document.querySelectorAll('img').forEach(im=>{ const s=im.getAttribute('src')||''; if(s.startsWith(BLANK+'#')){ const u=P(s.slice(BLANK.length+1)); if(u&&!isBlank(u)) im.src=u; } }); document.querySelectorAll('image').forEach(im=>{ const s=im.getAttribute('href')||''; if(s.startsWith(BLANK+'#')){ const u=P(s.slice(BLANK.length+1)); if(u&&!isBlank(u)) im.setAttribute('href',u); } }); }catch(e){} }
+const P = k => { if(window.IMG&&window.IMG[k]) return window.IMG[k]; if(/^n3_/.test(k)){ ensureBundle('n3'); return BLANK+'#'+k; } if(/^s4[a-f]\d/.test(k)){ ensureBundle('n4'); return BLANK+'#'+k; } if(/^j[jklm](\d|B)$/.test(k)){ ensureBundle('bj2'); return BLANK+'#'+k; } if(/^hl[2479C]$/.test(k)){ ensureBundle('heil'); return BLANK+'#'+k; } if(/^yy[0-9]/.test(k)){ ensureBundle('yy'); return BLANK+'#'+k; } if(/^br[0-9]$/.test(k)||/^d[zy][0-9B-C]+$/.test(k)){ ensureBundle('bron'); return BLANK+'#'+k; } const m=EXTRA_MUSEUMS.find(m=>m.bre.test(k)); if(!m) return 'img/'+k+'.jpg?v=3';
+  const cur=TRACKS[st.t]&&TRACKS[st.t].bundle; if(cur && cur!==m.bundle && BUNDLES[cur]!=='ok') return BLANK+'#'+k; ensureBundle(m.bundle); return BLANK+'#'+k; };
 const BUNDLES={};
-function ensureBundle(id){ if(BUNDLES[id]) return; BUNDLES[id]='loading'; const s=document.createElement('script'); s.src='img/mus_'+id+'.js?v=7'; s.async=true; s.onerror=()=>{BUNDLES[id]=null;}; document.head.appendChild(s); }
+function ensureBundle(id,tries=0){ if(BUNDLES[id]&&!tries) return; BUNDLES[id]='loading'; const s=document.createElement('script'); s.src='img/mus_'+id+'.js?v=7'+(tries?'&r='+tries:''); s.async=true; s.onerror=()=>{ s.remove(); if(tries<4) setTimeout(()=>ensureBundle(id,tries+1),1500*(tries+1)); else BUNDLES[id]=null; }; document.head.appendChild(s); }
 function ensureBundleFor(k){ const m=EXTRA_MUSEUMS.find(m=>m.bre.test(k)); if(m) ensureBundle(m.bundle); }
-window.bundleLoaded = id => { BUNDLES[id]='ok'; try{ document.querySelectorAll('img[data-pk]').forEach(im=>{ const u=P(im.dataset.pk); if(u&&u!==BLANK) im.src=u; }); }catch(e){} if(st.view==='start'){ const y=window.scrollY; hub(); setTimeout(()=>window.scrollTo(0,y),0); } else if(st.view==='mm'){ mmView(); } else if(st.view==='mmm'){ mmMus(st.mmMus); } else if(st.view==='mmw'){ mmWork(st.mmImg); } else if(st.view==='eeuw'&&typeof EW!=='undefined'&&EW){ ewView(); } else if(st.view==='rv'&&typeof RV!=='undefined'&&RV){ rvView(); } else if(['q','big','kq','who','match','tl','final','home','paths','fav'].includes(st.view)){ const y=window.scrollY; render(); setTimeout(()=>window.scrollTo(0,y),0);} };
+window.bundleLoaded = id => { BUNDLES[id]='ok'; fixPending(); try{ document.querySelectorAll('img[data-pk]').forEach(im=>{ const u=P(im.dataset.pk); if(u&&!isBlank(u)) im.src=u; }); }catch(e){} if(st.view==='start'){ const y=window.scrollY; hub(); setTimeout(()=>window.scrollTo(0,y),0); } else if(st.view==='mm'){ mmView(); } else if(st.view==='mmm'){ mmMus(st.mmMus); } else if(st.view==='mmw'){ mmWork(st.mmImg); } else if(st.view==='eeuw'&&typeof EW!=='undefined'&&EW){ ewView(); } else if(st.view==='rv'&&typeof RV!=='undefined'&&RV){ rvView(); } else if(['q','big','kq','who','match','tl','final','home','paths','fav'].includes(st.view)){ const y=window.scrollY; render(); setTimeout(()=>window.scrollTo(0,y),0);} };
 ['mix','deugd','bijbel','myth','musea','hg'].forEach(g=>{const s=document.createElement('script');s.src='img/also_'+g+'.js?v=3';s.async=true;document.head.appendChild(s);});
 const esc = t => String(t).replace(/"/g,'&quot;');
 /* ---------- lightbox met zoom + scherpe versie (Wikimedia Commons) ---------- */
@@ -5260,7 +5262,7 @@ const SECART={'laura:s0':{p:'kB1',c:'Leonardo da Vinci, Dame met de hermelijn (c
  'durer:s0':{sec:'ds0',c:'Albrecht Dürer, zelfportret op dertienjarige leeftijd (1484), zilverstift. Albertina, Wenen.'},'durer:s1':{sec:'ds1',c:'Albrecht Dürer, Willibald Pirckheimer (1524), gravure.'}};
 function secLoad(){ if(window.SECIMG||window._secL) return; window._secL=1; const s=document.createElement('script'); s.src='img/secret.js?v=3'; s.async=true; s.onerror=()=>{window._secL=0;}; document.head.appendChild(s); }
 window.secLoaded=()=>{ document.querySelectorAll('img[data-sec]').forEach(i=>{ i.src=secSrc(i.dataset.sec); }); };
-function secFix(n){ let left=0; document.querySelectorAll('img[data-sec]').forEach(im=>{ const v=secSrc(im.dataset.sec); if(v&&v!==BLANK){ if(im.src!==v) im.src=v; } else left++; }); if(left&&(n||0)<40) setTimeout(()=>secFix((n||0)+1),250); }
+function secFix(n){ let left=0; document.querySelectorAll('img[data-sec]').forEach(im=>{ const v=secSrc(im.dataset.sec); if(v&&!isBlank(v)){ if(im.src!==v) im.src=v; } else left++; }); if(left&&(n||0)<40) setTimeout(()=>secFix((n||0)+1),250); }
 function secSrc(id){ const A=SECART[id]; if(!A) return ''; if(A.p) return P(A.p); if(A.st){ storyEnsure(); return storyImg(A.st); } secLoad(); return (window.SECIMG&&SECIMG[A.sec])||BLANK; }
 const secFig = id => SECART[id]?`<figure class="sec-fig" onclick="event.stopPropagation();const d=document.createElement('div');d.className='lb';d.innerHTML='<img src=&quot;'+this.querySelector('img').src+'&quot;><div class=cap>'+this.querySelector('figcaption').innerHTML+'</div>';d.onclick=()=>d.remove();document.body.appendChild(d)"><img data-sec="${id}" src="${secSrc(id)}" alt="" onload="" onerror="">${(setTimeout(secFix,200),'')}<figcaption>${SECART[id].c}</figcaption></figure>`:'';
 function bondLevelUp(k,lv){ const g=k, G=GUIDES[g], L=BOND_LV[lv].n, nm=st.name?`, ${st.name}`:'';
@@ -5886,7 +5888,7 @@ Object.assign(BG,(()=>{ const sv=inner=>`<svg viewBox="0 0 360 440" preserveAspe
 
   }; })());
 Object.assign(WALLF,{ mus_hall:[[28,191,24,32],[98,191,24,32],[168,191,24,32],[238,191,24,32],[308,191,24,32]], mus_med:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_ren:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_bar:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_neo:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_imp:[[22,112,78,98],[141,98,78,112],[260,112,78,98]] });
-{ const _bl=window.bundleLoaded; window.bundleLoaded=id=>{ try{ _bl&&_bl(id); }catch(e){} try{ document.querySelectorAll('image[data-pk]').forEach(im=>{ const u=P(im.dataset.pk); if(u&&u!==BLANK) im.setAttribute('href',u); }); }catch(e){} }; }
+{ const _bl=window.bundleLoaded; window.bundleLoaded=id=>{ try{ _bl&&_bl(id); }catch(e){} try{ document.querySelectorAll('image[data-pk]').forEach(im=>{ const u=P(im.dataset.pk); if(u&&!isBlank(u)) im.setAttribute('href',u); }); }catch(e){} }; }
 
 /* ---------- extra personages ---------- */
 Object.assign(SC,{
@@ -17095,7 +17097,7 @@ function kgcLockModal(t){ const p=kgcPrev(t), d=(st.kgPass||{})[p], G=GUIDES[gui
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){}
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612052350';
+const BUILD='202612060005';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
