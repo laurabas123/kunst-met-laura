@@ -620,6 +620,7 @@ body:has(.opts.open):has(.detail-n) .photo img{max-height:min(31svh,310px)!impor
 .vupd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:9999;background:#d7b46a;color:#1b1f2e;border:0;border-radius:999px;padding:10px 18px;font:600 .92rem inherit;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 .ew-fb{background:rgba(255,255,255,.04);border:1px solid rgba(215,180,106,.35);border-radius:14px;padding:12px;margin:4px 0 14px}.ew-fb-h{display:flex;gap:10px;align-items:flex-start}.ew-fb-h p{margin:0;line-height:1.45}.ew-fb-av{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#2a3558;display:flex;justify-content:center}.ew-fb-av svg{width:44px;height:auto}
 .ew-fb-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.ew-fb-cap{display:block;font-size:.78rem;color:var(--muted,#aab);margin-top:2px}.ew-fb-c b{display:block;color:var(--gold2);margin-top:6px}.ew-fb-c small{color:var(--muted,#aab)}.ew-fb-c ul{margin:6px 0 0;padding-left:16px;font-size:.88rem;line-height:1.35}.ew-fb-c li{margin-bottom:4px}.ew-fb-img{aspect-ratio:4/3;border-radius:8px;overflow:hidden;cursor:zoom-in}.ew-fb-img img{width:100%;height:100%;object-fit:cover}
+.fm-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}.fm-btn.duo{background:linear-gradient(180deg,#e2c37a,#c49a4a);color:#1d1608;border:0;border-radius:16px;padding:16px 10px;font:700 1.1rem inherit;text-align:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}.fm-duo.done .fm-btn.duo{cursor:default}.fm-duo.done .ok{background:#4f9a62;color:#fff}.fm-duo.done .bad{background:#c0574a;color:#fff}.fm-duo.done .off{opacity:.45}
 .lc2-rail.packed{gap:0;align-items:flex-start}.lc2-page{flex:0 0 100%;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;padding-right:2px}.lc2-page .lc2-card{flex:none;padding:12px 15px}.lc2-page .lc2-card>b{margin-bottom:3px}.lc2-page .lc2-card p{margin:0;line-height:1.4;font-size:.97rem}
 .lc2-hint{margin-left:auto;display:flex;align-items:center;gap:6px;background:rgba(215,180,106,.12);border:1px solid rgba(215,180,106,.4);border-radius:999px;padding:3px 12px 3px 3px;color:var(--gold2);font:inherit;font-size:.85rem;cursor:pointer;transition:opacity .3s}.lc2-hint.gone{opacity:0;pointer-events:none}
 .lc2-av{width:30px;height:30px;border-radius:50%;overflow:hidden;background:#2a3558;display:flex;align-items:flex-start;justify-content:center}.lc2-av svg{width:30px;height:auto}
@@ -6369,6 +6370,13 @@ const KG_ROUNDS = [
 /* ritme: 4 vragen + eindtoets — per les gaat er één vraag uit */
 const KG_DROP=[2,3,1,3,3,1,1,2];
 KG_ROUNDS.forEach((R,r)=>R.q.splice(KG_DROP[r],1));
+/* kies-de-stijl: één per les (vraag 4) en een paar speurtochtdetails */
+(function(){ const D=[[['Middeleeuwen','Renaissance'],1],[['Middeleeuwen','Renaissance'],1],[['Middeleeuwen','Renaissance'],1],[['Internationale gotiek','Vroege renaissance'],1],[['Middeleeuwen','Renaissance'],0],[['Internationale gotiek','Vroege renaissance'],0],[['Renaissance','Barok'],0],[['Hoogrenaissance','Maniërisme'],1]];
+  KG_ROUNDS.forEach((R,r)=>{ const q=R.q[3]; if(!q||!D[r]) return; q.duo=D[r][0]; q.duoC=D[r][1]; });
+  const b4=KG_ROUNDS[4]&&KG_ROUNDS[4].big.details[4]; if(b4){ b4.duo=['Renaissance','Barok']; b4.duoC=0; b4.q='Bij welke stijl hoort dit rustige, heldere licht?'; }
+  const sa=KG_ROUNDS[6]&&KG_ROUNDS[6].big.details[1]; if(sa) sa.pin={x:49,y:52};
+  const b7=KG_ROUNDS[7]&&KG_ROUNDS[7].big.details[4]; if(b7){ b7.duo=['Hoogrenaissance','Maniërisme']; b7.duoC=1; b7.q='Hoogrenaissance of maniërisme?'; }
+})();
 function kgMig(){ if(st.kgQ4) return; st.kgQ4=1; const sh=(o,d)=>{ if(!o) return o; const n={}; Object.keys(o).forEach(k=>{ const i=+k; if(i===d) return; n[i>d?i-1:i]=o[k]; }); return n; };
   KG_DROP.forEach((d,r)=>{ const k='kg:'+r; if(st.results&&st.results[k]) st.results[k]=sh(st.results[k],d); });
   if(st.t==='kg'&&st.view==='q'&&typeof st.i==='number'){ const d=KG_DROP[st.r]; if(st.i>d) st.i--; else if(st.i===d) st.i=Math.min(d,3); }
@@ -6861,7 +6869,7 @@ const FMT_PILOT={
   3:{q:['tf','abc','tap','cmp','tap','pair'], b:['tap','abc','tf','tf','abc'],
      qtap:{4:{x:43,y:51,r:6,boxes:[[35,42,52,59]],p:'De dienstmeid heeft net iets gebracht dat voor <b>liefde en verlangen</b> staat. Wat is het? Tik erop.'},2:{x:66,y:75,r:10,p:'Op dit schilderij staat een symbool voor <b>vergankelijkheid</b>: niets duurt eeuwig. Waar zie je het? Tik erop.'}}, btap:{0:{x:47,y:74,r:6,p:'Ergens op dit schilderij <b>bedriegt een vrouw haar man</b>, letterlijk uitgebeeld als spreekwoord. Waar? Tik op haar.'}}}};
 const BIGPINS={b4:{0:{x:47,y:68,l:''},2:{x:53,y:75,l:''},3:{x:6,y:38,l:''}}};
-const FMT_NAME={tf:'Waar of niet waar',abc:'Kies het juiste antwoord',tap:'Zoek en tik',cmp:'Vergelijk',pair:'Koppel'};
+const FMT_NAME={duo:'Kies de stijl',tf:'Waar of niet waar',abc:'Kies het juiste antwoord',tap:'Zoek en tik',cmp:'Vergelijk',pair:'Koppel'};
 
 const FMT_T={mix:{
   0:{q:['tf','cmp','tap','abc','pair'], b:['tf','abc','tap','tf','abc'],
@@ -6949,7 +6957,7 @@ function fmtAuto(kind,T,r,i){ const R=TRACKS[T]&&TRACKS[T].rounds[r]; if(!R) ret
   if(m===1) return 'abc'; if(m===2&&T==='basis'&&R.q.length>=4) return 'cmp'; if(m===3&&sym&&R.q.length>=5&&!R.q.some(x=>x.learn)) return 'pair'; return 'tf'; }
 function fmtOf(kind,r,i){ const T=curT(); if(st.t!==T) return null; if(kind==='q'&&st.view!=='q') return null; if(T==='kenner') return null;
   const f=fmtSeq(T,r)[(kind==='q'?'q':'b')+i]; return f&&f!=='abc'?f:null; }
-function fmtRaw(kind,T,r,i){ if(kind==='b'){ const R0=TRACKS[T].rounds[r], D0=R0&&R0.big&&R0.big.details[i]; if(D0&&D0.bonus) return 'abc'; } if(kind==='q'){ const Q=TRACKS[T].rounds[r].q[i]; if(Q&&(Q.pairX||Q.pairIds)) return 'pair'; if(Q&&Q.sym4) return 'abc'; } let f=fmtBase(kind,T,r,i); if(kind==='q'&&f==='pair') f='abc'; /* eigen vraag blijft ABC; koppelpuzzel komt als extra vraag erachter */
+function fmtRaw(kind,T,r,i){ if(kind==='b'){ const R0=TRACKS[T].rounds[r], D0=R0&&R0.big&&R0.big.details[i]; if(D0&&D0.bonus) return 'abc'; if(D0&&D0.duo) return 'duo'; } if(kind==='q'){ const Q=TRACKS[T].rounds[r].q[i]; if(Q&&(Q.pairX||Q.pairIds)) return 'pair'; if(Q&&Q.duo&&!Q.pairX) return 'duo'; if(Q&&Q.sym4) return 'abc'; } let f=fmtBase(kind,T,r,i); if(kind==='q'&&f==='pair') f='abc'; /* eigen vraag blijft ABC; koppelpuzzel komt als extra vraag erachter */
   if(f==='tf'&&kind==='q'){ const Q=TRACKS[T].rounds[r].q[i]; if(String(Q&&Q.question||'').replace(/<[^>]+>/g,'').length>150) f='abc'; } return f||'abc'; }
 function fmtBase(kind,T,r,i){ const FP=fmtP(T,r); let f; if(FP) f=(kind==='q'?FP.q:FP.b)[i]; else f=fmtAuto(kind,T,r,i);
   if(f==='tap'){ if(!(FP&&((kind==='q'?FP.qtap:FP.btap)||{})[i])) f='tf'; }
@@ -6968,6 +6976,10 @@ function fmtHead(f){ return `<div class="fm-tag">${FMT_NAME[f]||''}</div>`; }
 function tfHTML(item,key,a,fn,lab){ const s=fmtTfOpt(item,key); s.txt=String(s.txt).replace(/^["“”']+|["“”']+$/g,''); const LB=(lab&&lab!=='-')?lab:'Stelling: het antwoord is';
   if(a===null) return `<div class="fm-tf"><div class="fm-stmt">${lab==='-'?'':`<span class="fm-lab">${LB}</span>`}<span class="fm-q">${lab==='-'?mythOpt(s.txt)+'.':lab?mythOpt(s.txt)+'.':'“'+mythOpt(s.txt)+'”'}</span></div>${lab?'':'<p class="fm-ask">Klopt deze stelling?</p>'}<div class="fm-tfb"><button class="fm-btn no" onclick="tfPick('${fn}',${s.truth?0:1},${s.orig},${item.c},0)">✗ Niet waar</button><button class="fm-btn yes" onclick="tfPick('${fn}',${s.truth?1:0},${s.orig},${item.c},1)">✓ Waar</button></div></div>`;
   const ok=a===item.c, said=window._tfSaid; return `<div class="fm-tf done"><div class="fm-stmt ${ok?'ok':'bad'}"><span class="fm-q">${mythOpt(s.txt)}.</span><span class="fm-res">${said===undefined?'':`Jij koos <b>${said?'waar':'niet waar'}</b>. `}${s.truth?'De stelling klopt.':'De stelling klopt niet. Het juiste antwoord is: <b>'+mythOpt(item.opts[item.c])+'</b>'}</span></div></div>`; }
+/* kies tussen twee stijlen: twee gelijke gouden knoppen */
+function duoHTML(item,a,fn){ const L=item.duo, k=item.duoC, wrong=item.c===0?1:0;
+  if(a===null) return `<div class="fm-duo">${L.map((t,i)=>`<button class="fm-btn duo" onclick="window._duoSaid=${i};${fn}(${i===k?item.c:wrong})">${t}</button>`).join('')}</div>`;
+  const ok=a===item.c, said=window._duoSaid; return `<div class="fm-duo done">${L.map((t,i)=>`<span class="fm-btn duo ${i===k?'ok':(i===said?'bad':'off')}">${i===k?'✓ ':(i===said?'✗ ':'')}${t}</span>`).join('')}</div>`; }
 function tfPick(fn,good,orig,c,said){ window._tfSaid=said; window[fn](good?c:(c===0?1:0)); }
 /* tik op het schilderij */
 function tapHTML(img,T,a,fn,item){ const mk=T.boxes?T.boxes.map(B=>`<span class="fm-box" style="left:${B[0]}%;top:${B[1]}%;width:${B[2]-B[0]}%;height:${B[3]-B[1]}%"></span>`).join(''):`<span class="fm-ring" style="left:${T.x}%;top:${T.y}%;width:${T.r*2}%;"></span>`;
@@ -6998,12 +7010,14 @@ function pairTo(k,n,c){ if(PAIR.sel===null) return toast('Kies eerst een symbool
   PAIR.sel=null; if(Object.keys(PAIR.done).length>=n){ const ok=PAIR.err<=1; window._pairErr=PAIR.err; PAIR=null; answer(ok?c:(c===0?1:0)); } else question(); }
 /* in de les: kies de juiste vorm */
 function fmtQ(Q,a){ const f=fmtOf('q',st.r,st.i); if(!f) return null; const R=TRACKS[curT()].rounds[st.r], F=fmtP(curT(),st.r)||{qtap:{},btap:{}};
+  if(f==='duo') return {head:fmtHead(f), photo:true, q:true, body:duoHTML(Q,a,'answer')};
   if(f==='tf') return {head:fmtHead(f), photo:true, q:true, body:tfHTML(Q,qKey(),a,'answer',a===null?'-':null)};
   if(f==='tap'&&F.qtap[st.i]) return {head:fmtHead(f), photo:false, q:false, body:tapHTML(Q.in.img,F.qtap[st.i],a,'answer',Q)};
   if(f==='cmp'){ const o=R.q[(st.i+1)%R.q.length].in; return {head:fmtHead(f), photo:false, q:false, body:cmpHTML(Q,o,a,Q)}; }
   if(f==='pair') return {head:fmtHead(f), photo:false, after:false, q:false, solo:true, body:pairHTML(R,st.i,a,Q)};
   return null; }
 function fmtB(B,D,a){ if(a===null) window._tapXY=null; const f=fmtOf('b',st.r,st.bigStep); if(!f) return null; const F=fmtP(curT(),st.r)||{qtap:{},btap:{}};
+  if(f==='duo') return {head:fmtHead(f), desc:true, q:true, body:duoHTML(D,a,'bigAnswer')};
   if(f==='tf') return {head:fmtHead(f), desc:true, q:true, body:tfHTML(D,bKey(),a,'bigAnswer',a===null?D.q:null)};
   if(f==='tap'&&F.btap[st.bigStep]) return {head:fmtHead(f), desc:a!==null, q:false, body:tapHTML(B.img,F.btap[st.bigStep],a,'bigAnswer',D)};
   return null; }
@@ -15582,7 +15596,7 @@ try{ if(localStorage.getItem('kml-statskey')&&/[?&]stats=/.test(location.search)
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){}
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='1796478335';
+const BUILD='1796478427';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); if(m&&m[1]!==BUILD&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>location.reload(); document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
