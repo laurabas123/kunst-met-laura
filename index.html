@@ -4538,8 +4538,8 @@ function dqPrevDay(key){ const [y,m,d]=key.split('-').map(Number); const x=new D
 function dqNextAt(){ const n=new Date(), t=new Date(n); t.setHours(8,0,0,0); if(n>=t) t.setDate(t.getDate()+1); return t; }
 function dqDone(){ return !!(st.dq&&st.dq[dqDay()]); }
 function rng(seed){ let h=hashS(seed)>>>0; return ()=>{ h^=h<<13; h>>>=0; h^=h>>17; h^=h<<5; h>>>=0; return (h%100000)/100000; }; }
-function dqPool(){ const out=[]; for(const t of TRACK_ORDER){ const T=TRACKS[t]; if(!T||T.bundle) continue; T.rounds.forEach((R,r)=>{ if(!R||R.soon) return; (R.q||[]).forEach((q,i)=>{ if(q&&q.in&&q.in.img&&q.opts&&q.opts.length>=3) out.push({t,r,i,played:!!(st.results&&st.results[K(r,t)]&&(i in st.results[K(r,t)]))}); }); }); } return out; }
-function courseQ(t,r,i){ const q=TRACKS[t]&&TRACKS[t].rounds[r]&&TRACKS[t].rounds[r].q[i]; if(!q) return null; return {question:q.question,opts:q.opts,c:q.c,exp:q.exp,img:q.in.img,cap:`${q.in.t} · ${q.in.a}${q.in.y?', '+q.in.y:''}`}; }
+function dqPool(){ const out=[]; for(const t of TRACK_ORDER){ const T=TRACKS[t]; if(!T||T.bundle) continue; T.rounds.forEach((R,r)=>{ if(!R||R.soon) return; (R.q||[]).forEach((q,i)=>{ if(q&&q.in&&q.in.img&&q.opts&&q.opts.length>=3&&!q.type&&!q.cmpOther&&!q.pairIds&&!q.pairX&&!q.warm&&!q.proef) out.push({t,r,i,played:!!(st.results&&st.results[K(r,t)]&&(i in st.results[K(r,t)]))}); }); }); } return out; }
+function courseQ(t,r,i){ const q=TRACKS[t]&&TRACKS[t].rounds[r]&&TRACKS[t].rounds[r].q[i]; if(!q||q.type||q.cmpOther||q.pairIds||q.pairX||!q.in) return null; return {question:q.question,opts:q.opts,c:q.c,exp:q.exp,img:q.in.img,cap:`${q.in.t} · ${q.in.a}${q.in.y?', '+q.in.y:''}`}; }
 function dqPick(day){ const items=bankDay(day); const wk=weekKey(); const R=rng('dqw'+day+(st.uid||''));
   const okd=st.weakOk||{}; const weak=Object.entries(st.weak||{}).filter(([k,d])=>String(d)<day&&!okd[k]).map(([k])=>k);
   if(weak.length<2){ for(const fk in (st.first||{})){ if(st.first[fk]!==0) continue; const m=fk.match(/^(?:(.+):)?(\d+)\|q\|(\d+)$/); if(!m) continue; const id=(m[1]||'basis')+'|'+m[2]+'|'+m[3]; if(!weak.includes(id)&&!okd[id]) weak.push(id); } }
@@ -17095,8 +17095,8 @@ function kgcLockModal(t){ const p=kgcPrev(t), d=(st.kgPass||{})[p], G=GUIDES[gui
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){}
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612051637';
-function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='202612051637'/); if(m&&m[1]!==BUILD&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>location.reload(); document.body.appendChild(d); } }).catch(()=>{}); }
+const BUILD='202612052200';
+function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
 </body>
