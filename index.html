@@ -6773,7 +6773,7 @@ function streakBump(){ const day=dqDay(); if(st.dqLast===day) return 0; const pr
   st.dqStreak=s; st.dqLast=day; st.dqBest=Math.max(st.dqBest||0,s); save(); setTimeout(()=>toast(`🔥 Je reeks staat op ${s} ${s===1?'dag':'dagen'}`),1600); return s; }
 /* ---------- voorproefje van de volgende les ---------- */
 function teaserHTML(t,r){ const R=TRACKS[t]&&TRACKS[t].rounds[r]; if(!R||R.soon||!R.q||!R.q[0]) return ''; const q=R.q[0]; const first=String(q.question||'').replace(/<[^>]+>/g,'').split(/(?<=[.?!])\s/)[0];
-  return `<div class="teaser"><img src="${P(q.in.img)}" alt=""><span><b>Voorproefje les ${r+1}</b>${first} <i>Wat zou het betekenen?</i></span></div>`; }
+  return `<div class="teaser"><img src="${P(q.in.img)}" alt=""><span><b>Voorproefje les ${r+1}</b>${first} <i>${['kg','stijl','n4','tech'].includes(curT())?'Wat zou je zien?':'Wat zou het betekenen?'}</i></span></div>`; }
 /* ---------- bonusronde: 30 seconden waar of niet waar ---------- */
 let BN=null; const BN_SEC=30;
 function bonusPool(){ const played=[], fresh=[], recent=new Set(st.bonusRecent||[]);
@@ -15484,7 +15484,7 @@ function unlockCard(t,r){ return `<div class="ul-card"><div class="ul-lock"><svg
 function unlockModal(t,r){ const R=TRACKS[t]&&TRACKS[t].rounds[r]; if(!R||R.soon) return home(); const G=GUIDES[guideOf(t)]; const m=document.createElement('div'); m.className='lb gl-modal kcel ul-modal';
   m.innerHTML=`${confHTML(30)}<div class="gl-box guide-box in-done" onclick="event.stopPropagation()"><div class="eyebrow center">Les ${r} afgerond</div><div class="gb-fig kc-fig">${G.svg(0,false,true)}</div>
    ${unlockCard(t,r)}<p class="muted center" style="margin:10px 0 10px;font-size:.92rem">${R.sub||''}</p>${teaserHTML(t,r)}
-   <button class="btn primary big" onclick="this.closest('.lb').remove();lessonGo('${t}',${r})">Nog één les: start les ${r+1} →</button>${bonusBtn(t,r-1)}
+   <button class="btn primary big" onclick="this.closest('.lb').remove();lessonGo('${t}',${r})">${(r===TRACKS[t].rounds.length-1||(typeof splitTrack==='function'&&splitTrack(t)&&r===HALF-1))?`Nog één les: start les ${r+1} →`:`Op naar les ${r+1} →`}</button>${bonusBtn(t,r-1)}
    <button class="btn" style="margin-top:8px" onclick="this.closest('.lb').remove();home()">Later</button></div>`;
   qModal(m); try{ sfx(['fanfare']); }catch(e){} }
 function lessonGo(t,r){ try{ auLeave(); }catch(e){} if(st.t!==t) setTrack(t); const R=TRACKS[t].rounds, n=R.length; const d=document.createElement('div'); d.className='lg-ov';
@@ -15582,7 +15582,7 @@ try{ if(localStorage.getItem('kml-statskey')&&/[?&]stats=/.test(location.search)
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){}
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='1796478186';
+const BUILD='1796478251';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); if(m&&m[1]!==BUILD&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>location.reload(); document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
