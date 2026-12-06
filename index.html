@@ -15529,7 +15529,7 @@ function big(){
       <div class="row" style="justify-content:center;margin-top:12px">${[['b','Te moeilijk'],['m','Precies goed'],['g','Te makkelijk']].map(([k,t])=>`<button class="btn ${k==='m'?'primary':''}" onclick="diffAnswer('${k}')">${t}</button>`).join('')}</div></div>`;
   }
   const bd=st.bigStep>=0&&st.bigStep<n&&(st.bigStep in bres(st.r));
-  $(h+(bd||st.bigStep===-1?'':st.bigStep>=n?(roundComplete(st.r)?nextBar(st.t==='basis'?'Naar de kunstkennersles 🎓':nextLabel(),st.t==='basis'?'nav(1)':'goNext()',null,'hub()').replace('aria-label="Vorige vraag">‹','aria-label="Hoofdmenu">⌂'):`<div class="bnav"><button class="btn" onclick="nav(-1)">‹ Vorige</button><button class="btn primary" onclick="hub()">Naar het hoofdmenu</button></div>`):`<button class="bnav-s" onclick="nav(-1)">‹ Vorige</button>`)+'</div>'); fmtScroll(); qLayout();
+  $(h+(bd||st.bigStep===-1?'':st.bigStep>=n?(roundComplete(st.r)?(()=>{ const nx=DEEL_CHAIN[DEEL_CHAIN.indexOf(st.t)+1]; if(DEEL_CHAIN.includes(st.t)&&nx&&trackDone(st.t)) return isOpen(nx)?nextBar('Door naar '+(SHORT[nx]||TRACKS[nx].title)+' →',`setTrack('${nx}');openRound(0)`,null,'hub()'):nextBar('Naar het hoofdmenu','hub()',null,'hub()'); return nextBar(st.t==='basis'?'Naar de kunstkennersles 🎓':nextLabel(),st.t==='basis'?'nav(1)':'goNext()',null,'hub()'); })().replace('aria-label="Vorige vraag">‹','aria-label="Hoofdmenu">⌂'):`<div class="bnav"><button class="btn" onclick="nav(-1)">‹ Vorige</button><button class="btn primary" onclick="hub()">Naar het hoofdmenu</button></div>`):`<button class="bnav-s" onclick="nav(-1)">‹ Vorige</button>`)+'</div>'); fmtScroll(); qLayout();
 }
 function bigAnswer(k){ const wasA=(st.bigStep in bres(st.r)); bres(st.r)[st.bigStep]=k; try{ const ok=k===TR(st.r).big.details[st.bigStep].c; cameoNote(ok); if(!wasA){ if(ok) try{ sfx('correct'); }catch(e){} firstMark(K(st.r,st.t)+'|b|'+st.bigStep,ok); ansReward(ok,'b'); } }catch(e){} big(); setTimeout(()=>{const c=document.getElementById('fb'); c&&c.scrollIntoView({behavior:'smooth',block:'start'});},80); }
 
@@ -17204,7 +17204,7 @@ function deelLockModal(t){ const G=GUIDES[guideOf(t)], m=document.createElement(
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612061300';
+const BUILD='202612061325';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
