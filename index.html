@@ -4431,7 +4431,7 @@ const GUIDES = {
   durer:{name:'Albrecht Dürer', role:'schilder en graveur, 1471–1528', svg:(s,h,c)=>charSVG(CHARS.durer,s,h,c)},
   zeus:{name:'Zeus', role:'oppergod van de Olympus', svg:(s,h,c)=>charSVG(CHARS.zeus,s,h,c)}
 };
-function guideOf(t=st.t){ if(t==='basis') return 'laura'; if(t==='hg') return 'rembrandt'; if(t==='mix'||t==='n3'||t==='n4'||t==='n5'||t==='tech'||t==='stijl'||t==='kg'||(TRACKS[t]&&TRACKS[t].kgc)) return 'laura';
+function guideOf(t=st.t){ if(t==='basis') return 'laura'; if(t==='hg') return 'rembrandt'; if(t==='mix'||t==='d3'||t==='n3'||t==='n4'||t==='n5'||t==='tech'||t==='stijl'||t==='kg'||(TRACKS[t]&&TRACKS[t].kgc)) return 'laura';
   if(t==='myth') return 'zeus'; if(['deugden','bijbel','heilig','ge','kenner'].includes(t)) return 'catharina'; return 'gala'; }
 const GHELLO = {
   laura: nm=>(TRACKS[st.t]&&TRACKS[st.t].kgc)?`Hoi${nm}! Ik ben <b>Laura</b> en ik neem je mee door de kunstgeschiedenis, stijl voor stijl. Elke dag één les, en met een meesterproef ga je door naar de volgende stijl.`:`Hoi${nm}! Ik ben <b>Laura</b> en ik neem je mee door de basis van de symboliek. Na deze cursus kijk je nooit meer hetzelfde naar een schedel, een lelie of een hondje.`,
@@ -4484,7 +4484,7 @@ function maybeGuide(){ const v=st.view; if(!(v==='q'||v==='big')||!diffOf()||!st
   let hi=false; if(!st.gseen['g:'+g]){ parts.push(GHELLO[g](nm)); st.gseen['g:'+g]=1; hi=true; }
   const rk=st.t+'|'+st.r; if(GROUND[rk]&&!st.gseen['r:'+rk]){ parts.push(GROUND[rk](parts.length?'':nm)); st.gseen['r:'+rk]=1; }
   if(!parts.length) return; save(); guideModal(g,parts.join('<br><br>')); if(hi) helloSay(g);
-  else if(GROUND[rk]){ const gk='ground_'+rk.replace('|',''); voxLoad('guides'); let n=0; const go=()=>{ if(!document.querySelector('.guide-box')) return; if(window.VOX&&VOX.guides){ if(VOX.guides[gk]){ try{ auResume(); }catch(e){} speak('guides',gk,true); } return; } if(n++<30) setTimeout(go,150); }; setTimeout(go,600); } }
+  else if(GROUND[rk]){ const gk='ground_'+({'d3|2':'basis|4','d3|3':'basis|5'}[rk]||rk).replace('|',''); voxLoad('guides'); let n=0; const go=()=>{ if(!document.querySelector('.guide-box')) return; if(window.VOX&&VOX.guides){ if(VOX.guides[gk]){ try{ auResume(); }catch(e){} speak('guides',gk,true); } return; } if(n++<30) setTimeout(go,150); }; setTimeout(go,600); } }
 const guideRow = () => { const g=guideOf(), G=GUIDES[g]; return `<div class="guide-row" onclick="guideModal('${g}',GHELLO['${g}'](st.name?', '+st.name:''))"><span class="gr-h">${G.svg(0,true)}</span><div><div class="muted gr-s">Je gids</div><b>${G.name}</b></div></div>`; };
 /* ================= DAGELIJKSE CONTENTBANK: eenmalige vragen en kunstwerk van de dag =================
    Bron: de symbolenbibliotheek (200 symbolen, 736 schilderijen), niet de cursusvragen.
@@ -14554,7 +14554,7 @@ const N5_ROUNDS = [
 { title:"Deel 5 · Les 1 — De vijf vragen", sub:"Wat zie je, wat betekent het, wanneer, waarom en is het echt?",
   q:[
   { icon:null, name:'Vijf vragen', in:{img:'k13', t:'De man met de gouden helm', a:'kring van Rembrandt', y:'ca. 1650', where:'Gemäldegalerie, Berlijn', s:'Man with the Golden Helmet'},
-    question:'In Deel 5 stel je bij elk onbekend werk vijf vragen. Welke volgorde werkt het best?',
+    question:'In Deel 6 stel je bij elk onbekend werk vijf vragen. Welke volgorde werkt het best?',
     opts:['Beschrijven, herkennen, dateren, context, echtheid','Echtheid, prijs, maker, titel en jaar van aankoop','Titel lezen, zaalbordje lezen en dan rustig doorlopen'], c:0,
     exp:'De vijf vragen van de kenner: <b>wat zie ik</b> (beschrijven), <b>wat betekent het</b> (iconografie), <b>wanneer en waar</b> (stijl), <b>waarom en voor wie</b> (context) en <b>is het echt</b> (kennersblik). Elk deel van deze app leerde je er één.',
     also:[{img:'g1', t:'Vrouw met een weegschaal', a:'Vermeer', y:'ca. 1662–1663', n:'Hier oefende je de eerste drie al.', s:'Vermeer'}]},
@@ -14721,7 +14721,7 @@ const N5_ROUNDS = [
       {d:'<b>4. Context.</b> Op de luit is een snaar gebroken; naast een luthers gezangboek ligt een rekenboek.', q:'Waar wijst dat op?', opts:['Op de verdeeldheid in kerk en politiek in 1533','Op slechte muzikanten die hun instrument niet onderhouden','Op een verloren weddenschap tussen de twee vrienden'], c:0,
         e:'De <b>gebroken snaar</b> staat voor disharmonie: de Reformatie en de breuk tussen Engeland en Rome.'},
       {d:'<b>5. Kennersblik.</b> De schedel is alleen te lezen vanaf een bepaalde plek.', q:'Wat zegt dat over Holbein?', opts:['Hij beheerste perspectief en optica tot in de puntjes','Hij maakte een fout en verbeterde die later niet meer','Iemand anders uit zijn werkplaats schilderde de schedel'], c:0,
-        e:'Een <b>anamorfose</b> vraagt wiskunde en meesterschap. Gefeliciteerd: je hebt Deel 5 af. Tijd voor de eindtoets.'}
+        e:'Een <b>anamorfose</b> vraagt wiskunde en meesterschap. Gefeliciteerd: je hebt Deel 6 af. Tijd voor de eindtoets.'}
     ],
     story:'<p>Je kunt nu elk werk benaderen met de vijf vragen van de kenner. Op naar de <b>eindtoets</b>: tien vragen uit alles wat je leerde. Haal je er acht goed, dan krijg je het <b>diploma Iconoloog</b>.</p>'
   }
@@ -14804,8 +14804,8 @@ function grandModal(t){ const ok=trackDone(t); const d=document.createElement('d
    </div><button class="btn primary lbclose">Sluiten</button>`;
   d.onclick=()=>d.remove(); document.body.appendChild(d); }
 const kennerStarted = () => (typeof KENNER_ROUNDS!=='undefined')&&KENNER_ROUNDS.some((K,r)=>K&&!K.soon&&Object.keys(res(r,'kenner')).length);
-const isOpen = t => (TRACKS[t]&&TRACKS[t].kgc)?kgcOpen(t):t==='basis'||t==='tech'||(t==='kenner'&&(kennerStarted()||(st.mile&&st.mile['kenner|unl'])))||t==='hg'||t==='stijl'||(TRACKS[t]&&TRACKS[t].museum)||basisDone()||st.beta||!!(st.unl&&st.unl[t]);
-function chooseTrack(t){ if(!isOpen(t)){ if(TRACKS[t]&&TRACKS[t].kgc) kgcLockModal(t); return; } setTrack(t); home(); }
+const isOpen = t => (TRACKS[t]&&TRACKS[t].kgc)?kgcOpen(t):(typeof DEEL_CHAIN!=='undefined'&&DEEL_CHAIN.includes(t)&&t!=='basis')?deelOpen(t):t==='basis'||t==='tech'||(t==='kenner'&&(kennerStarted()||(st.mile&&st.mile['kenner|unl'])))||t==='hg'||t==='stijl'||(TRACKS[t]&&TRACKS[t].museum)||basisDone()||st.beta||!!(st.unl&&st.unl[t]);
+function chooseTrack(t){ if(!isOpen(t)){ if(TRACKS[t]&&TRACKS[t].kgc) kgcLockModal(t); else if(typeof DEEL_CHAIN!=='undefined'&&DEEL_CHAIN.includes(t)) deelLockModal(t); return; } setTrack(t); home(); }
 const ROUTE_GROUPS = [
   {id:'symb', ic:'🎨', t:'Symboliek in de kunst', s:'Eén doorlopende cursus in vijf delen: van de basis tot de kennersblik.', tr:['basis','mix','n3','n4','n5']},
   {id:'spec', ic:'📚', t:'Specialisaties', s:'Duik dieper in één onderwerp: Bijbelse verhalen, mythologie, heiligen, deugden en ondeugden, en de Gouden Eeuw.', tr:['bijbel','myth','heilig','deugden','ge']},
@@ -14818,7 +14818,7 @@ function routeCard(t){ const T=TRACKS[t], done=trackDone(t), b=trackBar(t), lock
       <div class="pbadge" onclick="event.stopPropagation();grandModal('${t}')">${grandSVG(t,!done)}</div>
       <div class="ptxt"><div class="eyebrow">${T.eyebrow}</div><div class="t">${T.title}</div><div class="s">${T.desc}</div>
       <div class="pbar"><i style="width:${b.pct}%"></i></div>
-      <div class="pmeta">${lock?'🔒 Rond eerst de basis af':done?`🏅 ${trackTier(t)} · voltooid`:`${b.d} van ${b.n} ${'lessen'} klaar${st.t===t?' · <b>huidige cursus</b>':''}`}</div></div></button>`; }
+      <div class="pmeta">${lock?(DEEL_CHAIN.includes(t)?'🔒 '+deelLockText(t).replace(/<br>.*/,'').replace(/<\/?b>/g,''):'🔒 Rond eerst de basis af'):done?`🏅 ${trackTier(t)} · voltooid`:`${b.d} van ${b.n} ${'lessen'} klaar${st.t===t?' · <b>huidige cursus</b>':''}`}</div></div></button>`; }
 const SHORT={basis:'Deel 1: De basis',kg:'Kunstgeschiedenis',n4:'Deel 4: Stijl en tijd',n5:'Deel 5: De kennersblik',heilig:'Heiligen en legenden',stijl:'Stijlen herkennen',tech:'Hoe is het gemaakt?',kenner:'Goede kunst herkennen',mix:'Deel 2: verdieping',n3:'Deel 3: meesterlijk kijken',deugden:'Deugden & ondeugden',bijbel:'Bijbelse verhalen',myth:'Mythologie',ge:'Gouden Eeuw & Verlichting',hg:'Hollandse glorie',rijks:'Rijksmuseum',maur:'Mauritshuis',km:'Kröller-Müller',cm:'Centraal Museum',bf:'Bonnefanten',rt:'Rijksmuseum Twenthe',hl:'Paleis Het Loo',fm:'Fries Museum',gm:'Groninger Museum',dm:'Drents Museum',zm:'Zeeuws Museum',kr:'Museum Krona'};
 const CITY={rijks:'Amsterdam',maur:'Den Haag',km:'Otterlo',cm:'Utrecht',bf:'Maastricht',rt:'Enschede',hl:'Apeldoorn',fm:'Leeuwarden',gm:'Groningen',dm:'Assen',zm:'Middelburg',kr:'Uden'};
 const SEGN={symb:'Symboliek',spec:'Specialisaties',hg:'Hollandse glorie',kijk:'Kunst herkennen',mus:'Musea'};
@@ -14826,7 +14826,7 @@ const groupOf=t=>(ROUTE_GROUPS.find(g=>g.tr.includes(t))||ROUTE_GROUPS[0]).id;
 let routeTab=null;
 function tilesHtml(tab){ const g=ROUTE_GROUPS.find(x=>x.id===tab); return `<div class="tiles">${g.tr.map(t=>{ const b=trackBar(t),lock=!isOpen(t),cur=st.t===t,dn=trackDone(t),d=diffOf(t);
     return `<button class="tile ${cur?'cur':''} ${lock?'locked':''}" ${lock?'':`onclick="pickRoute('${t}')"`}>${cur?'<span class="now">nu bezig</span>':''}${grandSVG(t,lock,!dn)}
-      <div class="tn">${SHORT[t]||TRACKS[t].title}</div><div class="tm">${lock?'🔒 Gaat open na De basis':dn?'🏅 voltooid':(CITY[t]?CITY[t]+' · ':'')+b.d+'/'+b.n+(' lessen')}${d&&!lock?' · '+DIFFS[d].ic:''}</div>
+      <div class="tn">${SHORT[t]||TRACKS[t].title}</div><div class="tm">${lock?(DEEL_CHAIN.includes(t)?(trackDone(DEEL_CHAIN[DEEL_CHAIN.indexOf(t)-1])?'🔒 Morgen om 8:00 open':'🔒 Gaat open na '+(SHORT[DEEL_CHAIN[DEEL_CHAIN.indexOf(t)-1]]||'').replace(/^Deel \d: /,'')):'🔒 Gaat open na De basis'):dn?'🏅 voltooid':(CITY[t]?CITY[t]+' · ':'')+b.d+'/'+b.n+(' lessen')}${d&&!lock?' · '+DIFFS[d].ic:''}</div>
       ${lock?'':`<div class="pbar"><i style="width:${b.pct}%"></i></div>`}</button>`; }).join('')}</div>`; }
 const segHtml=(tab,fn)=>`<div class="seg">${ROUTE_GROUPS.filter(g=>fn!=='setRouteTab'||g.id!=='mus').map(g=>`<button class="${g.id===tab?'on':''}" onclick="${fn}('${g.id}')">${g.ic}<br>${SEGN[g.id]}</button>`).join('')}</div>`;
 const segNote=tab=>tab==='spec'?(basisDone()||st.beta?'':`<p class="muted" style="font-size:.84rem;margin:-4px 2px 10px">Gaan open zodra je <b>De basis</b> hebt afgerond.</p>`):tab==='symb'?`<p class="muted" style="font-size:.84rem;margin:-4px 2px 10px">Begin met <b>De basis</b>${basisDone()||st.beta?'':'; daarna gaan de volgende delen en de specialisaties open'}.</p>`:tab==='mus'?`<p class="muted" style="font-size:.84rem;margin:-4px 2px 10px">Twaalf musea, elk in drie lessen. Ideaal als voorbereiding op een bezoek.</p>`:tab==='hg'?`<p class="muted" style="font-size:.84rem;margin:-4px 2px 10px">Acht niveaus kunst- en vaderlandse geschiedenis, van de middeleeuwen tot nu.</p>`:'';
@@ -15376,6 +15376,7 @@ const LEARN_X={
 'Barok, rococo of classicisme?':['Drama, pastel of strenge lijn?','Kijk straks naar de kleuren: diep donker, zacht roze of helder en koel?'],
 'Romantiek of realisme?':['Een storm in de ziel of een boer op het land?','Vraag je straks af: wil dit werk me raken, of wil het me iets eerlijk laten zien?'],
 'Impressionisme of erna?':['Vangt het schilderij het licht, of een gevoel?','Kijk straks naar de streken: losse vegen voor het licht, of dikke contouren en felle vlakken?'],
+'Kijken in drie stappen':['Hoe lees je een schilderij dat je nog nooit zag?','Doe bij elk volgend werk eerst stap 1: zeg wat je ziet, nog zonder namen. Pas daarna vraag je wie het is.'],
 'Zo plaats je elk werk':['Hoe dateer je een schilderij dat je nooit eerder zag?','Gebruik straks de vijf vragen van deze kaart, één voor één.'],
 'Zo herken je Byzantijnse kunst':['Waarom kijken deze figuren je zo strak en plechtig aan?','Zie je straks een gouden achtergrond en figuren recht van voren? Dan zit je in Byzantium.'],
 'Zo herken je romaanse kunst':['Hoe vertel je een verhaal aan mensen die niet kunnen lezen?','Zoek straks naar dikke zwarte contouren en vlakke, felle kleuren.'],
@@ -15441,7 +15442,7 @@ function question(){ window.ROUND_END=false;
   if(Q.type) return kennerRender(Q,a,T);
   if(a!==null&&fbVar()&&!['pair','cmp'].includes(fmtOf('q',st.r,st.i))) return fbView(Q,a);
   window.LREAD=window.LREAD||{};
-  if(Q.learn&&a===null&&!LREAD[qKey()]){ const L=Q.learn; $(`<div>${topBar()}<div class="lc2"><div class="lc2-hd"><div class="lc2-img" onclick="lb('${Q.in.img}','${artLbCap(Q.in)}')"><img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt=""></div><div><div class="lc-h">${['stijl','kg'].includes(curT())?'🖼️ Stijlkaart':'📜 Bronkaart'}</div><h2 class="serif">${L.t}</h2>${(LEARN_X[L.t]||[])[0]?`<p class="lc2-hook">${LEARN_X[L.t][0]}</p>`:''}</div></div>
+  if(Q.learn&&a===null&&!LREAD[qKey()]){ const L=Q.learn; $(`<div>${topBar()}<div class="lc2"><div class="lc2-hd"><div class="lc2-img" onclick="lb('${Q.in.img}','${artLbCap(Q.in)}')"><img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt=""></div><div><div class="lc-h">${L.lab||(['stijl','kg'].includes(curT())?'🖼️ Stijlkaart':'📜 Bronkaart')}</div><h2 class="serif">${L.t}</h2>${(LEARN_X[L.t]||[])[0]?`<p class="lc2-hook">${LEARN_X[L.t][0]}</p>`:''}</div></div>
    <div class="lc2-rail" onscroll="lc2Dots(this)">${L.rows.map(r=>`<div class="lc2-card"><b>${r[0]}</b><p>${r[1]}</p></div>`).join('')}</div>
    <div class="lc2-dots"></div>${(LEARN_X[L.t]||[])[1]?`<div class="lc2-task"><b>🔍 Speuropdracht</b><p>${LEARN_X[L.t][1]}</p></div>`:''}</div>${nextBar('Naar de vraag →',"LREAD[qKey()]=1;question();scrollTo(0,0)",null,st.i>0?'nav(-1)':null)}</div>`); scrollTo(0,0); requestAnimationFrame(lc2Pack); return; }
   if(a===null) window._tapXY=null; const FM=fmtQ(Q,a), showPh=!FM||FM.photo||(a!==null&&FM.after);
@@ -15572,10 +15573,10 @@ try{ if(!st.onb) onbVoxLoad(); }catch(e){}
 try{ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{ if(!n.dataset||!n.dataset.vox) return; const [sid,key]=n.dataset.vox.split('|'); voxLoad(sid); let k=0; const go=()=>{ if(!n.isConnected) return; if(window.VOX&&VOX[sid]&&VOX[sid][key]){ try{ auResume(); }catch(e){} speak(sid,key,true); } else if(k++<30) setTimeout(go,150); }; setTimeout(go,600); }))).observe(document.body,{childList:true}); }catch(e){}
 /* Laura blijft je gids in Deel 2 en 3: eenmalig welkom */
 const LWELKOM={mix:'Welkom bij Deel 2! Ik blijf gewoon je gids. In de basis leerde je de bekendste symbolen. Nu gaan we verder: nieuwe symbolen, moeilijkere puzzels en schilderijen waarin meer verstopt zit dan je denkt.',
-  n4:'Welkom bij Deel 4: stijl en tijd! Je weet nu wat er op een schilderij staat. Nu leer je zien wanneer het gemaakt is, van gouden middeleeuwse panelen tot de eerste moderne kunst. Na deze zes lessen plaats je elk schilderij op een halve eeuw nauwkeurig.',
-  n5:'Welkom bij Deel 5: het meesterschap! Hier komt alles samen. Je leert elk onbekend werk ontleden met vijf vragen. En aan het eind wacht het eindexamen: haal je dat, dan krijg je het diploma Iconoloog.',
+  n4:'Welkom bij Deel 5: stijl en tijd! Je weet nu wat er op een schilderij staat. Nu leer je zien wanneer het gemaakt is, van gouden middeleeuwse panelen tot de eerste moderne kunst. Na deze zes lessen plaats je elk schilderij op een halve eeuw nauwkeurig.',
+  n5:'Welkom bij Deel 6: het meesterschap! Hier komt alles samen. Je leert elk onbekend werk ontleden met vijf vragen. En aan het eind wacht het eindexamen: haal je dat, dan krijg je het diploma Iconoloog.',
   tech:'Welkom bij Technieken! Naast elk schilderij hangt een bordje met woorden als olieverf op paneel of tempera. Na deze vier korte lessen begrijp je elk woord op dat bordje, en zie je hoe een kunstwerk gemaakt is.',
-  n3:'Welkom bij Deel 3: meesterlijk kijken! Je kent nu heel wat symbolen. Nu leer je kijken zoals een echte kenner: naar de context, de details en de dubbele bodems. Ik ga gewoon met je mee.'};
+  n3:'Welkom bij Deel 4: meesterlijk kijken! Je kent nu heel wat symbolen. Nu leer je kijken zoals een echte kenner: naar de context, de details en de dubbele bodems. Ik ga gewoon met je mee.'};
 { const o=window.home; if(typeof o==='function') window.home=function(...a){ const r=o.apply(this,a); try{ const t=st.t; st.gseen=st.gseen||{}; if(LWELKOM[t]&&!st.gseen['w:'+t]){ st.gseen['w:'+t]=1; save(); const m=document.createElement('div'); m.className='lb gl-modal'; m.dataset.vox='guides|welkom_'+t; m.onclick=()=>m.remove();
   m.innerHTML=`<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${lauraSVG(0)}</div><div class="ob-bubble">${LWELKOM[t].replace(/^(Welkom bij [^!]*!)/,'<b>$1</b>')}</div><button class="btn primary big" onclick="this.closest('.lb').remove()">Laten we beginnen</button></div>`; setTimeout(()=>qModal(m),500); } }catch(e){} return r; }; }
 { const o=window.storiesGift; if(typeof o==='function') window.storiesGift=function(...a){ const seen=st.tips&&st.tips.stories; const r=o.apply(this,a); if(!seen){ voxLoad('guides'); let n=0; const tryS=()=>{ if(!document.querySelector('.guide-box')) return; if(window.VOX&&VOX.guides&&VOX.guides.stories_gift){ try{ auResume(); }catch(e){} speak('guides','stories_gift',true); } else if(n++<30) setTimeout(tryS,150); }; setTimeout(tryS,400); } return r; }; }
@@ -17165,10 +17166,45 @@ function kgcProefRetry(t,r){ delete st.results[K(r,t)]; delete st.bigRes[K(r,t)]
 function kgcLockModal(t){ const p=kgcPrev(t), d=(st.kgPass||{})[p], G=GUIDES[guideOf(t)], m=document.createElement('div'); m.className='lb gl-modal'; m.onclick=()=>m.remove();
   m.innerHTML=`<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${G.svg(0,false)}</div><div class="ob-bubble">${d?`<b>${TRACKS[t].title} gaat morgen om 8:00 open.</b><br>Je haalde de meesterproef van ${TRACKS[p].title}. Tot morgen!`:`<b>Eerst ${TRACKS[p].title}.</b><br>Haal 8 van de 10 bij de meesterproef van ${TRACKS[p].title}. De dag daarna gaat ${TRACKS[t].title} open.`}</div><button class="btn primary big" onclick="this.closest('.lb').remove()">Oké</button></div>`; document.body.appendChild(m); }
 
-try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){}
+
+/* ===== Symboliek: deel 1 en 2 naar 4 lessen, nieuw deel 3; daarna elk deel een dag later ===== */
+const DEEL_CHAIN=['basis','mix','d3','n3','n4','n5'];
+function splitDeel3(){ if(TRACKS.d3) return; const B=TRACKS.basis, M=TRACKS.mix;
+  const R=[M.rounds[4],M.rounds[5],B.rounds[4],B.rounds[5]], BG=[M.badges[4],M.badges[5],B.badges[4],B.badges[5]];
+  const nm=['Fabeldieren en wonderwezens','Kleur, gebaar en plaats','Waar komen de verhalen vandaan?','Kijken in drie stappen'];
+  R.forEach((x,i)=>{ x.title='Deel 3 · Les '+(i+1)+' — '+x.title.replace(/^.*?— /,''); });
+  B.rounds.splice(4); B.badges.splice(4); M.rounds.splice(4); M.badges.splice(4);
+  if(B.rounds===BASIS_ROUNDS){} 
+  TRACKS.d3={id:'d3', name:'Deel 3 — Verhalen en kijken', eyebrow:'Deel 3 · Verhalen en kijken', title:'Deel 3: Verhalen en kijken', rank:'Kijker', grand:'Iconoloog', icon:'grapes',
+    desc:'Fabeldieren, kleur en gebaar, de vijf bronnen van de schilders en kijken in drie stappen, zoals een echte iconoloog.', rounds:R, badges:BG};
+  FMT_T.d3={0:FMT_T.mix[4],1:FMT_T.mix[5],2:FMT_PILOT[4],3:FMT_PILOT[5]};
+  try{ GROUND['d3|2']=GROUND['basis|4']; GROUND['d3|3']=GROUND['basis|5']; delete GROUND['basis|4']; delete GROUND['basis|5']; }catch(e){}
+  try{ const Q=R[3].q[0]; if(Q&&!Q.learn) Q.learn={t:'Kijken in drie stappen', lab:'🧭 Kijkkaart', rows:[['Stap 1: beschrijven','Zeg wat je ziet, zonder te duiden: een vrouw, een boek, een schedel, een gordijn. Nog geen namen.'],['Stap 2: herkennen','Wie of wat is het? Met attributen en verhalen herken je de personen en het verhaal.'],['Stap 3: begrijpen','Waarom is het zo gemaakt, in deze tijd en door deze maker? Wat wil het echt zeggen?'],['Ezelsbrug','<b>Wat zie ik? Wie is het? Waarom zo?</b> Drie vragen, altijd in deze volgorde.']]}; }catch(e){}
+  try{ ['n5','n4','n3'].forEach(t=>{ const T=TRACKS[t]; ['name','eyebrow','title'].forEach(k=>{ if(T[k]) T[k]=T[k].replace(/Deel (\d)/,(m,d)=>'Deel '+(+d+1)); }); T.rounds.forEach(x=>{ if(x.title) x.title=x.title.replace(/^Deel (\d)/,(m,d)=>'Deel '+(+d+1)); }); }); }catch(e){}
+  try{ SHORT.d3='Deel 3: Verhalen en kijken'; SHORT.n3='Deel 4: meesterlijk kijken'; SHORT.n4='Deel 5: Stijl en tijd'; SHORT.n5='Deel 6: De kennersblik'; }catch(e){}
+  try{ const G=ROUTE_GROUPS.find(g=>g.id==='symb'); G.tr=DEEL_CHAIN.slice(); G.s='Eén doorlopende cursus in zes delen: van de basis tot de kennersblik.'; }catch(e){}
+  try{ const i=TRACK_ORDER.indexOf('mix'); TRACK_ORDER.splice(i+1,0,'d3'); }catch(e){}
+  try{ ROUTE[1].tr=['basis','mix','d3','tech']; ROUTE[2].opt=[]; }catch(e){}
+  try{ THEMES.d3=THEMES.d3||THEMES.mix; }catch(e){}
+  /* voortgang overzetten */
+  try{ if(!st.migD3){ const mv=[['mix',4,0],['mix',5,1],['basis',4,2],['basis',5,3]];
+      mv.forEach(([t,r,n])=>{ const a=K(r,t), b=K(n,'d3'); if(st.results&&st.results[a]){ st.results[b]=st.results[a]; delete st.results[a]; } if(st.bigRes&&st.bigRes[a]){ st.bigRes[b]=st.bigRes[a]; delete st.bigRes[a]; } });
+      if(st.t==='basis'||st.t==='mix'){ if(Number.isInteger(st.r)&&st.r>=4){ st.r=(st.t==='mix'?st.r-4:st.r-2); st.t='d3'; } }
+      st.migD3=1; save(); } }catch(e){ console.error(e); }
+  try{ ROUNDS=TRACKS[st.t].rounds; BADGES=TRACKS[st.t].badges; }catch(e){}
+}
+function deelOpen(t){ const i=DEEL_CHAIN.indexOf(t); if(i<=0) return true; if(st.beta||st.devAll) return true;
+  if(TRACKS[t].rounds.some((x,r)=>roundDone(r,t)>0)) return true; const p=DEEL_CHAIN[i-1]; if(!trackDone(p)) return false; if(i<=2) return true;
+  const d=(st.deelDone||{})[p]; return !d||dqDay()>d; }
+function deelLockText(t){ const i=DEEL_CHAIN.indexOf(t), p=DEEL_CHAIN[i-1], T=TRACKS[t], P=TRACKS[p];
+  return trackDone(p)?`<b>${T.title} gaat morgen om 8:00 open.</b><br>Je hebt ${P.title} afgerond. Na een nachtje slapen onthoud je het veel beter. Tot morgen!`:`<b>Eerst ${P.title}.</b><br>${i<=2?`Rond ${P.title} af, dan kun je meteen door.`:`Rond ${P.title} af. ${T.title} gaat de ochtend daarna om 8:00 open.`}`; }
+function deelLockModal(t){ const G=GUIDES[guideOf(t)], m=document.createElement('div'); m.className='lb gl-modal'; m.onclick=()=>m.remove();
+  m.innerHTML=`<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${G.svg(0,false)}</div><div class="ob-bubble">${deelLockText(t)}</div><button class="btn primary big" onclick="this.closest('.lb').remove()">Oké</button></div>`; document.body.appendChild(m); }
+{ const _bd3=bigDone; bigDone=function(){ const t=st.t; const r=_bd3.apply(this,arguments); try{ if(DEEL_CHAIN.includes(t)&&trackDone(t)){ st.deelDone=st.deelDone||{}; if(!st.deelDone[t]){ st.deelDone[t]=dqDay(); save(); } } }catch(e){} return r; }; }
+try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612061230';
+const BUILD='202612061300';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
