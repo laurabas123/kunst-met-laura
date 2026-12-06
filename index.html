@@ -1068,7 +1068,7 @@ body .fade:has(.fm-tf)>.photo img,body .fade:has(.fm-tf)>.mini .photo img,body:h
 <body>
 <div class="wrap" id="app"></div>
 
-<script>
+<script>try{localStorage.removeItem('kml_hi')}catch(e){}
 /* ---------- Symbool-illustraties (eigen tekeningen) ---------- */
 const G='#c9a45c', G2='#e3c98f', D='#1c1a17';
 const S = (inner)=>`<svg viewBox="0 0 200 200" fill="none" stroke="${G}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
@@ -1837,16 +1837,19 @@ const esc = t => String(t).replace(/"/g,'&quot;');
 let WORKMETA=null;
 function workMeta(k){ if(!WORKMETA){ WORKMETA={}; try{ for(const t in TRACKS){ const T=TRACKS[t]; if(!T||!T.rounds) continue; T.rounds.forEach(R=>{ if(!R) return; const add=o=>{ if(o&&o.img&&!WORKMETA[o.img]) WORKMETA[o.img]={t:o.t,a:o.a}; }; (R.q||[]).forEach(q=>{ add(q.in); (q.also||[]).forEach(add); }); if(R.big) add(R.big); }); } }catch(e){} } return WORKMETA[k]; }
 function hiNorm(x){ return String(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
-function hiFind(k,width){ return new Promise(res=>{ const m=workMeta(k); if(!m||!m.a||!m.t) return res(null);
-  let C={}; try{ C=JSON.parse(localStorage.getItem('kml_hi')||'{}'); }catch(e){}
+function hiHash(src){ return new Promise(r=>{ const i=new Image(); i.crossOrigin='anonymous'; i.onload=()=>{ try{ const c=document.createElement('canvas'); c.width=c.height=8; const x=c.getContext('2d'); x.drawImage(i,0,0,8,8); const d=x.getImageData(0,0,8,8).data, g=[], col=[0,0,0]; for(let j=0;j<64;j++){ g.push(d[j*4]*.3+d[j*4+1]*.59+d[j*4+2]*.11); col[0]+=d[j*4]; col[1]+=d[j*4+1]; col[2]+=d[j*4+2]; } const m=g.reduce((a,b)=>a+b)/64; r({b:g.map(v=>v>m), c:col.map(v=>v/64)}); }catch(e){ r(null); } }; i.onerror=()=>r(null); i.src=src; }); }
+async function hiSame(a,b){ const [A,B]=await Promise.all([hiHash(a),hiHash(b)]); if(!A||!B) return false; let h=0; for(let j=0;j<64;j++) if(A.b[j]!==B.b[j]) h++; const cd=Math.max(...A.c.map((v,j)=>Math.abs(v-B.c[j]))); return h<=12&&cd<30; }
+function hiFind(k,width){ return new Promise(res0=>{ const L=new Image(); L.onload=()=>res0(hiFind2(k,width,L.naturalWidth/L.naturalHeight)); L.onerror=()=>res0(null); const u=P(k); if(!u||isBlank(u)) return res0(null); L.src=u; }); }
+function hiFind2(k,width,ar){ return new Promise(res=>{ const m=workMeta(k); if(!m||!m.a||!m.t||!ar) return res(null);
+  let C={}; try{ C=JSON.parse(localStorage.getItem('kml_hi2')||'{}'); }catch(e){}
   const ck=k+'|'+width; if(ck in C) return res(C[ck]);
   const sur=hiNorm(String(m.a).replace(/\(.*?\)/g,'').trim().split(/\s+/).pop()), title=String(m.t).replace(/\(.*?\)/g,'').trim();
   const u='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url|size&iiurlwidth='+width+'&gsrsearch='+encodeURIComponent(title+' '+m.a);
-  const done=v=>{ try{ C[ck]=v; localStorage.setItem('kml_hi',JSON.stringify(C)); }catch(e){} res(v); };
+  const done=v=>{ try{ C[ck]=v; localStorage.setItem('kml_hi2',JSON.stringify(C)); }catch(e){} res(v); };
   const to=setTimeout(()=>res(null),7000);
   fetch(u).then(r=>r.json()).then(d=>{ clearTimeout(to); const pg=Object.values((d.query||{}).pages||{}).sort((a,b)=>(a.index||0)-(b.index||0));
-    for(const x of pg){ const nt=hiNorm(x.title), ii=(x.imageinfo||[])[0]; if(!ii||!/\.(jpe?g|tiff?|png)$/.test(nt)||!nt.includes(sur)||/detail|frame|x-ray|infrared|verso|reverse/.test(nt)||ii.width<1200) continue; return done(ii.thumburl||ii.url); }
-    done(null); }).catch(()=>{ clearTimeout(to); res(null); }); }); }
+    const cand=[]; for(const x of pg){ const nt=hiNorm(x.title), ii=(x.imageinfo||[])[0]; if(!ii||!/\.(jpe?g|tiff?|png)$/.test(nt)||!nt.includes(sur)||/detail|frame|x-ray|infrared|verso|reverse|alinari|photograph|anderson|brogi|copy|kopie/.test(nt)||ii.width<1200||Math.abs((ii.width/ii.height)/ar-1)>0.03) continue; cand.push(ii.thumburl||ii.url); }
+    (async()=>{ for(const c of cand.slice(0,3)){ if(await hiSame(P(k),c)) return done(c); } done(null); })(); }).catch(()=>{ clearTimeout(to); res(null); }); }); }
 
 /* scherpere afbeeldingen op grote schermen: haal een grotere versie op als het plaatje groter getoond wordt dan het bestand is */
 (function(){ if(typeof MutationObserver==='undefined') return; let tm=null; const done=new WeakSet();
@@ -5303,7 +5306,7 @@ function rewardModal(g,title,msg,B,vox){ const G=GUIDES[g]||GUIDES.laura; const 
   m.innerHTML=`${confHTML(34)}<div class="gl-box guide-box in-done" onclick="event.stopPropagation()"><div class="eyebrow center">${title}</div>
     <div class="rw-stage"><div class="rw-g kc-fig">${G.svg(0,false,true)}</div>${o?`<div class="rw-frame"><img src="${P(o.img)}" alt="${o.t}"><i class="rw-shine"></i></div>`:''}</div>
     <div class="ob-bubble"><b>${G.name}:</b> ${msg}${o?`<br><br>🏆 <b>${o.t}</b> van ${o.a} hangt nu in jouw museum, in een gouden lijst.`:''}</div>
-    ${o?`<button class="btn primary big" onclick="this.closest('.lb').remove();openFav('start')">Bekijk mijn museum →</button><button class="btn" style="margin-top:8px" onclick="this.closest('.lb').remove()">Verder</button>`:`<button class="btn primary big" onclick="this.closest('.lb').remove()">Verder →</button>`}</div>`;
+    ${o?`<button class="btn primary big" onclick="this.closest('.lb').remove()">Verder →</button><button class="btn" style="margin-top:8px;width:100%" onclick="this.closest('.lb').remove();openFav('start')">Bekijk mijn museum</button>`:`<button class="btn primary big" onclick="this.closest('.lb').remove()">Verder →</button>`}</div>`;
   qModal(m); try{ sfx(['fanfare','firework']); }catch(e){} }
 
 const SECART={'laura:s0':{p:'kB1',c:'Leonardo da Vinci, Dame met de hermelijn (ca. 1490). Kijk naar haar hand op het dier.'},'laura:s1':{p:'b1',c:'Jan van Eyck, Het Arnolfini-portret (1434). Wie, wat, waarmee, waar?'},
@@ -17465,7 +17468,7 @@ function deelLockModal(t){ const G=GUIDES[guideOf(t)], m=document.createElement(
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612070015';
+const BUILD='202612070030';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
