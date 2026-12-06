@@ -7092,7 +7092,7 @@ function fbView(Q,a){ const V=fbVar(), good=a===Q.c, f=fmtOf('q',st.r,st.i); con
     ${f==='pair'?'':AL.length?`${good?'':'<div class="fv-tag c"><span class="fv-wr">✗ Jouw antwoord was fout</span></div>'}<div class="fv-ans">${mythOpt(Q.opts[Q.c])}</div>`:`${good?'':'<div class="fv-wr">✗ Jouw antwoord was fout</div>'}<div class="fv-ans">${mythOpt(Q.opts[Q.c])}</div>`}
     <p class="fv-exp">${linkTerms(Q.exp,used)}</p>${Q.why||''}${also}
     <button class="fbx-redo" style="display:block;margin:14px auto 0" onclick="delete res(st.r)[st.i];question()">↺ Vraag opnieuw</button></div>
-    ${nextBar(st.i<ROUNDS[st.r].q.length-1?'Volgende vraag →':(TRACKS[curT()].kgc?'Door naar de speurtocht ★':'Door naar de eindtoets ★'),'nav(1)',good,'nav(-1)')}</div>`); scrollTo(0,0); { const go=()=>{ const t=document.querySelector('.fv-pic'), bar=document.querySelector('.nxbar'), end=document.querySelector('.fbx-redo'); if(t&&end){ { const im=t.querySelector('img'), al=document.querySelector('.fv-row')||end; const avail=innerHeight-(bar?bar.offsetHeight:0)-16, span=al.getBoundingClientRect().bottom-t.getBoundingClientRect().top; if(im){ const h=im.getBoundingClientRect().height; if(span>avail) im.style.setProperty('max-height',Math.max(130,h-(span-avail))+'px','important'); else if(avail-span>40&&document.querySelector('.fv-roomy')) im.style.setProperty('max-height',Math.min(h+(avail-span-28),innerHeight*.42)+'px','important'); } } const top0=t.getBoundingClientRect().top+scrollY-8, need=end.getBoundingClientRect().bottom+scrollY+10-(innerHeight-(bar?bar.offsetHeight:0)); scrollTo({top:Math.max(0,Math.min(top0,need)),behavior:'smooth'}); } }; setTimeout(go,450); } }
+    ${nextBar(st.i<ROUNDS[st.r].q.length-1?'Volgende vraag →':(TR(st.r)&&TR(st.r).proefRound?'Bekijk je score ★':TRACKS[curT()].kgc?'Door naar de speurtocht ★':'Door naar de eindtoets ★'),'nav(1)',good,'nav(-1)')}</div>`); scrollTo(0,0); { const go=()=>{ const t=document.querySelector('.fv-pic'), bar=document.querySelector('.nxbar'), end=document.querySelector('.fbx-redo'); if(t&&end){ { const im=t.querySelector('img'), al=document.querySelector('.fv-row')||end; const avail=innerHeight-(bar?bar.offsetHeight:0)-16, span=al.getBoundingClientRect().bottom-t.getBoundingClientRect().top; if(im){ const h=im.getBoundingClientRect().height; if(span>avail) im.style.setProperty('max-height',Math.max(130,h-(span-avail))+'px','important'); else if(avail-span>40&&document.querySelector('.fv-roomy')) im.style.setProperty('max-height',Math.min(h+(avail-span-28),innerHeight*.42)+'px','important'); } } const top0=t.getBoundingClientRect().top+scrollY-8, need=end.getBoundingClientRect().bottom+scrollY+10-(innerHeight-(bar?bar.offsetHeight:0)); scrollTo({top:Math.max(0,Math.min(top0,need)),behavior:'smooth'}); } }; setTimeout(go,450); } }
 /* combo: goed op rij */
 function comboNote(ok){ if(!ok){ st._combo=0; return; } st._combo=(st._combo||0)+1; const c=st._combo; if(c>=3&&c%2===1){ xpAdd(5); setTimeout(()=>{ toast(`🔥 ${c} op rij! +5 XP`); },350); } }
 let KF_STILL=false;
@@ -15240,7 +15240,8 @@ function nextLabel(){ const x=nextUp(); if(!x) return 'Kies je volgende cursus �
   if(x.t===st.t) return `Door naar les ${x.r+1} →`; return `Verder met ${TRACKS[x.t].title}, les ${x.r+1} →`; }
 function nextNote(){ const x=nextUp(), R=TRACKS[st.t].rounds, nx=R[st.r+1]; if(x&&x.t!==st.t&&nx&&nx.soon) return `<p class="muted" style="font-size:.85rem;margin-top:10px">Les ${st.r+2} van deze cursus is nog in de maak. Je gaat verder waar wel nieuwe stof klaarstaat.</p>`; return ''; }
 function goNext(){ const x=nextUp(); if(!x) return paths(); if(x.t!==st.t) setTrack(x.t); if(x.final){ finSel=null; return finalView(); } st.r=x.r; openRound(x.r); }
-function nav(d){ const s=steps(st.r); let p=pos()+d;
+function nav(d){ { const R=TR(st.r); if(d>0&&R&&R.proefRound&&st.view==='q'&&st.i>=R.q.length-1){ const A=res(st.r)||{}, u=R.q.findIndex((_,i)=>!(i in A)); if(u>=0) return go(st.r,{view:'q',i:u}); return bigDone(); } }
+  const s=steps(st.r); let p=pos()+d;
   if(p<0){ if(st.r>0){ const ps=steps(st.r-1); return go(st.r-1, ps[ps.length-1]); } return; }
   if(p>=s.length) return goNext();
   go(st.r, s[p]); }
@@ -15500,7 +15501,7 @@ function question(){ window.ROUND_END=false;
     ${Q.also.length&&!(FM&&FM.solo)?`<section class="also"><div class="also-h"><span>Ook te zien in</span>${Q.also.length>1?`<small>${Q.also.length} werken · veeg</small>`:''}</div>
       <div class="also-rail2">${Q.also.map(w=>`<figure class="aw" onclick="lb('${w.img}','${artLbCap(w)}')"><div class="aw-img"><img src="${P(w.img)}" data-pk="${w.img}" alt="${esc(w.t)}" loading="lazy">${favBtn({...w,where:whereOf(w.img,w.t)},true)}</div><figcaption><i>${w.t}</i><span>${w.a||''}</span>${w.n?`<p>${linkTerms(w.n,used)}</p>`:''}</figcaption></figure>`).join('')}</div></section>`:''}
     ${termBox(ids)}
-${nextBar(st.i<ROUNDS[st.r].q.length-1?'Volgende vraag →':(TRACKS[curT()].kgc?'Door naar de speurtocht ★':'Door naar de eindtoets ★'),'nav(1)',good,'nav(-1)')}`;
+${nextBar(st.i<ROUNDS[st.r].q.length-1?'Volgende vraag →':(TR(st.r)&&TR(st.r).proefRound?'Bekijk je score ★':TRACKS[curT()].kgc?'Door naar de speurtocht ★':'Door naar de eindtoets ★'),'nav(1)',good,'nav(-1)')}`;
   }
   $(h+(a!==null?'':bottomNav())+'</div>'); fmtScroll(); qLayout();
 }
@@ -17186,10 +17187,12 @@ function addKGC(){ try{ window._IMGM=null; const works=[]; KGC.forEach((C,ci)=>{
     rounds.push({title:`${C.title} · Les ${hi+1} — ${H.t}`, sub:H.sub, q, big:{...bm, intro:B.intro, details:det, story:B.story}});
     fmt[hi]={q:kinds, b:B.b||det.map((o,i)=>o.duo?'duo':(i%2?'abc':'tf')), qtap, btap:{}}; });
   // meesterproef
-  const P=C.proef, pq=P.q.map((x,k)=>{ const m=kgcMeta(x[0]); const opts=[x[1],...x[2]]; return {icon:null, name:'Werk '+(k+1), proef:1, in:m, question:'Bij welke stijl hoort dit werk?', opts, c:0, exp:`${m.a}, <i>${m.t}</i>${m.y?' ('+m.y+')':''}: <b>${x[1]}</b>. ${x[3]||''}`, why:styleWhy(x[1],x[2]), also:[]}; });
+  const P=C.proef, mkP=L=>L.map((x,k)=>{ const m=kgcMeta(x[0]); const opts=[x[1],...x[2]]; return {icon:null, name:'Werk '+(k+1), proef:1, in:m, question:'Bij welke stijl hoort dit werk?', opts, c:0, exp:`${m.a}, <i>${m.t}</i>${m.y?' ('+m.y+')':''}: <b>${x[1]}</b>. ${x[3]||''}`, why:styleWhy(x[1],x[2]), also:[]}; });
+  const sets=[P.q,P.q2,P.q3].filter(L=>L&&L.length>=10).map(L=>mkP(L.slice(0,10))), pq=sets[0];
   const pb=kgcMeta(P.big.img);
-  rounds.push({title:`${C.title} · Les ${C.ch.length+1} — Meesterproef`, sub:'Tien werken die je nog niet kent. Haal je er 8 goed, dan gaat de volgende cursus open.', proefRound:1, q:pq, big:{...pb, intro:P.big.intro, details:P.big.d.map(D=>({d:D[0],q:D[1],opts:D[2],c:0,e:D[3]})), story:P.big.story}});
-  fmt[C.ch.length]={q:pq.map(()=>'abc'), b:P.big.d.map((_,i)=>i%2?'abc':'tf'), qtap:{}, btap:{}};
+  rounds.push({title:`${C.title} · Les ${C.ch.length+1} — Meesterproef`, sub:'Tien werken die je nog niet kent. Heb je er minstens 8 goed, dan gaat de volgende cursus open. Je krijgt 3 rondes, elke keer met andere werken.', proefRound:1, q:pq, sets, big:{...pb, intro:P.big.intro, details:[], story:P.big.story}});
+  { const RR=rounds[rounds.length-1]; Object.defineProperty(RR,'q',{get(){ try{ return sets[kgcTry(id).n%sets.length]; }catch(e){ return sets[0]; } }, configurable:true}); }
+  fmt[C.ch.length]={q:pq.map(()=>'abc'), b:[], qtap:{}, btap:{}};
   TRACKS[id]={id, kgc:true, ribbon:'Kunstgeschiedenis', name:'Kunstgeschiedenis: '+C.title, eyebrow:`Kunstgeschiedenis · cursus ${ci+1} van ${KGC.length}`, title:C.title, rank:'Kenner van '+C.rankOf, grand:'Kunsthistoricus', icon:'painting', daily:true, noGames:true, desc:C.desc, rounds, badges:rounds.map((R,r)=>({name:r<C.ch.length?C.ch[r].badge:'Meesterproef '+C.title, icon:['dove','loupe','moon','tulip','bubbles','painting','mirror'][r%7], txt:r<C.ch.length?C.ch[r].sub:'Je haalde de meesterproef van '+C.title+'.'}))};
   FMT_T[id]=fmt; try{ THEMES[id]=THEMES[id]||THEMES.stijl; }catch(e){}
   if(typeof TRACK_ORDER!=='undefined'&&!TRACK_ORDER.includes(id)) TRACK_ORDER.push(id); });
@@ -17210,15 +17213,25 @@ function kgcOpen(t){ const p=kgcPrev(t); if(!p||st.beta||st.devAll) return true;
     if(T&&T.daily&&roundComplete(r)){ st.dday=st.dday||{}; const k=t+'|'+r, first=!st.dday[k]; if(first){ st.dday[k]=dqDay(); save(); }
       if(T.rounds[r].proefRound) return kgcProefDone(t,r); }
     return _bd.apply(this,arguments); }; }
-function kgcProefDone(t,r){ const sc=kgcProefScore(t), ok=sc>=8, i=kgcIdx(t), nx=KGC_IDS[i+1], G=GUIDES[guideOf(t)];
+function kgcTry(t){ st.kgTry=st.kgTry||{}; let o=st.kgTry[t]; if(!o) o=st.kgTry[t]={n:0,fails:0,day:null}; if(o.fails>=3&&o.day&&dqDay()>o.day){ o.fails=0; o.day=null; } return o; }
+function kgcProefLocked(t){ if(st.beta||st.devAll||(st.kgPass||{})[t]) return false; const o=kgcTry(t); return o.fails>=3&&o.day&&dqDay()<=o.day; }
+function kgcProefLockModal(t){ const G=GUIDES[guideOf(t)], m=document.createElement('div'); m.className='lb gl-modal'; m.onclick=()=>m.remove();
+  m.innerHTML=`<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${G.svg(0,false)}</div><div class="ob-bubble"><b>Je drie rondes van vandaag zitten erop.</b><br>Morgen om 8:00 krijg je weer drie rondes. Blader vanavond nog eens door de stijlkaarten van deze cursus, dan lukt het morgen vast.</div><button class="btn primary big" onclick="this.closest('.lb').remove()">Tot morgen!</button></div>`; document.body.appendChild(m); }
+function kgcProefDone(t,r){ const sc=kgcProefScore(t), ok=sc>=8, i=kgcIdx(t), nx=KGC_IDS[i+1], G=GUIDES[guideOf(t)], o=kgcTry(t);
   if(ok){ st.kgPass=st.kgPass||{}; if(!st.kgPass[t]){ st.kgPass[t]=dqDay(); } save(); }
+  else if(!o.cnt){ o.fails++; o.cnt=1; o.day=dqDay(); save(); }
+  if(!ok){ const left=3-o.fails, fe=10-sc; try{ hub(); }catch(e){} const m=document.createElement('div'); m.className='lb gl-modal'; m.onclick=()=>m.remove();
+    m.innerHTML=`<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${G.svg(0,false)}</div><div class="ob-bubble"><b>${sc} van de 10: ${fe} fouten.</b><br>Je mag er maximaal 2 fout hebben. ${left>0?`Je hebt vandaag nog ${left===1?'één ronde':left+' rondes'}, met tien andere werken. Kijk eerst nog even naar de uitleg bij je fouten.`:`Je drie rondes van vandaag zitten erop. Morgen om 8:00 krijg je weer drie rondes.`}</div>
+     ${left>0?`<button class="btn primary big" onclick="kgcProefRetry('${t}',${r});this.closest('.lb').remove()">Ronde ${o.fails+1} van 3</button><button class="btn" style="margin-top:8px" onclick="this.closest('.lb').remove();home()">Later</button>`:`<button class="btn primary big" onclick="this.closest('.lb').remove();home()">Tot morgen!</button>`}</div>`;
+    document.body.appendChild(m); return; }
   try{ hub(); }catch(e){}
   const m=document.createElement('div'); m.className='lb gl-modal kcel'; m.onclick=()=>m.remove();
   m.innerHTML=`${ok?confHTML(40):''}<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${G.svg(0,ok)}</div><div class="ob-bubble">${ok?`<b>Geslaagd: ${sc} van de 10!</b><br>${nx?`Je bent nu ${TRACKS[t].rank}. De cursus <b>${TRACKS[nx].title}</b> gaat morgen om 8:00 open.`:`Je hebt de hele route afgerond. Je bent nu officieel <b>Kunsthistoricus</b>!`}`:`<b>${sc} van de 10.</b><br>Je hebt er 8 nodig om door te gaan. Lees de uitleg bij de werken die fout gingen nog eens en probeer de meesterproef opnieuw.`}</div>
    ${ok?`<button class="btn primary big" onclick="this.closest('.lb').remove();home()">${nx?'Tot morgen!':'Verder'}</button>`:`<button class="btn primary big" onclick="kgcProefRetry('${t}',${r});this.closest('.lb').remove()">Meesterproef opnieuw</button><button class="btn" style="margin-top:8px" onclick="this.closest('.lb').remove();home()">Later</button>`}</div>`;
   document.body.appendChild(m); try{ if(ok) sfx(['fanfare','clap']); }catch(e){} }
-function kgcProefRetry(t,r){ delete st.results[K(r,t)]; delete st.bigRes[K(r,t)]; save(); try{ lessonGo(t,r); }catch(e){ home(); } }
-{ const _or=window.openRound; window.openRound=function(r,...a){ const t=st.t, T=TRACKS[t]; if(T&&T.kgc&&T.rounds[r]&&T.rounds[r].proefRound&&roundComplete(r,t)&&!(st.kgPass||{})[t]){ delete st.results[K(r,t)]; delete st.bigRes[K(r,t)]; save(); } return _or.call(this,r,...a); }; }
+function kgcProefNext(t){ const o=kgcTry(t); if(o.cnt){ o.n++; o.cnt=0; } }
+function kgcProefRetry(t,r){ kgcProefNext(t); delete st.results[K(r,t)]; delete st.bigRes[K(r,t)]; save(); if(kgcProefLocked(t)) return kgcProefLockModal(t); try{ go(r,{view:'q',i:0},t); }catch(e){ home(); } }
+{ const _or=window.openRound; window.openRound=function(r,...a){ const t=st.t, T=TRACKS[t]; if(T&&T.kgc&&T.rounds[r]&&T.rounds[r].proefRound&&kgcProefLocked(t)) return kgcProefLockModal(t); if(T&&T.kgc&&T.rounds[r]&&T.rounds[r].proefRound&&roundComplete(r,t)&&!(st.kgPass||{})[t]){ kgcProefNext(t); delete st.results[K(r,t)]; delete st.bigRes[K(r,t)]; save(); } return _or.call(this,r,...a); }; }
 { const _o2=window.openRound; window.openRound=function(r,...a){ if(TRACKS[st.t]) st.lastT=st.t; return _o2.call(this,r,...a); }; }
 
 /* napoleon pas bij het openen van een les buiten De basis; meldingen na een afgeronde cursus beperken; rondleiding hoofdmenu */
@@ -17285,7 +17298,7 @@ function deelLockModal(t){ const G=GUIDES[guideOf(t)], m=document.createElement(
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612061305';
+const BUILD='202612061320';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
