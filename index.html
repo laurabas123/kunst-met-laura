@@ -949,7 +949,7 @@ body:has(.nxbar) .wrap,body:has(.nxbar) .dq{padding-bottom:110px}.nxbar.bad .nx-
 .fg-lbl{display:block;font-size:.8rem;margin:10px 0 4px;text-align:left}.gl-box input#fgnm,.gl-box input#fgme{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #d7b46a;background:#0e1424;color:#efe4cf;font-size:1rem}.fg-fresh{border-color:#25d366}
 .in-eb{display:flex;align-items:center;justify-content:space-between;gap:8px}.in-eb .eyebrow{margin:0}.vc-btn{white-space:nowrap;font-size:.78rem}.vc-btn.off{opacity:.75}
 .vc-hint{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:4px 2px -6px;color:#e8c77a;font-size:.8rem;font-weight:600;animation:vcIn .4s ease-out .6s both}
-.vc-hint.out{opacity:0;transition:opacity .4s}@media (min-width:900px){body .lc2{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:36px;align-items:start}
+.vc-hint.out{opacity:0;transition:opacity .4s}.ht-wrap{position:absolute;left:0;top:0;width:100%;height:0;z-index:9000}.ht-ring{position:absolute;border:3px solid #f1d68e;border-radius:18px;box-shadow:0 0 0 9999px rgba(8,10,25,.6);pointer-events:none;transition:all .25s}.ht-box{position:absolute;background:#f5ecdc;color:#2a2205;border-radius:16px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.45)}.ht-arrow{position:absolute;top:-34px;font-size:30px;color:#f1d68e;animation:vcBob 1s ease-in-out infinite}.ht-in{display:flex;gap:10px;align-items:flex-start}.ht-av{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#2a3558}.ht-av svg{width:100%;height:auto}.ht-tx{font-size:.98rem;line-height:1.45}.ht-bt{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}.ht-bt .btn.small{background:none;color:#7a5a20;border-color:#c9a45c}@media (min-width:900px){body .lc2{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:36px;align-items:start}
 body .lc2-hd{display:contents}
 body .lc2-img{grid-column:1;grid-row:1 / span 4;position:sticky;top:16px;flex:none;border-width:4px;line-height:0}
 body .lc2-img img{width:100%;height:auto;aspect-ratio:auto;max-height:78vh;object-fit:contain;object-position:50% 50%;background:#0e1124}
@@ -5256,7 +5256,8 @@ function notiPri(el){ const t=((el.querySelector&&el.querySelector('.eyebrow'))|
 function notiAdd(item){ if(!notiOn()) return item.show(); if(!NOTI.flushed){ NOTI.list.push(item); return; } if(NOTI.used<NOTI.budget){ NOTI.used++; item.show(); } else LATER.push(item); }
 function notiFlush(){ if(!NOTI||NOTI.flushed) return; NOTI.flushed=true; const L=NOTI.list.splice(0).map((x,i)=>({x,i})).sort((a,b)=>(b.x.pri-a.x.pri)||(a.i-b.i)).map(o=>o.x);
   L.forEach(it=>{ if(NOTI.used<NOTI.budget){ NOTI.used++; it.show(); } else LATER.push(it); }); }
-function notiLater(){ if(!LATER.length||st.view!=='start'||document.querySelector('.lb,.nap')||notiOn()) return; LATER.sort((a,b)=>b.pri-a.pri); LATER.shift().show(); }
+function notiLater(){ /* niet meer vanzelf: staat in 'Nieuw voor jou' op het startscherm */ }
+function notiNext(btn){ if(!LATER.length) return; LATER.sort((a,b)=>b.pri-a.pri); LATER.shift().show(); if(btn){ if(LATER.length) btn.querySelector('small').textContent=LATER.length+(LATER.length===1?' bericht':' berichten')+' voor je klaar'; else btn.remove(); } }
 function qModal(el){ if(notiOn()&&!el.classList.contains('tipm')&&!el._noti){ el._noti=1; return notiAdd({pri:notiPri(el),show:()=>qModal(el)}); }
   if(midLesson()){ DEFER.push(el); if(DEFER.length===1) try{ toast('🎁 Er wacht een beloning op je aan het eind van de les'); }catch(e){} return; } el.classList.add('bigm'); if(document.querySelector('.bigm')) BIGQ.push(el); else document.body.appendChild(el); }
 new MutationObserver(()=>{ if(!document.querySelector('.bigm') && BIGQ.length){ const n=BIGQ.shift(); setTimeout(()=>{ if(!document.querySelector('.bigm')) document.body.appendChild(n); else BIGQ.unshift(n); },350); } }).observe(document.body,{childList:true});
@@ -5300,7 +5301,7 @@ function courseDone(t,delay){ st.mile=st.mile||{}; if(st.mile[t+'|d']) return; s
   return setTimeout(()=>rewardModal(g,'Cursus voltooid!',`Wat een prestatie${nm}! Je hebt <b>${TRACKS[t].title}</b> helemaal afgerond, eindtoets en al. Dit verdient een plek aan de muur.`,B,'guides|done_'+(t==='basis'?'basis':g)),delay||0); }
 /* mijlpalen in een route: les af, halverwege, route voltooid */
 function roundMilestones(r){ const t=st.t, k=t+'|'+r; st.bondR=st.bondR||{}; st.mile=st.mile||{};
-  if(!st.bondR[k]){ st.bondR[k]=1; bondAdd(guideOf(t),3); xpAdd(50,'les voltooid'); try{ streakBump(); }catch(e){} try{ goalLesson(); }catch(e){} try{ questEv('round'); }catch(e){} if(!(st.comp&&st.comp.asked)) notiAdd({pri:2,show:()=>setTimeout(()=>{ try{ napoleonScene(); }catch(e){} },600)}); }
+  if(!st.bondR[k]){ st.bondR[k]=1; bondAdd(guideOf(t),3); xpAdd(50,'les voltooid'); try{ streakBump(); }catch(e){} try{ goalLesson(); }catch(e){} try{ questEv('round'); }catch(e){} }
   const R=TRACKS[t].rounds.filter(x=>!x.soon), n=R.length, done=TRACKS[t].rounds.filter((x,i)=>!x.soon&&roundComplete(i,t)).length, g=guideOf(t), nm=st.name?`, ${st.name}`:'';
   if(trackDone(t) && !st.mile[t+'|d']){ st.mile[t+'|h']=1; save(); if(finPending(t)) return; return courseDone(t,1200); }
   if(n>=4 && done>=Math.ceil(n/2) && !st.mile[t+'|h']){ st.mile[t+'|h']=1; save(); const B=freshArt([t]);
@@ -8369,6 +8370,7 @@ function hub(){ st.view='start'; pathMode=null; save(); setTimeout(()=>{ try{ co
       return `<div class="hk-hero"><button class="hk-frame" onclick="${N.fn}" aria-label="${esc(cta)}"><span class="hk-gilt"><span class="hk-mat">${N.img?`<img src="${P(N.img)}" data-pk="${N.img}" alt="">`:''}</span></span></button>
       <div class="hk-side"><span class="hk-eb">Hier ga je verder</span><div class="hk-plaque"><b>${N.t}${m?', les '+m[1]:''}</b>${m&&/ · /.test(N.s)?`<small>${sub}</small>`:(!m?`<small>${N.s}</small>`:'')}</div>
       <button class="hk-cta" onclick="${N.fn}">${cta}</button></div></div>`; })()}
+    ${LATER.length?`<button class="hx-row hx-inbox" onclick="notiNext(this)"><span class="hx-ic">🔔</span><span class="hx-tx"><b>Nieuw voor jou</b><small>${LATER.length} ${LATER.length===1?'bericht':'berichten'} voor je klaar</small></span><span class="hx-r">›</span></button>`:''}
     <h2 class="hx-h hk-h" style="margin-top:14px">Vandaag</h2>
     <div class="hk-tiles">
       <button class="hk-tile ${dqd?'done':''}" onclick="dqStart()"><span class="hk-gilt sm"><span class="hk-mat"><img src="${P('q1')}" alt=""></span></span><b>Dagquiz</b><small>${dqd?`${st.dq[dqDay()].score}/5 goed`:'5 vragen'}</small></button>
@@ -15830,7 +15832,7 @@ const KGC=[
     big:{ img:'kg1b', intro:'Een Maria van meer dan vier meter hoog, voor een broederschap in Florence. Byzantijns goud, met al een eerste aarzeling naar iets nieuws.',
       d:[['Achter Maria en de engelen is alles goud. Nergens een lucht of een muur.','Waar speelt deze scène zich af?',['In de hemel, buiten tijd en plaats','In een kerk in Florence','In een paleis van de opdrachtgevers'],'Het goud maakt een <b>hemelse ruimte</b>: niet een plek op aarde, maar de eeuwigheid. Dat is het hart van de Byzantijnse beeldtaal.'],
          ['Links en rechts knielen zes engelen, keurig boven elkaar.','Waarom staan ze boven elkaar en niet achter elkaar?',['Echte diepte bestond nog niet: wat verder weg is, staat hoger','Het zijn zes verschillende rangen engelen','Ze dragen de troon samen omhoog'],'Zonder perspectief zetten schilders wat verder weg is gewoon <b>hoger</b>. Kijk ook naar de troon: hij lijkt een beetje te kantelen.'],
-         ['Langs de rand van de mantel loopt een gouden zoom die heen en weer slingert.','Wat laat die slingerende zoom zien?',['Duccio zoekt al naar een lichaam onder de stof','Hij volgt gewoon het patroon van de stof','Het is een latere toevoeging'],'De zoom volgt Maria’s knie en voet. Zo voel je een <b>lichaam</b> onder de mantel. Duccio staat met één been in Byzantium en met het andere al in de toekomst.'],
+         ['Langs de rand van de mantel loopt een gouden zoom die heen en weer slingert.','Wat laat die slingerende zoom zien?',['Duccio zoekt al naar een lichaam onder de stof','Hij volgt gewoon het patroon van de stof','Het is een latere toevoeging'],'De zoom volgt Maria’s knie en voet. Zo voel je een <b>lichaam</b> onder de mantel. Duccio staat met één been in Byzantium en met het andere al in de toekomst.',{pin:{x:46,y:76}}],
          ['Rond de lijst zitten dertig kleine medaillons met heiligen en profeten.','Waarvoor dienen ze?',['Ze maken van de lijst een rij getuigen van Maria’s heiligheid','Het zijn portretten van de opdrachtgevers','Ze geven aan hoe laat de mis begint'],'Profeten, apostelen en heiligen omringen Maria. De lijst hoort bij het verhaal: de hele kerk eert haar.'],
          ['Eeuwenlang dacht men dat dit werk van Cimabue was.','Hoe weten we nu dat Duccio het schilderde?',['Het contract uit 1285 is bewaard gebleven','Duccio zette zijn naam op Maria’s mantel','Vasari zag hem eraan werken'],'Het <b>contract</b> met de broederschap van de Laudesi, uit 1285, noemt Duccio. Zo’n contract is goud waard voor kunsthistorici.']],
       story:'<p>Byzantijnse kunst wilde geen werkelijkheid laten zien, maar de hemel. Daarom: goud, plechtigheid en vaste voorbeelden.</p><p>Onthoud voor later: zie je een gouden achtergrond, vlakke figuren en gouden lijntjes in de stof, dan zit je in Byzantium of dicht erbij.</p>' } },
@@ -17181,6 +17183,30 @@ function kgcProefDone(t,r){ const sc=kgcProefScore(t), ok=sc>=8, i=kgcIdx(t), nx
 function kgcProefRetry(t,r){ delete st.results[K(r,t)]; delete st.bigRes[K(r,t)]; save(); try{ lessonGo(t,r); }catch(e){ home(); } }
 { const _or=window.openRound; window.openRound=function(r,...a){ const t=st.t, T=TRACKS[t]; if(T&&T.kgc&&T.rounds[r]&&T.rounds[r].proefRound&&roundComplete(r,t)&&!(st.kgPass||{})[t]){ delete st.results[K(r,t)]; delete st.bigRes[K(r,t)]; save(); } return _or.call(this,r,...a); }; }
 { const _o2=window.openRound; window.openRound=function(r,...a){ if(TRACKS[st.t]) st.lastT=st.t; return _o2.call(this,r,...a); }; }
+
+/* napoleon pas bij het openen van een les buiten De basis; meldingen na een afgeronde cursus beperken; rondleiding hoofdmenu */
+{ const _o3=window.openRound; window.openRound=function(r,...a){ const out=_o3.call(this,r,...a); try{ if(st.t!=='basis'&&basisDone()&&!(st.comp&&st.comp.asked)) setTimeout(()=>{ try{ if(!document.querySelector('.nap')) napoleonScene(); }catch(e){} },1400); }catch(e){} return out; }; }
+{ const _bd4=bigDone; bigDone=function(){ try{ const t=st.t, T=TRACKS[t]; if(T&&roundComplete(st.r,t)&&T.rounds.every((x,i)=>i===st.r||roundComplete(i,t))&&!(st.burst||{})[t]){ st.burst=st.burst||{}; st.burst[t]=1; save(); NOTI={until:Date.now()+40000,budget:1,used:0,list:[],flushed:false}; setTimeout(notiFlush,2500); } }catch(e){} return _bd4.apply(this,arguments); }; }
+function hubTour(){ if(st.hubTour||!basisDone()||st.view!=='start'||document.querySelector('.lb,.nap,.ht-wrap')) return; st.hubTour=1; save();
+  const steps=[[null,'<b>Goed dat je hier bent!</b><br>Dit is het hoofdmenu. Ik laat je in vier stappen zien hoe het werkt.'],
+    ['.hk-hero','<b>Hier ga je verder.</b><br>Ik onthoud waar je gebleven bent. Eén tik en je zit weer in je les.'],
+    ['.hk-tiles','<b>Elke dag iets nieuws.</b><br>Een dagquiz van vijf vragen en een kunstwerk van de dag.'],
+    ['.hx-grid button[onclick="openCourse()"]','<b>Cursussen.</b><br>Hier vind je Deel 2, de specialisaties zoals Bijbel en mythologie, Goede kunst herkennen en Kunstgeschiedenis.'],
+    ['.hx-me','<b>Jouw profiel.</b><br>Je voortgang, je badges en je instellingen.']];
+  let i=0; const w=document.createElement('div'); w.className='ht-wrap'; document.body.appendChild(w);
+  const show=()=>{ const [sel,txt]=steps[i]; const el=sel&&document.querySelector(sel); w.innerHTML='';
+    if(el){ el.scrollIntoView({block:'center',behavior:'instant'}); }
+    const r=el?el.getBoundingClientRect():null, sy=scrollY;
+    if(r){ const ring=document.createElement('div'); ring.className='ht-ring'; Object.assign(ring.style,{left:(r.left-8)+'px',top:(r.top+sy-8)+'px',width:(r.width+16)+'px',height:(r.height+16)+'px'}); w.appendChild(ring); }
+    const b=document.createElement('div'); b.className='ht-box'; const below=!r||r.top<innerHeight/2;
+    b.innerHTML=`${r?`<div class="ht-arrow">${below?'⬆':'⬇'}</div>`:''}<div class="ht-in"><div class="ht-av">${lauraSVG(0,true)}</div><div class="ht-tx">${txt}</div></div><div class="ht-bt"><button class="btn small" onclick="this.closest('.ht-wrap').remove()">Overslaan</button><button class="btn primary">${i<steps.length-1?'Volgende':'Begrepen!'}</button></div>`;
+    w.appendChild(b); const bw=Math.min(380,innerWidth-24); b.style.width=bw+'px';
+    const left=r?Math.max(12,Math.min(innerWidth-bw-12,r.left+r.width/2-bw/2)):(innerWidth-bw)/2; b.style.left=left+'px';
+    b.style.top=(r?(below?r.bottom+sy+14:r.top+sy-14-b.offsetHeight):(sy+innerHeight/2-b.offsetHeight/2))+'px';
+    const ar=b.querySelector('.ht-arrow'); if(ar&&r){ ar.style.left=Math.max(10,Math.min(bw-40,r.left+r.width/2-left-14))+'px'; if(!below){ ar.style.top='auto'; ar.style.bottom='-34px'; } }
+    b.querySelector('.btn.primary').onclick=()=>{ i++; if(i>=steps.length){ w.remove(); scrollTo({top:0,behavior:'smooth'}); } else show(); }; };
+  show(); }
+{ const _hub2=hub; hub=function(){ const r=_hub2.apply(this,arguments); setTimeout(()=>{ try{ if(!notiOn()) hubTour(); }catch(e){} },1500); return r; }; }
 function kgcLockModal(t){ const p=kgcPrev(t), d=(st.kgPass||{})[p], G=GUIDES[guideOf(t)], m=document.createElement('div'); m.className='lb gl-modal'; m.onclick=()=>m.remove();
   m.innerHTML=`<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${G.svg(0,false)}</div><div class="ob-bubble">${d?`<b>${TRACKS[t].title} gaat morgen om 8:00 open.</b><br>Je haalde de meesterproef van ${TRACKS[p].title}. Tot morgen!`:`<b>Eerst ${TRACKS[p].title}.</b><br>Haal 8 van de 10 bij de meesterproef van ${TRACKS[p].title}. De dag daarna gaat ${TRACKS[t].title} open.`}</div><button class="btn primary big" onclick="this.closest('.lb').remove()">Oké</button></div>`; document.body.appendChild(m); }
 
@@ -17222,7 +17248,7 @@ function deelLockModal(t){ const G=GUIDES[guideOf(t)], m=document.createElement(
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612061340';
+const BUILD='202612061405';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
