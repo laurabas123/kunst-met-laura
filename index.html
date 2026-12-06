@@ -1048,6 +1048,7 @@ body .fade:has(.fm-tf)>.photo img,body .fade:has(.fm-tf)>.mini .photo img,body:h
 }
 .sw{display:grid;gap:6px;margin-top:12px}.sw-r{display:grid;grid-template-columns:minmax(120px,32%) 1fr;gap:10px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.04);font-size:.9rem;line-height:1.45}.sw-r.ok{border-left:3px solid #6fae7f}.sw-r.no{border-left:3px solid #c9715b}.sw-r b{color:var(--gold2)}
 .pa-box{max-height:90vh;overflow:auto;text-align:left}.pa h3{font-family:var(--serif,serif);font-size:1.15rem;margin:16px 0 8px;color:var(--gold2)}.pa-t{display:grid;gap:4px;font-size:.88rem}.pa-h,.pa-r{display:grid;grid-template-columns:1.2fr .7fr 1.4fr;gap:8px;padding:6px 8px;border-radius:6px}.pa-h{color:var(--muted);font-size:.78rem}.pa-r{background:rgba(255,255,255,.05)}.pa-s{background:rgba(255,255,255,.05);border-left:3px solid var(--gold);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:.88rem;line-height:1.45}.pa-s p{margin:4px 0}.pa-sh{font-weight:700;color:var(--gold2);margin-bottom:4px}.pa-vs{margin-top:8px!important;padding-top:6px;border-top:1px solid rgba(255,255,255,.1)}
+.sw1{margin:10px 0 0;font-size:.95rem;line-height:1.5;padding:8px 12px;border-left:3px solid #c9715b;background:rgba(255,255,255,.04);border-radius:8px}.sw1 b{color:var(--gold2)}
 </style>
 </head>
 <body>
@@ -7091,7 +7092,7 @@ function fbView(Q,a){ const V=fbVar(), good=a===Q.c, f=fmtOf('q',st.r,st.i); con
     :`<div class="fv-tag">Ook te zien in</div><div class="fv-row">${AL.slice(0,3).map(w=>`<button onclick="lb('${w.img}','${artLbCap(w)}')"><img src="${P(w.img)}" data-pk="${w.img}" alt="${esc(w.t)}"><small>${String(w.a||'').replace(/\s*\(.*?\)/g,'').split(' ').slice(-1)[0]}</small></button>`).join('')}</div>`;
   $(`<div>${topBar()}<div class="fv fv-scroll${AL.length?'':' fv-roomy'}">${head}${pic}<div class="fv-cap">${cap}</div>
     ${f==='pair'?'':AL.length?`${good?'':'<div class="fv-tag c"><span class="fv-wr">✗ Jouw antwoord was fout</span></div>'}<div class="fv-ans">${mythOpt(Q.opts[Q.c])}</div>`:`${good?'':'<div class="fv-wr">✗ Jouw antwoord was fout</div>'}<div class="fv-ans">${mythOpt(Q.opts[Q.c])}</div>`}
-    <p class="fv-exp">${linkTerms(Q.exp,used)}</p>${Q.why||''}${also}
+    <p class="fv-exp">${linkTerms(Q.exp,used)}</p>${kgcWhyLine(Q)}${also}
     <button class="fbx-redo" style="display:block;margin:14px auto 0" onclick="delete res(st.r)[st.i];question()">↺ Vraag opnieuw</button></div>
     ${nextBar(st.i<ROUNDS[st.r].q.length-1?'Volgende vraag →':(TR(st.r)&&TR(st.r).proefRound?'Bekijk je score ★':TRACKS[curT()].kgc?'Door naar de speurtocht ★':'Door naar de eindtoets ★'),'nav(1)',good,'nav(-1)')}</div>`); scrollTo(0,0); { const go=()=>{ const t=document.querySelector('.fv-pic'), bar=document.querySelector('.nxbar'), end=document.querySelector('.fbx-redo'); if(t&&end){ { const im=t.querySelector('img'), al=document.querySelector('.fv-row')||end; const avail=innerHeight-(bar?bar.offsetHeight:0)-16, span=al.getBoundingClientRect().bottom-t.getBoundingClientRect().top; if(im){ const h=im.getBoundingClientRect().height; if(span>avail) im.style.setProperty('max-height',Math.max(130,h-(span-avail))+'px','important'); else if(avail-span>40&&document.querySelector('.fv-roomy')) im.style.setProperty('max-height',Math.min(h+(avail-span-28),innerHeight*.42)+'px','important'); } } const top0=t.getBoundingClientRect().top+scrollY-8, need=end.getBoundingClientRect().bottom+scrollY+10-(innerHeight-(bar?bar.offsetHeight:0)); scrollTo({top:Math.max(0,Math.min(top0,need)),behavior:'smooth'}); } }; setTimeout(go,450); } }
 /* combo: goed op rij */
@@ -15496,7 +15497,7 @@ function question(){ window.ROUND_END=false;
     h += `<div class="fbx ${good?'ok':'bad'}" id="fb">
       <div class="fbx-head"><span class="fbx-ic">${good?'✓':'✗'}</span><b>${vd}</b></div>
       ${FM&&FM.solo?'':`<div class="fbx-take"><small>${esc(Q.name)} betekent</small><b>${mythOpt(Q.opts[Q.c])}</b></div>`}
-      ${FM&&FM.solo?'':`<p class="fbx-exp">${linkTerms(Q.exp,used)}</p>`}${Q.why||''}
+      ${FM&&FM.solo?'':`<p class="fbx-exp">${linkTerms(Q.exp,used)}</p>`}${kgcWhyLine(Q)}
       <button class="fbx-redo" onclick="delete res(st.r)[st.i];question()">↺ Vraag opnieuw</button>
     </div>
     ${Q.also.length&&!(FM&&FM.solo)?`<section class="also"><div class="also-h"><span>Ook te zien in</span>${Q.also.length>1?`<small>${Q.also.length} werken · veeg</small>`:''}</div>
@@ -17166,6 +17167,8 @@ const STYLE_TELL={
 'Kubisme':'vormen in blokjes en vlakken, van meerdere kanten tegelijk',
 'De Stijl':'alleen rechte lijnen, zwart, wit en de drie primaire kleuren',
 'Abstracte kunst':'geen herkenbaar onderwerp, alleen kleur, vorm en lijn'};
+function kgcWhyLine(Q){ if(!Q||!Q.proef) return ''; const A=res(st.r)||{}, a=A[st.i], ok=Q.opts[Q.c]; let x=(a!==undefined&&a!==Q.c)?Q.opts[a]:Q.opts.find((o,i)=>i!==Q.c); if(!x||!STYLE_TELL[x]) return ''; const p=STYLE_TELL[x].split(', ').slice(0,2).join(' en ');
+  return `<p class="sw1"><b>Waarom geen ${x.toLowerCase().replace('de stijl','De Stijl')}?</b> Dan zou je ${p} zien.</p>`; }
 function styleWhy(ok,alts){ const r=(k,txt,cl)=>`<div class="sw-r ${cl}"><b>${k}</b><span>${txt}</span></div>`; let h='<div class="sw">'+r('Waarom '+ok,'Herkenbaar aan: '+(STYLE_TELL[ok]||'')+'.','ok'); alts.forEach(a=>{ if(STYLE_TELL[a]) h+=r('Waarom niet '+a,'Dan zou je dit zien: '+STYLE_TELL[a]+'.','no'); }); return h+'</div>'; }
 function addKGC(){ try{ window._IMGM=null; const works=[]; KGC.forEach((C,ci)=>{ const id='kg'+String.fromCharCode(65+ci); C.id=id; KGC_IDS.push(id); const rounds=[], fmt={};
   C.ch.forEach((H,hi)=>{ const q=[], kinds=[], qtap={};
@@ -17227,7 +17230,7 @@ function kgcAnalysis(t,r){ const R=TRACKS[t].rounds[r], A=res(r,t)||{}, miss={},
   const study=rows.slice(0,2);
   h+=`<h3>Bestudeer dit nog even</h3>`;
   study.forEach(k=>{ const C=kgcCardOf(k), mix=Object.keys(conf[k])[0];
-    h+=`<div class="pa-s"><div class="pa-sh">${k}</div>${C?C.rows.slice(0,4).map(x=>`<p><b>${x[0]}</b> ${x[1]}</p>`).join(''):`<p>${STYLE_TELL[k]||''}.</p>`}${mix&&STYLE_TELL[mix]&&STYLE_TELL[k]?`<p class="pa-vs"><b>${k} of ${mix}?</b> ${k}: ${STYLE_TELL[k]}. ${mix}: ${STYLE_TELL[mix]}.</p>`:''}</div>`; });
+    h+=`<div class="pa-s"><div class="pa-sh">${k}</div>${C?C.rows.slice(1,3).map(x=>`<p><b>${x[0]}</b> ${x[1]}</p>`).join(''):`<p>${STYLE_TELL[k]||''}.</p>`}${mix&&STYLE_TELL[mix]&&STYLE_TELL[k]?`<p class="pa-vs"><b>${k} of ${mix}?</b> ${k}: ${STYLE_TELL[k]}. ${mix}: ${STYLE_TELL[mix]}.</p>`:''}</div>`; });
   return h+'</div>'; }
 function kgcProefDone(t,r){ const sc=kgcProefScore(t), ok=sc>=8, i=kgcIdx(t), nx=KGC_IDS[i+1], G=GUIDES[guideOf(t)], o=kgcTry(t);
   if(ok){ st.kgPass=st.kgPass||{}; if(!st.kgPass[t]){ st.kgPass[t]=dqDay(); } save(); }
@@ -17310,7 +17313,7 @@ function deelLockModal(t){ const G=GUIDES[guideOf(t)], m=document.createElement(
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612061330';
+const BUILD='202612061335';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
