@@ -17465,7 +17465,7 @@ function deelLockModal(t){ const G=GUIDES[guideOf(t)], m=document.createElement(
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612070010';
+const BUILD='202612070015';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -17474,93 +17474,83 @@ new MutationObserver(()=>mwWide()).observe(document.getElementById('app')||docum
 /* KGC_FILMS start */const KGC_FILMS=[
 { id:'kgf_A', mood:'renaissance', pre:'kgA', les:0, t:'Welkom in de middeleeuwen', sub:'Hoofdstuk 1 in 30 seconden', yrs:'500–1450', who:'laura', col:'#3a3050', min:1, secs:30, intro:'', outro:'Onthoud: in de middeleeuwen gaat het niet om hoe iets eruitziet, maar om wat het betekent.',
   chapters:[{ t:'Hoofdstuk 1 · De middeleeuwen', y:'ca. 500–1450', end:'', beats:[
-    {bg:'mus_med', mus:'gagliarde', wall:['P:kg1b','P:kh50','P:kg4a'], in:'laura', at:'c', s:'laura', x:'Welkom in de zaal van de <b>middeleeuwen</b>. Duizend jaar kunst, en bijna alles gaat over één onderwerp: het geloof.'},
+    {bg:'mus_med', mus:'gagliarde', wall:['P:kh50','P:kg1b'], in:'laura', at:'c', s:'laura', x:'Welkom in de zaal van de <b>middeleeuwen</b>. Duizend jaar kunst, en bijna alles gaat over één onderwerp: het geloof.'},
     {s:'laura', x:'Waarom alleen Christus, Maria en heiligen? De kerk was de grootste opdrachtgever. De meeste mensen konden niet lezen. Schilderijen waren hun Bijbel.'},
     {s:'laura', x:'Gewone mensen of Griekse goden? Die waren niet belangrijk genoeg, of zelfs heidens. Kunst moest je naar de hemel laten kijken, niet naar de straat.'},
     {art:'P:kh50', t:'Justinianus en zijn hofhouding', a:'onbekende Byzantijnse meester', yr:'ca. 547', x:'Herken je het eerst aan <b>goud</b>: geen lucht, maar de hemel zelf. En aan <b>platte figuren</b> die recht naar je kijken.'},
     {art:'P:kg1b', t:'Rucellai-Madonna', a:'Duccio', yr:'1285', x:'Wie belangrijk is, wordt <b>groter</b> geschilderd. Maria torent boven de engelen uit. Echte verhoudingen doen er niet toe.'},
-    {art:'P:kg4a', t:'Het Wilton-diptiek', a:'onbekende meester', yr:'ca. 1395–1399', x:'Kijk mee: links een knielende koning, rechts Maria tussen engelen. Goud, kostbaar blauw, geen diepte. Elk detail is een boodschap.'},
     {s:'laura', x:'In zes lessen zie je hoe het verandert: van strenge iconen naar Giotto, die mensen echte gevoelens geeft. Kom mee!'}
   ]}]},
 { id:'kgf_B', mood:'renaissance', pre:'kgB', les:0, t:'Welkom in de vroege renaissance', sub:'Hoofdstuk 2 in 30 seconden', yrs:'1420–1490', who:'laura', col:'#3a3050', min:1, secs:30, intro:'', outro:'Onthoud: lijnen naar één punt? Vroege renaissance!',
   chapters:[{ t:'Hoofdstuk 2 · De vroege renaissance', y:'ca. 1420–1490', end:'', beats:[
-    {bg:'mus_ren', mus:'josquin', wall:['P:kg5a','P:kg5d','P:mB'], in:'laura', at:'c', s:'laura', x:'We lopen Florence binnen, rond 1420. Merk je het? Het <b>goud is weg</b>.'},
+    {bg:'mus_ren', mus:'josquin', wall:['P:kg5a','P:kg5d'], in:'laura', at:'c', s:'laura', x:'We lopen Florence binnen, rond 1420. Merk je het? Het <b>goud is weg</b>.'},
     {s:'laura', x:'Het verschil met de middeleeuwen: kunstenaars kijken weer naar de <b>echte wereld</b> en naar de oude Grieken en Romeinen. Renaissance betekent wedergeboorte.'},
     {art:'P:kg5a', t:'De geseling van Christus', a:'Piero della Francesca', yr:'ca. 1455–1460', x:'Herkenning één: <b>perspectief</b>. Volg de lijnen in de vloer: ze lopen allemaal naar één punt.'},
     {art:'P:kg5d', t:'Annunciatie', a:'Fra Angelico', yr:'ca. 1440–1445', x:'Herkenning twee: <b>antieke gebouwen</b>, zuilen en bogen. En figuren die nog een beetje stijf staan.'},
-    {art:'P:mB', t:'Primavera', a:'Sandro Botticelli', yr:'ca. 1480', x:'Kijk mee: Griekse goden in een sinaasappelboomgaard! Na duizend jaar mag de mythologie weer.'},
     {s:'laura', x:'De mens staat nu centraal. Klaar om te leren kijken als een Florentijn?'}
   ]}]},
 { id:'kgf_C', mood:'renaissance', pre:'kgC', les:0, t:'Welkom in de noordelijke renaissance', sub:'Hoofdstuk 3 in 30 seconden', yrs:'1420–1570', who:'laura', col:'#3a3050', min:1, secs:30, intro:'', outro:'Onthoud: Italië rekent, Vlaanderen kijkt met een vergrootglas.',
   chapters:[{ t:'Hoofdstuk 3 · De noordelijke renaissance', y:'ca. 1420–1570', end:'', beats:[
-    {bg:'mus_ren', mus:'josquin', wall:['P:b1','P:k5a','P:l2a'], in:'laura', at:'c', s:'laura', x:'Nu reizen we naar het noorden: Brugge, Gent, Antwerpen. Dezelfde tijd als Florence, maar een heel andere blik.'},
+    {bg:'mus_ren', mus:'josquin', wall:['P:b1','P:l2a'], in:'laura', at:'c', s:'laura', x:'Nu reizen we naar het noorden: Brugge, Gent, Antwerpen. Dezelfde tijd als Florence, maar een heel andere blik.'},
     {s:'laura', x:'Het verschil met Italië: daar draait het om <b>perspectief en de oudheid</b>. Hier om <b>details</b>: elke draad, elke spiegeling.'},
     {art:'P:b1', t:'Het Arnolfini-portret', a:'Jan van Eyck', yr:'1434', x:'Het geheim: <b>olieverf</b> in dunne laagjes. Daardoor glanzen metaal, stof en glas alsof je ze kunt aanraken.'},
     {art:'P:l2a', t:'Jagers in de sneeuw', a:'Pieter Bruegel de Oude', yr:'1565', x:'En gewone mensen: boeren, schaatsers, honden. Het dagelijks leven wordt een onderwerp.'},
-    {art:'P:b1', t:'Het Arnolfini-portret', a:'Jan van Eyck', yr:'1434', x:'Kijk mee: de bolle spiegel achterin laat de hele kamer zien, met twee bezoekers. Misschien is één van hen Van Eyck zelf.'},
     {s:'laura', x:'Pak je vergrootglas. We gaan op zoek naar verborgen details!'}
   ]}]},
 { id:'kgf_D', mood:'renaissance', pre:'kgD', les:0, t:'Welkom in de hoogrenaissance', sub:'Hoofdstuk 4 in 30 seconden', yrs:'1490–1530', who:'laura', col:'#3a3050', min:1, secs:30, intro:'', outro:'Onthoud: alles in balans? Hoogrenaissance.',
   chapters:[{ t:'Hoofdstuk 4 · De hoogrenaissance', y:'ca. 1490–1530', end:'', beats:[
-    {bg:'mus_ren', mus:'josquin', wall:['P:w1','P:kg7a','P:kg7d'], in:'laura', at:'c', s:'laura', x:'Dit is de zaal van de grootste namen: <b>Leonardo, Rafaël, Michelangelo</b> en Titiaan.'},
+    {bg:'mus_ren', mus:'josquin', wall:['P:w1','P:kg7d'], in:'laura', at:'c', s:'laura', x:'Dit is de zaal van de grootste namen: <b>Leonardo, Rafaël, Michelangelo</b> en Titiaan.'},
     {s:'laura', x:'Het verschil met de vroege renaissance: de figuren zijn niet meer stijf. Alles is <b>vloeiend, zacht en perfect in evenwicht</b>.'},
     {art:'P:w1', t:'Het Laatste Avondmaal', a:'Leonardo da Vinci', yr:'1495–1498', x:'Herkenning één: <b>de driehoek</b>. Christus vormt in het midden een rustige piramide.'},
     {art:'P:kg7d', t:'De schepping van Adam', a:'Michelangelo', yr:'ca. 1512', x:'Herkenning twee: <b>ideale lichamen</b>, als Griekse beelden. En zachte overgangen van licht naar donker.'},
-    {art:'P:kg7a', t:'De school van Athene', a:'Rafaël', yr:'1509–1511', x:'Kijk mee: in het midden Plato en Aristoteles. De bogen leiden je oog precies naar hen toe.'},
     {s:'laura', x:'Hoger kon de lat bijna niet. Benieuwd wat de volgende generatie daarmee doet?'}
   ]}]},
 { id:'kgf_E', mood:'renaissance', pre:'kgE', les:0, t:'Welkom in het maniërisme', sub:'Hoofdstuk 5 in 30 seconden', yrs:'1520–1600', who:'laura', col:'#3a3050', min:1, secs:30, intro:'', outro:'Onthoud: te lang, te gedraaid, te zuur? Maniërisme.',
   chapters:[{ t:'Hoofdstuk 5 · Het maniërisme', y:'ca. 1520–1600', end:'', beats:[
-    {bg:'mus_ren', mus:'josquin', wall:['P:s4c1','P:s4c2','P:x3a'], in:'laura', at:'c', s:'laura', x:'Welkom in de vreemdste zaal van het museum: het <b>maniërisme</b>.'},
+    {bg:'mus_ren', mus:'josquin', wall:['P:s4c2','P:s4c1'], in:'laura', at:'c', s:'laura', x:'Welkom in de vreemdste zaal van het museum: het <b>maniërisme</b>.'},
     {s:'laura', x:'Het verschil met de hoogrenaissance: perfectie is al bereikt. Dus gooien kunstenaars de regels om. <b>Onrust in plaats van balans</b>.'},
     {art:'P:s4c2', t:'Madonna met de lange hals', a:'Parmigianino', yr:'ca. 1535–1540', x:'Herkenning één: <b>uitgerekte lichamen</b>. Kijk naar die hals en die vingers!'},
     {art:'P:s4c1', t:'De kruisafneming', a:'Pontormo', yr:'1525–1528', x:'Herkenning twee: <b>zure kleuren</b>, roze en lichtblauw, en een ruimte zonder vloer.'},
-    {art:'P:x3a', t:'Pinksteren', a:'El Greco', yr:'ca. 1600', x:'Kijk mee: vlammende figuren die omhoog kronkelen. El Greco maakte het maniërisme helemaal van zichzelf.'},
     {s:'laura', x:'Raar? Expres! Laten we kijken waarom.'}
   ]}]},
 { id:'kgf_F', mood:'renaissance', pre:'kgF', les:0, t:'Welkom in de barok', sub:'Hoofdstuk 6 in 30 seconden', yrs:'1600–1720', who:'laura', col:'#3a3050', min:1, secs:30, intro:'', outro:'Onthoud: licht in het duister? Barok in vol luister!',
   chapters:[{ t:'Hoofdstuk 6 · De barok', y:'ca. 1600–1720', end:'', beats:[
-    {bg:'mus_bar', mus:'frescobaldi', wall:['P:k9a','P:gB','P:n3_B1'], in:'laura', at:'c', s:'laura', x:'Doe de lichten maar uit. Welkom in de <b>barok</b>: hier wordt het theater.'},
+    {bg:'mus_bar', mus:'frescobaldi', wall:['P:k9a','P:gB'], in:'laura', at:'c', s:'laura', x:'Doe de lichten maar uit. Welkom in de <b>barok</b>: hier wordt het theater.'},
     {s:'laura', x:'Het verschil met het maniërisme: niet meer koel en vreemd, maar <b>echt en overweldigend</b>. Kunst moet je raken.'},
     {art:'P:k9a', t:'De roeping van Mattheüs', a:'Caravaggio', yr:'1599–1600', x:'Herkenning één: <b>fel licht uit het donker</b>, als een spotlight.'},
     {art:'P:gB', t:'De Nachtwacht', a:'Rembrandt', yr:'1642', x:'Herkenning twee: <b>beweging</b>. Schuine lijnen, gebaren, een moment dat even bevriest.'},
-    {art:'P:gB', t:'De Nachtwacht', a:'Rembrandt', yr:'1642', x:'Kijk mee: midden tussen de mannen loopt een meisje in goud licht, met een kip aan haar riem. Het symbool van de schutterij.'},
     {s:'laura', x:'Van Rome tot Amsterdam: tijd voor drama!'}
   ]}]},
 { id:'kgf_G', mood:'renaissance', pre:'kgG', les:0, t:'Welkom bij rococo en classicisme', sub:'Hoofdstuk 7 in 30 seconden', yrs:'1720–1820', who:'laura', col:'#3a3050', min:1, secs:30, intro:'', outro:'Onthoud: pastel en plezier is rococo, plicht en marmer is classicisme.',
   chapters:[{ t:'Hoofdstuk 7 · Rococo en classicisme', y:'ca. 1720–1820', end:'', beats:[
-    {bg:'mus_neo', mus:'frescobaldi', wall:['P:s4d2','P:s4d3','P:s4d5'], in:'laura', at:'c', s:'laura', x:'Twee stijlen in één zaal, en ze zijn elkaars tegenpool: <b>rococo</b> en <b>classicisme</b>.'},
+    {bg:'mus_neo', mus:'frescobaldi', wall:['P:s4d2','P:s4d3'], in:'laura', at:'c', s:'laura', x:'Twee stijlen in één zaal, en ze zijn elkaars tegenpool: <b>rococo</b> en <b>classicisme</b>.'},
     {s:'laura', x:'Het verschil met de barok: het zware drama verdwijnt. De rococo wordt <b>licht en speels</b>, het classicisme <b>streng en helder</b>.'},
     {art:'P:s4d2', t:'Inscheping naar Cythera', a:'Antoine Watteau', yr:'1717', x:'Rococo: <b>pastelkleuren</b>, zijde en verliefde adel in een dromerige tuin.'},
     {art:'P:s4d3', t:'De eed der Horatii', a:'Jacques-Louis David', yr:'1784', x:'Classicisme: <b>strakke lijnen</b>, Romeinse helden en een les in plicht. Na de rococo als een koude douche.'},
-    {art:'P:s4d3', t:'De eed der Horatii', a:'Jacques-Louis David', yr:'1784', x:'Kijk mee: drie broers steken hun armen naar de zwaarden. Rechts huilen de vrouwen. Plicht tegenover gevoel.'},
     {s:'laura', x:'Speels of streng? Jij gaat het leren zien.'}
   ]}]},
 { id:'kgf_H', mood:'renaissance', pre:'kgH', les:0, t:'Welkom bij romantiek en realisme', sub:'Hoofdstuk 8 in 30 seconden', yrs:'1800–1870', who:'laura', col:'#3a3050', min:1, secs:30, intro:'', outro:'Onthoud: romantiek voelt, realisme kijkt.',
   chapters:[{ t:'Hoofdstuk 8 · Romantiek en realisme', y:'ca. 1800–1870', end:'', beats:[
-    {bg:'mus_neo', mus:'frescobaldi', wall:['P:s4e1','P:s4e3','P:s4e5'], in:'laura', at:'c', s:'laura', x:'Ook hier twee stijlen: de <b>romantiek</b> en het <b>realisme</b>.'},
+    {bg:'mus_neo', mus:'frescobaldi', wall:['P:s4e1','P:s4e5'], in:'laura', at:'c', s:'laura', x:'Ook hier twee stijlen: de <b>romantiek</b> en het <b>realisme</b>.'},
     {s:'laura', x:'Het verschil met het classicisme: geen verstand en regels meer. De romantiek kiest voor <b>gevoel</b>, het realisme voor <b>de waarheid</b>.'},
     {art:'P:s4e1', t:'De wandelaar boven de nevelzee', a:'Caspar David Friedrich', yr:'ca. 1818', x:'Romantiek: <b>woeste natuur</b>, mist en een klein mens die ontzag voelt.'},
     {art:'P:s4e5', t:'Een begrafenis in Ornans', a:'Gustave Courbet', yr:'1849–1850', x:'Realisme: <b>gewone mensen</b>, levensgroot en zonder mooimakerij. Een dorpsbegrafenis zo groot als een geschiedenisstuk.'},
-    {art:'P:s4e3', t:'Het vlot van de Medusa', a:'Théodore Géricault', yr:'1818–1819', x:'Kijk mee: van de stervenden linksonder naar de man die rechtsboven zwaait. Wanhoop wordt hoop.'},
     {s:'laura', x:'Gevoel of waarheid? Laten we beginnen.'}
   ]}]},
 { id:'kgf_I', mood:'renaissance', pre:'kgI', les:0, t:'Welkom bij het impressionisme', sub:'Hoofdstuk 9 in 30 seconden', yrs:'1870–1905', who:'laura', col:'#3a3050', min:1, secs:30, intro:'', outro:'Onthoud: het moment vangen is impressionisme, er een gevoel of vorm van maken is post-impressionisme.',
   chapters:[{ t:'Hoofdstuk 9 · Impressionisme en daarna', y:'ca. 1870–1905', end:'', beats:[
-    {bg:'mus_imp', mus:'frescobaldi', wall:['P:kh03','P:s4f2','P:s4f5'], in:'laura', at:'c', s:'laura', x:'Raam open, frisse lucht! We schilderen <b>buiten</b>, in het licht.'},
+    {bg:'mus_imp', mus:'frescobaldi', wall:['P:kh03','P:s4f5'], in:'laura', at:'c', s:'laura', x:'Raam open, frisse lucht! We schilderen <b>buiten</b>, in het licht.'},
     {s:'laura', x:'Het verschil met het realisme: niet meer zwaar en donker. Het gaat om <b>licht en het vluchtige moment</b>.'},
     {art:'P:kh03', t:'Station Saint-Lazare', a:'Claude Monet', yr:'1877', x:'Herkenning: <b>losse, snelle toetsen</b>. Stoom en licht, het moderne leven.'},
     {art:'P:s4f5', t:'Een zondagmiddag op La Grande Jatte', a:'Georges Seurat', yr:'1884–1886', x:'Daarna komt het <b>post-impressionisme</b>: stippen, dikke contouren en felle kleuren met een bedoeling.'},
-    {art:'P:s4f2', t:'Bal in de Moulin de la Galette', a:'Pierre-Auguste Renoir', yr:'1876', x:'Kijk mee: zonlicht valt in vlekjes door de bomen op jurken en gezichten. Een zondag in Parijs.'},
     {s:'laura', x:'Knijp je ogen even samen. Dan zie je wat zij zagen.'}
   ]}]},
 { id:'kgf_J', mood:'renaissance', pre:'kgJ', les:0, t:'Welkom bij de moderne kunst', sub:'Hoofdstuk 10 in 30 seconden', yrs:'1905–1945', who:'laura', col:'#3a3050', min:1, secs:30, intro:'', outro:'Onthoud: kunst hoeft de werkelijkheid niet meer na te doen.',
   chapters:[{ t:'Hoofdstuk 10 · Moderne kunst', y:'ca. 1905–1945', end:'', beats:[
-    {bg:'mus_hall', mus:'frescobaldi', wall:['P:kh100','P:kh24','P:s4f6','P:hh5','P:kh32'], in:'laura', at:'c', s:'laura', x:'De laatste zaal, en de wildste: de <b>moderne kunst</b>.'},
+    {bg:'mus_hall', mus:'frescobaldi', wall:['P:kh100','P:kh24'], in:'laura', at:'c', s:'laura', x:'De laatste zaal, en de wildste: de <b>moderne kunst</b>.'},
     {s:'laura', x:'Het verschil met alles hiervoor: de fotografie kan de werkelijkheid al vastleggen. Dus mag de schilderkunst iets anders: <b>kleur, vorm en gevoel</b>.'},
     {art:'P:kh100', t:'Levensvreugde', a:'Henri Matisse', yr:'1905–1906', x:'Fauvisme: <b>pure, felle kleuren</b> die niet hoeven te kloppen.'},
     {art:'P:kh24', t:'De schreeuw', a:'Edvard Munch', yr:'1893', x:'Expressionisme: <b>vervormd en schreeuwend</b>, om een gevoel te laten zien.'},
-    {art:'P:hh5', t:'Broadway Boogie Woogie', a:'Piet Mondriaan', yr:'1942–1943', x:'Kijk mee: blokjes geel, rood en blauw die knipperen als het verkeer in New York. Het eindpunt van een lange reis.'},
     {s:'laura', x:'Van goud naar blokjes. Laatste hoofdstuk, daar gaan we!'}
   ]}]}
 ];
