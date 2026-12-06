@@ -7979,6 +7979,11 @@ function creditsView(){ st.view='credits'; save();
 
 function nextStep(){ const rf = resumeFrom && Number.isInteger(resumeFrom.r) && ['q','big','kq','match','who','tl','final'].includes(resumeFrom.view) && TRACKS[resumeFrom.t||'basis'] && !roundComplete(resumeFrom.r, resumeFrom.t||'basis') ? resumeFrom : null;
   if(rf){ const t=rf.t||'basis', R=TRACKS[t].rounds[rf.r]; return {lbl:'Ga verder', t:SHORT[t]||TRACKS[t].title, s:`${'Les'} ${rf.r+1}${R&&R.t?' · '+R.t:''}`, img:R&&R.big&&R.big.img, fn:`go(${rf.r},{view:'${rf.view}',i:${rf.i},bigStep:${rf.bigStep}},'${t}')`}; }
+  try{ const prog=t=>t&&TRACKS[t]&&TRACKS[t].rounds&&TRACKS[t].rounds.some((x,i)=>roundComplete(i,t)||Object.keys((st.results||{})[K(i,t)]||{}).length);
+    const unf=t=>TRACKS[t].rounds.some((x,i)=>!x.soon&&!roundComplete(i,t)), dd=t=>Object.keys(st.dday||{}).filter(k=>k.startsWith(t+'|')).map(k=>st.dday[k]).sort().pop()||'', nd=t=>TRACKS[t].rounds.filter((x,i)=>roundComplete(i,t)).length;
+    const rest=st.lastT?[]:Object.keys(TRACKS).filter(t=>t!=='basis'&&prog(t)&&unf(t)).sort((a,b)=>(dd(b)>dd(a)?1:dd(b)<dd(a)?-1:0)||nd(b)-nd(a));
+    const lt=[st.lastT,st.t,...rest].find(t=>prog(t)&&unf(t)&&(t!=='basis'||st.lastT==='basis'));
+    if(lt){ const RS=TRACKS[lt].rounds, r=RS.findIndex((x,i)=>!x.soon&&!roundComplete(i,lt)); if(r>=0){ const R=RS[r]; return {lbl:'Ga verder', t:SHORT[lt]||TRACKS[lt].title, s:`Les ${r+1}${R.t?' · '+R.t:''}`, img:R.big&&R.big.img, fn:`setTrack('${lt}');openRound(${r})`}; } } }catch(e){}
   if(!st.offRoute){ try{ const RN=rtNextStep(); if(RN) return RN; }catch(e){} }
   const t=(st.t&&TRACKS[st.t]&&!TRACKS[st.t].bundle)?st.t:'basis', RS=TRACKS[t].rounds, r=RS.findIndex((x,i)=>!x.soon&&!roundComplete(i,t));
   if(r<0) return {lbl:'Kies je volgende cursus', t:'Alles van '+(SHORT[t]||TRACKS[t].title)+' gedaan!', s:'Ontdek een nieuwe cursus', img:'pB', fn:'openCourse()'};
@@ -15398,7 +15403,7 @@ ${nextBar(st.i<ROUNDS[st.r].q.length-1?'Volgende vraag →':(TRACKS[curT()].kgc?
   }
   $(h+(a!==null?'':bottomNav())+'</div>'); fmtScroll(); qLayout();
 }
-function answer(k){ const wasA=(st.i in res(st.r,curT())); res(st.r,curT())[st.i]=k; try{ const ok=k===TR(st.r,curT()).q[st.i].c; cameoNote(ok); if(!wasA){ if(ok) try{ sfx('correct'); }catch(e){} firstMark(K(st.r,curT())+'|q|'+st.i,ok); ansReward(ok,'q'); } }catch(e){} question(); setTimeout(()=>{const ok=document.querySelector('.fm-four .fm-pic.ok'); if(ok){ const y=ok.getBoundingClientRect().top+scrollY-14; scrollTo({top:y,behavior:'smooth'}); return; } const c=document.getElementById('fb'); c&&c.scrollIntoView({behavior:'smooth',block:'start'});},80); }
+function answer(k){ st.lastT=curT(); const wasA=(st.i in res(st.r,curT())); res(st.r,curT())[st.i]=k; try{ const ok=k===TR(st.r,curT()).q[st.i].c; cameoNote(ok); if(!wasA){ if(ok) try{ sfx('correct'); }catch(e){} firstMark(K(st.r,curT())+'|q|'+st.i,ok); ansReward(ok,'q'); } }catch(e){} question(); setTimeout(()=>{const ok=document.querySelector('.fm-four .fm-pic.ok'); if(ok){ const y=ok.getBoundingClientRect().top+scrollY-14; scrollTo({top:y,behavior:'smooth'}); return; } const c=document.getElementById('fb'); c&&c.scrollIntoView({behavior:'smooth',block:'start'});},80); }
 
 function big(){
   st.view='big';
@@ -17091,13 +17096,14 @@ function kgcProefDone(t,r){ const sc=kgcProefScore(t), ok=sc>=8, i=kgcIdx(t), nx
   document.body.appendChild(m); try{ if(ok) sfx(['fanfare','clap']); }catch(e){} }
 function kgcProefRetry(t,r){ delete st.results[K(r,t)]; delete st.bigRes[K(r,t)]; save(); try{ lessonGo(t,r); }catch(e){ home(); } }
 { const _or=window.openRound; window.openRound=function(r,...a){ const t=st.t, T=TRACKS[t]; if(T&&T.kgc&&T.rounds[r]&&T.rounds[r].proefRound&&roundComplete(r,t)&&!(st.kgPass||{})[t]){ delete st.results[K(r,t)]; delete st.bigRes[K(r,t)]; save(); } return _or.call(this,r,...a); }; }
+{ const _o2=window.openRound; window.openRound=function(r,...a){ if(TRACKS[st.t]) st.lastT=st.t; return _o2.call(this,r,...a); }; }
 function kgcLockModal(t){ const p=kgcPrev(t), d=(st.kgPass||{})[p], G=GUIDES[guideOf(t)], m=document.createElement('div'); m.className='lb gl-modal'; m.onclick=()=>m.remove();
   m.innerHTML=`<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${G.svg(0,false)}</div><div class="ob-bubble">${d?`<b>${TRACKS[t].title} gaat morgen om 8:00 open.</b><br>Je haalde de meesterproef van ${TRACKS[p].title}. Tot morgen!`:`<b>Eerst ${TRACKS[p].title}.</b><br>Haal 8 van de 10 bij de meesterproef van ${TRACKS[p].title}. De dag daarna gaat ${TRACKS[t].title} open.`}</div><button class="btn primary big" onclick="this.closest('.lb').remove()">Oké</button></div>`; document.body.appendChild(m); }
 
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){}
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612060005';
+const BUILD='202612061210';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
