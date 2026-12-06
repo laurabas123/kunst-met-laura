@@ -949,7 +949,7 @@ body:has(.nxbar) .wrap,body:has(.nxbar) .dq{padding-bottom:110px}.nxbar.bad .nx-
 .fg-lbl{display:block;font-size:.8rem;margin:10px 0 4px;text-align:left}.gl-box input#fgnm,.gl-box input#fgme{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #d7b46a;background:#0e1424;color:#efe4cf;font-size:1rem}.fg-fresh{border-color:#25d366}
 .in-eb{display:flex;align-items:center;justify-content:space-between;gap:8px}.in-eb .eyebrow{margin:0}.vc-btn{white-space:nowrap;font-size:.78rem}.vc-btn.off{opacity:.75}
 .vc-hint{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:4px 2px -6px;color:#e8c77a;font-size:.8rem;font-weight:600;animation:vcIn .4s ease-out .6s both}
-.vc-hint.out{opacity:0;transition:opacity .4s}.vc-hint b{display:inline-block;font-size:1.1rem;margin-right:42px;animation:vcBob 1s ease-in-out infinite}
+.vc-hint.out{opacity:0;transition:opacity .4s}@media (min-width:700px){.vc-hint{margin:10px 0 0;font-size:1.15rem;gap:12px}.vc-hint span{background:linear-gradient(135deg,#f1d68e,#c9a45c);color:#1b1f3a;font-weight:700;padding:10px 18px;border-radius:999px;box-shadow:0 6px 22px rgba(241,214,142,.35)}html body .vc-hint b{font-size:2.4rem;color:#f1d68e;margin-right:44px}.in-eb .vc-btn,.in-eb button{box-shadow:0 0 0 0 rgba(241,214,142,.6);animation:vcPulse 1.6s ease-out 4}}@keyframes vcPulse{0%{box-shadow:0 0 0 0 rgba(241,214,142,.6)}100%{box-shadow:0 0 0 14px rgba(241,214,142,0)}}.vc-hint b{display:inline-block;font-size:1.1rem;margin-right:42px;animation:vcBob 1s ease-in-out infinite}
 @keyframes vcBob{0%,100%{transform:translateY(4px)}50%{transform:translateY(-5px)}}@keyframes vcIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.vc-hint b{animation:none}}
 .wo-scene{position:relative;height:340px;margin:-6px -4px 4px;overflow:hidden;border-radius:18px;background:radial-gradient(90% 80% at 62% 10%,#2b3767 0%,#18203f 55%,#10152b 100%)}
@@ -8469,7 +8469,7 @@ function onbView(){ st.view='onb'; const nm=st.name?`, ${st.name}`:'';
     + obPick('haB','Hollandse glorie','Acht eeuwen kunst en geschiedenis, van Bosch tot Mondriaan','obFinish(\'hg\')')
     + obPick('ma1','Kunst in Nederlandse musea','Bereid je bezoek voor aan het Rijksmuseum, het Mauritshuis en meer','obGo(3)')
     + obPick('kb4','Verhalen van beroemde kunstenaars','Beleef het leven van Caravaggio, Rembrandt, Van Gogh en anderen','obStories()')
-    + obPick('j2b','Een specifiek onderwerp','Bijbel, mythologie, deugden of de Gouden Eeuw','obGo(4)')
+    + obPick('kg1b','Kunstgeschiedenis','Van de middeleeuwen tot de moderne kunst: tien stijlen, elke dag één les','obFinish(\'kgA\')')
     + `</div>`;
   else if(ob.s===5) body = obBubble(`Leuk je te ontmoeten${nm}! <b>Ben je nieuw in de kunstgeschiedenis of de symboliek?</b>`)
     + `<div class="ob-picks">`
@@ -17103,7 +17103,7 @@ function kgcLockModal(t){ const p=kgcPrev(t), d=(st.kgPass||{})[p], G=GUIDES[gui
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){}
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612061210';
+const BUILD='202612061215';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
