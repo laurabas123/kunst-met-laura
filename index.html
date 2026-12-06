@@ -1058,7 +1058,7 @@ body .fade:has(.fm-tf)>.photo img,body .fade:has(.fm-tf)>.mini .photo img,body:h
 @media(max-width:899px){.mw-pic{margin-left:-16px;margin-right:-16px;border-radius:0;border-left:0;border-right:0;padding:6px 0}.mw-pic img{max-height:min(60svh,560px)!important;border-radius:0}
 .mw-pic.wide{overflow-x:auto;overflow-y:hidden;text-align:left;-webkit-overflow-scrolling:touch;scrollbar-width:none}.mw-pic.wide::-webkit-scrollbar{display:none}.mw-pic.wide img{height:min(46svh,420px);max-height:none!important;max-width:none!important;width:auto}.mw-pic.wide .mw-zoom{position:sticky;left:calc(100% - 130px)}
 .mw-swipe{display:block;text-align:center;font-size:.8rem;color:var(--muted,#a9a9c0);margin-top:4px;line-height:1.3}}
-.vk-q{font-size:1.35rem;margin:6px 0 10px;color:#f3ead7}.vk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vk-t{background:rgba(255,255,255,.06);border:1px solid rgba(215,180,106,.3);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}.vk-t img{width:100%;height:110px;object-fit:cover;object-position:50% 25%}.vk-t b{color:var(--gold,#e3c27a);padding:6px 8px 0;font-size:.9rem}.vk-t span{padding:2px 8px 8px;font-size:.85rem;line-height:1.35}
+.vk-q{font-size:1.35rem;margin:6px 0 10px;color:#f3ead7}.vk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vk-grid:has(>.vk-t:nth-child(2):last-child) .vk-t img{height:170px}.vk-t{background:rgba(255,255,255,.06);border:1px solid rgba(215,180,106,.3);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}.vk-t img{width:100%;height:110px;object-fit:cover;object-position:50% 25%}.vk-t b{color:var(--gold,#e3c27a);padding:6px 8px 0;font-size:.9rem}.vk-t span{padding:2px 8px 8px;font-size:.85rem;line-height:1.35}
 @media(min-width:900px){.vk,.dr{max-width:820px;margin:0 auto}.vk-grid{grid-template-columns:repeat(4,1fr)}.vk-t img{height:170px}}
 .dr-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.dr-opts .btn{padding:14px 8px;font-size:1.05rem;justify-content:center;text-align:center}.dr-opts .btn.ok{background:#3f7a55;color:#fff;border-color:#3f7a55}.dr-opts .btn.bad{background:#8a3b2e;color:#fff;border-color:#8a3b2e}
 .dr-fb{margin-top:12px;padding:12px 14px;border-radius:12px;line-height:1.5;border-left:4px solid #6fae7f;background:rgba(111,174,127,.12)}.dr-fb.bad{border-left-color:#c9715b;background:rgba(201,113,91,.12)}.dr .lcs-stage img{max-height:max(220px,calc(100svh - 470px))}
@@ -17202,8 +17202,8 @@ var KGC_CONF={'Byzantijns':'Romaans','Romaans':'Byzantijns','Gotiek':'Internatio
 function addKGC(){ try{ window._IMGM=null; const works=[]; KGC.forEach((C,ci)=>{ const id='kg'+String.fromCharCode(65+ci); C.id=id; KGC_IDS.push(id); const rounds=[], fmt={};
   C.ch.forEach((H,hi)=>{ const q=[], kinds=[], qtap={};
     // opwarmen: twee werken uit eerdere lessen
-    const prev=works.filter(w=>w.sty!==H.sty); if(prev.length>=2){ let h=kgcHash(id+hi); const pick=[]; { const pb=prev.filter(w=>w.sty==='Byzantijns'&&!KGC_DSKIP.has(w.img)), pr=prev.filter(w=>w.sty==='Romaans'&&!KGC_DSKIP.has(w.img)); if(id==='kgA'&&pb.length&&pr.length){ pick.push(pb[h%pb.length], pr[(h>>>4)%pr.length]); } } while(pick.length<2){ const w=prev[h%prev.length]; if(!pick.includes(w)) pick.push(w); h=Math.imul(h^0x9e37,2654435761)>>>0; if(pick.length<2&&prev.length<3&&pick.length===1&&prev[0]===pick[0]&&prev[1]) pick.push(prev[1]); }
-      pick.forEach((w,j)=>{ const m=kgcMeta(w.img), sw=((kgcHash(w.img+hi)>>3)&1); const known=[...new Set(works.map(x=>x.sty))].filter(x=>x!==w.sty), cf=KGC_CONF[w.sty], alt=cf&&known.includes(cf)?cf:(known.length?known[known.length-1]:H.sty); const duo=sw?[alt,w.sty]:[w.sty,alt];
+    const prev=works.filter(w=>w.sty!==H.sty); if(prev.length>=2){ let h=kgcHash(id+hi); const pick=[]; { const pb=prev.filter(w=>w.sty==='Byzantijns'&&!KGC_DSKIP.has(w.img)), pr=prev.filter(w=>w.sty==='Romaans'&&!KGC_DSKIP.has(w.img)); if(id==='kgA'&&pb.length&&pr.length){ pick.push(pb[h%pb.length], pr[(h>>>4)%pr.length]); } } if(!pick.length){ const cur=works.filter(w=>w.ci===ci&&!KGC_DSKIP.has(w.img)), last=works.filter(w=>w.ci===ci-1&&!KGC_DSKIP.has(w.img)); if(cur.length&&last.length) pick.push(cur[h%cur.length], last[(h>>>4)%last.length]); else if(last.length>=2){ const a=last[h%last.length]; let b=last[(h>>>4)%last.length]; if(b===a) b=last[(last.indexOf(a)+1)%last.length]; pick.push(a,b); } } while(pick.length<2){ const w=prev[h%prev.length]; if(!pick.includes(w)) pick.push(w); h=Math.imul(h^0x9e37,2654435761)>>>0; if(pick.length<2&&prev.length<3&&pick.length===1&&prev[0]===pick[0]&&prev[1]) pick.push(prev[1]); }
+      pick.forEach((w,j)=>{ const m=kgcMeta(w.img), sw=((kgcHash(w.img+hi)>>3)&1); const known=[...new Set(works.map(x=>x.sty))].filter(x=>x!==w.sty), cf=(w.sty==='Byzantijns'||w.sty==='Romaans')?KGC_CONF[w.sty]:null, alt=cf&&known.includes(cf)?cf:(known.length?known[known.length-1]:H.sty); const duo=sw?[alt,w.sty]:[w.sty,alt];
         q.push({icon:null, name:'Opwarmen '+(j+1), warm:1, duo, duoC:sw?1:0, in:m, question:'Even opwarmen: bij welke stijl hoort dit werk?', opts:[w.sty, alt], c:0, exp:`${m.a}, <i>${m.t}</i>${m.y?' ('+m.y+')':''}: <b>${w.sty}</b>. ${w.kk?'Let op: '+w.kk.charAt(0).toLowerCase()+w.kk.slice(1)+'.':''}`, also:[]}); kinds.push('duo'); }); }
     const off=q.length;
     H.q.forEach((Q,k)=>{ const m=kgcMeta(Q.img); const o={icon:null, name:Q.n, in:m, question:Q.q, opts:Q.o, c:Q.c||0, exp:Q.e, also:(Q.also||[]).map(a=>({...kgcMeta(a[0]), n:a[1]}))};
@@ -17211,7 +17211,7 @@ function addKGC(){ try{ window._IMGM=null; const works=[]; KGC.forEach((C,ci)=>{
       if(Q.k==='duo'){ o.duo=Q.duo; o.duoC=Q.dc||0; }
       if(Q.k==='cmp'){ o.cmpP=Q.cmpP; o.cmpOther=Q.cmp; }
       if(Q.k==='tap') qtap[q.length]=Q.tap;
-      q.push(o); kinds.push(Q.k||'abc'); works.push({img:Q.img, sty:H.sty, kk:Q.kk}); });
+      q.push(o); kinds.push(Q.k||'abc'); works.push({img:Q.img, sty:H.sty, kk:Q.kk, ci}); });
     const ids=H.q.map((_,k)=>off+k).slice(0,4), pr={}; ids.forEach((x,k)=>pr[x]=H.q[k].kk);
     q.push({icon:null, name:'Koppel', in:kgcMeta(H.q[0].img), question:'Koppel elk werk aan zijn kenmerk.', opts:['Alles goed gekoppeld','Niet goed gekoppeld'], c:0, pairIds:ids, pairR:pr,
       pairP:'Welk kenmerk hoort bij welk werk? Tik eerst op een werk en daarna op het kenmerk.', exp:ids.map((x,k)=>`<b>${kgcMeta(H.q[k].img).a}</b>: ${H.q[k].kk.charAt(0).toLowerCase()+H.q[k].kk.slice(1)}.`).join(' '), also:[]}); kinds.push('pair');
@@ -17267,6 +17267,53 @@ var KGC_VK={ kgA:{ t:'Byzantijns, romaans of gotiek?', intro:'Stel jezelf bij el
    {q:'Wat zit erachter?', tiles:[['Byzantijns','kg1d','Goud, als de hemel'],['Romaans','kh46','Gekleurde banden, bijna nooit goud'],['Gotiek','s4a3','Goud, met spitse bogen eromheen'],['Internationale gotiek','kg4c','Goud of al een landschap']]},
    {q:'Hoe zijn de lijnen?', tiles:[['Byzantijns','kh49','Fijn, met gouden lijntjes in de plooien'],['Romaans','kh46','Dik en zwart, als een strip'],['Gotiek','kg2c','Golvend, figuren in een S-bocht'],['Internationale gotiek','kg4b','Sierlijk en vol details']]},
    {q:'Hoe kijkt het gezicht?', tiles:[['Byzantijns','kg1d','Kalm en streng, met een lange neus'],['Romaans','kh46','Groot en star, soms vervormd'],['Gotiek','kg2c','Zacht, met echt gevoel'],['Internationale gotiek','kg4a','Lieflijk en verfijnd']]} ] } };
+Object.assign(KGC_VK,{
+kgB:{t:'Internationale gotiek of vroege renaissance?', intro:'Rond 1420 werkten beide stijlen tegelijk, soms in dezelfde stad. Deze vier vragen helpen je kiezen.', ezel:'Lijnen naar één punt? Vroege renaissance. Goud en sprookje? Internationale gotiek.',
+ steps:[{q:'Is er echte diepte?',tiles:[['Internationale gotiek','kg4b','Nee: alles staat op elkaar gestapeld'],['Vroege renaissance','kg5a','Ja: lijnen lopen naar één punt']]},
+  {q:'Wat zit erachter?',tiles:[['Internationale gotiek','kg4c','Goud of een sprookjeslandschap'],['Vroege renaissance','kg5d','Echte lucht en antieke gebouwen']]},
+  {q:'Hoe zijn de figuren?',tiles:[['Internationale gotiek','kg4b','Slank, sierlijk, in dure stoffen'],['Vroege renaissance','kg5b','Zwaar, met echte schaduw, nog wat stijf']]},
+  {q:'Waar komt het licht vandaan?',tiles:[['Internationale gotiek','kg4c','Overal even licht'],['Vroege renaissance','kg5b','Van één kant, met schaduw op de grond']]}]},
+kgC:{t:'Noordelijke of vroege renaissance?', intro:'Dezelfde tijd, twee werelden: Vlaanderen en Italië.', ezel:'Italië rekent, Vlaanderen kijkt met een vergrootglas.',
+ steps:[{q:'Hoe is het geschilderd?',tiles:[['Noordelijke renaissance','b1','Olieverf met glans: metaal, glas en stof lijken echt'],['Vroege renaissance','kg5b','Fresco of tempera: heldere, matte vlakken']]},
+  {q:'Hoe werkt de ruimte?',tiles:[['Noordelijke renaissance','b1','Diepte op het oog, vaak een kamer met een raam'],['Vroege renaissance','kg5a','Wiskundig perspectief naar één punt']]},
+  {q:'Hoe zien de mensen eruit?',tiles:[['Noordelijke renaissance','k5a','Eerlijk, met rimpels en tranen'],['Vroege renaissance','mB','Ideaal mooi, als antieke beelden']]},
+  {q:'Wat is het onderwerp?',tiles:[['Noordelijke renaissance','l2a','Huiskamers, boeren, landschappen vol details'],['Vroege renaissance','mB','Heiligen en Griekse goden tussen antieke bouw']]}]},
+kgD:{t:'Hoogrenaissance of vroege renaissance?', intro:'Allebei Italiaans en allebei met perspectief. Het verschil zit in rust en zachtheid.', ezel:'Alles in balans en zacht? Hoogrenaissance.',
+ steps:[{q:'Hoe staat de groep?',tiles:[['Hoogrenaissance','w1','In een driehoek of piramide, perfect in evenwicht'],['Vroege renaissance','kg5d','Naast elkaar, nog wat los']]},
+  {q:'Hoe zijn de overgangen?',tiles:[['Hoogrenaissance','kg7d','Zacht en rokerig (sfumato)'],['Vroege renaissance','kg5a','Scherpe randen en heldere vlakken']]},
+  {q:'Hoe bewegen de lichamen?',tiles:[['Hoogrenaissance','kg7a','Natuurlijk en soepel, ideale lichamen'],['Vroege renaissance','kg5b','Wat stijf, als standbeelden']]},
+  {q:'En in Venetië?',tiles:[['Hoogrenaissance','m1a','Warme, gloeiende kleuren: kleur boven lijn'],['Noordelijke renaissance','b1','Klein en precies, elk detail scherp']]}]},
+kgE:{t:'Maniërisme of hoogrenaissance?', intro:'Het maniërisme gebruikt dezelfde onderwerpen, maar breekt de regels expres.', ezel:'Te lang, te gedraaid, te zuur? Maniërisme.',
+ steps:[{q:'Hoe zijn de lichamen?',tiles:[['Maniërisme','s4c2','Uitgerekt: lange halzen en vingers'],['Hoogrenaissance','kg7a','Ideaal en in verhouding']]},
+  {q:'Klopt de ruimte?',tiles:[['Maniërisme','s4c1','Nee: geen vloer, figuren zweven'],['Hoogrenaissance','w1','Ja: logisch perspectief']]},
+  {q:'Welke kleuren?',tiles:[['Maniërisme','s4c1','Zuur: roze, lichtblauw, groenig'],['Hoogrenaissance','kg7d','Natuurlijk en warm']]},
+  {q:'Hoe is de sfeer?',tiles:[['Maniërisme','x3a','Onrustig, flakkerend, gedraaid'],['Hoogrenaissance','kg7a','Rustig en in balans']]}]},
+kgF:{t:'Barok of maniërisme?', intro:'Na het koele maniërisme wil de barok je raken.', ezel:'Licht in het duister? Barok in vol luister!',
+ steps:[{q:'Waar komt het licht vandaan?',tiles:[['Barok','k9a','Een felle spotlight uit het donker'],['Maniërisme','s4c2','Koel, gelijk licht']]},
+  {q:'Is er beweging?',tiles:[['Barok','gB','Ja: diagonalen, een bevroren moment'],['Maniërisme','s4c1','Gedraaid, maar stil en zwevend']]},
+  {q:'Hoe echt zijn de mensen?',tiles:[['Barok','k9a','Heel echt: vuile voeten, gewone gezichten'],['Maniërisme','s4c2','Elegant en onwerkelijk']]},
+  {q:'Wat doet het met je?',tiles:[['Barok','s4c5','Theater: het overweldigt je'],['Hoogrenaissance','kg7a','Rust: je bewondert het van afstand']]}]},
+kgG:{t:'Rococo, classicisme of barok?', intro:'Drie stijlen na elkaar: zwaar, speels en streng.', ezel:'Pastel en plezier is rococo, plicht en marmer is classicisme.',
+ steps:[{q:'Welke kleuren?',tiles:[['Rococo','s4d2','Pastel: roze, hemelsblauw, zilver'],['Classicisme','s4d3','Helder en koel'],['Barok','k9a','Donker met fel licht']]},
+  {q:'Wat is het onderwerp?',tiles:[['Rococo','s4d2','Liefde en adel die speelt'],['Classicisme','s4d3','Romeinse helden en plicht'],['Barok','gB','Geloof, macht en drama']]},
+  {q:'Hoe zijn de lijnen?',tiles:[['Rococo','kh44','Luchtig en los'],['Classicisme','s4d5','Strak, glad en scherp'],['Barok','k9a','Krachtige diagonalen']]},
+  {q:'Hoe is de sfeer?',tiles:[['Rococo','kh44','Licht en speels'],['Classicisme','s4d3','Ernstig en beheerst'],['Barok','gB','Overweldigend']]}]},
+kgH:{t:'Romantiek, realisme of classicisme?', intro:'Na het strenge classicisme kiezen kunstenaars voor gevoel of voor waarheid.', ezel:'Romantiek voelt, realisme kijkt.',
+ steps:[{q:'Wat is het onderwerp?',tiles:[['Romantiek','s4e1','Woeste natuur, rampen, helden'],['Realisme','s4e5','Gewone mensen en hun werk'],['Classicisme','s4d3','Antieke helden en deugd']]},
+  {q:'Welk gevoel?',tiles:[['Romantiek','s4e3','Overweldigend: angst, ontzag, hoop'],['Realisme','s4e5','Nuchter en eerlijk'],['Classicisme','s4d3','Beheerst']]},
+  {q:'Hoe is de verf?',tiles:[['Romantiek','s4e1','Dramatisch licht en mist'],['Realisme','s4e5','Aards, zwaar, donkere tinten'],['Classicisme','s4d5','Glad, je ziet geen streek']]},
+  {q:'Wordt het mooier gemaakt?',tiles:[['Romantiek','s4e3','Groter en dramatischer dan echt'],['Realisme','s4e5','Nee, zonder mooimakerij'],['Classicisme','s4d5','Ja, ideaal mooi']]}]},
+kgI:{t:'Impressionisme, post-impressionisme of realisme?', intro:'Na het realisme komen het licht en de kleur.', ezel:'Het moment vangen is impressionisme, er gevoel of vorm van maken is post-impressionisme.',
+ steps:[{q:'Hoe zijn de toetsen?',tiles:[['Impressionisme','kh03','Los en snel, vegen'],['Post-impressionisme','s4f5','Stippen of dikke contouren'],['Realisme','s4e5','Glad en zwaar']]},
+  {q:'Welke kleuren?',tiles:[['Impressionisme','s4f2','Licht, zonnig, buitenlucht'],['Post-impressionisme','kh16','Fel en niet altijd echt'],['Realisme','s4e5','Donker en aards']]},
+  {q:'Wat wil de schilder?',tiles:[['Impressionisme','kh11','Een vluchtig moment vangen'],['Post-impressionisme','kh16','Een gevoel of een vorm laten zien'],['Realisme','s4e5','De waarheid tonen']]},
+  {q:'Is er een contour?',tiles:[['Impressionisme','kh03','Nee, alles loopt in elkaar over'],['Post-impressionisme','kh16','Ja, vaak dik en donker'],['Realisme','s4e5','Gewoon getekend']]}]},
+kgJ:{t:'Welke moderne stijl?', intro:'Vijf stijlen in veertig jaar. Kijk naar kleur en vorm.', ezel:'Fel = fauvisme, schreeuw = expressionisme, blokjes = kubisme, niets herkenbaar = abstract, rood-geel-blauw en rechte lijnen = De Stijl.',
+ steps:[{q:'Welke kleuren?',tiles:[['Fauvisme','kh100','Puur en fel, niet echt'],['Expressionisme','kh24','Schreeuwend, onheilspellend'],['Kubisme','kh32','Vaak bruin, grijs of vlakken'],['De Stijl','hh5','Alleen rood, geel, blauw, zwart en wit']]},
+  {q:'Welke vormen?',tiles:[['Fauvisme','kh100','Grote vlakken'],['Expressionisme','kh24','Vervormd en golvend'],['Kubisme','kh32','Blokjes, van meer kanten tegelijk'],['De Stijl','hh5','Alleen rechte lijnen, haaks']]},
+  {q:'Zie je nog iets herkenbaars?',tiles:[['Fauvisme','kh100','Ja: mensen, landschap'],['Expressionisme','kh24','Ja, maar vervormd'],['Kubisme','kh32','Half: in stukjes'],['Abstracte kunst','s4f6','Nee: alleen kleur, vorm en lijn']]},
+  {q:'Wat wil de kunstenaar?',tiles:[['Fauvisme','kh100','Vreugde van kleur'],['Expressionisme','kh24','Een gevoel laten zien'],['Abstracte kunst','s4f6','Kunst als muziek'],['De Stijl','hh5','Zuiver evenwicht']]}]}
+});
 var KGC_DNOTE={ kg1d:'een icoon op een houten paneel: gouden achtergrond, fijne gouden lijntjes en kalme, lange gezichten.', kh50:'een goudmozaïek: platte figuren recht van voren tegen een gouden hemel.', kh49:'een goudmozaïek met fijne, zachte gezichten en geen dikke zwarte lijnen.', kh64:'een icoon: goud, een lange smalle neus en een strenge, kalme blik.', kh66:'een goudmozaïek in een koepel: Christus streng en recht van voren.', kh67:'een icoon met goud en sierlijke, langgerekte figuren.', kh69:'een icoon in Byzantijnse traditie: vlak, stil en met fijne lijnen.',
   kh46:'een muurschildering met dikke zwarte contouren en felle vlakke kleuren, zonder goudmozaïek.', kh51:'steen boven de kerkdeur onder een ronde boog; figuren uitgerekt om in het vlak te passen.', kh68:'een beginletter met felle vlakke kleuren en stevige lijnen.', kh47:'een borduurwerk als een strip: platte figuren zonder diepte.', kh65:'steen boven de kerkdeur onder een ronde boog, vol stijve, uitgerekte figuren.' };
 var KGC_DSKIP=new Set(['kg1a','kg1b','kh48']);
@@ -17276,13 +17323,13 @@ function kgcPair(t,r){ const R=TRACKS[t].rounds[r], A=res(r,t)||{}, cnt={}; R.q.
   const ok=k=>{ const [a,b]=k.split('|'); return (P[a]||[]).length>=3&&(P[b]||[]).length>=3; }; const best=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).find(ok); if(best) return best.split('|');
   if(t==='kgA') return ['Byzantijns','Romaans']; const s=Object.keys(P).sort((a,b)=>P[b].length-P[a].length); return s.slice(0,2); }
 function kgcVK(t,next){ const V=KGC_VK[t]; if(!V){ return next&&next(); } window.VKS={t,s:0,next}; vkRender(); }
-function vkRender(){ const V=KGC_VK[VKS.t], n=V.steps.length+1, s=VKS.s, last=s===n-1; const bars=Array.from({length:n},(_,i)=>`<i class="${i<s?'done':i===s?'on':''}" onclick="VKS.s=${i};vkRender()"></i>`).join('');
+function vkRender(){ st.view='vk'; const V=KGC_VK[VKS.t], n=V.steps.length+1, s=VKS.s, last=s===n-1; const bars=Array.from({length:n},(_,i)=>`<i class="${i<s?'done':i===s?'on':''}" onclick="VKS.s=${i};vkRender()"></i>`).join('');
   const body=s===0?`<div class="lcs-card intro"><div class="lcs-lab">🧭 Verschilkaart</div><h2 class="serif">${V.t}</h2><p>${V.intro}</p><p class="lcs-hook">${V.ezel}</p></div>`
    :(()=>{ const S=V.steps[s-1]; return `<div class="vk-q serif">${s}. ${S.q}</div><div class="vk-grid">${S.tiles.map(x=>`<div class="vk-t"><img src="${P(x[1])}" data-pk="${x[1]}" alt=""><b>${x[0]}</b><span>${x[2]}</span></div>`).join('')}</div>`; })();
   $(`<div><div class="vk"><div class="lcs-bars">${bars}</div>${body}</div>${nextBar(last?(VKS.next?'Verder →':'Klaar'):'Volgende vraag ›',last?"const f=VKS.next;VKS=null;f?f():home()":"VKS.s++;vkRender()",null,s>0?'VKS.s--;vkRender()':'VKS=null;home()')}</div>`); scrollTo(0,0); }
 function kgcDrill(t,r,after){ const pair=kgcPair(t,r), P=kgcPool(t), h=kgcHash(t+Date.now()); const A=[...(P[pair[0]]||[])].sort(()=>Math.random()-.5), B=[...(P[pair[1]]||[])].sort(()=>Math.random()-.5); const items=[]; for(let i=0;items.length<8&&i<20;i++){ const L=i%2?B:A, sty=i%2?pair[1]:pair[0]; if(L.length) items.push({img:L[Math.floor(i/2)%L.length],sty}); }
   window.DRL={t,r,pair,items,i:0,ok:0,a:null,after}; drillRender(); }
-function drillRender(){ const D=DRL, it=D.items[D.i], m=kgcMeta(it.img), done=D.a!==null, right=done&&D.pair[D.a]===it.sty, other=D.pair.find(x=>x!==it.sty);
+function drillRender(){ st.view='drill'; const D=DRL, it=D.items[D.i], m=kgcMeta(it.img), done=D.a!==null, right=done&&D.pair[D.a]===it.sty, other=D.pair.find(x=>x!==it.sty);
   const fb=done?`<div class="dr-fb ${right?'ok':'bad'}"><b>${right?'Goed gezien!':'Bijna.'} Dit is ${it.sty.toLowerCase()}.</b> ${KGC_DNOTE[it.img]?'Het is '+KGC_DNOTE[it.img]:'Let op: '+(STYLE_TELL[it.sty]||'')+'.'} ${STYLE_TELL[other]?`<br><span class="muted">Was het ${other.toLowerCase()}, dan zag je ${STYLE_TELL[other].split(', ').slice(0,2).join(' en ')}.</span>`:''}</div>`:'';
   $(`<div><div class="dr"><div class="lcs-lab">🎯 Oefenronde · ${D.i+1} van ${D.items.length}</div><h2 class="serif" style="margin:4px 0 8px">${D.pair[0]} of ${D.pair[1].toLowerCase()}?</h2>
    <div class="lcs-stage" onclick="lb('${it.img}','')"><img src="${P(it.img)}" data-pk="${it.img}" alt=""></div>
@@ -17290,7 +17337,7 @@ function drillRender(){ const D=DRL, it=D.items[D.i], m=kgcMeta(it.img), done=D.
    <div class="dr-opts">${D.pair.map((p,k)=>`<button class="btn ${done?(p===it.sty?'ok':k===D.a?'bad':''):'primary'}" ${done?'disabled':''} onclick="drillAns(${k})">${p}</button>`).join('')}</div>${fb}</div>
    ${done?nextBar(D.i<D.items.length-1?'Volgende →':'Afronden →','drillNext()',right):''}</div>`); scrollTo(0,0); }
 function drillAns(k){ const D=DRL; if(D.a!==null) return; D.a=k; if(D.pair[k]===D.items[D.i].sty) D.ok++; try{ sfx(D.pair[k]===D.items[D.i].sty?'ok':'bad'); }catch(e){} drillRender(); }
-function drillNext(){ const D=DRL; if(D.i<D.items.length-1){ D.i++; D.a=null; return drillRender(); } const o=kgcTry(D.t); o.drill=0; save(); const G=GUIDES[guideOf(D.t)];
+function drillNext(){ st.view='drill'; const D=DRL; if(D.i<D.items.length-1){ D.i++; D.a=null; return drillRender(); } const o=kgcTry(D.t); o.drill=0; save(); const G=GUIDES[guideOf(D.t)];
   $(`<div><div class="dr" style="text-align:center"><div class="gb-fig" style="max-width:160px;margin:10px auto">${G.svg(0,false)}</div><h2 class="serif">${D.ok} van de ${D.items.length} goed</h2><p>${D.ok>=7?'Je ziet het verschil. Op naar de volgende ronde!':'Lees de verschilkaart nog één keer rustig door. Daarna start je de volgende ronde.'}</p></div>
    ${nextBar('Start de volgende ronde →',`DRL=null;kgcProefRetry('${D.t}',${D.r})`,null,null)}${D.ok<7?`<p class="center" style="margin-top:8px"><button class="btn" onclick="kgcVK('${D.t}',()=>{ DRL=null; kgcProefRetry('${D.t}',${D.r}); })">Bekijk de verschilkaart</button></p>`:''}</div>`); scrollTo(0,0); }
 function kgcProefDone(t,r){ const sc=kgcProefScore(t), ok=sc>=8, i=kgcIdx(t), nx=KGC_IDS[i+1], G=GUIDES[guideOf(t)], o=kgcTry(t);
@@ -17373,7 +17420,7 @@ function deelLockModal(t){ const G=GUIDES[guideOf(t)], m=document.createElement(
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612062130';
+const BUILD='202612062145';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
