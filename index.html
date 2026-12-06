@@ -1047,6 +1047,7 @@ body .fade:has(>.photo):has(.fm-tf),body .fade:has(>.mini>.photo):has(.fm-tf){di
 body .fade:has(.fm-tf)>.photo img,body .fade:has(.fm-tf)>.mini .photo img,body:has(.fm-tf:not(.done)) .fade>.photo img{max-height:calc(100svh - 150px)!important;width:auto!important;max-width:100%!important}
 }
 .sw{display:grid;gap:6px;margin-top:12px}.sw-r{display:grid;grid-template-columns:minmax(120px,32%) 1fr;gap:10px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.04);font-size:.9rem;line-height:1.45}.sw-r.ok{border-left:3px solid #6fae7f}.sw-r.no{border-left:3px solid #c9715b}.sw-r b{color:var(--gold2)}
+.pa-box{max-height:90vh;overflow:auto;text-align:left}.pa h3{font-family:var(--serif,serif);font-size:1.15rem;margin:16px 0 8px;color:var(--gold2)}.pa-t{display:grid;gap:4px;font-size:.88rem}.pa-h,.pa-r{display:grid;grid-template-columns:1.2fr .7fr 1.4fr;gap:8px;padding:6px 8px;border-radius:6px}.pa-h{color:var(--muted);font-size:.78rem}.pa-r{background:rgba(255,255,255,.05)}.pa-s{background:rgba(255,255,255,.05);border-left:3px solid var(--gold);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:.88rem;line-height:1.45}.pa-s p{margin:4px 0}.pa-sh{font-weight:700;color:var(--gold2);margin-bottom:4px}.pa-vs{margin-top:8px!important;padding-top:6px;border-top:1px solid rgba(255,255,255,.1)}
 </style>
 </head>
 <body>
@@ -17217,11 +17218,22 @@ function kgcTry(t){ st.kgTry=st.kgTry||{}; let o=st.kgTry[t]; if(!o) o=st.kgTry[
 function kgcProefLocked(t){ if(st.beta||st.devAll||(st.kgPass||{})[t]) return false; const o=kgcTry(t); return o.fails>=3&&o.day&&dqDay()<=o.day; }
 function kgcProefLockModal(t){ const G=GUIDES[guideOf(t)], m=document.createElement('div'); m.className='lb gl-modal'; m.onclick=()=>m.remove();
   m.innerHTML=`<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${G.svg(0,false)}</div><div class="ob-bubble"><b>Je drie rondes van vandaag zitten erop.</b><br>Morgen om 8:00 krijg je weer drie rondes. Blader vanavond nog eens door de stijlkaarten van deze cursus, dan lukt het morgen vast.</div><button class="btn primary big" onclick="this.closest('.lb').remove()">Tot morgen!</button></div>`; document.body.appendChild(m); }
+function kgcCardOf(sty){ let best=null; for(const C of KGC) for(const H of C.ch){ if(H.sty===sty&&H.card&&H.card.rows){ if(!best||/^Zo herken/.test(H.card.t)) best=H.card; } } return best; }
+function kgcAnalysis(t,r){ const R=TRACKS[t].rounds[r], A=res(r,t)||{}, miss={}, conf={}; let n=0;
+  R.q.forEach((q,i)=>{ if(!(i in A)||A[i]===q.c) return; n++; const ok=q.opts[q.c], got=q.opts[A[i]]; miss[ok]=(miss[ok]||0)+1; (conf[ok]=conf[ok]||{})[got]=(conf[ok][got]||0)+1; });
+  const tot={}; R.q.forEach(q=>{ const k=q.opts[q.c]; tot[k]=(tot[k]||0)+1; });
+  const rows=Object.keys(miss).sort((a,b)=>miss[b]-miss[a]);
+  let h=`<div class="pa"><h3>Waar ging het mis?</h3><div class="pa-t"><div class="pa-h"><span>Stijl</span><span>Fout</span><span>Verward met</span></div>${rows.map(k=>`<div class="pa-r"><b>${k}</b><span>${miss[k]} van ${tot[k]}</span><span>${Object.keys(conf[k]).sort((a,b)=>conf[k][b]-conf[k][a]).join(', ')}</span></div>`).join('')}</div>`;
+  const study=rows.slice(0,2);
+  h+=`<h3>Bestudeer dit nog even</h3>`;
+  study.forEach(k=>{ const C=kgcCardOf(k), mix=Object.keys(conf[k])[0];
+    h+=`<div class="pa-s"><div class="pa-sh">${k}</div>${C?C.rows.slice(0,4).map(x=>`<p><b>${x[0]}</b> ${x[1]}</p>`).join(''):`<p>${STYLE_TELL[k]||''}.</p>`}${mix&&STYLE_TELL[mix]&&STYLE_TELL[k]?`<p class="pa-vs"><b>${k} of ${mix}?</b> ${k}: ${STYLE_TELL[k]}. ${mix}: ${STYLE_TELL[mix]}.</p>`:''}</div>`; });
+  return h+'</div>'; }
 function kgcProefDone(t,r){ const sc=kgcProefScore(t), ok=sc>=8, i=kgcIdx(t), nx=KGC_IDS[i+1], G=GUIDES[guideOf(t)], o=kgcTry(t);
   if(ok){ st.kgPass=st.kgPass||{}; if(!st.kgPass[t]){ st.kgPass[t]=dqDay(); } save(); }
   else if(!o.cnt){ o.fails++; o.cnt=1; o.day=dqDay(); save(); }
   if(!ok){ const left=3-o.fails, fe=10-sc; try{ hub(); }catch(e){} const m=document.createElement('div'); m.className='lb gl-modal'; m.onclick=()=>m.remove();
-    m.innerHTML=`<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${G.svg(0,false)}</div><div class="ob-bubble"><b>${sc} van de 10: ${fe} fouten.</b><br>Je mag er maximaal 2 fout hebben. ${left>0?`Je hebt vandaag nog ${left===1?'één ronde':left+' rondes'}, met tien andere werken. Kijk eerst nog even naar de uitleg bij je fouten.`:`Je drie rondes van vandaag zitten erop. Morgen om 8:00 krijg je weer drie rondes.`}</div>
+    m.innerHTML=`<div class="gl-box guide-box pa-box" onclick="event.stopPropagation()"><div class="gb-fig">${G.svg(0,false)}</div><div class="ob-bubble"><b>${sc} van de 10: ${fe} fouten.</b><br>Je mag er maximaal 2 fout hebben. ${left>0?`Je hebt vandaag nog ${left===1?'één ronde':left+' rondes'}, met tien andere werken. Lees eerst even wat je nog moet bestuderen.`:`Je drie rondes van vandaag zitten erop. Morgen om 8:00 krijg je weer drie rondes.`}</div>${kgcAnalysis(t,r)}
      ${left>0?`<button class="btn primary big" onclick="kgcProefRetry('${t}',${r});this.closest('.lb').remove()">Ronde ${o.fails+1} van 3</button><button class="btn" style="margin-top:8px" onclick="this.closest('.lb').remove();home()">Later</button>`:`<button class="btn primary big" onclick="this.closest('.lb').remove();home()">Tot morgen!</button>`}</div>`;
     document.body.appendChild(m); return; }
   try{ hub(); }catch(e){}
@@ -17298,7 +17310,7 @@ function deelLockModal(t){ const G=GUIDES[guideOf(t)], m=document.createElement(
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612061320';
+const BUILD='202612061330';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
