@@ -1031,7 +1031,7 @@ body .lc2-img{align-self:start}body .lc2-img img{height:auto;max-height:76vh;obj
 .has-wide .ph-pinw{max-width:none!important}
 .art-wide{height:min(40svh,330px)!important;max-height:none!important;min-height:0!important;max-width:none!important;width:auto!important;object-fit:contain}
 .wide-hint{position:sticky;left:50%;display:inline-block;transform:translateX(-50%);margin-top:6px;font-size:.75rem;line-height:1.2;color:#f3e6c4;background:rgba(10,14,26,.75);padding:3px 10px;border-radius:99px;pointer-events:none;white-space:nowrap}
-</style>
+.vk-grid.vk-n2,.vk-grid.vk-n3{grid-template-columns:repeat(2,1fr)!important}.vk-grid.vk-n3{grid-template-columns:repeat(3,1fr)!important}.vk-grid .vk-t img{background:#0d0f17}.vk-grid.vk-n2 .vk-t img,.vk-grid.vk-n2.vk-intro .vk-t img{height:min(60vh,640px)!important;object-fit:contain}@media(min-width:900px){.wrap:has(.vk .vk-n2),.wrap:has(.vk .vk-n3){max-width:1240px}.vk:has(.vk-n2),.vk:has(.vk-n3){max-width:1240px}}.vk-grid.vk-n3 .vk-t img{height:min(38vh,360px)!important;object-fit:contain}@media(max-width:699px){.vk-grid.vk-n2 .vk-t img,.vk-grid.vk-n2.vk-intro .vk-t img{height:min(34vh,260px)!important}.vk-grid.vk-n3{grid-template-columns:repeat(2,1fr)!important}}</style>
 <style id="tf-stack">@media (min-width:900px) and (min-aspect-ratio:1/1){
 .wrap:has(.fade .fm-tf){max-width:860px!important}
 .fade:has(>.photo):has(.fm-tf),.fade:has(>.mini>.photo):has(.fm-tf){display:block!important}
@@ -17359,8 +17359,8 @@ function vkImgs(t){ window._VKI=window._VKI||{}; if(_VKI[t]) return _VKI[t]; con
   if(window.KGC_VKIMG&&KGC_VKIMG[t]) return (_VKI[t]=KGC_VKIMG[t]); V.steps.forEach(S=>S.tiles.forEach(x=>used.add(x[1]))); const st0=V.steps[0].tiles; out.push(st0.map(x=>pick(x[0],null))); V.steps.forEach(S=>out.push(S.tiles.map(x=>x[1]))); return (_VKI[t]=out); }
 function vkRender(){ st.view='vk'; const V=KGC_VK[VKS.t], n=V.steps.length+1, s=VKS.s, last=s===n-1; const bars=Array.from({length:n},(_,i)=>`<i class="${i<s?'done':i===s?'on':''}" onclick="VKS.s=${i};vkRender()"></i>`).join('');
   const IM=vkImgs(VKS.t), tile=(lab,k,txt)=>`<div class="vk-t"><b>${lab}</b><img src="${P(k)}" data-pk="${k}" alt="" onclick="lb('${k}','${lab}')">${txt?`<span>${txt}</span>`:''}</div>`;
-  const body=s===0?`<div class="lcs-card intro"><div class="lcs-lab">🧭 Verschilkaart</div><h2 class="serif">${V.t}</h2><p>${V.intro}</p><p class="lcs-hook">${V.ezel}</p></div><div class="vk-grid vk-intro">${V.steps[0].tiles.map((x,i)=>tile(x[0],IM[0][i],'')).join('')}</div>`
-   :(()=>{ const S=V.steps[s-1]; return `<div class="vk-q serif">${s}. ${S.q}</div><div class="vk-grid">${S.tiles.map((x,i)=>tile(x[0],IM[s][i],x[2])).join('')}</div>`; })();
+  const body=s===0?`<div class="lcs-card intro"><div class="lcs-lab">🧭 Verschilkaart</div><h2 class="serif">${V.t}</h2><p>${V.intro}</p><p class="lcs-hook">${V.ezel}</p></div><div class="vk-grid vk-intro vk-n${V.steps[0].tiles.length}">${V.steps[0].tiles.map((x,i)=>tile(x[0],IM[0][i],'')).join('')}</div>`
+   :(()=>{ const S=V.steps[s-1]; return `<div class="vk-q serif">${s}. ${S.q}</div><div class="vk-grid vk-n${S.tiles.length}">${S.tiles.map((x,i)=>tile(x[0],IM[s][i],x[2])).join('')}</div>`; })();
   $(`<div><div class="vk"><div class="lcs-bars">${bars}</div>${body}</div>${nextBar(last?(VKS.next?'Verder →':'Klaar'):'Volgende vraag ›',last?"const f=VKS.next;VKS=null;f?f():home()":"VKS.s++;vkRender()",null,s>0?'VKS.s--;vkRender()':'VKS=null;home()')}</div>`); scrollTo(0,0); }
 function kgcDrill(t,r,after){ const pair=kgcPair(t,r), P=kgcPool(t), h=kgcHash(t+Date.now()); const A=[...(P[pair[0]]||[])].sort(()=>Math.random()-.5), B=[...(P[pair[1]]||[])].sort(()=>Math.random()-.5); const items=[]; for(let i=0;items.length<8&&i<20;i++){ const L=i%2?B:A, sty=i%2?pair[1]:pair[0]; if(L.length) items.push({img:L[Math.floor(i/2)%L.length],sty}); }
   window.DRL={t,r,pair,opts:pair,items,i:0,ok:0,a:null,after,mode:'drill'}; drillRender(); }
@@ -17468,7 +17468,7 @@ function deelLockModal(t){ const G=GUIDES[guideOf(t)], m=document.createElement(
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612070030';
+const BUILD='202612070040';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
