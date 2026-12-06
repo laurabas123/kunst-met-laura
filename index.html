@@ -15903,8 +15903,8 @@ const KGC=[
          ['Alles is plat: geen schaduw, geen diepte, schepen zo groot als huizen.','Bij welke stijl past dat?',['Romaans','Renaissance','Barok'],'Platte, krachtige figuren met duidelijke contouren, zonder ruimte: <b>romaans</b>. Het gaat om het verhaal, niet om een venster op de werkelijkheid.',{duo:['Romaans','Renaissance'],dc:0}]],
       story:'<p>De romaanse kunst sprak tot mensen die niet konden lezen: in steen boven de deur, op de muren en in borduurwerk. Krachtig, duidelijk en vaak streng.</p><p>Herken het aan de dikke contouren, de vlakke kleuren en de ronde bogen.</p>' } },
 
-  { t:'Giotto: mensen van vlees en bloed', sub:'De proto-renaissance: ruimte en gevoel (ca. 1300)', sty:'Proto-renaissance', badge:'Gevoelskijker',
-    card:{t:'Wat Giotto veranderde', rows:[['Wie?','Giotto di Bondone (ca. 1267–1337), uit de buurt van Florence. Hij werkte nog in de middeleeuwen, maar keek al anders. Zijn stijl heet daarom ook wel <b>proto-renaissance</b>: een voorloper.'],['Gewicht','Figuren staan <b>op de grond</b> en hebben een lichaam onder hun kleren.'],['Gevoel','Gezichten en gebaren tonen <b>emotie</b>: verdriet, tederheid, schrik.'],['Toneel','Een <b>blauwe lucht</b> in plaats van goud, en elke scène is een klein toneel met een rots of een gebouw als decor.']]},
+  { t:'Giotto: mensen van vlees en bloed', sub:'Gotiek met gevoel: ruimte en echte mensen (ca. 1300)', sty:'Gotiek', badge:'Gevoelskijker',
+    card:{t:'Wat Giotto veranderde', rows:[['Wie?','Giotto di Bondone (ca. 1267–1337), uit de buurt van Florence. Hij werkte in de tijd van de <b>gotiek</b>, maar keek al anders: hij is een voorloper van de renaissance.'],['Gewicht','Figuren staan <b>op de grond</b> en hebben een lichaam onder hun kleren.'],['Gevoel','Gezichten en gebaren tonen <b>emotie</b>: verdriet, tederheid, schrik.'],['Toneel','Een <b>blauwe lucht</b> in plaats van goud, en elke scène is een klein toneel met een rots of een gebouw als decor.']]},
     q:[
     { n:'Op weg naar Egypte', img:'kg2b', k:'abc', kk:'Een ezel die echt zwaar draagt',
       q:'Maria zit op een ezel, Jozef loopt mee door een rotsig landschap. Wat is nieuw vergeleken met de gouden iconen?',
@@ -17337,7 +17337,7 @@ function deelLockModal(t){ const G=GUIDES[guideOf(t)], m=document.createElement(
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612062040';
+const BUILD='202612062050';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
