@@ -1049,6 +1049,12 @@ body .fade:has(.fm-tf)>.photo img,body .fade:has(.fm-tf)>.mini .photo img,body:h
 .sw{display:grid;gap:6px;margin-top:12px}.sw-r{display:grid;grid-template-columns:minmax(120px,32%) 1fr;gap:10px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.04);font-size:.9rem;line-height:1.45}.sw-r.ok{border-left:3px solid #6fae7f}.sw-r.no{border-left:3px solid #c9715b}.sw-r b{color:var(--gold2)}
 .pa-box{max-height:90vh;overflow:auto;text-align:left}.pa h3{font-family:var(--serif,serif);font-size:1.15rem;margin:16px 0 8px;color:var(--gold2)}.pa-t{display:grid;gap:4px;font-size:.88rem}.pa-h,.pa-r{display:grid;grid-template-columns:1.2fr .7fr 1.4fr;gap:8px;padding:6px 8px;border-radius:6px}.pa-h{color:var(--muted);font-size:.78rem}.pa-r{background:rgba(255,255,255,.05)}.pa-s{background:rgba(255,255,255,.05);border-left:3px solid var(--gold);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:.88rem;line-height:1.45}.pa-s p{margin:4px 0}.pa-sh{font-weight:700;color:var(--gold2);margin-bottom:4px}.pa-vs{margin-top:8px!important;padding-top:6px;border-top:1px solid rgba(255,255,255,.1)}
 .sw1{margin:10px 0 0;font-size:.95rem;line-height:1.5;padding:8px 12px;border-left:3px solid #c9715b;background:rgba(255,255,255,.04);border-radius:8px}.sw1 b{color:var(--gold2)}
+.lcs-bars{display:flex;gap:4px;margin:4px 0 8px}.lcs-bars i{flex:1;height:4px;border-radius:2px;background:rgba(215,180,106,.25);cursor:pointer}.lcs-bars i.done{background:rgba(227,194,122,.75)}.lcs-bars i.on{background:#e3c27a}
+.lcs-stage{position:relative;border-radius:14px;overflow:hidden;border:3px solid #a9803a;background:#0e1124;display:flex;align-items:center;justify-content:center;cursor:pointer;line-height:0}.lcs-stage img{width:100%;max-height:max(220px,calc(100svh - 400px));object-fit:contain}
+.lcs-zoom{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:50%;background:#e3c27a;color:#1b1f3a;border:2px solid #1b1f3a;font-size:16px;line-height:1;padding:0}
+.lcs-card{margin-top:10px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(215,180,106,.3);min-height:150px;box-sizing:border-box;animation:lcsIn .25s ease}.lcs-card h2{margin:2px 0 6px;font-size:1.6rem;line-height:1.15}.lcs-card p{margin:4px 0 0;line-height:1.5}
+.lcs-lab,.lcs-num{color:var(--gold,#e3c27a);font-size:.85rem;font-weight:700}.lcs-t{display:block;font-size:1.2rem;margin-top:2px;color:#f3ead7}.lcs-hook{font-style:italic;color:#e9d9b5}.lcs-tip{color:var(--muted,#a9a9c0);font-size:.85rem}.lcs-card.task{border-style:dashed;border-color:#e3c27a}
+@keyframes lcsIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.lcs-card{animation:none}}
 </style>
 </head>
 <body>
@@ -15459,6 +15465,18 @@ const LEARN_X={
 'Zo herken je abstracte kunst':['Kan een schilderij over niets gaan, en toch iets zeggen?','Vraag je straks niet af wat het voorstelt, maar wat de kleuren en vormen doen.'],
 'Zo herken je De Stijl':['Waarom alleen rechte lijnen en rood, geel en blauw?','Kijk straks of alle lijnen recht en haaks zijn. Eén schuine lijn verraadt een andere kunstenaar.']};
 
+function lcsView(Q,L){ const k=qKey(); if(!window.LCS||LCS.k!==k) window.LCS={k,s:0};
+  const X=LEARN_X[L.t]||[], steps=[{t:'intro'}].concat(L.rows.map(r=>({t:'row',r})), X[1]?[{t:'task'}]:[]), n=steps.length; LCS.s=Math.max(0,Math.min(LCS.s,n-1)); const S=steps[LCS.s], last=LCS.s===n-1;
+  const bars=steps.map((_,i)=>`<i class="${i<LCS.s?'done':i===LCS.s?'on':''}" onclick="event.stopPropagation();LCS.s=${i};question()"></i>`).join('');
+  const lab=L.lab||(['stijl','kg'].includes(curT())?'🖼️ Stijlkaart':'📜 Bronkaart');
+  const card=S.t==='intro'?`<div class="lcs-lab">${lab}</div><h2 class="serif">${L.t}</h2>${X[0]?`<p class="lcs-hook">${X[0]}</p>`:''}<p class="lcs-tip">Tik voor ${L.rows.length} kenmerken</p>`
+    :S.t==='row'?`<div class="lcs-num">${LCS.s} / ${L.rows.length}</div><b class="lcs-t">${S.r[0]}</b><p>${S.r[1]}</p>`
+    :`<div class="lcs-lab">🔍 Speuropdracht</div><p>${X[1]}</p>`;
+  $(`<div>${topBar()}<div class="lcs"><div class="lcs-bars">${bars}</div>
+    <div class="lcs-stage" onclick="lcsTap(event,${n})"><img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt=""><button class="lcs-zoom" aria-label="Vergroten" onclick="event.stopPropagation();lb('${Q.in.img}','${artLbCap(Q.in)}')">⤢</button></div>
+    <div class="lcs-card ${S.t}" onclick="lcsTap(event,${n},1)">${card}</div></div>
+    ${nextBar(last?'Naar de vraag →':'Volgende kenmerk ›',last?"LREAD[qKey()]=1;LCS=null;question();scrollTo(0,0)":"LCS.s++;question()",null,LCS.s>0?'LCS.s--;question()':(st.i>0?'nav(-1)':null))}</div>`); scrollTo(0,0); }
+function lcsTap(e,n,fwd){ const back=!fwd&&e.clientX<innerWidth*.3; if(back){ if(LCS.s>0){ LCS.s--; question(); } return; } if(LCS.s<n-1){ LCS.s++; question(); } }
 function lc2Pack(){ const rail=document.querySelector('.lc2-rail'); if(!rail||innerWidth>=900) return;
   const cards=[...rail.querySelectorAll(':scope>.lc2-card')]; if(!cards.length) return;
   const bar=document.querySelector('.nxbar'), avail=Math.max(220, innerHeight-rail.getBoundingClientRect().top-(bar?bar.offsetHeight:0)-56);
@@ -15480,6 +15498,7 @@ function question(){ window.ROUND_END=false;
   if(Q.type) return kennerRender(Q,a,T);
   if(a!==null&&fbVar()&&!['pair','cmp'].includes(fmtOf('q',st.r,st.i))) return fbView(Q,a);
   window.LREAD=window.LREAD||{};
+  if(Q.learn&&a===null&&!LREAD[qKey()]&&innerWidth<900) return lcsView(Q,Q.learn);
   if(Q.learn&&a===null&&!LREAD[qKey()]){ const L=Q.learn; $(`<div>${topBar()}<div class="lc2"><div class="lc2-hd"><div class="lc2-img" onclick="lb('${Q.in.img}','${artLbCap(Q.in)}')"><img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt=""></div><div><div class="lc-h">${L.lab||(['stijl','kg'].includes(curT())?'🖼️ Stijlkaart':'📜 Bronkaart')}</div><h2 class="serif">${L.t}</h2>${(LEARN_X[L.t]||[])[0]?`<p class="lc2-hook">${LEARN_X[L.t][0]}</p>`:''}</div></div>
    <div class="lc2-rail" onscroll="lc2Dots(this)">${L.rows.map(r=>`<div class="lc2-card"><b>${r[0]}</b><p>${r[1]}</p></div>`).join('')}</div>
    <div class="lc2-dots"></div>${(LEARN_X[L.t]||[])[1]?`<div class="lc2-task"><b>🔍 Speuropdracht</b><p>${LEARN_X[L.t][1]}</p></div>`:''}</div>${nextBar('Naar de vraag →',"LREAD[qKey()]=1;question();scrollTo(0,0)",null,st.i>0?'nav(-1)':null)}</div>`); scrollTo(0,0); requestAnimationFrame(lc2Pack); return; }
@@ -17315,7 +17334,7 @@ function deelLockModal(t){ const G=GUIDES[guideOf(t)], m=document.createElement(
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612061945';
+const BUILD='202612061955';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
