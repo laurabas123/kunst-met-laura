@@ -949,7 +949,7 @@ body:has(.nxbar) .wrap,body:has(.nxbar) .dq{padding-bottom:110px}.nxbar.bad .nx-
 .fg-lbl{display:block;font-size:.8rem;margin:10px 0 4px;text-align:left}.gl-box input#fgnm,.gl-box input#fgme{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #d7b46a;background:#0e1424;color:#efe4cf;font-size:1rem}.fg-fresh{border-color:#25d366}
 .in-eb{display:flex;align-items:center;justify-content:space-between;gap:8px}.in-eb .eyebrow{margin:0}.vc-btn{white-space:nowrap;font-size:.78rem}.vc-btn.off{opacity:.75}
 .vc-hint{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:4px 2px -6px;color:#e8c77a;font-size:.8rem;font-weight:600;animation:vcIn .4s ease-out .6s both}
-.vc-hint.out{opacity:0;transition:opacity .4s}@media (min-width:700px){.vc-hint{margin:10px 0 0;font-size:1.15rem;gap:12px}.vc-hint span{background:linear-gradient(135deg,#f1d68e,#c9a45c);color:#1b1f3a;font-weight:700;padding:10px 18px;border-radius:999px;box-shadow:0 6px 22px rgba(241,214,142,.35)}html body .vc-hint b{font-size:2.4rem;color:#f1d68e;margin-right:44px}.in-eb .vc-btn,.in-eb button{box-shadow:0 0 0 0 rgba(241,214,142,.6);animation:vcPulse 1.6s ease-out 4}}@keyframes vcPulse{0%{box-shadow:0 0 0 0 rgba(241,214,142,.6)}100%{box-shadow:0 0 0 14px rgba(241,214,142,0)}}.vc-hint b{display:inline-block;font-size:1.1rem;margin-right:42px;animation:vcBob 1s ease-in-out infinite}
+.vc-hint.out{opacity:0;transition:opacity .4s}.lc2-hook{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.15rem;line-height:1.35;color:#f1d68e;margin:6px 0 0}.lc2-task{margin:14px 0 4px;border:1.5px dashed #c9a45c;border-radius:14px;padding:12px 14px;background:rgba(201,164,92,.08)}.lc2-task b{color:#e3c27a;font-size:.95rem}.lc2-task p{margin:4px 0 0;font-size:.95rem;line-height:1.5}@media (min-width:900px){.lc2-hook{font-size:1.5rem}.lc2-task{padding:16px 20px}.lc2-task p,.lc2-task b{font-size:1.1rem}}@media (min-width:700px){.vc-hint{margin:10px 0 0;font-size:1.15rem;gap:12px}.vc-hint span{background:linear-gradient(135deg,#f1d68e,#c9a45c);color:#1b1f3a;font-weight:700;padding:10px 18px;border-radius:999px;box-shadow:0 6px 22px rgba(241,214,142,.35)}html body .vc-hint b{font-size:2.4rem;color:#f1d68e;margin-right:44px}.in-eb .vc-btn,.in-eb button{box-shadow:0 0 0 0 rgba(241,214,142,.6);animation:vcPulse 1.6s ease-out 4}}@keyframes vcPulse{0%{box-shadow:0 0 0 0 rgba(241,214,142,.6)}100%{box-shadow:0 0 0 14px rgba(241,214,142,0)}}.vc-hint b{display:inline-block;font-size:1.1rem;margin-right:42px;animation:vcBob 1s ease-in-out infinite}
 @keyframes vcBob{0%,100%{transform:translateY(4px)}50%{transform:translateY(-5px)}}@keyframes vcIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.vc-hint b{animation:none}}
 .wo-scene{position:relative;height:340px;margin:-6px -4px 4px;overflow:hidden;border-radius:18px;background:radial-gradient(90% 80% at 62% 10%,#2b3767 0%,#18203f 55%,#10152b 100%)}
@@ -15355,6 +15355,71 @@ function diffSheet(t=st.t){ const d=document.createElement('div'); d.className='
   d.onclick=()=>d.remove(); document.body.appendChild(d); }
 function learnCard(L,done){ const body=`<dl class="lc-rows">${L.rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`;
   return done?`<details class="card lcard"><summary>${['stijl','kg'].includes(curT())?'🖼️ Stijlkaart':'📜 Bronkaart'}: ${L.t}</summary>${body}</details>`:`<div class="card lcard"><div class="lc-h">${['stijl','kg'].includes(curT())?'🖼️ Stijlkaart':'📜 Bronkaart'}</div><h3 class="serif" style="margin:2px 0 8px">${L.t}</h3>${body}<p class="muted" style="font-size:.85rem;margin:8px 0 0">Lees de kaart, bekijk het voorbeeld en beantwoord dan de vraag.</p></div>`; }
+const LEARN_X={
+'De Bijbel':['Waarom staat dit ene boek op duizenden schilderijen?','Zie je straks een ark, een baard tot op de borst of een kruis? Dan zit je in de Bijbel. Een ark of aartsvader: Oude Testament. Maria of apostelen: Nieuwe Testament.'],
+'De Metamorfosen van Ovidius':['Waarom veranderen goden op schilderijen zo vaak in dieren, bomen of sterren?','Let in de volgende vragen op een verandering: een arm die tak wordt, een man met een gewei. Dan zit je bij Ovidius.'],
+'De Gulden Legende':['Hoe weet je wie die heilige met dat rad, die toren of die pijlen is?','Zoek straks bij elke heilige eerst naar één voorwerp in de hand of aan de voeten. Dat ding vertelt wie het is.'],
+'Ripa’s Iconologia':['Hoe schilder je iets onzichtbaars, zoals wijsheid of geluk?','Zie je straks een vrouw met opvallende voorwerpen, zonder verhaal eromheen? Vraag je dan af welk idee zij voorstelt.'],
+'De embleemboeken':['Waarom hangt er in een gewoon huiskamertje soms een verborgen preek?','Zoek in de volgende werken naar een alledaags ding dat net iets te nadrukkelijk in beeld is. Daar zit de les.'],
+'Zo herken je de vroege middeleeuwen':['Waarom schilderde men eeuwenlang liever goud dan een blauwe lucht?','Kijk straks eerst naar de achtergrond: goud of lucht? Die ene blik vertelt je al veel.'],
+'Wat Giotto veranderde':['Hoe zet je een mens van vlees en bloed in een wereld van goud?','Let straks op voeten: staan de figuren echt op de grond? En kijk of je verdriet of tederheid in een gezicht ziet.'],
+'Siena en de gotiek':['Wat gebeurt er als goud en sierlijke lijnen elkaar ontmoeten?','Zoek straks naar spitse bogen in de lijst en slanke, golvende figuren.'],
+'Internationale gotiek':['Hoe zag luxe eruit aan de hoven rond 1400?','Tel straks de kostbare details: goud, brokaat, dieren en bloemen. Veel? Dan zit je goed.'],
+'De vroege renaissance':['Wat veranderde er toen schilders leerden rekenen met lijnen?','Volg straks de lijnen van vloer en gebouwen. Komen ze samen in één punt? Dat is perspectief.'],
+'Humanisme en mythologie':['Waarom duiken heidense goden ineens op in christelijk Florence?','Zoek straks naar figuren uit de oudheid: een naakte godin, een centaur, een windgod.'],
+'De hoogrenaissance':['Waarom lijken schilderijen rond 1500 ineens te ademen?','Kijk straks naar de randen van gezichten: hard getekend of zacht als rook?'],
+'Renaissance of barok?':['Poseert het schilderij, of beweegt het?','Stel jezelf bij elk volgend werk één vraag: rust of actie? Daarmee los je de meeste vragen al op.'],
+'Het maniërisme':['Wat doe je als de perfectie al bereikt is?','Let straks op lange halzen, gedraaide lichamen en vreemde kleuren.'],
+'Goud of diepte?':['Hemel van goud of venster op de wereld?','Kijk bij elk volgend werk eerst naar de achtergrond. Goud: middeleeuws. Lucht en diepte: renaissance.'],
+'Noord of zuid?':['Waarom ziet een Vlaams schilderij er zo anders uit dan een Italiaans?','Zoek straks naar glans en piepkleine details (noord) of naar perspectief en antieke gebouwen (zuid).'],
+'16e of 17e eeuw?':['Hoe zie je in één blik of een werk uit 1550 of 1650 komt?','Let straks op het licht: gelijkmatig of een felle spotlight in het donker?'],
+'Barok, rococo of classicisme?':['Drama, pastel of strenge lijn?','Kijk straks naar de kleuren: diep donker, zacht roze of helder en koel?'],
+'Romantiek of realisme?':['Een storm in de ziel of een boer op het land?','Vraag je straks af: wil dit werk me raken, of wil het me iets eerlijk laten zien?'],
+'Impressionisme of erna?':['Vangt het schilderij het licht, of een gevoel?','Kijk straks naar de streken: losse vegen voor het licht, of dikke contouren en felle vlakken?'],
+'Zo plaats je elk werk':['Hoe dateer je een schilderij dat je nooit eerder zag?','Gebruik straks de vijf vragen van deze kaart, één voor één.'],
+'Zo herken je Byzantijnse kunst':['Waarom kijken deze figuren je zo strak en plechtig aan?','Zie je straks een gouden achtergrond en figuren recht van voren? Dan zit je in Byzantium.'],
+'Zo herken je romaanse kunst':['Hoe vertel je een verhaal aan mensen die niet kunnen lezen?','Zoek straks naar dikke zwarte contouren en vlakke, felle kleuren.'],
+'Zo herken je gotiek':['Waarom wilden bouwers hun kerken vol licht?','Zoek straks naar spitse bogen, slanke figuren en golvende randen.'],
+'Zo herken je internationale gotiek':['Hoe zag een sprookje eruit aan een hof rond 1400?','Tel straks de luxe: goud, brokaat, dieren en bloemen. Hoe meer pracht, hoe zekerder.'],
+'Zo herken je de vroege renaissance':['Wat gebeurt er als een schilder ontdekt hoe diepte werkt?','Volg straks de lijnen van vloeren en gebouwen. Komen ze samen in één punt?'],
+'Drie manieren van licht':['Hoe kan licht zelf heilig worden?','Kijk straks waar het licht vandaan komt, en of je nog goud ziet.'],
+'De oudheid komt terug':['Waarom staan Griekse goden ineens in Florentijnse paleizen?','Zoek straks naar figuren uit de oudheid en naar sierlijke, wapperende lijnen.'],
+'De mens centraal':['Wanneer werd een gewone neus het schilderen waard?','Let straks op echte gezichten en op lichamen die je van een vreemde kant ziet.'],
+'Zo herken je de noordelijke renaissance':['Hoe schilder je elk haartje en elke weerspiegeling?','Zoek straks naar glans op metaal en glas, en naar gewone voorwerpen die iets betekenen.'],
+'Twee meesters uit de Nederlanden':['Kan een schilderij je laten huilen?','Let straks op tranen, gebogen lichamen en zachte landschappen.'],
+'Jheronimus Bosch':['Wie bedacht al die monsters, en waarom?','Zoek straks in elk werk naar het kleinste monstertje. Bij Bosch is er altijd wel één.'],
+'Het noorden na 1500':['Wat gebeurt er als het noorden naar Italië kijkt?','Let straks op perfecte lichamen, verborgen doodshoofden en dorpen vol boeren.'],
+'Zo herken je de hoogrenaissance':['Waarom lijken schilderijen rond 1500 ineens te ademen?','Kijk straks naar de randen: hard getekend of zacht als rook? En zie je een piramide in de groep?'],
+'Rafaël':['Hoe ziet volmaakte harmonie eruit?','Zoek straks naar rust, heldere kleuren en figuren die samen een driehoek vormen.'],
+'Michelangelo':['Hoe schildert een beeldhouwer?','Let straks op gespierde, gedraaide lichamen die van marmer lijken.'],
+'Zo herken je Venetië':['Kun je een schilderij bouwen met kleur in plaats van lijnen?','Kijk straks naar warme, gloeiende kleuren en een sfeer die belangrijker is dan het verhaal.'],
+'Zo herken je het maniërisme':['Wat doe je als de perfectie al bereikt is?','Let straks op lange halzen, gedraaide lichamen en zure kleuren.'],
+'Gekunsteld en geleerd':['Waarom wilden verzamelaars puzzelen bij een schilderij?','Zoek straks naar raadsels, trucs en verhoudingen die net niet kloppen.'],
+'Tintoretto en Veronese':['Hoe breng je een schilderij in beweging?','Let straks op schuine lijnen, flakkerend licht en drukke feesten.'],
+'Grillige buitenstaanders':['Wat als een schilder zijn eigen weg gaat?','Zoek straks naar figuren als vlammen en naar gezichten vol groenten.'],
+'Zo herken je de barok':['Waarom zet de barok alles in een spotlight?','Let straks op fel licht tegen een donkere achtergrond en het spannendste moment.'],
+'Bernini en Rubens':['Kan marmer bewegen?','Zoek straks naar schuine lijnen, wervelingen en volle, warme lichamen.'],
+'Barok in de Republiek':['Wat schilder je als de kerk geen kunst meer bestelt?','Let straks op gewone mensen, stil licht en dingen op tafel.'],
+'Barok aan de hoven':['Hoe schildert een hofschilder zijn koning, en zichzelf?','Kijk straks van dichtbij: zie je losse vegen die van ver stof en licht worden?'],
+'Zo herken je rococo':['Wat schilder je als de adel alleen nog plezier wil?','Let straks op pastelkleuren, flirt en zwierige krullen.'],
+'Rococo buiten Parijs':['Hoe ver reikte de lichte luxe van het rococo?','Zoek straks naar lucht, licht en elegante figuren in het landschap.'],
+'Zo herken je het classicisme':['Waarom werd de kunst ineens streng en heldhaftig?','Let straks op strakke lijnen, gladde verf en een ondiep podium.'],
+'Ingres en Canova':['Hoe volmaakt kan een lijn zijn?','Volg straks de contouren: vloeiend, glad en zonder één zichtbare streek.'],
+'Zo herken je de romantiek':['Waarom staan romantische figuren zo vaak met hun rug naar je toe?','Let straks op mist, stormen, nietige mensen en vrije verf.'],
+'Romantisch drama':['Wanneer werd het nieuws een schilderij?','Zoek straks naar schuine lijnen, felle kleur en echte gebeurtenissen.'],
+'Zo herken je het realisme':['Waarom was een boer op een groot doek een schandaal?','Let straks op gewone werkende mensen, aardse kleuren en geen enkele held.'],
+'Op weg naar het moderne':['Wat maakte Parijs in 1863 zo boos?','Let straks op vlak licht, een blik die terugkijkt en een zachte, zilverige toets.'],
+'Zo herken je het impressionisme':['Kun je één moment van licht vangen?','Kijk straks van dichtbij naar de streken: losse vegen pure kleur, en schaduwen in blauw en paars.'],
+'Parijs als onderwerp':['Waarom werd het café net zo belangrijk als de kathedraal?','Zoek straks naar het moderne leven: cafés, ballet, boulevards en afgesneden kijkhoeken.'],
+'Meer impressionisten':['Wie schilderden er nog meer mee, en wat zagen zij?','Let straks op tedere momenten thuis en op rivieren en luchten rond Parijs.'],
+'Zo herken je het post-impressionisme':['Wat komt er na het licht?','Zoek straks naar dikke contouren, vlakke kleuren en kleur die een gevoel uitdrukt.'],
+'Orde na het impressionisme':['Kan een schilderij uit puntjes en blokjes bestaan?','Kijk straks van dichtbij: puntjes, of vlakjes kleur als bouwstenen?'],
+'Zo herken je het fauvisme':['Waarom heeft die vrouw een groene neus?','Let straks op kleuren die niet kloppen, en vraag je af welk gevoel ze geven.'],
+'Zo herken je het expressionisme':['Hoe schilder je angst?','Zoek straks naar hoekige, vervormde figuren en schreeuwende kleuren.'],
+'Zo herken je het kubisme':['Waarom zie je een fles van twee kanten tegelijk?','Zoek straks naar facetten en voorwerpen die je van meerdere kanten tegelijk ziet.'],
+'Zo herken je abstracte kunst':['Kan een schilderij over niets gaan, en toch iets zeggen?','Vraag je straks niet af wat het voorstelt, maar wat de kleuren en vormen doen.'],
+'Zo herken je De Stijl':['Waarom alleen rechte lijnen en rood, geel en blauw?','Kijk straks of alle lijnen recht en haaks zijn. Eén schuine lijn verraadt een andere kunstenaar.']};
+
 function lc2Pack(){ const rail=document.querySelector('.lc2-rail'); if(!rail||innerWidth>=900) return;
   const cards=[...rail.querySelectorAll(':scope>.lc2-card')]; if(!cards.length) return;
   const bar=document.querySelector('.nxbar'), avail=Math.max(220, innerHeight-rail.getBoundingClientRect().top-(bar?bar.offsetHeight:0)-56);
@@ -15376,9 +15441,9 @@ function question(){ window.ROUND_END=false;
   if(Q.type) return kennerRender(Q,a,T);
   if(a!==null&&fbVar()&&!['pair','cmp'].includes(fmtOf('q',st.r,st.i))) return fbView(Q,a);
   window.LREAD=window.LREAD||{};
-  if(Q.learn&&a===null&&!LREAD[qKey()]){ const L=Q.learn; $(`<div>${topBar()}<div class="lc2"><div class="lc2-hd"><div class="lc2-img" onclick="lb('${Q.in.img}','${artLbCap(Q.in)}')"><img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt=""></div><div><div class="lc-h">${['stijl','kg'].includes(curT())?'🖼️ Stijlkaart':'📜 Bronkaart'}</div><h2 class="serif">${L.t}</h2></div></div>
+  if(Q.learn&&a===null&&!LREAD[qKey()]){ const L=Q.learn; $(`<div>${topBar()}<div class="lc2"><div class="lc2-hd"><div class="lc2-img" onclick="lb('${Q.in.img}','${artLbCap(Q.in)}')"><img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt=""></div><div><div class="lc-h">${['stijl','kg'].includes(curT())?'🖼️ Stijlkaart':'📜 Bronkaart'}</div><h2 class="serif">${L.t}</h2>${(LEARN_X[L.t]||[])[0]?`<p class="lc2-hook">${LEARN_X[L.t][0]}</p>`:''}</div></div>
    <div class="lc2-rail" onscroll="lc2Dots(this)">${L.rows.map(r=>`<div class="lc2-card"><b>${r[0]}</b><p>${r[1]}</p></div>`).join('')}</div>
-   <div class="lc2-dots"></div></div>${nextBar('Naar de vraag →',"LREAD[qKey()]=1;question();scrollTo(0,0)",null,st.i>0?'nav(-1)':null)}</div>`); scrollTo(0,0); requestAnimationFrame(lc2Pack); return; }
+   <div class="lc2-dots"></div>${(LEARN_X[L.t]||[])[1]?`<div class="lc2-task"><b>🔍 Speuropdracht</b><p>${LEARN_X[L.t][1]}</p></div>`:''}</div>${nextBar('Naar de vraag →',"LREAD[qKey()]=1;question();scrollTo(0,0)",null,st.i>0?'nav(-1)':null)}</div>`); scrollTo(0,0); requestAnimationFrame(lc2Pack); return; }
   if(a===null) window._tapXY=null; const FM=fmtQ(Q,a), showPh=!FM||FM.photo||(a!==null&&FM.after);
   let h = `<div>${topBar()}
     <h2>${a===null?`Vraag ${st.i+1}`:FM&&FM.solo?`${st.i+1}. Koppelpuzzel`:`${st.i+1}. ${Q.name}`}</h2>${FM?FM.head:''}
@@ -17103,7 +17168,7 @@ function kgcLockModal(t){ const p=kgcPrev(t), d=(st.kgPass||{})[p], G=GUIDES[gui
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){}
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612061215';
+const BUILD='202612061230';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
