@@ -949,7 +949,17 @@ body:has(.nxbar) .wrap,body:has(.nxbar) .dq{padding-bottom:110px}.nxbar.bad .nx-
 .fg-lbl{display:block;font-size:.8rem;margin:10px 0 4px;text-align:left}.gl-box input#fgnm,.gl-box input#fgme{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #d7b46a;background:#0e1424;color:#efe4cf;font-size:1rem}.fg-fresh{border-color:#25d366}
 .in-eb{display:flex;align-items:center;justify-content:space-between;gap:8px}.in-eb .eyebrow{margin:0}.vc-btn{white-space:nowrap;font-size:.78rem}.vc-btn.off{opacity:.75}
 .vc-hint{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:4px 2px -6px;color:#e8c77a;font-size:.8rem;font-weight:600;animation:vcIn .4s ease-out .6s both}
-.vc-hint.out{opacity:0;transition:opacity .4s}.lc2-hook{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.15rem;line-height:1.35;color:#f1d68e;margin:6px 0 0}.lc2-task{margin:14px 0 4px;border:1.5px dashed #c9a45c;border-radius:14px;padding:12px 14px;background:rgba(201,164,92,.08)}.lc2-task b{color:#e3c27a;font-size:.95rem}.lc2-task p{margin:4px 0 0;font-size:.95rem;line-height:1.5}@media (min-width:900px){.lc2-hook{font-size:1.5rem}.lc2-task{padding:16px 20px}.lc2-task p,.lc2-task b{font-size:1.1rem}}@media (min-width:700px){.vc-hint{margin:10px 0 0;font-size:1.15rem;gap:12px}.vc-hint span{background:linear-gradient(135deg,#f1d68e,#c9a45c);color:#1b1f3a;font-weight:700;padding:10px 18px;border-radius:999px;box-shadow:0 6px 22px rgba(241,214,142,.35)}html body .vc-hint b{font-size:2.4rem;color:#f1d68e;margin-right:44px}.in-eb .vc-btn,.in-eb button{box-shadow:0 0 0 0 rgba(241,214,142,.6);animation:vcPulse 1.6s ease-out 4}}@keyframes vcPulse{0%{box-shadow:0 0 0 0 rgba(241,214,142,.6)}100%{box-shadow:0 0 0 14px rgba(241,214,142,0)}}.vc-hint b{display:inline-block;font-size:1.1rem;margin-right:42px;animation:vcBob 1s ease-in-out infinite}
+.vc-hint.out{opacity:0;transition:opacity .4s}@media (min-width:900px){body .lc2{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:36px;align-items:start}
+body .lc2-hd{display:contents}
+body .lc2-img{grid-column:1;grid-row:1 / span 4;position:sticky;top:16px;flex:none;border-width:4px;line-height:0}
+body .lc2-img img{width:100%;height:auto;aspect-ratio:auto;max-height:78vh;object-fit:contain;object-position:50% 50%;background:#0e1124}
+body .lc2-hd>div:not(.lc2-img){grid-column:2;margin-bottom:6px}
+body .lc2-hd h2{font-size:2.1rem;margin:2px 0;hyphens:manual;-webkit-hyphens:manual}
+body .lc2-rail{grid-column:2;display:block;counter-reset:lk}
+body .lc2-card{counter-increment:lk;position:relative;background:none;border:0;border-top:1px solid rgba(215,180,106,.22);border-radius:0;padding:14px 0 14px 50px;min-height:0}
+body .lc2-card::before{content:counter(lk);position:absolute;left:0;top:14px;width:32px;height:32px;border-radius:50%;background:#e3c27a;color:#1b1f3a;font-weight:700;display:flex;align-items:center;justify-content:center}
+body .lc2-card b{font-size:1.1rem}body .lc2-card p{margin:4px 0 0;color:#d9d1bf}
+body .lc2-task{grid-column:2}}.lc2-hook{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.15rem;line-height:1.35;color:#f1d68e;margin:6px 0 0}.lc2-task{margin:14px 0 4px;border:1.5px dashed #c9a45c;border-radius:14px;padding:12px 14px;background:rgba(201,164,92,.08)}.lc2-task b{color:#e3c27a;font-size:.95rem}.lc2-task p{margin:4px 0 0;font-size:.95rem;line-height:1.5}@media (min-width:900px){.lc2-hook{font-size:1.5rem}.lc2-task{padding:16px 20px}.lc2-task p,.lc2-task b{font-size:1.1rem}}@media (min-width:700px){.vc-hint{margin:10px 0 0;font-size:1.15rem;gap:12px}.vc-hint span{background:linear-gradient(135deg,#f1d68e,#c9a45c);color:#1b1f3a;font-weight:700;padding:10px 18px;border-radius:999px;box-shadow:0 6px 22px rgba(241,214,142,.35)}html body .vc-hint b{font-size:2.4rem;color:#f1d68e;margin-right:44px}.in-eb .vc-btn,.in-eb button{box-shadow:0 0 0 0 rgba(241,214,142,.6);animation:vcPulse 1.6s ease-out 4}}@keyframes vcPulse{0%{box-shadow:0 0 0 0 rgba(241,214,142,.6)}100%{box-shadow:0 0 0 14px rgba(241,214,142,0)}}.vc-hint b{display:inline-block;font-size:1.1rem;margin-right:42px;animation:vcBob 1s ease-in-out infinite}
 @keyframes vcBob{0%,100%{transform:translateY(4px)}50%{transform:translateY(-5px)}}@keyframes vcIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.vc-hint b{animation:none}}
 .wo-scene{position:relative;height:340px;margin:-6px -4px 4px;overflow:hidden;border-radius:18px;background:radial-gradient(90% 80% at 62% 10%,#2b3767 0%,#18203f 55%,#10152b 100%)}
@@ -1806,6 +1816,14 @@ function hiFind(k,width){ return new Promise(res=>{ const m=workMeta(k); if(!m||
   fetch(u).then(r=>r.json()).then(d=>{ clearTimeout(to); const pg=Object.values((d.query||{}).pages||{}).sort((a,b)=>(a.index||0)-(b.index||0));
     for(const x of pg){ const nt=hiNorm(x.title), ii=(x.imageinfo||[])[0]; if(!ii||!/\.(jpe?g|tiff?|png)$/.test(nt)||!nt.includes(sur)||/detail|frame|x-ray|infrared|verso|reverse/.test(nt)||ii.width<1200) continue; return done(ii.thumburl||ii.url); }
     done(null); }).catch(()=>{ clearTimeout(to); res(null); }); }); }
+
+/* scherpere afbeeldingen op grote schermen: haal een grotere versie op als het plaatje groter getoond wordt dan het bestand is */
+(function(){ if(typeof MutationObserver==='undefined') return; let tm=null; const done=new WeakSet();
+  const run=()=>{ if(innerWidth<700) return; document.querySelectorAll('#app img, .lb img').forEach(im=>{ if(done.has(im)) return; const w=im.getBoundingClientRect().width; if(w<280||!im.complete||!im.naturalWidth) return; if(im.naturalWidth>=w*devicePixelRatio*0.9) { done.add(im); return; }
+      const src=im.getAttribute('src')||''; const k=im.dataset.pk||(src.match(/(?:^|\/)img\/([A-Za-z0-9_]+)\.jpg/)||[])[1]; if(!k){ done.add(im); return; } done.add(im);
+      hiFind(k,Math.min(2000,Math.max(1200,Math.round(w*devicePixelRatio)))).then(u=>{ if(!u||!document.body.contains(im)) return; const x=new Image(); x.onload=()=>{ if(document.body.contains(im)&&x.naturalWidth>im.naturalWidth) im.src=u; }; x.src=u; }); }); };
+  new MutationObserver(()=>{ clearTimeout(tm); tm=setTimeout(run,400); }).observe(document.documentElement,{childList:true,subtree:true});
+  addEventListener('load',()=>setTimeout(run,800)); })();
 function lb(k,cap){ const d=document.createElement('div'); d.className='lb zlb';
   d.innerHTML=`<div class="zl-stage"><img class="zl-img" src="${P(k)}" alt="" draggable="false"></div>
    <div class="zl-bar"><div class="cap">${cap||''}</div><div class="zl-tools"><span class="zl-st"></span><button class="zl-b" data-z="-1" aria-label="Uitzoomen">−</button><button class="zl-b" data-z="1" aria-label="Inzoomen">+</button><button class="zl-b zl-x" aria-label="Sluiten">✕</button></div></div>
@@ -17204,7 +17222,7 @@ function deelLockModal(t){ const G=GUIDES[guideOf(t)], m=document.createElement(
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612061325';
+const BUILD='202612061340';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 </script>
