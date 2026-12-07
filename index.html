@@ -1068,7 +1068,7 @@ body .fade:has(.fm-tf)>.photo img,body .fade:has(.fm-tf)>.mini .photo img,body:h
 <body>
 <div class="wrap" id="app"></div>
 
-<script>try{localStorage.removeItem('kml_hi')}catch(e){}
+<script>document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&i.dataset&&i.dataset.pk&&!i.dataset.rt){i.dataset.rt=1;setTimeout(()=>{i.src='img/'+i.dataset.pk+'.jpg?r='+Date.now()},300)}},true);try{localStorage.removeItem('kml_hi')}catch(e){}
 /* ---------- Symbool-illustraties (eigen tekeningen) ---------- */
 const G='#c9a45c', G2='#e3c98f', D='#1c1a17';
 const S = (inner)=>`<svg viewBox="0 0 200 200" fill="none" stroke="${G}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
@@ -16153,12 +16153,13 @@ const KGC=[
     { n:'Het Lam Gods', img:'q14', k:'cmp', kk:'Honderden figuren rond een altaar', cmpP:'Welk van deze vier werken is <b>noordelijke renaissance</b>?', cmp:['kg5d','q12','kg4b'],
       q:'Welk werk is noordelijke renaissance?', o:['Het Lam Gods van de gebroeders Van Eyck','Fra Angelico’s annunciatie','Piero’s doop van Christus'],
       e:'Het <b>Lam Gods</b> in Gent (1432) is een van de belangrijkste werken uit de kunstgeschiedenis. Honderden figuren, duizenden plantjes en een lam waaruit bloed in een kelk stroomt.' }],
-    big:{ img:'b1', intro:'Een man en een vrouw in een kamer in Brugge, 1434. Elk voorwerp is een raadsel.',
-      d:[['Achter het paar hangt een bolle spiegel.','Wat zie je erin?',['Twee mensen in de deuropening: misschien de schilder zelf','De achterkant van een kast','Een landschap'],'In de spiegel staan twee figuren bij de deur. Erboven schreef Van Eyck: ‘Johannes de Eyck fuit hic’, Jan van Eyck was hier.'],
-         ['Boven het paar brandt overdag één kaars in de kroonluchter.','Waar zou die ene kaars voor staan?',['Voor de aanwezigheid van God, of voor een overledene','Voor een stroomstoring','Voor de bruiloftsnacht'],'Eén brandende kaars kan staan voor <b>Gods aanwezigheid</b>. Sommige onderzoekers denken dat de vrouw al overleden was: dan is het een herdenking.',{pin:{x:42,y:4}}],
-         ['Op de vloer staan houten klompen, en op de vensterbank liggen sinaasappels.','Wat zeggen die sinaasappels?',['Dat dit een rijk huishouden is: ze kwamen van ver','Dat het herfst is','Dat de vrouw honger heeft'],'Sinaasappels werden uit het zuiden ingevoerd en waren duur. Een stille manier om te tonen: wij hebben het goed.'],
+    big:{ img:'b1', intro:'Een man en een vrouw in een kamer in Brugge, 1434. Kijk deze keer naar hoe Van Eyck schildert.',
+      d:[['Boven de spiegel staat in sierlijke letters: ‘Johannes de eyck fuit hic 1434’.','Wat schreef Van Eyck daar?',['‘Jan van Eyck was hier’: hij tekent als getuige','Een gebed voor het paar','De namen van de man en de vrouw'],'Een schilder die zijn naam zo groot op de muur zet, was nieuw. Van Eyck zegt: <b>ik was erbij</b>. Zelfbewuste kunstenaars horen bij de renaissance.',{pin:{x:52,y:18}}],
+         ['De koperen kroonluchter glimt, met lichtjes op elke krul.','Hoe krijgt Van Eyck dat koper zo echt?',['Met olieverf in dunne, doorzichtige lagen die licht weerkaatsen','Met echt bladgoud','Met metaalpoeder door de verf'],'<b>Olieverf</b> in dunne lagen (glacis) laat het licht weerkaatsen. Zo kon de noordelijke renaissance metaal, glas en stof bijna echt laten lijken.',{pin:{x:51,y:3}}],
+         ['Rond de bolle spiegel zitten tien piepkleine rondjes.','Wat staat er in die rondjes?',['Tien scènes uit het lijden van Christus','De twaalf maanden van het jaar','Wapenschilden van de familie'],'Elk rondje is maar een paar centimeter groot en toch een compleet tafereel. Die <b>miniatuurprecisie</b> is typisch voor de noordelijke renaissance.',{pin:{x:45,y:23}}],
+         ['Links valt daglicht door het raam naar binnen.','Waar komt het licht in de kamer vandaan?',['Van het raam links: één lichtbron, zoals in het echt','Van een gouden achtergrond','Van de kaars in de kroonluchter'],'Het licht valt van links en geeft zachte schaduwen op gezichten, vloer en stof. <b>Echt daglicht</b> in een echte kamer, in plaats van goud.',{pin:{x:7,y:9}}],
          ['De vrouw houdt haar groene jurk omhoog.','Is ze zwanger?',['Waarschijnlijk niet: zo droeg je een dure, wijde jurk','Ja, zeker','Ze is aan het dansen'],'De mode schreef wijde jurken voor die je moest optillen. Het overvloedige laken toont rijkdom.'],
-         ['Vooraan staat een klein hondje.','Wat betekent het?',['Trouw, en ook rijkdom: een schoothondje','Gevaar','Dat het paar jaagt'],'Een hond is een klassiek symbool van <b>trouw</b>. Tegelijk was zo’n rashondje een luxe.']],
+         ],
       story:'<p>Van Eyck liet zien dat olieverf de werkelijkheid bijna kon evenaren. Italiaanse verzamelaars waren verbluft.</p><p>Herken de noordelijke renaissance aan de glans, de details en de symbolen in gewone dingen.</p>' } },
 
   { t:'Gevoel en vroomheid', sub:'Rogier van der Weyden en Hans Memling (1435–1490)', sty:'Noordelijke renaissance', badge:'Tranenteller',
@@ -17469,7 +17470,7 @@ function deelLockModal(t){ const G=GUIDES[guideOf(t)], m=document.createElement(
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612070905';
+const BUILD='202612071040';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
