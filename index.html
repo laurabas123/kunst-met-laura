@@ -1031,7 +1031,7 @@ body .lc2-img{align-self:start}body .lc2-img img{height:auto;max-height:76vh;obj
 .has-wide .ph-pinw{max-width:none!important}
 .art-wide{height:min(40svh,330px)!important;max-height:none!important;min-height:0!important;max-width:none!important;width:auto!important;object-fit:contain}
 .wide-hint{position:sticky;left:50%;display:inline-block;transform:translateX(-50%);margin-top:6px;font-size:.75rem;line-height:1.2;color:#f3e6c4;background:rgba(10,14,26,.75);padding:3px 10px;border-radius:99px;pointer-events:none;white-space:nowrap}
-.vk-grid.vk-n2,.vk-grid.vk-n3{grid-template-columns:repeat(2,1fr)!important}.vk-grid.vk-n3{grid-template-columns:repeat(3,1fr)!important}.vk-grid .vk-t img{background:#0d0f17}.vk-grid.vk-n2 .vk-t img,.vk-grid.vk-n2.vk-intro .vk-t img{height:min(60vh,640px)!important;object-fit:contain}@media(min-width:900px){.wrap:has(.vk .vk-n2),.wrap:has(.vk .vk-n3){max-width:1240px}.vk:has(.vk-n2),.vk:has(.vk-n3){max-width:1240px}}.vk-grid.vk-n3 .vk-t img{height:min(38vh,360px)!important;object-fit:contain}@media(max-width:699px){.vk-grid.vk-n2 .vk-t img,.vk-grid.vk-n2.vk-intro .vk-t img{height:min(34vh,260px)!important}.vk-grid.vk-n3{grid-template-columns:repeat(2,1fr)!important}}</style>
+.vk-grid.vk-n2,.vk-grid.vk-n3{grid-template-columns:repeat(2,1fr)!important}.vk-grid.vk-n3{grid-template-columns:repeat(3,1fr)!important}.vk-grid .vk-t img{background:#0d0f17}.vk-grid.vk-n2 .vk-t img,.vk-grid.vk-n2.vk-intro .vk-t img{height:min(60vh,640px)!important;object-fit:contain}@media(min-width:900px){.wrap:has(.vk .vk-n2),.wrap:has(.vk .vk-n3){max-width:1240px}.vk:has(.vk-n2),.vk:has(.vk-n3){max-width:1240px}}.vk-grid.vk-n3 .vk-t img{height:min(38vh,360px)!important;object-fit:contain}@media(max-width:699px){.vk-grid.vk-n2 .vk-t img,.vk-grid.vk-n2.vk-intro .vk-t img{height:min(34vh,260px)!important}.vk-grid.vk-n3{grid-template-columns:repeat(2,1fr)!important}}@media(min-width:900px){body .fade.wideart:has(>.photo),body .fade.wideart:has(>.mini>.photo){grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)!important}body .fade.wideart .photo img{max-height:80vh}}</style>
 <style id="tf-stack">@media (min-width:900px) and (min-aspect-ratio:1/1){
 .wrap:has(.fade .fm-tf){max-width:860px!important}
 .fade:has(>.photo):has(.fm-tf),.fade:has(>.mini>.photo):has(.fm-tf){display:block!important}
@@ -1068,7 +1068,7 @@ body .fade:has(.fm-tf)>.photo img,body .fade:has(.fm-tf)>.mini .photo img,body:h
 <body>
 <div class="wrap" id="app"></div>
 
-<script>document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&i.dataset&&i.dataset.pk&&!i.dataset.rt){i.dataset.rt=1;setTimeout(()=>{i.src='img/'+i.dataset.pk+'.jpg?r='+Date.now()},300)}},true);try{localStorage.removeItem('kml_hi')}catch(e){}
+<script>document.addEventListener('load',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&i.closest&&i.closest('.photo')){const f=i.closest('.fade');if(f&&innerWidth>=900){f.classList.toggle('wideart',i.naturalWidth/i.naturalHeight>1.25)}}},true);document.addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&i.dataset&&i.dataset.pk&&!i.dataset.rt){i.dataset.rt=1;setTimeout(()=>{i.src='img/'+i.dataset.pk+'.jpg?r='+Date.now()},300)}},true);try{localStorage.removeItem('kml_hi')}catch(e){}
 /* ---------- Symbool-illustraties (eigen tekeningen) ---------- */
 const G='#c9a45c', G2='#e3c98f', D='#1c1a17';
 const S = (inner)=>`<svg viewBox="0 0 200 200" fill="none" stroke="${G}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
@@ -3953,7 +3953,7 @@ const GE_ROUNDS = [
     opts:['Een handleiding om vogels te vangen in de winter, toen er weinig eten was','Het leven is glad en vol verborgen gevaren: net als de vogels letten de mensen niet op','De vogels hebben het koud en zoeken beschutting onder de plank, vlak naast het bevroren ijs van de rivier'], c:1,
     exp:'De <b>vogelval</b> naast de schaatsers maakt dit idyllische tafereel dubbelzinnig. Net als de argeloze vogels hebben de mensen niet door hoe <b>kwetsbaar</b> ze zijn: het ijs kan breken, de val dichtklappen. Het werd gelezen als beeld van de <b>duivel die zijn val zet voor de zorgeloze ziel</b>. Het was zo populair dat er meer dan honderd kopieën van bekend zijn, vooral uit de werkplaats van zijn zoon Pieter Brueghel de Jonge.',
     also:[
-      {img:'l2a', t:'Jagers in de sneeuw', a:'Pieter Bruegel de Oude', y:'1565', n:'Moe teruggekeerde jagers met weinig buit: de harde kant van de winter.', s:'Bruegel Hunters in the Snow'},
+      {img:'l2g', t:'Jagers in de sneeuw', a:'Pieter Bruegel de Oude', y:'1565', n:'Moe teruggekeerde jagers met weinig buit: de harde kant van de winter.', s:'Bruegel Hunters in the Snow'},
       {img:'l2b', t:'Schaatsen voor de Sint-Joriskerk in Antwerpen', a:'naar Pieter Bruegel de Oude', y:'1553', n:'Een prent vol vallende schaatsers, met een opschrift over de “gladheid” van het menselijk leven.', s:'Bruegel Skaters before the Gate of Saint George'},
       {img:'l2c', t:'Vermaak op het ijs', a:'Adriaen van de Velde', y:'1669', n:'In de Gouden Eeuw wordt het ijs vooral een plek van Hollands vermaak.', s:'Adriaen van de Velde amusement on the ice'}]},
   { icon:null, name:'De witte banen in het land',
@@ -14623,7 +14623,7 @@ const N5_ROUNDS = [
     exp:'In <b>1533</b> trouwde Hendrik VIII met Anna Boleyn en brak met de paus. De twee Franse gezanten zaten midden in die crisis. Een luit met een gebroken snaar en een half verborgen kruisbeeld krijgen dan een betekenis: <b>onenigheid</b> in de kerk.',
     also:[{img:'q1a', t:'De Ambassadeurs (detail)', a:'Holbein', y:'1533', n:'De vervormde schedel op de vloer.', s:'Holbein skull'}]}
   ],
-  big:{ img:'l2a', t:'Jagers in de sneeuw', a:'Pieter Bruegel de Oude', y:'1565', where:'Kunsthistorisches Museum, Wenen', s:'Bruegel Hunters in the Snow',
+  big:{ img:'l2g', t:'Jagers in de sneeuw', a:'Pieter Bruegel de Oude', y:'1565', where:'Kunsthistorisches Museum, Wenen', s:'Bruegel Hunters in the Snow',
     intro:'Je eerste volledige analyse in vijf stappen. Tik op het schilderij om het groter te zien.',
     details:[
       {d:'<b>1. Beschrijven.</b> Drie jagers met honden lopen terug een heuvel af. Beneden ligt een dorp met bevroren vijvers vol schaatsers.', q:'Welke beschrijving is zuiver?', opts:['Jagers keren terug in een winterlandschap; beneden schaatsen mensen','Een arm dorp lijdt honger door de oorlog en de strenge winter van 1565','Bruegel was somber en wilde laten zien hoe zwaar het boerenleven was'], c:0,
@@ -16233,12 +16233,12 @@ const KGC=[
     { n:'Bruegel ziet alles', img:'b4', k:'cmp', kk:'Een blauwe huik en een muur om tegenaan te lopen', cmpP:'Welk van deze vier werken is van <b>Bruegel</b>?', cmp:['n3_20','ha3','kg5e'],
       q:'Welk werk is van Bruegel?', o:['De Nederlandse spreekwoorden','Van Eycks Madonna van kanselier Rolin','Bosch’ Hooiwagen'],
       e:'Bruegel schilderde meer dan honderd <b>spreekwoorden</b> in één dorp. ‘Met het hoofd tegen de muur lopen’ en ‘de huik naar de wind hangen’ staan er letterlijk in.' }],
-    big:{ img:'l2a', intro:'Jagers komen in de sneeuw terug in hun dorp. Een van de beroemdste winterlandschappen ooit.',
+    big:{ img:'l2g', intro:'Jagers komen in de sneeuw terug in hun dorp. Een van de beroemdste winterlandschappen ooit.',
       d:[['Links lopen drie jagers met hun honden. Ze hebben maar één vos gevangen.','Wat zegt dat?',['Het is een zware, karige winter','Ze zijn slechte jagers','De vos is een huisdier'],'Een magere vangst na een lange tocht: het leven in de winter is hard. Kijk hoe moe de honden lopen.'],
          ['Beneden schaatsen mensen op bevroren vijvers.','Wat voegt dat toe?',['Ook in de kou is er plezier: het gewone leven gaat door','Een waarschuwing tegen ijs','Een sportwedstrijd van de stad'],'Bruegel schildert de <b>boeren en dorpelingen</b> met sympathie. Zijn landschap is vol leven.'],
          ['Je kijkt van een heuvel over een dal tot aan de bergen.','Waarom die hoge kijkhoek?',['Zo zie je een hele wereld in één blik','Omdat Bruegel op een dak stond','Omdat bergen belangrijk waren'],'Een <b>wereldlandschap</b>: vanaf een hoog punt zie je dorp, ijs en bergen. De bergen had Bruegel op zijn reis naar Italië gezien.'],
          ['Het schilderij hoort bij een reeks over de seizoenen.','Wat stelt dit dus voor?',['De winter, rond december en januari','De lente','Een jaarmarkt'],'Bruegel maakte zes panelen over de tijden van het jaar. Vijf zijn er bewaard gebleven.'],
-         ['Bij de herberg links stoken mensen een vuur om een varken te schroeien.','Wat zie je op het uithangbord?',['Een heilige, en het bord hangt scheef','Een wapen van de koning','Een vis'],'Op het bord staat Sint-Hubertus, de patroon van de jacht, en het hangt half los. Een knipoog: de jagers hadden weinig geluk.']],
+         ['Bij de herberg links stoken mensen een vuur om een varken te schroeien.','Wat zie je op het uithangbord?',['Een heilige, en het bord hangt scheef','Een wapen van de koning','Een vis'],'Op het bord staat Sint-Hubertus, de patroon van de jacht, en het hangt half los. Een knipoog: de jagers hadden weinig geluk.',{pin:{x:10.5,y:34}}]],
       story:'<p>De noordelijke renaissance eindigde niet met Van Eyck. Dürer, Holbein en Bruegel brachten haar naar een nieuw hoogtepunt, elk op hun eigen manier.</p><p>Nu terug naar Italië, waar intussen de hoogrenaissance begon.</p>' } }],
   proef:{ q:[
     ['q2a','Noordelijke renaissance',['Vroege renaissance','Internationale gotiek'],'Memling: een annunciatie vol glans en precieze details.'],
@@ -16576,7 +16576,7 @@ const KGC=[
       q:'Op een donkere tafel staan een Chinese pot, een glas en een half geschilde citroen. Waarom kochten rijke Hollanders zulke werken?',
       o:['Ze toonden luxe uit verre landen, en herinnerden aan vergankelijkheid','Ze waren een boodschappenlijst','Het waren reclames voor de VOC'],
       e:'Porselein, citroenen en glas kwamen van ver: <b>luxe</b>. Tegelijk is de schil al gekruld: alles vergaat. Willem Kalf liet het licht prachtig glanzen in het donker.' },
-    { n:'Een stad aan het water', img:'ma4', k:'cmp', kk:'Een stad onder een wolkenlucht, aan een rivier', cmpP:'Welk van deze vier werken komt uit de <b>Hollandse Gouden Eeuw</b>?', cmp:['l2a','s4c5','kg7e'],
+    { n:'Een stad aan het water', img:'ma4', k:'cmp', kk:'Een stad onder een wolkenlucht, aan een rivier', cmpP:'Welk van deze vier werken komt uit de <b>Hollandse Gouden Eeuw</b>?', cmp:['l2g','s4c5','kg7e'],
       q:'Welk werk komt uit de Hollandse Gouden Eeuw?', o:['Vermeers Gezicht op Delft','Bruegels Jagers in de sneeuw','Giorgiones onweer'],
       e:'Vermeers <b>Gezicht op Delft</b> laat licht over daken en water glijden. Marcel Proust noemde het het mooiste schilderij ter wereld.' }],
     big:{ img:'gB', intro:'Een schutterij trekt uit. Rembrandt maakte van een groepsportret een toneelstuk.',
@@ -17302,7 +17302,7 @@ kgC:{t:'Noordelijke of vroege renaissance?', intro:'Dezelfde tijd, twee werelden
  steps:[{q:'Hoe is het geschilderd?',tiles:[['Noordelijke renaissance','b1','Olieverf met glans: metaal, glas en stof lijken echt'],['Vroege renaissance','kg5b','Fresco of tempera: heldere, matte vlakken']]},
   {q:'Hoe werkt de ruimte?',tiles:[['Noordelijke renaissance','b1','Diepte op het oog, vaak een kamer met een raam'],['Vroege renaissance','kg5a','Wiskundig perspectief naar één punt']]},
   {q:'Hoe zien de mensen eruit?',tiles:[['Noordelijke renaissance','k5a','Eerlijk, met rimpels en tranen'],['Vroege renaissance','mB','Ideaal mooi, als antieke beelden']]},
-  {q:'Wat is het onderwerp?',tiles:[['Noordelijke renaissance','l2a','Huiskamers, boeren, landschappen vol details'],['Vroege renaissance','mB','Heiligen en Griekse goden tussen antieke bouw']]}]},
+  {q:'Wat is het onderwerp?',tiles:[['Noordelijke renaissance','l2g','Huiskamers, boeren, landschappen vol details'],['Vroege renaissance','mB','Heiligen en Griekse goden tussen antieke bouw']]}]},
 kgD:{t:'Hoogrenaissance of vroege renaissance?', intro:'Allebei Italiaans en allebei met perspectief. Het verschil zit in rust en zachtheid.', ezel:'Alles in balans en zacht? Hoogrenaissance.',
  steps:[{q:'Hoe staat de groep?',tiles:[['Hoogrenaissance','w1','In een driehoek of piramide, perfect in evenwicht'],['Vroege renaissance','kg5d','Naast elkaar, nog wat los']]},
   {q:'Hoe zijn de overgangen?',tiles:[['Hoogrenaissance','kg7d','Zacht en rokerig (sfumato)'],['Vroege renaissance','kg5a','Scherpe randen en heldere vlakken']]},
@@ -17470,7 +17470,7 @@ function deelLockModal(t){ const G=GUIDES[guideOf(t)], m=document.createElement(
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612071040';
+const BUILD='202612071050';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
