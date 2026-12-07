@@ -1591,7 +1591,7 @@ function fitArtImg(im){ if(!im||im.dataset.fit) return; const go=()=>{ const w=i
 function fitArt(){ try{ document.querySelectorAll('#app .photo img, #app .fm-pic1 img').forEach(fitArtImg); }catch(e){} }
 function tfAfterFb(){ const fb=document.querySelector('#app #fb'), t=document.querySelector('#app .fm-tf.done'); if(fb&&t&&!(fb.compareDocumentPosition(t)&Node.DOCUMENT_POSITION_FOLLOWING)) { t.style.marginTop='14px'; fb.after(t); } }
 try{ new MutationObserver(()=>{ fitArt(); tfAfterFb(); }).observe(document.getElementById('app'),{childList:true,subtree:true}); }catch(e){}
-/* ---------- Stijlspotter: elke dag 8 schilderijen, alle stijlen door elkaar, met aandacht voor wat jij verwart ---------- */
+/* ---------- Stijlspotter: elke dag 10 schilderijen, alle stijlen door elkaar, met aandacht voor wat jij verwart ---------- */
 const SPOT_P={
   M:{n:'Middeleeuwen', y:[1100,1450], tip:'goud, plat, wie belangrijk is wordt groot', a:['Giotto','Duccio','Cimabue','Gentile da Fabriano','Gebroeders Van Limburg','Pisanello','Simone Martini','Lorenzo Monaco','Pietro Lorenzetti','Ambrogio Lorenzetti','Sassetta','onbekende Byzantijnse meester']},
   IR:{n:'Italiaanse renaissance', y:[1420,1590], tip:'helder licht, perspectief, rust en balans (renaissance poseert)', a:['Titiaan','Rafaël','Sandro Botticelli','Leonardo da Vinci','Michelangelo','Andrea Mantegna','Agnolo Bronzino','Correggio','Paolo Veronese','Pietro Perugino','Piero della Francesca','Masaccio','Antonello da Messina','Lorenzo Lotto','Paolo Uccello','Domenico Ghirlandaio','Parmigianino','Piero di Cosimo','Giovanni Bellini','Fra Angelico','Luca Signorelli','Pontormo','Carlo Crivelli','Vittore Carpaccio','Rosso Fiorentino','Giorgione','Antonio del Pollaiuolo']},
@@ -1600,25 +1600,30 @@ const SPOT_P={
   RG:{n:'Rococo tot realisme', y:[1715,1865], tip:'pastel en speelsheid (rococo), strakke helden (classicisme), storm en gevoel (romantiek)', a:['Jean-Siméon Chardin','William Hogarth','Giovanni Battista Tiepolo','Joseph Wright of Derby','Jean-Honoré Fragonard','François Boucher','Antoine Watteau','Jean-Auguste-Dominique Ingres','Jacques-Louis David','Jean-Baptiste Greuze','Jean-François Millet','Caspar David Friedrich','Francisco Goya','Ary Scheffer','Théodore Géricault','Eugène Delacroix']},
   MB:{n:'De moderne blik', y:[1860,1910], tip:'zichtbare toetsen, licht en kleur, het moderne leven', a:['Vincent van Gogh','Jan Toorop','George Hendrik Breitner','H.W. Mesdag','Georges Seurat','Odilon Redon','Gustave Caillebotte','Édouard Manet','Claude Monet','Pierre-Auguste Renoir','Edgar Degas','James Ensor','Jozef Israëls']}
 };
-const SPOT_N=8;
+const SPOT_N=10;
 let SPOT_POOL=null, SQ=null;
-function spotPool(){ if(SPOT_POOL) return SPOT_POOL; const seen=new Set(), P0={}; Object.keys(SPOT_P).forEach(k=>P0[k]=[]);
-  const add=o=>{ if(!o||!o.img||seen.has(o.img)||!o.a||!o.t) return; const yy=+(String(o.y||'').match(/1[0-9]{3}/)||[0])[0]; if(!yy) return;
-    for(const [k,S] of Object.entries(SPOT_P)){ if(S.a.includes(o.a)&&yy>=S.y[0]&&yy<=S.y[1]&&!/prent|gravure|tekening|kopie|naar |tulp|aquarel|studie|schets|blad uit|ontwerp/i.test(o.t+' '+o.a)){ seen.add(o.img); P0[k].push({img:o.img,t:o.t,a:o.a,y:o.y,where:o.where||''}); return; } } };
-  try{ Object.values(TRACKS).forEach(T=>(T.rounds||[]).forEach(R=>{ (R.q||[]).forEach(q=>{ add(q.in); (q.also||[]).forEach(add); }); if(R.big) add(R.big); })); }catch(e){}
+const SPOT_ORD=['Byzantijns','Romaans','Gotiek','Internationale gotiek','Vroege renaissance','Noordelijke renaissance','Hoogrenaissance','Maniërisme','Barok','Rococo','Classicisme','Romantiek','Realisme','Impressionisme','Post-impressionisme','Fauvisme','Expressionisme','Kubisme','Abstracte kunst','De Stijl'];
+function spotStyN(k){ return k; }
+function spotPool(){ if(SPOT_POOL) return SPOT_POOL; const P0={}, seen=new Set(); SPOT_ORD.forEach(k=>P0[k]=[]);
+  const add=(img,sty)=>{ if(!img||!sty||!P0[sty]||seen.has(img)) return; let m; try{ m=kgcMeta(img); }catch(e){ return; } if(!m||!m.t||!m.a) return; if(/prent|gravure|tekening|houtsnede|ets\b|kopie|studie|schets|beeld|sculptuur|reliëf|marmer|brons/i.test(m.t)||/beeldhouwer|Canova|Bernini|Donatello|Verrocchio/i.test(m.a)) return; if(/^(nkc09|nkc1[0-3]|j2a|j3b|ba2|qa1|qa3|kh51)$/.test(img)) return; seen.add(img); P0[sty].push({img,t:m.t,a:m.a,y:m.y||'',where:m.where||''}); };
+  try{ KGC_IDS.forEach(t=>{ const R=TRACKS[t].rounds.find(R=>R.proefRound); (R&&R.sets||[]).forEach(S=>S.forEach(q=>add(q.in&&q.in.img,q.opts[q.c]))); }); }catch(e){}
+  try{ Object.entries(KGC_STY).forEach(([k,v])=>add(k,v)); }catch(e){}
   SPOT_POOL=P0; return P0; }
+function spotTip(k){ return STYLE_TELL[k]||''; }
+function spotNote(img){ const N=window.KGC_NOTE||{}; for(const t in N){ if(N[t]&&N[t][img]) return N[t][img]; } return KGC_DNOTE[img]?'Het is '+KGC_DNOTE[img]+'.':''; }
 function spotDay(){ const d=dqDay(); if(!st.spot||st.spot.day!==d) st.spot={day:d,done:false}; return st.spot; }
-function spotCard(){ const S=spotDay(); return `<button class="rv-card" onclick="spotStart()"><span class="rv-ic">🔍</span><span class="rv-tx"><b>Stijlspotter</b><small>${S.done?`Vandaag ${S.score}/${SPOT_N} goed · morgen weer`:'90 seconden: 8 schilderijen, welke stijl?'}</small></span></button>`; }
+function spotCard(){ const S=spotDay(); return `<button class="rv-card" onclick="spotStart()"><span class="rv-ic">🔍</span><span class="rv-tx"><b>Stijlspotter</b><small>${S.done?`Vandaag ${S.score}/${SPOT_N} goed · morgen weer`:'10 schilderijen uit alle stijlen: welke stijl?'}</small></span></button>`; }
 function spotTopConf(){ return Object.entries(st.spotConf||{}).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>0); }
-function spotStart(){ const S=spotDay(); if(S.done) return spotDone(true); const P0=spotPool(), keys=Object.keys(SPOT_P).filter(k=>P0[k].length);
-  const w={}; keys.forEach(k=>w[k]=1); spotTopConf().slice(0,2).forEach(([pair])=>pair.split('>').forEach(k=>{ if(w[k]) w[k]+=2; }));
-  const pick=()=>{ let r=Math.random()*keys.reduce((s,k)=>s+w[k],0); for(const k of keys){ r-=w[k]; if(r<=0) return k; } return keys[0]; };
-  const used=new Set(), qs=[];
-  for(let i=0;i<SPOT_N;i++){ let k=pick(), it=null; for(let t=0;t<20&&!it;t++){ const c=P0[k][Math.floor(Math.random()*P0[k].length)]; if(!used.has(c.img)) it=c; else if(t>8) k=pick(); }
-    if(!it) continue; used.add(it.img);
-    const conf=spotTopConf().find(([p])=>p.startsWith(k+'>')); let others=keys.filter(x=>x!==k).sort(()=>Math.random()-.5);
-    if(conf){ const c2=conf[0].split('>')[1]; others=[c2,...others.filter(x=>x!==c2)]; }
-    qs.push({k,it,opts:[k,...others.slice(0,3)].sort(()=>Math.random()-.5),a:null}); }
+function spotStart(){ const S=spotDay(); if(S.done) return spotDone(true); const P0=spotPool(), keys=SPOT_ORD.filter(k=>P0[k].length);
+  if(st.spotConf&&Object.keys(st.spotConf).some(x=>!SPOT_ORD.includes(x.split('>')[0]))) st.spotConf={};
+  const conf=spotTopConf().slice(0,2).map(x=>x[0].split('>')[0]);
+  const chosen=[...new Set(conf)].filter(k=>keys.includes(k)); const rest=keys.filter(k=>!chosen.includes(k)).sort(()=>Math.random()-.5);
+  const styles=[...chosen,...rest].slice(0,SPOT_N).sort(()=>Math.random()-.5); const qs=[];
+  styles.forEach(k=>{ const it=P0[k][Math.floor(Math.random()*P0[k].length)]; const i=SPOT_ORD.indexOf(k);
+    const near=SPOT_ORD.filter(x=>x!==k&&keys.includes(x)).sort((x,y)=>Math.abs(SPOT_ORD.indexOf(x)-i)-Math.abs(SPOT_ORD.indexOf(y)-i)+(Math.random()-.5)*1.5);
+    const cf=spotTopConf().find(([p])=>p.startsWith(k+'>')); let others=near.slice(0,5).sort(()=>Math.random()-.5);
+    if(cf){ const c2=cf[0].split('>')[1]; others=[c2,...others.filter(x=>x!==c2)]; }
+    qs.push({k,it,opts:[k,...others.slice(0,3)].sort(()=>Math.random()-.5),a:null}); });
   SQ={qs,i:0,ok:0,t0:Date.now()}; qs.forEach(q=>{ try{ P(q.it.img); }catch(e){} });
   let n=0; const wait=()=>{ const ready=qs.slice(0,2).every(q=>{ try{ return !isBlank(P(q.it.img)); }catch(e){ return true; } }); if(ready||n++>25){ SQ.t0=Date.now(); spotView(); } else setTimeout(wait,120); }; wait(); }
 function spotView(){ if(!SQ) return hub(); st.view='spot'; const Q=SQ.qs[SQ.i], a=Q.a, it=Q.it; if(isBlank(P(it.img))&&!Q.w){ Q.w=1; setTimeout(spotView,400); }
@@ -1630,9 +1635,9 @@ function spotView(){ if(!SQ) return hub(); st.view='spot'; const Q=SQ.qs[SQ.i], 
     <div class="mini">${photo(o,null,null)}</div>
     <p style="font-size:1.05rem;margin:8px 0"><b>Welke stijl zie je?</b></p>
     <div class="opts${a===null?' open':''}">${Q.opts.map((k,j)=>{ let cls=''; if(a!==null){ if(k===Q.k) cls='ok'; else if(j===a) cls='bad'; }
-      return `<button class="opt ${cls}" ${a!==null?'disabled':''} onclick="spotAnswer(${j})"><span class="l">${L[j]}</span><span>${SPOT_P[k].n}</span></button>`; }).join('')}</div>
-    ${a!==null?`<div class="fbx ${Q.opts[a]===Q.k?'ok':'bad'}" id="fb"><div class="fbx-head"><span class="fbx-ic">${Q.opts[a]===Q.k?'✓':'✗'}</span><b>${Q.opts[a]===Q.k?'Goed gespot!':'Het is '+SPOT_P[Q.k].n+'.'}</b></div>
-      <p class="fbx-exp"><b>${it.a}</b>, <i>${it.t}</i> (${it.y})${it.where?' · '+it.where:''}.<br>${SPOT_P[Q.k].n}: ${SPOT_P[Q.k].tip}.${Q.opts[a]!==Q.k?`<br><small>${SPOT_P[Q.opts[a]].n} herken je aan: ${SPOT_P[Q.opts[a]].tip}.</small>`:''}</p></div>
+      return `<button class="opt ${cls}" ${a!==null?'disabled':''} onclick="spotAnswer(${j})"><span class="l">${L[j]}</span><span>${k}</span></button>`; }).join('')}</div>
+    ${a!==null?`<div class="fbx ${Q.opts[a]===Q.k?'ok':'bad'}" id="fb"><div class="fbx-head"><span class="fbx-ic">${Q.opts[a]===Q.k?'✓':'✗'}</span><b>${Q.opts[a]===Q.k?'Goed gespot!':'Het is '+Q.k.toLowerCase()+'.'}</b></div>
+      <p class="fbx-exp"><b>${it.a}</b>, <i>${it.t}</i> (${it.y})${it.where?' · '+it.where:''}.<br>${spotNote(it.img)||Q.k+': '+spotTip(Q.k)+'.'}${Q.opts[a]!==Q.k?`<br><small>${Q.opts[a]} herken je aan: ${spotTip(Q.opts[a])}.</small>`:''}</p></div>
       <div class="bnav"><button class="btn primary" onclick="spotNext()">${SQ.i<SQ.qs.length-1?'Volgende →':'Bekijk je score →'}</button></div>`:''}
   </div>`); }
 function spotAnswer(j){ const Q=SQ.qs[SQ.i]; if(Q.a!==null) return; Q.a=j; const ok=Q.opts[j]===Q.k;
@@ -1647,8 +1652,8 @@ function spotDone(again){ const S=spotDay(), top=spotTopConf()[0];
   $(`<div><div class="hdr"><button class="chip" onclick="hub()">‹ Vandaag</button></div>
     <div class="card center award" style="margin-top:16px"><div class="eyebrow">Stijlspotter</div>
     <div class="serif" style="font-size:2.4rem;color:var(--gold2)">${S.score} / ${SPOT_N}</div>
-    <p class="muted">${S.sec?`In ${S.sec} seconden. `:''}${again?'Je hebt vandaag al gespot. ':''}Morgen staan er 8 nieuwe schilderijen klaar.</p>
-    ${top?`<div class="card" style="text-align:left;margin-top:10px"><b>Jouw lastigste paar:</b> ${SPOT_P[top[0].split('>')[0]].n} en ${SPOT_P[top[0].split('>')[1]].n}.<br><small class="muted">${SPOT_P[top[0].split('>')[0]].n}: ${SPOT_P[top[0].split('>')[0]].tip}.<br>${SPOT_P[top[0].split('>')[1]].n}: ${SPOT_P[top[0].split('>')[1]].tip}.<br>De Stijlspotter laat dit paar vaker terugkomen.</small></div>`:''}
+    <p class="muted">${S.sec?`In ${S.sec} seconden. `:''}${again?'Je hebt vandaag al gespot. ':''}Morgen staan er 10 nieuwe schilderijen klaar.</p>
+    ${top?`<div class="card" style="text-align:left;margin-top:10px"><b>Jouw lastigste paar:</b> ${top[0].split('>')[0]} en ${top[0].split('>')[1]}.<br><small class="muted">${top[0].split('>')[0]}: ${spotTip(top[0].split('>')[0])}.<br>${top[0].split('>')[1]}: ${spotTip(top[0].split('>')[1])}.<br>De Stijlspotter laat dit paar vaker terugkomen.</small></div>`:''}
     <button class="btn primary" style="margin-top:10px" onclick="setTrack('kgA');home()">Naar de cursus Kunstgeschiedenis</button><button class="btn" style="margin-top:8px" onclick="hub()">Terug naar Vandaag</button></div></div>`); window.scrollTo(0,0); }
 
 /* ---------- Goden oefenen (Mythologie): 7 vragen per ronde, max 3 rondes per dag ---------- */
@@ -15292,7 +15297,7 @@ function home(){
     <div class="rounds" style="margin-top:12px">
     ${PRE_OF(st.t)?`<div class="round pre-round" onclick="preStart('${st.t}')"><div class="num">✦</div><div><div class="t">${PRE_OF(st.t).secs?'🎬 Introfilmpje':'Voorkenniscursus'}</div><div class="s">${PRE_OF(st.t).secs?PRE_OF(st.t).t+' · '+PRE_OF(st.t).secs+' seconden':PRE_OF(st.t).sub+' · '+(PRE_OF(st.t).min===1?'15 seconden':(PRE_OF(st.t).min||3)+' minuten')}</div></div><span class="badge ${(st.pre||{})[st.t]==='done'?'bdone':''}">${(st.pre||{})[st.t]==='done'?'✓ gedaan':'aanbevolen'}</span></div>`:''}
     ${st.t==='myth'?godCard():''}
-    ${st.t==='kg'?`<div class="round pre-round" onclick="spotStart()"><div class="num">🔍</div><div><div class="t">Stijlspotter</div><div class="s">Elke dag 8 schilderijen, alle stijlen door elkaar · 90 seconden</div></div><span class="badge ${spotDay().done?'bdone':''}">${spotDay().done?'✓ vandaag':'dagelijks'}</span></div>`:''}
+    ${st.t==='kg'?`<div class="round pre-round" onclick="spotStart()"><div class="num">🔍</div><div><div class="t">Stijlspotter</div><div class="s">Elke dag 10 schilderijen, alle stijlen door elkaar · 90 seconden</div></div><span class="badge ${spotDay().done?'bdone':''}">${spotDay().done?'✓ vandaag':'dagelijks'}</span></div>`:''}
     ${ROUNDS.map((R,r)=> R.soon ? `<div class="round soon">
         <div class="num">${['I','II','III','IV','V','VI','VII','VIII','IX','X'][r]}</div>
         <div><div class="t">${R.title.replace(/^.*? — /,'')}</div><div class="s">${R.sub} · daarna: <i>${R.big.t}</i></div><div class="soon-tag">Binnenkort</div></div></div>` : `<div class="round" onclick="openRound(${r})">
@@ -17489,7 +17494,7 @@ function deelLockModal(t){ const G=GUIDES[guideOf(t)], m=document.createElement(
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612071710';
+const BUILD='202612071720';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
