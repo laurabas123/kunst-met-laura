@@ -1066,6 +1066,8 @@ body .fade:has(.fm-tf)>.photo img,body .fade:has(.fm-tf)>.mini .photo img,body:h
 .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pr-l{font-size:.8rem;color:var(--gold,#e3c27a);font-weight:700;margin-bottom:3px}.pr-img{border:2px solid #a9803a;border-radius:10px;overflow:hidden;background:#0e1124;line-height:0;display:flex;align-items:center;justify-content:center;height:min(40svh,360px)}.pr-img img{width:100%;height:100%;object-fit:contain}.pr-s{margin-top:5px;font-size:.82rem;line-height:1.35}.pr-s b{display:block;color:#f3ead7}
 
 @media(min-width:900px){.fade:has(>.mini>.photo) .photo img:not(.art-wide):not(.art-tall),.fade>.photo img:not(.art-wide):not(.art-tall){max-height:calc(100svh - 170px)!important;min-height:min(62svh,600px)!important;max-width:100%!important;width:auto!important}}
+
+.opts.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opts.tfrow .opt{justify-content:center;text-align:center}
 </style>
 </head>
 <body>
@@ -1651,6 +1653,54 @@ function spotAnswer(j){ const Q=SQ.qs[SQ.i]; if(Q.a!==null) return; Q.a=j; const
   save(); spotView(); setTimeout(()=>{ const f=document.getElementById('fb'); if(f) f.scrollIntoView({behavior:'smooth',block:'center'}); },60); }
 function spotNext(){ if(SQ.i<SQ.qs.length-1){ SQ.i++; spotView(); window.scrollTo(0,0); return; }
   const S=spotDay(); S.done=true; S.score=SQ.ok; S.sec=Math.round((Date.now()-SQ.t0)/1000); st.spotDays=(st.spotDays||0)+1; save(); SQ=null; spotDone(false); }
+/* ---------- Symboolspotter: elke dag 10 snelle symboolvragen ---------- */
+const SSP_N=10; let SSQ=null;
+function sspDay(){ const d=dqDay(); if(!st.ssp||st.ssp.day!==d) st.ssp={day:d,done:false}; return st.ssp; }
+function sspCard(){ const S=sspDay(); return `<button class="rv-card" onclick="sspStart()"><span class="rv-ic">${ico('eye')}</span><span class="rv-tx"><b>Symboolspotter</b><small>${S.done?`Vandaag ${S.score}/${SSP_N} goed · morgen weer`:'10 snelle vragen over symbolen: wat betekent het?'}</small></span></button>`; }
+function sspPick(n,excl){ const out=[]; const pool=SYMB.map((x,i)=>i).filter(i=>!excl.has(i)&&SYMB[i].i&&SYMB[i].i.length).sort(()=>Math.random()-.5); return pool.slice(0,n); }
+function sspStart(){ const S=sspDay(); if(S.done) return sspDone(true);
+  const conf=Object.entries(st.sspConf||{}).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>SYMB.findIndex(s=>s.id===x[0])).filter(i=>i>=0).slice(0,3);
+  const idx=[...conf]; sspPick(SSP_N,new Set(idx)).forEach(i=>{ if(idx.length<SSP_N) idx.push(i); }); idx.sort(()=>Math.random()-.5);
+  const qs=idx.map((i,k)=>{ const Sy=SYMB[i], f=['mean','tf','which'][k%3]; const others=sspPick(12,new Set([i])).filter(j=>SYMB[j].m!==Sy.m&&SYMB[j].g!==Sy.g);
+    const img=Sy.i[Math.floor(Math.random()*Math.min(Sy.i.length,4))];
+    if(f==='mean'){ const opts=[Sy.m,SYMB[others[0]].m,SYMB[others[1]].m].sort(()=>Math.random()-.5); return {f,i,img,opts,c:opts.indexOf(Sy.m),a:null}; }
+    if(f==='which'){ const opts=[Sy.n,SYMB[others[0]].n,SYMB[others[1]].n].sort(()=>Math.random()-.5); return {f,i,img,opts,c:opts.indexOf(Sy.n),a:null}; }
+    const tru=Math.random()<.5; return {f,i,img,claim:tru?Sy.m:SYMB[others[0]].m,opts:['Niet waar','Waar'],c:tru?1:0,a:null}; });
+  [...new Set(qs.map(q=>symChunk(q.i)))].forEach(c=>symLoadChunk(c));
+  SSQ={qs,i:0,ok:0,t0:Date.now()}; let n=0; const wait=()=>{ const ok=qs.slice(0,2).every(q=>!isBlank(symImg(q.img[0]))); if(ok||n++>30){ SSQ.t0=Date.now(); sspView(); } else setTimeout(wait,150); }; wait(); }
+function sspView(){ if(!SSQ) return hub(); st.view='ssp'; const Q=SSQ.qs[SSQ.i], Sy=SYMB[Q.i], a=Q.a, src=symImg(Q.img[0]);
+  if(isBlank(src)&&!Q.w){ Q.w=1; symLoadChunk(symChunk(Q.i)); setTimeout(sspView,500); }
+  const lc=t=>/^[A-Z][a-zë]+(\s|$)/.test(t)&&!/^(Sint|Maria|Christus|God|Venus|Jupiter|Apollo|Mars|Diana|Minerva|Fortuna|Cupido|Bacchus|Mercurius|Neptunus|Vulcanus|Hercules|Medusa|Danaë|Pan|Tobias|Johannes|Petrus|Mozes|Eva|Adam)/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t;
+  const ask = Q.f==='mean' ? `Op dit schilderij zie je: <b>${lc(Sy.n)}</b>. Waar staat dat symbool hier voor?`
+    : Q.f==='which' ? `Welk symbool zie je hier? ${/^(Sint|Heilige|De apostel|De evangelist)/i.test(Sy.m)?'Het hoort bij':'Het betekent'}: <b>${lc(Sy.m)}</b>.`
+    : `Waar of niet waar? Het symbool <b>${lc(Sy.n)}</b> staat hier voor: <b>${lc(Q.claim)}</b>.`;
+  const right=a!==null&&a===Q.c;
+  $(`<div>
+    <div class="hdr"><button class="chip" onclick="SSQ=null;hub()">✕ Stoppen</button><span class="muted" style="font-size:.85rem">${SSQ.i+1} van ${SSQ.qs.length}</span></div>
+    <div class="progress"><i style="width:${(SSQ.i+(a===null?0:1))/SSQ.qs.length*100}%"></i></div>
+    <div class="eyebrow" style="margin-top:8px">Symboolspotter</div>
+    <div class="mini"><div class="photo"><img src="${src}" alt=""></div>${a!==null?`<p class="muted" style="font-size:.85rem;margin:4px 0 0">${Q.img[2]||''}${Q.img[3]?', '+Q.img[3]:''}</p>`:''}</div>
+    <p style="font-size:1.05rem;margin:8px 0">${ask}</p>
+    <div class="opts${a===null?' open':''}${Q.f==='tf'?' tfrow':''}">${Q.opts.map((o,j)=>{ let cls=''; if(a!==null){ if(j===Q.c) cls='ok'; else if(j===a) cls='bad'; }
+      return `<button class="opt ${cls}" ${a!==null?'disabled':''} onclick="sspAnswer(${j})">${Q.f==='tf'?'':`<span class="l">${L[j]}</span>`}<span>${o}</span></button>`; }).join('')}</div>
+    ${a!==null?`<div class="fbx ${right?'ok':'bad'}" id="fb"><div class="fbx-head"><span class="fbx-ic">${right?'✓':'✗'}</span><b>${right?'Goed gezien!':'Bijna.'} ${Sy.n}: ${lc(Sy.m)}.</b></div>
+      <p class="fbx-exp">${Sy.e}</p></div>
+      <div class="bnav"><button class="btn primary" onclick="sspNext()">${SSQ.i<SSQ.qs.length-1?'Volgende →':'Bekijk je score →'}</button></div>`:''}
+  </div>`); }
+function sspAnswer(j){ const Q=SSQ.qs[SSQ.i]; if(Q.a!==null) return; Q.a=j; const ok=j===Q.c, id=SYMB[Q.i].id; st.sspConf=st.sspConf||{};
+  if(ok){ SSQ.ok++; try{ sfx('correct'); }catch(e){} try{ xpAdd(3,'symbool gespot'); }catch(e){} if(st.sspConf[id]>0) st.sspConf[id]-=0.5; }
+  else st.sspConf[id]=(st.sspConf[id]||0)+1;
+  save(); sspView(); setTimeout(()=>{ const f=document.getElementById('fb'); if(f) f.scrollIntoView({behavior:'smooth',block:'center'}); },60); }
+function sspNext(){ if(SSQ.i<SSQ.qs.length-1){ SSQ.i++; sspView(); window.scrollTo(0,0); return; }
+  const S=sspDay(); S.done=true; S.score=SSQ.ok; S.sec=Math.round((Date.now()-SSQ.t0)/1000); st.sspDays=(st.sspDays||0)+1; save(); SSQ=null; sspDone(false); }
+function sspDone(again){ const S=sspDay(); const hard=Object.entries(st.sspConf||{}).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>SYMB.find(s=>s.id===x[0])).filter(Boolean);
+  $(`<div><div class="hdr"><button class="chip" onclick="hub()">‹ Vandaag</button></div>
+    <div class="card center award" style="margin-top:16px"><div class="eyebrow">Symboolspotter</div>
+    <div class="serif" style="font-size:2.4rem;color:var(--gold2)">${S.score} / ${SSP_N}</div>
+    <p class="muted">${S.sec?`In ${S.sec} seconden. `:''}${again?'Je hebt vandaag al gespot. ':''}Morgen staan er 10 nieuwe symbolen klaar.</p>
+    ${hard.length?`<div class="card" style="text-align:left;margin-top:10px"><b>Nog even oefenen:</b><br>${hard.map(h=>`<small><b>${h.n}</b>: ${h.m}</small>`).join('<br>')}<br><small class="muted">Deze komen morgen vaker terug.</small></div>`:''}
+    <button class="btn primary" style="margin-top:12px" onclick="hub()">Terug naar Vandaag</button></div></div>`); }
+
 function spotDone(again){ const S=spotDay(), top=spotTopConf()[0];
   $(`<div><div class="hdr"><button class="chip" onclick="hub()">‹ Vandaag</button></div>
     <div class="card center award" style="margin-top:16px"><div class="eyebrow">Stijlspotter</div>
@@ -4993,7 +5043,7 @@ function napExit(){ const d=document.querySelector('.nap'); if(!d) return; const
   setTimeout(()=>{ d.classList.add('gone'); },2700);
   setTimeout(()=>{ try{ musStop(); }catch(e){} d.remove(); NAP_BUSY=false; if(st.view==='board') boardView(); },4300); }
 
-const ICO={"route": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5l-2 5-5 2 2-5z\"/><circle cx=\"12\" cy=\"12\" r=\".6\" fill=\"currentColor\"/>", "spot": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5\"/><path d=\"M8 10.5a2.5 2.5 0 0 1 2.5-2.5\"/>", "redo": "<path d=\"M19 12a7 7 0 1 1-2.05-4.95\"/><path d=\"M19 4.5v3.5h-3.5\"/>", "check": "<path d=\"M6 12.5l4 4 8-9\"/>", "fame": "<circle cx=\"12\" cy=\"9\" r=\"5\"/><path d=\"M9 13.2L7.5 21l4.5-2.5 4.5 2.5L15 13.2\"/>", "glass": "<path d=\"M7 3h10M7 21h10M8 3c0 4 8 5 8 9s-8 5-8 9M16 3c0 4-8 5-8 9s8 5 8 9\"/>", "museum": "<path d=\"M3 9.5L12 4l9 5.5M4.5 20h15M6 10.5v7M10 10.5v7M14 10.5v7M18 10.5v7M3.5 20h17\"/>", "cap": "<path d=\"M2.5 9L12 5l9.5 4-9.5 4z\"/><path d=\"M6.5 11v4.5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11M21.5 9v5\"/>", "heart": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.3 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z\"/>", "trophy": "<path d=\"M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6M10 17h4v3h-4z\"/>"}; function ico(k,c){ return `<svg class="ico${c?" "+c:""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]||""}</svg>`; }
+const ICO={"eye":"<path d=\"M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><circle cx=\"13\" cy=\"11\" r=\".8\" fill=\"currentColor\"/>","route": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5l-2 5-5 2 2-5z\"/><circle cx=\"12\" cy=\"12\" r=\".6\" fill=\"currentColor\"/>", "spot": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5\"/><path d=\"M8 10.5a2.5 2.5 0 0 1 2.5-2.5\"/>", "redo": "<path d=\"M19 12a7 7 0 1 1-2.05-4.95\"/><path d=\"M19 4.5v3.5h-3.5\"/>", "check": "<path d=\"M6 12.5l4 4 8-9\"/>", "fame": "<circle cx=\"12\" cy=\"9\" r=\"5\"/><path d=\"M9 13.2L7.5 21l4.5-2.5 4.5 2.5L15 13.2\"/>", "glass": "<path d=\"M7 3h10M7 21h10M8 3c0 4 8 5 8 9s-8 5-8 9M16 3c0 4-8 5-8 9s8 5 8 9\"/>", "museum": "<path d=\"M3 9.5L12 4l9 5.5M4.5 20h15M6 10.5v7M10 10.5v7M14 10.5v7M18 10.5v7M3.5 20h17\"/>", "cap": "<path d=\"M2.5 9L12 5l9.5 4-9.5 4z\"/><path d=\"M6.5 11v4.5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11M21.5 9v5\"/>", "heart": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.3 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z\"/>", "trophy": "<path d=\"M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6M10 17h4v3h-4z\"/>"}; function ico(k,c){ return `<svg class="ico${c?" "+c:""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]||""}</svg>`; }
 /* ---------- top 3 op het startscherm ---------- */
 let TOP3=null, TOP3T=0;
 function top3HTML(){ if(Date.now()-TOP3T>60000) top3Load(); const me=st.comp&&st.comp.ok===true; const medal=['🥇','🥈','🥉'];
@@ -8881,7 +8931,7 @@ function hub(){ st.view='start'; pathMode=null; save(); setTimeout(()=>{ try{ co
         :`<button class="hk-tile" onclick="freePlay()"><span class="hk-gilt sm"><span class="hk-mat hk-ico"><img src="${P('b3')}" alt="">${ic('practice')}</span></span><b>Oefenen</b><small>Symbolen raden</small></button>`}
     </div>
     ${momentCard()}${goalBar()}
-    ${routeCard2()}${spotCard()}${dxCard()}${rvCard()}
+    ${routeCard2()}${spotCard()}${sspCard()}${dxCard()}${rvCard()}
     <div id="top3" style="margin-top:14px">${top3HTML()}</div>
     <button class="hx-ask" onclick="oracleView()"><span class="hx-av">${lauraSVG(0,true)}</span><span class="hx-tx"><b>Vraag het Laura</b><small>Waar stond dat symbool ook alweer voor?</small></span><span class="hx-go">${ORSEND}</span></button>
     <h2 class="hx-h">Ontdek</h2>
@@ -17968,7 +18018,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612082240';
+const BUILD='202612082300';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
