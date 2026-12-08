@@ -6693,7 +6693,7 @@ const PRE_LIST = [
   intro:'', outro:'Nu weet je dat achter veel “meesterwerken” een hele werkplaats zat. In de lessen leer je zelf het verschil zien: kijk naar handen, stof, licht en compositie.',
   chapters:[
   { t:'Wie schilderde dit?', y:'Florence, ca. 1500', end:'', beats:[
-    {bg:'workshop', in:'catharina', at:'l', s:'catharina', x:'Je denkt misschien: een schilderij van Leonardo, dat heeft Leonardo geschilderd. Klaar. Maar zo simpel is het zelden. Ik stel je voor aan de meester zelf.'},
+    {bg:'workshop', wall:['P:kg7b','P:w1'], in:'catharina', at:'l', s:'catharina', x:'Je denkt misschien: een schilderij van Leonardo, dat heeft Leonardo geschilderd. Klaar. Maar zo simpel is het zelden. Ik stel je voor aan de meester zelf.'},
     {in:'leo', at:'r', s:'leo', x:'Leonardo da Vinci. Welkom in mijn werkplaats. Kijk maar rond: leerlingen die verf malen, assistenten die achtergronden schilderen. Alleen was ik nooit.'},
     {n:'Vroeger werkte bijna elke grote schilder met een <b>werkplaats</b>. Leerlingen begonnen soms al op hun twaalfde. Ze maalden pigment, bereidden panelen voor en schilderden mee aan de opdrachten.'},
     {q:'Was het bedrog als een leerling een deel van een schilderij van de meester maakte?', o:['Ja, daar konden schilders voor worden gestraft','Nee, dat was gewoon zo; de meester deed de belangrijkste delen','Alleen als de klant er achteraf achter kwam'], c:1,
@@ -17507,7 +17507,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612081945';
+const BUILD='202612081950';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
