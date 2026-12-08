@@ -1068,6 +1068,8 @@ body .fade:has(.fm-tf)>.photo img,body .fade:has(.fm-tf)>.mini .photo img,body:h
 @media(min-width:900px){.fade:has(>.mini>.photo) .photo img:not(.art-wide):not(.art-tall),.fade>.photo img:not(.art-wide):not(.art-tall){max-height:calc(100svh - 170px)!important;min-height:min(62svh,600px)!important;max-width:100%!important;width:auto!important}}
 
 .opts.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opts.tfrow .opt{justify-content:center;text-align:center}
+
+@media(min-width:900px){.fade>.qcol{grid-column:2;grid-row:3 / span 39;align-self:center}}
 </style>
 </head>
 <body>
@@ -1636,14 +1638,15 @@ function spotView(){ if(!SQ) return hub(); st.view='spot'; const Q=SQ.qs[SQ.i], 
   $(`<div>
     <div class="hdr"><button class="chip" onclick="SQ=null;hub()">✕ Stoppen</button><span class="muted" style="font-size:.85rem">${SQ.i+1} van ${SQ.qs.length}</span></div>
     <div class="progress"><i style="width:${(SQ.i+(a===null?0:1))/SQ.qs.length*100}%"></i></div>
-    <div class="eyebrow" style="margin-top:8px">🔍 Stijlspotter</div>
-    <div class="mini">${photo(o,null,null)}</div>
-    <p style="font-size:1.05rem;margin:8px 0"><b>Welke stijl zie je?</b></p>
+        <div class="mini">${photo(o,null,null)}</div>
+
+    <div class="qcol"><div class="eyebrow" style="margin-top:8px">Stijlspotter</div>    <p style="font-size:1.05rem;margin:8px 0"><b>Welke stijl zie je?</b></p>
     <div class="opts${a===null?' open':''}">${Q.opts.map((k,j)=>{ let cls=''; if(a!==null){ if(k===Q.k) cls='ok'; else if(j===a) cls='bad'; }
       return `<button class="opt ${cls}" ${a!==null?'disabled':''} onclick="spotAnswer(${j})"><span class="l">${L[j]}</span><span>${k}</span></button>`; }).join('')}</div>
     ${a!==null?`<div class="fbx ${Q.opts[a]===Q.k?'ok':'bad'}" id="fb"><div class="fbx-head"><span class="fbx-ic">${Q.opts[a]===Q.k?'✓':'✗'}</span><b>${Q.opts[a]===Q.k?'Goed gespot!':'Het is '+Q.k.toLowerCase()+'.'}</b></div>
       <p class="fbx-exp"><b>${it.a}</b>, <i>${it.t}</i> (${it.y})${it.where?' · '+it.where:''}.<br>${spotNote(it.img)||Q.k+': '+spotTip(Q.k)+'.'}${Q.opts[a]!==Q.k?`<br><small>${Q.opts[a]} herken je aan: ${spotTip(Q.opts[a])}.</small>`:''}</p></div>
       <div class="bnav"><button class="btn primary" onclick="spotNext()">${SQ.i<SQ.qs.length-1?'Volgende →':'Bekijk je score →'}</button></div>`:''}
+</div>
   </div>`); }
 function spotAnswer(j){ const Q=SQ.qs[SQ.i]; if(Q.a!==null) return; Q.a=j; const ok=Q.opts[j]===Q.k;
   if(ok){ SQ.ok++; try{ sfx('correct'); }catch(e){} try{ xpAdd(3,'stijl gespot'); }catch(e){} }
@@ -1678,14 +1681,15 @@ function sspView(){ if(!SSQ) return hub(); st.view='ssp'; const Q=SSQ.qs[SSQ.i],
   $(`<div>
     <div class="hdr"><button class="chip" onclick="SSQ=null;hub()">✕ Stoppen</button><span class="muted" style="font-size:.85rem">${SSQ.i+1} van ${SSQ.qs.length}</span></div>
     <div class="progress"><i style="width:${(SSQ.i+(a===null?0:1))/SSQ.qs.length*100}%"></i></div>
-    <div class="eyebrow" style="margin-top:8px">Symboolspotter</div>
-    <div class="mini"><div class="photo"><img src="${src}" alt=""></div>${a!==null?`<p class="muted" style="font-size:.85rem;margin:4px 0 0">${Q.img[2]||''}${Q.img[3]?', '+Q.img[3]:''}</p>`:''}</div>
-    <p style="font-size:1.05rem;margin:8px 0">${ask}</p>
+        <div class="mini"><div class="photo"><img src="${src}" alt=""></div>${a!==null?`<p class="muted" style="font-size:.85rem;margin:4px 0 0">${Q.img[2]||''}${Q.img[3]?', '+Q.img[3]:''}</p>`:''}</div>
+
+    <div class="qcol"><div class="eyebrow" style="margin-top:8px">Symboolspotter</div>    <p style="font-size:1.05rem;margin:8px 0">${ask}</p>
     <div class="opts${a===null?' open':''}${Q.f==='tf'?' tfrow':''}">${Q.opts.map((o,j)=>{ let cls=''; if(a!==null){ if(j===Q.c) cls='ok'; else if(j===a) cls='bad'; }
       return `<button class="opt ${cls}" ${a!==null?'disabled':''} onclick="sspAnswer(${j})">${Q.f==='tf'?'':`<span class="l">${L[j]}</span>`}<span>${o}</span></button>`; }).join('')}</div>
     ${a!==null?`<div class="fbx ${right?'ok':'bad'}" id="fb"><div class="fbx-head"><span class="fbx-ic">${right?'✓':'✗'}</span><b>${right?'Goed gezien!':'Bijna.'} ${Sy.n}: ${lc(Sy.m)}.</b></div>
       <p class="fbx-exp">${Sy.e}</p></div>
       <div class="bnav"><button class="btn primary" onclick="sspNext()">${SSQ.i<SSQ.qs.length-1?'Volgende →':'Bekijk je score →'}</button></div>`:''}
+</div>
   </div>`); }
 function sspAnswer(j){ const Q=SSQ.qs[SSQ.i]; if(Q.a!==null) return; Q.a=j; const ok=j===Q.c, id=SYMB[Q.i].id; st.sspConf=st.sspConf||{};
   if(ok){ SSQ.ok++; try{ sfx('correct'); }catch(e){} try{ xpAdd(3,'symbool gespot'); }catch(e){} if(st.sspConf[id]>0) st.sspConf[id]-=0.5; }
@@ -18018,7 +18022,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612082300';
+const BUILD='202612082320';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
