@@ -1074,6 +1074,10 @@ body .fade:has(.fm-tf)>.photo img,body .fade:has(.fm-tf)>.mini .photo img,body:h
 .meta.sty{margin-top:4px;color:var(--gold,#c9a45c)}
 .fv-sty{display:table;margin:6px auto 0;padding:2px 10px;border:1px solid rgba(201,164,92,.45);border-radius:999px;font-size:.8rem;color:#d9bf86}.fv-sty b{color:#f0dcae;font-weight:600}
 @media(min-width:900px){.fade>.qcol{grid-column:2;grid-row:3 / span 39;align-self:center}}
+
+.sdu .pr-grid{align-items:start}.sdu .pr-img{height:auto;max-height:min(46svh,420px)}.sdu .pr-img img{height:auto;max-height:min(46svh,420px)}
+.svk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.svk-t{background:rgba(255,255,255,.04);border:1px solid rgba(201,164,92,.25);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:3px}.svk-img{aspect-ratio:1;border-radius:8px;overflow:hidden;background:#0d1426}.svk-img img{width:100%;height:100%;object-fit:cover}.svk-t b{font-size:.95rem;margin-top:4px}.svk-m{color:#d9bf86;font-size:.82rem}.svk-t small{font-size:.8rem;line-height:1.35;opacity:.85}
+@media(min-width:900px){.svk-grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -1743,7 +1747,7 @@ function mpDone(){ const t=MPQ.t, C=MPCFG[t], n=MPQ.qs.length, ok=MPQ.ok, pass=o
   MPQ=null; window.__mpStopOk=false;
   const btns = pr ? `<button class="btn primary" onclick="mpStart('${t}',true)">Nog een oefenronde</button>${mpPassed(t)||left<=0?'':`<button class="btn" style="margin-top:8px" onclick="mpStart('${t}')">Start de meesterproef</button>`}`
     : pass ? (isOpen(nx)?`<button class="btn primary" onclick="setTrack('${nx}');openRound(0)">Door naar ${SHORT[nx]||nxT.title} →</button>`:`<p class="muted">${SHORT[nx]||nxT.title} gaat morgen om 8:00 open.</p>`)
-    : left>0 ? `<button class="btn primary" onclick="mpStart('${t}',true)">Eerst een oefenronde</button><button class="btn" style="margin-top:8px" onclick="mpStart('${t}')">Nog een poging (${left} over vandaag)</button>`
+    : left>0 ? `${SVK[t]?`<button class="btn" style="margin-bottom:8px" onclick="svkStart('${t}')">Bekijk de verschilkaarten</button>`:''}<button class="btn primary" onclick="mpStart('${t}',true)">Eerst een oefenronde</button><button class="btn" style="margin-top:8px" onclick="mpStart('${t}')">Nog een poging (${left} over vandaag)</button>`
     : `<p class="muted">Je drie pogingen van vandaag zitten erop. Morgen om 8:00 krijg je er weer drie. Een oefenronde kan altijd.</p><button class="btn primary" onclick="mpStart('${t}',true)">Oefenronde</button>`;
   $(`<div><div class="hdr"><button class="chip" onclick="mpExit()">‹ Terug</button></div>
     <div class="card center award" style="margin-top:16px"><div class="eyebrow">${pr?'Oefenronde':'Meesterproef'} · Deel ${C.deel}</div>
@@ -1754,11 +1758,68 @@ function mpDone(){ const t=MPQ.t, C=MPCFG[t], n=MPQ.qs.length, ok=MPQ.ok, pass=o
 function mpLockModal(t){ const G=GUIDES[guideOf(t)], m=document.createElement('div'); m.className='lb gl-modal'; m.onclick=()=>m.remove();
   m.innerHTML=`<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${G.svg(0,false)}</div><div class="ob-bubble"><b>Je drie pogingen van vandaag zitten erop.</b><br>Morgen om 8:00 krijg je er weer drie. Doe vanavond nog een oefenronde, dan lukt het morgen vast.</div><button class="btn primary big" onclick="this.closest('.lb').remove();mpStart('${t}',true)">Oefenronde</button><button class="btn" style="margin-top:8px" onclick="this.closest('.lb').remove()">Tot morgen!</button></div>`; document.body.appendChild(m); }
 function mpCard(){ const t=st.t; if(!mpOn(t)) return ''; const C=MPCFG[t], o=mpTry(t), done=trackDone(t)||st.beta;
-  if(!done) return `<div class="round soon tlcard"><div class="num">🎓</div><div><div class="t">Meesterproef Deel ${C.deel}</div><div class="s">${C.n} vragen over alles uit dit deel${C.prev?', plus herhaling van eerdere delen':''}. Haal je er ${C.need}, dan gaat het volgende deel open. Beschikbaar als je de vier lessen hebt afgerond.</div></div></div>`;
-  if(mpPassed(t)) return `<div class="round resume tlcard"><div class="num">🎓</div><div><div class="t">Meesterproef Deel ${C.deel} ✓</div><div class="s">Geslaagd${o.best?` · beste score ${o.best}/${C.n}`:''}. <a href="#" onclick="event.preventDefault();mpStart('${t}',true)">Oefenronde doen</a></div></div></div>`;
+  if(!done) return `<div class="round soon tlcard"><div class="num">🎓</div><div><div class="t">Meesterproef Deel ${C.deel}</div><div class="s">${C.n} vragen over alles uit dit deel${C.prev?', plus herhaling van eerdere delen':''}. Haal je er ${C.need}, dan gaat het volgende deel open. Beschikbaar als je de vier lessen hebt afgerond.</div>${SVK[t]?`<div style="display:flex;gap:8px;margin-top:8px"><button class="btn small" onclick="svkStart('${t}')">Verschilkaarten</button><button class="btn small" onclick="sduStart('${t}')">Duel</button></div>`:''}</div></div>`;
+  if(mpPassed(t)) return `<div class="round resume tlcard"><div class="num">🎓</div><div><div class="t">Meesterproef Deel ${C.deel} ✓</div><div class="s">Geslaagd${o.best?` · beste score ${o.best}/${C.n}`:''}.</div><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">${SVK[t]?`<button class="btn small" onclick="svkStart('${t}')">Verschilkaarten</button><button class="btn small" onclick="sduStart('${t}')">Duel</button>`:''}<button class="btn small" onclick="mpStart('${t}',true)">Oefenronde</button></div></div></div>`;
   const left=mpLeft(t);
   return `<div class="round resume tlcard"><div class="num">🎓</div><div><div class="t">Meesterproef Deel ${C.deel}</div><div class="s">${C.n} vragen${C.prev?' (met herhaling)':''}, je hebt er ${C.need} goed nodig. Daarna gaat het volgende deel open. Pogingen vandaag: ${left} van 3.</div>
-    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn small" onclick="mpStart('${t}',true)">Oefenronde</button><button class="btn small primary" onclick="mpStart('${t}')" ${left?'':'disabled'}>Start meesterproef</button></div></div></div>`; }
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">${SVK[t]?`<button class="btn small" onclick="svkStart('${t}')">Verschilkaarten</button><button class="btn small" onclick="sduStart('${t}')">Duel</button>`:''}<button class="btn small" onclick="mpStart('${t}',true)">Oefenronde</button><button class="btn small primary" onclick="mpStart('${t}')" ${left?'':'disabled'}>Start meesterproef</button></div></div></div>`; }
+
+/* ===== Symboliek: verschilkaarten en duels per deel ===== */
+const SVK={
+ basis:[
+  {t:'Vier keer: het leven is kort',intro:'Op een vanitasstilleven liggen vaak meerdere symbolen samen. Ze zeggen allemaal iets over de dood, maar elk op een eigen manier.',tiles:[['schedel','De dood zelf: iedereen gaat dood, rijk of arm.'],['zandloper','De tijd: het zand loopt door en is niet terug te draaien.'],['zeepbel','Het leven is mooi maar breekbaar en kan elk moment knappen.'],['kaars','Een gedoofde kaars met een rookpluimpje: het leven is net uitgeblazen.']]},
+  {t:'De bloemen rond Maria',intro:'In een annunciatie of bij Maria staan vaak bloemen. Kijk goed welke het is: elke bloem vertelt iets anders over haar.',tiles:[['lelie','Wit en lang, vaak in de hand van Gabriël: haar zuiverheid.'],['iris','Blauwpaars met zwaardvormige bladeren: het verdriet dat haar wacht.'],['roos','Rood: liefde. Bij Maria ook de \'roos zonder doornen\'.'],['viooltje','Klein en laag bij de grond: haar nederigheid.']]},
+  {t:'Welke vogel is het?',intro:'Vogels zijn makkelijk te verwarren. Let op de soort én op waar de vogel zit.',tiles:[['duif','Wit, vaak in een lichtstraal boven Maria of Christus: de Heilige Geest.'],['pauw','Grote staart met \'ogen\': onsterfelijkheid, want men dacht dat zijn vlees niet bedierf.'],['putter','Klein vogeltje met rood kopje, vaak in de hand van het Christuskind: zijn lijden.'],['uil','Grote ogen, zit vaak bij boeken of Minerva: wijsheid.']]}
+ ],
+ mix:[
+  {t:'De vier evangelisten',intro:'Elke evangelist heeft een eigen gevleugeld wezen. Ze zien er in het klein soms bijna hetzelfde uit.',tiles:[['adelaar','Johannes: zijn evangelie stijgt het hoogst, als een adelaar.'],['os','Lucas: de os als offerdier, want zijn evangelie begint in de tempel.'],['engel_mt','Mattheüs: een mens of engel, want hij begint met de stamboom van Jezus.'],['leeuw_mk','Marcus: de leeuw, de stem die roept in de woestijn.']]},
+  {t:'Heiligen aan hun attribuut',intro:'Een heilige herken je aan het voorwerp waarmee hij of zij werd gemarteld.',tiles:[['rad','Catharina: een rad met spijkers, vaak gebroken.'],['toren','Barbara: een toren met drie ramen, voor de Drie-eenheid.'],['pijlen','Sebastiaan: een jonge man aan een paal of boom, vol pijlen.'],['rooster','Laurentius: een ijzeren rooster, want hij werd geroosterd.']]},
+  {t:'Huisdieren met een boodschap',intro:'In Hollandse binnenhuistaferelen lopen dieren rond die niet zomaar toevallig daar zijn.',tiles:[['hond','Trouw, vaak aan de voeten van een getrouwd stel.'],['kat','Wellust en ontrouw: de kat sluipt en jaagt.'],['aap','Dwaasheid: de aap doet de mens na zonder te begrijpen.'],['papegaai','Napraten, of juist Maria\'s zuiverheid in een religieus werk.']]}
+ ],
+ d3:[
+  {t:'Fabeldieren',intro:'Mengwezens komen uit de oudheid en de middeleeuwen. Kijk naar wat er gemengd is.',tiles:[['eenhoorn','Paard met één hoorn, laat zich alleen temmen door een maagd: kuisheid.'],['sirene','Vrouw met een vissen- of vogellijf die zeelieden lokt: verleiding.'],['sfinx','Leeuwenlijf met mensenhoofd: raadsel en geheim.'],['centaur','Bovenlijf mens, onderlijf paard: de dierlijke driften.']]},
+  {t:'Het kwaad in beeld',intro:'Het kwaad heeft veel gedaanten. De vorm vertelt welk verhaal erbij hoort.',tiles:[['slang','De verleiding: om de boom in het paradijs, of onder Maria\'s voet.'],['draak','De duivel als monster, verslagen door Joris of Michaël.'],['duivel','Het kwaad met horens, staart en soms vleermuisvleugels.'],['medusa','Een hoofd met slangenhaar: wie haar aankijkt, versteent.']]},
+  {t:'Welk kruis?',intro:'Een kruis is niet altijd hetzelfde kruis. De vorm verwijst naar een andere persoon of een ander moment.',tiles:[['kruis','Het gewone kruis: Christus\' offer en het geloof.'],['petruskruis','Omgekeerd: Petrus wilde niet net als Christus sterven.'],['andreas','X-vormig: Andreas werd op zo\'n kruis gebonden.'],['vaandel','Een wit vaandel met rood kruis: Christus die is opgestaan.']]}
+ ],
+ n3:[
+  {t:'Goden aan hun attribuut',intro:'Goden dragen hun eigen wapen of teken. Daaraan herken je ze zonder naam.',tiles:[['drietand','Neptunus, god van de zee.'],['bliksem','Jupiter, oppergod, vaak met een adelaar.'],['caduceus','Mercurius, de boodschapper, met vleugeltjes aan hoed of voeten.'],['pijl_boog_d','Diana, godin van de jacht, met een maansikkel in het haar.']]},
+  {t:'Genot op tafel',intro:'Op Gouden Eeuw-stillevens en in herbergen liggen genotmiddelen. Ze waarschuwen elk voor iets anders.',tiles:[['oester','Wellust: oesters golden als lustopwekkend.'],['roemer','Wijn: genieten, maar met mate.'],['pijp','Rook vervliegt: alles is vluchtig.'],['kaarten','Spel en lediggang: tijd verdoen.']]},
+  {t:'Twee keer Johannes',intro:'Johannes de Doper en de evangelist Johannes worden vaak verward. Hun tekens zijn heel verschillend.',tiles:[['doper','De Doper levend: kameelharen mantel en een staf met kruis.'],['salome','De Doper dood: zijn hoofd op een schaal, bij Salome.'],['adelaar','De evangelist: jong, met een boek en een adelaar.'],['lam','Het Lam Gods: de Doper wijst ernaar en zegt \'Zie het Lam Gods\'.']]}
+ ],
+ n4:[
+  {t:'Nog meer goden',intro:'Ook deze goden en helden herken je aan wat ze dragen of vasthouden.',tiles:[['leeuwenvel','Hercules: leeuwenvel en een knots.'],['helm','Minerva: helm en speer, vaak met een uil.'],['lier','Apollo: de lier, god van muziek en dichtkunst.'],['wijnrank','Bacchus: druiven en klimop in het haar.']]}
+ ]
+};
+const symById=id=>SYMB.findIndex(S=>S.id===id);
+let SVKS=null, SDU=null;
+function svkImg(id,k){ const i=symById(id); if(i<0) return BLANK; const S=SYMB[i]; return symImg(S.i[(k||0)%S.i.length][0]); }
+function svkLoad(t){ const ch=new Set(); (SVK[t]||[]).forEach(V=>V.tiles.forEach(x=>{ const i=symById(x[0]); if(i>=0) ch.add(symChunk(i)); })); ch.forEach(c=>symLoadChunk(c)); }
+function svkStart(t,k){ if(!SVK[t]) return; svkLoad(t); SVKS={t,k:k||0}; st.view='svk'; let n=0; const w=()=>{ const ok=SVK[t][SVKS.k].tiles.every(x=>!isBlank(svkImg(x[0]))); if(ok||n++>25) svkView(); else setTimeout(w,150); }; w(); }
+function svkView(){ if(!SVKS) return mpExit(); const t=SVKS.t, Vs=SVK[t], V=Vs[SVKS.k], C=MPCFG[t]||{deel:''};
+  $(`<div><div class="hdr"><button class="chip" onclick="SVKS=null;mpExit()">✕ Sluiten</button><span class="muted" style="font-size:.85rem">Kaart ${SVKS.k+1} van ${Vs.length}</span></div>
+   <div class="eyebrow" style="margin-top:8px">Verschilkaart · Deel ${C.deel}</div><h2 class="serif" style="margin:4px 0 6px">${V.t}</h2><p class="muted" style="margin:0 0 10px">${V.intro}</p>
+   <div class="svk-grid">${V.tiles.map(x=>{ const S=SYMB[symById(x[0])]; if(!S) return ''; return `<div class="svk-t"><div class="svk-img" onclick="lb('${S.i[0][0]}','')"><img src="${svkImg(x[0])}" alt=""></div><b>${S.n}</b><span class="svk-m">${S.m}</span><small>${x[1]}</small></div>`; }).join('')}</div>
+   <div class="bnav" style="display:flex;gap:8px">${SVKS.k>0?`<button class="btn" onclick="SVKS.k--;svkView();scrollTo(0,0)">‹ Vorige</button>`:''}${SVKS.k<Vs.length-1?`<button class="btn primary" style="flex:1" onclick="svkStart('${t}',${SVKS.k+1});scrollTo(0,0)">Volgende kaart →</button>`:`<button class="btn primary" style="flex:1" onclick="SVKS=null;sduStart('${t}')">Test jezelf: duel →</button>`}</div></div>`); scrollTo(0,0); }
+function sduStart(t){ const Vs=SVK[t]; if(!Vs) return; svkLoad(t); const k=DEEL_CHAIN.indexOf(t), C=MPCFG[t]||{deel:1};
+  let sets=Vs.slice(); if(C.deel>=3) DEEL_CHAIN.slice(0,k).forEach(p=>(SVK[p]||[]).forEach(V=>{ if(Math.random()<.35) sets.push(V); }));
+  const N=C.deel>=3?8:6, items=[];
+  for(let n=0;n<N;n++){ const V=sets[n%sets.length], ids=mpSh(V.tiles.map(x=>x[0])).slice(0,2); const tg=Math.random()<.5?0:1; items.push({ids,tg,ask:Math.random()<.5||C.deel<2?'m':'n',V}); }
+  SDU={t,items:mpSh(items),i:0,ok:0,a:null}; st.view='sdu'; let w=0; const go=()=>{ const ok=SDU.items.slice(0,2).every(it=>it.ids.every(id=>!isBlank(svkImg(id)))); if(ok||w++>25) sduView(); else setTimeout(go,150); }; go(); }
+function sduView(){ if(!SDU) return mpExit(); const it=SDU.items[SDU.i], a=SDU.a, done=a!==null, right=done&&a===it.tg, S=it.ids.map(id=>SYMB[symById(id)]), T=S[it.tg], C=MPCFG[SDU.t]||{deel:''};
+  const lc=x=>/^(Sint|De heilige|Maria|Christus|Jupiter|Neptunus|Mercurius|Diana|Hercules|Minerva|Apollo|Bacchus|Johannes|Petrus|De evangelist|Het )/.test(x)?x:x.charAt(0).toLowerCase()+x.slice(1);
+  const q=it.ask==='m'?`Op welk werk staat het symbool voor <b>${lc(T.m)}</b>?`:`Op welk werk zie je: <b>${lc(T.n)}</b>?`;
+  const cell=(k,lab)=>`<div class="pr-c ${done?(k===it.tg?'du-ok':(k===a?'du-bad':'')):''}"><div class="pr-l">${lab}</div><div class="pr-img" onclick="lb('${S[k].i[0][0]}','')"><img src="${svkImg(it.ids[k])}" alt=""></div>${done?`<div class="pr-s"><b>${S[k].n}</b><span>${S[k].m}</span></div>`:''}</div>`;
+  $(`<div><div class="hdr"><button class="chip" onclick="SDU=null;mpExit()">✕ Stoppen</button><span class="muted" style="font-size:.85rem">${SDU.i+1} van ${SDU.items.length}</span></div>
+   <div class="dr sdu"><div class="lcs-lab">Duel · Deel ${C.deel}</div><h2 class="serif" style="margin:4px 0 8px">${q}</h2>
+   <div class="pr-grid">${cell(0,'Links')}${cell(1,'Rechts')}</div>
+   <div class="dr-opts">${['Links','Rechts'].map((p,k)=>`<button class="btn ${done?(k===it.tg?'ok':k===a?'bad':''):'primary'}" ${done?'disabled':''} onclick="sduAns(${k})">${p}</button>`).join('')}</div>
+   ${done?`<div class="dr-fb ${right?'ok':'bad'}"><b>${right?'Goed gezien!':'Bijna.'}</b> ${(it.V.tiles.find(x=>x[0]===it.ids[it.tg])||[])[1]||''}</div>`:''}</div>
+   ${done?`<div class="bnav"><button class="btn primary" onclick="sduNext()">${SDU.i<SDU.items.length-1?'Volgende →':'Afronden →'}</button></div>`:''}</div>`); scrollTo(0,0); }
+function sduAns(k){ if(SDU.a!==null) return; SDU.a=k; if(k===SDU.items[SDU.i].tg){ SDU.ok++; try{ sfx('correct'); }catch(e){} try{ xpAdd(2,'duel gewonnen'); }catch(e){} } sduView(); }
+function sduNext(){ if(SDU.i<SDU.items.length-1){ SDU.i++; SDU.a=null; return sduView(); } const t=SDU.t, n=SDU.items.length, ok=SDU.ok; SDU=null; st.sduBest=st.sduBest||{}; st.sduBest[t]=Math.max(st.sduBest[t]||0,ok); save();
+  $(`<div><div class="hdr"><button class="chip" onclick="mpExit()">‹ Terug</button></div><div class="card center award" style="margin-top:16px"><div class="eyebrow">Duel</div><div class="serif" style="font-size:2.4rem;color:var(--gold2)">${ok} / ${n}</div>
+   <p>${ok>=n-1?'Sterk! Je ziet het verschil al goed.':'Lastig hè? Bekijk de verschilkaarten nog eens rustig.'}</p>
+   <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${mpOn(t)&&!mpPassed(t)&&trackDone(t)?`<button class="btn primary" onclick="mpStart('${t}',true)">Naar de oefenronde →</button>`:''}<button class="btn ${mpOn(t)&&!mpPassed(t)&&trackDone(t)?'':'primary'}" onclick="sduStart('${t}')">Nog een duel</button><button class="btn" onclick="svkStart('${t}')">Verschilkaarten</button></div></div></div>`); scrollTo(0,0); }
 
 /* SYMPIN: pijltje naar het symbool, per afbeelding (x,y in %) */
 const SYMPIN={s204:{x:31.5,y:54}};
@@ -18116,7 +18177,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612090010';
+const BUILD='202612090030';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
