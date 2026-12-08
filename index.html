@@ -7029,7 +7029,31 @@ function fmtRaw(kind,T,r,i){ if(kind==='b'){ const R0=TRACKS[T].rounds[r], D0=R0
 function fmtBase(kind,T,r,i){ const FP=fmtP(T,r); let f; if(FP) f=(kind==='q'?FP.q:FP.b)[i]; else f=fmtAuto(kind,T,r,i);
   if(f==='tap'){ if(!(FP&&((kind==='q'?FP.qtap:FP.btap)||{})[i])) f='tf'; }
   return f; }
-const FMT_SEQ={};
+
+/* extra tikvragen: minimaal één per symboliekles */
+function tapAddAll(){ const A=[
+ ['d3',3,'b',2,{x:72,y:20,r:6,boxes:[[50,0,95,45]],p:'Aan de achterwand hangt een schilderij met een <b>Bijbels tafereel</b>. Waar? Tik erop.'}],
+ ['n3',0,'b',1,{x:41.5,y:56,r:5,boxes:[[37,51,46,61]],p:'Achterin zie je het <b>koningspaar</b>, maar niet in het echt. Waar? Tik erop.'}],
+ ['n3',1,'b',0,{x:5,y:76,r:5,boxes:[[0,70,11,82]],p:'De valsspeler verstopt een <b>kaart</b>. Waar? Tik erop.'}],
+ ['n3',2,'b',3,{x:80,y:68,r:6,boxes:[[76,58,86,82]],p:'In de hel is iemand <b>op een muziekinstrument gespietst</b>. Waar? Tik erop.'}],
+ ['n3',3,'b',0,{x:12,y:88,r:6,boxes:[[0,84,24,93],[28,90,58,99]],p:'David liet <b>namen</b> in de rotsen beitelen. Waar? Tik erop.'}],
+ ['n4',0,'b',3,{x:6,y:42,r:6,boxes:[[0,34,14,55]],p:'Iemand verdedigt Christus en <b>snijdt een oor af</b>. Tik op hem.'}],
+ ['n4',1,'q',0,{x:50,y:29,r:6,boxes:[[40,21,60,37]],p:'Van Eyck schilderde iets waarin je de <b>hele kamer van achteren</b> ziet. Tik erop.'}],
+ ['n4',2,'b',0,{x:24,y:44,r:5,boxes:[[14,39,32,49]],p:'De engel houdt iets vast waarmee hij Teresa raakt. <b>Wat?</b> Tik erop.'}],
+ ['n4',3,'b',3,{x:70,y:91,r:5,boxes:[[58,86,84,96]],p:'David droeg het schilderij op aan zijn vriend. <b>Waar staat dat?</b> Tik erop.'}],
+ ['n4',4,'b',1,{x:60,y:12,r:5,boxes:[[55,7,66,17]],p:'Ze draagt een teken van <b>vrijheid</b> uit de oudheid. Tik erop.'}],
+ ['n4',5,'q',1,{x:16,y:35,r:6,boxes:[[6,22,28,48]],p:'Op de piano zit een danseres die zich <b>op haar rug krabt</b>. Tik op haar.'}],
+ ['n5',0,'b',2,{x:90,y:95,r:6,boxes:[[78,88,100,100]],p:'Het werk is <b>gesigneerd en gedateerd</b>. Waar? Tik erop.'}],
+ ['n5',1,'q',1,{x:60,y:55,r:5,boxes:[[54,50,66,61]],p:'Vermeer schilderde iets met maar een paar witte toetsen. <b>Wat?</b> Tik erop.'}],
+ ['n5',2,'q',0,{x:52,y:37,r:5,boxes:[[46,28,58,48]],p:'Eén man draagt <b>geen hoed</b>: hij is de knecht. Tik op hem.'}],
+ ['n5',3,'q',2,{x:8,y:45,r:6,boxes:[[0,18,16,92]],p:'Iemand duwt met een staf de <b>wolken</b> weg. Tik op hem.'}],
+ ['n5',4,'b',0,{x:50,y:86,r:6,boxes:[[28,76,74,99]],p:'Op de vloer ligt een <b>vervormde schedel</b>. Tik erop.'}]
+ ];
+ A.forEach(([T,r,k,i,spec])=>{ try{ const R=TRACKS[T]&&TRACKS[T].rounds[r]; if(!R) return; FMT_T[T]=FMT_T[T]||{};
+   let P=fmtP(T,r); if(!P){ P={q:(R.q||[]).map((_,j)=>fmtAuto('q',T,r,j)||'abc'), b:((R.big&&R.big.details)||[]).map((_,j)=>fmtAuto('b',T,r,j)||'abc'), qtap:{}, btap:{}}; if(T==='basis') FMT_PILOT[r]=P; else FMT_T[T][r]=P; }
+   P.qtap=P.qtap||{}; P.btap=P.btap||{};
+   if(k==='q'){ P.q[i]='tap'; P.qtap[i]=spec; } else { P.b[i]='tap'; P.btap[i]=spec; } }catch(e){ console.warn('tapAdd',e); } }); FMT_SEQ_RESET&&FMT_SEQ_RESET(); }
+const FMT_SEQ={}; function FMT_SEQ_RESET(){ for(const k in FMT_SEQ) delete FMT_SEQ[k]; }
 /* nooit 3x achter elkaar dezelfde vorm, behalve ABC */
 function fmtSeq(T,r){ const K=T+'|'+r; if(FMT_SEQ[K]) return FMT_SEQ[K]; const R=TRACKS[T].rounds[r], out={}, seq=[];
   (R.q||[]).forEach((Q,i)=>seq.push(['q'+i,Q&&Q.type?'x':fmtRaw('q',T,r,i)]));
@@ -17902,7 +17926,7 @@ function splitDeel3(){ if(TRACKS.d3) return; const B=TRACKS.basis, M=TRACKS.mix;
   if(B.rounds===BASIS_ROUNDS){} 
   TRACKS.d3={id:'d3', name:'Deel 3 — Verhalen en kijken', eyebrow:'Deel 3 · Verhalen en kijken', title:'Deel 3: Verhalen en kijken', rank:'Kijker', grand:'Iconoloog', icon:'grapes',
     desc:'Fabeldieren, kleur en gebaar, de vijf bronnen van de schilders en kijken in drie stappen, zoals een echte iconoloog.', rounds:R, badges:BG};
-  FMT_T.d3={0:FMT_T.mix[4],1:FMT_T.mix[5],2:FMT_PILOT[4],3:FMT_PILOT[5]};
+  FMT_T.d3={0:FMT_T.mix[4],1:FMT_T.mix[5],2:FMT_PILOT[4],3:FMT_PILOT[5]}; try{ tapAddAll(); }catch(e){}
   try{ GROUND['d3|2']=GROUND['basis|4']; GROUND['d3|3']=GROUND['basis|5']; delete GROUND['basis|4']; delete GROUND['basis|5']; }catch(e){}
   try{ const Q=R[3].q[0]; if(Q&&!Q.learn) Q.learn={t:'Kijken in drie stappen', lab:'🧭 Kijkkaart', rows:[['Stap 1: beschrijven','Zeg wat je ziet, zonder te duiden: een vrouw, een boek, een schedel, een gordijn. Nog geen namen.'],['Stap 2: herkennen','Wie of wat is het? Met attributen en verhalen herken je de personen en het verhaal.'],['Stap 3: begrijpen','Waarom is het zo gemaakt, in deze tijd en door deze maker? Wat wil het echt zeggen?'],['Ezelsbrug','<b>Wat zie ik? Wie is het? Waarom zo?</b> Drie vragen, altijd in deze volgorde.']]}; }catch(e){}
   try{ ['n5','n4','n3'].forEach(t=>{ const T=TRACKS[t]; ['name','eyebrow','title'].forEach(k=>{ if(T[k]) T[k]=T[k].replace(/Deel (\d)/,(m,d)=>'Deel '+(+d+1)); }); T.rounds.forEach(x=>{ if(x.title) x.title=x.title.replace(/^Deel (\d)/,(m,d)=>'Deel '+(+d+1)); }); }); }catch(e){}
@@ -17939,10 +17963,10 @@ function kgHard(){ const H=window.KGC_HARD||{}, TR3=window.KGC_HARD3||{};
 window.KGC_PAIRDEF={kgB:['Vroege renaissance','Gotiek'],kgC:['Noordelijke renaissance','Vroege renaissance'],kgD:['Hoogrenaissance','Vroege renaissance'],kgE:['Maniërisme','Hoogrenaissance'],kgF:['Barok','Maniërisme'],kgG:['Rococo','Classicisme'],kgH:['Romantiek','Realisme'],kgI:['Impressionisme','Post-impressionisme'],kgJ:['Fauvisme','Expressionisme']};/* KGC_IMGFIX start */window.IMGO=Object.assign(window.IMGO||{},{f3b:'img/f3b_hd.jpg',rc2b:'img/rc2b_hd.jpg',z2b:'img/z2b_hd.jpg',n3_13:'img/n3_13_hd.jpg',n3_14:'img/tempesta_hd.jpg',kg7e:'img/tempesta_hd.jpg'}); try{ KH_META.ncl21={t:'Caritas',a:'Abraham Bloemaert',y:'ca. 1590',where:'Cleveland Museum of Art'}; KGC_STY.ncl21='Maniërisme'; KGC_NOTE['*'].ncl21='Bloemaert geeft de vrouw een porseleinachtige huid, een gekunsteld gedraaid hoofd en lange, sierlijke vingers. Utrechts maniërisme, rond 1590.'; }catch(e){}
 function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[]).forEach(S=>S.forEach(q=>{ if(q.in&&q.in.img==='x3c'){ q.in={img:'ncl21',t:'Caritas',a:'Abraham Bloemaert',y:'ca. 1590',where:'Cleveland Museum of Art'}; q.exp='Abraham Bloemaert, <i>Caritas</i> (ca. 1590): <b>Maniërisme</b>. Porseleinachtige huid, een gedraaid hoofd en lange, gekunstelde vingers.'; } })))); }/* KGC_IMGFIX end */
 /* N3HD start */window.IMGO=Object.assign(window.IMGO||{},{"n3_19": "img/n3_19_hd.jpg", "n3_6": "img/n3_6_hd.jpg", "n3_B2": "img/n3_B2_hd.jpg"});/* N3HD end */
-try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
+try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612082200';
+const BUILD='202612082230';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
