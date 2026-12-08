@@ -1675,6 +1675,91 @@ function sspStart(){ const S=sspDay(); if(S.done) return sspDone(true);
     const tru=Math.random()<.5; return {f,i,img,claim:tru?Sy.m:SYMB[others[0]].m,opts:['Niet waar','Waar'],c:tru?1:0,a:null}; });
   [...new Set(qs.map(q=>symChunk(q.i)))].forEach(c=>symLoadChunk(c));
   SSQ={qs,i:0,ok:0,t0:Date.now()}; let n=0; const wait=()=>{ const ok=qs.slice(0,2).every(q=>!isBlank(symImg(q.img[0]))); if(ok||n++>30){ SSQ.t0=Date.now(); sspView(); } else setTimeout(wait,150); }; wait(); }
+/* ===== Symboliek: meesterproef per deel (oefenronde, max 3 pogingen per dag, steeds moeilijker) ===== */
+const MPCFG={
+  basis:{deel:1,n:10,need:7,prev:0,opt:3,tr:.5,fm:['mean']},
+  mix:{deel:2,n:12,need:9,prev:2,opt:3,tr:.5,fm:['mean','which']},
+  d3:{deel:3,n:12,need:9,prev:3,opt:4,tr:.6,fm:['mean','which']},
+  n3:{deel:4,n:15,need:12,prev:4,opt:4,tr:.7,fm:['which','mean']},
+  n4:{deel:5,n:15,need:12,prev:5,opt:4,tr:.7,fm:['which','mean']}
+};
+const MPSYM={'De schedel':'Schedel','De witte lelie':'Witte lelie','De pauw':'Pauw','De appel':'Appel','De granaatappel':'Granaatappel','De tulp':'Tulp','De maansikkel':'Maansikkel','De zandloper':'Zandloper','De sleutels':'Sleutels','De witte duif':'Duif','De spiegel':'Spiegel','De pijlen':'Pijlen','Het puttertje (distelvink)':'Putter (distelvink)','De zeepbel':'Zeepbel','De uil':'Uil','De brief':'Brief','Druiven en wijnranken':'Druiven','De roos':'Rode roos','De aap':'Aap','De papegaai':'Papegaai','De kat':'Kat','De vlinder':'Vlinder','Ridder en draak':'Draak','De toren':'Toren met drie ramen','De reus met het kind':'Reus met kind op zijn schouders','De adelaar bij de schrijver':'Adelaar','Klimop en distel':'Distel','De eenhoorn':'Eenhoorn','De sirene':'Sirene','De sfinx':'Sfinx','Bidden bij een schedel':'Schedel','De slang onder de voet':'Slang','De koningin en de wereldbol':'Wereldbol','Het raadsel van het onweer':'Onweer en storm'};
+let MPQ=null;
+const mpOn=t=>!!MPCFG[t]&&DEEL_CHAIN.indexOf(t)>=0&&!!TRACKS[DEEL_CHAIN[DEEL_CHAIN.indexOf(t)+1]]&&TRACKS[DEEL_CHAIN[DEEL_CHAIN.indexOf(t)+1]].rounds.some(R=>!R.soon);
+const mpPassed=t=>!!(st.mpPass||{})[t];
+function mpTry(t){ st.mpTry=st.mpTry||{}; let o=st.mpTry[t]; if(!o) o=st.mpTry[t]={fails:0,day:null,best:0}; if(o.day!==null&&dqDay()>o.day){ o.fails=0; o.day=null; } return o; }
+const mpLeft=t=>Math.max(0,3-mpTry(t).fails);
+const mpSh=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function mpPool(t){ const out=[]; (TRACKS[t]?TRACKS[t].rounds:[]).forEach(R=>{ if(!R||R.soon) return; (R.q||[]).forEach(q=>{ if(q.type||q.learn||q.pairX||q.pairIds||!q.in||!q.opts||!q.question||q.opts.length<2) return; if(/^(Toepassen|Bron\b|Stap\b|Koppel|Waarom|De bedenker)/.test(q.name||'')) return; out.push(q); }); }); return out; }
+function mpSymIdx(q){ const n=MPSYM[q.name]; if(!n) return -1; return SYMB.findIndex(S=>S.n===n&&S.i&&S.i.length); }
+function mpBuild(t){ const C=MPCFG[t], k=DEEL_CHAIN.indexOf(t);
+  const own=mpSh(mpPool(t)).slice(0,C.n-C.prev);
+  const prevAll=mpSh(DEEL_CHAIN.slice(0,k).flatMap(mpPool)).slice(0,C.prev);
+  const fam=[...new Set(DEEL_CHAIN.slice(0,k+1).flatMap(mpPool).map(mpSymIdx).filter(i=>i>=0))];
+  const mk=(q,from)=>{ const si=mpSymIdx(q);
+    if(si>=0&&Math.random()<C.tr){ const Sy=SYMB[si], f=C.fm[Math.floor(Math.random()*C.fm.length)], key=f==='which'?'n':'m';
+      let cand=(C.deel>=3?mpSh(fam):[]).filter(j=>j!==si&&SYMB[j].m!==Sy.m&&SYMB[j].g!==Sy.g);
+      cand=cand.concat(mpSh(SYMB.map((_,j)=>j)).filter(j=>j!==si&&SYMB[j].i&&SYMB[j].i.length&&SYMB[j].m!==Sy.m&&SYMB[j].g!==Sy.g&&!cand.includes(j)));
+      const lesImg=q.in.img, imgs=Sy.i.filter(x=>x[0]!==lesImg), img=(imgs.length?imgs:Sy.i)[Math.floor(Math.random()*Math.min((imgs.length||Sy.i.length),4))];
+      const opts=mpSh([Sy[key],...cand.slice(0,C.opt-1).map(j=>SYMB[j][key])]);
+      return {kind:'sym',f,i:si,img,opts,c:opts.indexOf(Sy[key]),a:null,from}; }
+    const ord=mpSh(q.opts.map((_,j)=>j)); return {kind:'les',q,opts:ord.map(j=>q.opts[j]),c:ord.indexOf(q.c),a:null,from}; };
+  return mpSh([...own.map(q=>mk(q,t)),...prevAll.map(q=>mk(q,'prev'))]); }
+function mpStart(t,practice){ if(!mpOn(t)) return; if(!practice&&!mpPassed(t)&&mpLeft(t)<=0) return mpLockModal(t);
+  const qs=mpBuild(t); [...new Set(qs.filter(q=>q.kind==='sym').map(q=>symChunk(q.i)))].forEach(c=>symLoadChunk(c));
+  MPQ={t,practice:!!practice,qs,i:0,ok:0}; st.view='mp'; window.scrollTo(0,0); mpView(); }
+function mpImg(Q){ return Q.kind==='sym'?symImg(Q.img[0]):P(Q.q.in.img); }
+function mpView(){ if(!MPQ) return mpExit(); const C=MPCFG[MPQ.t], Q=MPQ.qs[MPQ.i], a=Q.a, src=mpImg(Q), right=a!==null&&a===Q.c;
+  if(Q.kind==='sym'&&isBlank(src)&&(Q.w=(Q.w||0)+1)<20){ symLoadChunk(symChunk(Q.i)); setTimeout(()=>{ if(MPQ&&MPQ.qs[MPQ.i]===Q) mpView(); },300); }
+  const lc=t=>/^[A-Z][a-zë]+(\s|$)/.test(t)&&!/^(Sint|Maria|Christus|God|Venus|Jupiter|Apollo|Mars|Diana|Minerva|Fortuna|Cupido|Bacchus|Mercurius|Neptunus|Vulcanus|Hercules|Medusa|Danaë|Pan|Tobias|Johannes|Petrus|Mozes|Eva|Adam)/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t;
+  let ask, cap, fbh, exp;
+  if(Q.kind==='sym'){ const Sy=SYMB[Q.i];
+    ask=Q.f==='mean'?`Op dit schilderij zie je: <b>${lc(Sy.n)}</b>. Waar staat dat symbool hier voor?`:`Welk symbool zie je hier? ${/^(Sint|Heilige|De apostel|De evangelist)/i.test(Sy.m)?'Het hoort bij':'Het betekent'}: <b>${lc(Sy.m)}</b>.`;
+    cap=`${Q.img[2]||''}${Q.img[3]?', '+Q.img[3]:''}`; fbh=`${Sy.n}: ${lc(Sy.m)}.`; exp=Sy.e; }
+  else { ask=Q.q.question; cap=`${Q.q.in.a||''}${Q.q.in.t?', <i>'+Q.q.in.t+'</i>':''}`; fbh=`${Q.q.name||''}`; exp=Q.q.exp||''; }
+  const pin=a!==null&&Q.kind==='sym'&&SYMPIN[Q.img[0]];
+  const title=MPQ.practice?'Oefenronde':'Meesterproef';
+  $(`<div>
+    <div class="hdr"><button class="chip" onclick="mpQuit()">✕ Stoppen</button><span class="muted" style="font-size:.85rem">${MPQ.i+1} van ${MPQ.qs.length}</span></div>
+    <div class="progress"><i style="width:${(MPQ.i+(a===null?0:1))/MPQ.qs.length*100}%"></i></div>
+    <div class="mini"><div class="photo">${pin?`<span class="ph-pinw"><img src="${src}" alt="">${[].concat(pin).map(p=>`<span class="sa-pin" style="left:${p.x}%;top:${p.y}%"><i></i><b></b></span>`).join('')}</span>`:`<img src="${src}" alt="">`}</div>${a!==null&&cap?`<p class="muted" style="font-size:.85rem;margin:4px 0 0">${cap}</p>`:''}</div>
+    <div class="qcol"><div class="eyebrow" style="margin-top:8px">${title} · Deel ${C.deel}${Q.from==='prev'?' · herhaling':''}</div>
+    <p style="font-size:1.05rem;margin:8px 0">${ask}</p>
+    <div class="opts${a===null?' open':''}">${Q.opts.map((o,j)=>{ let cls=''; if(a!==null){ if(j===Q.c) cls='ok'; else if(j===a) cls='bad'; }
+      return `<button class="opt ${cls}" ${a!==null?'disabled':''} onclick="mpAnswer(${j})"><span class="l">${L[j]}</span><span>${o}</span></button>`; }).join('')}</div>
+    ${a!==null?`<div class="fbx ${right?'ok':'bad'}" id="fb"><div class="fbx-head"><span class="fbx-ic">${right?'✓':'✗'}</span><b>${right?'Goed!':'Helaas.'} ${fbh}</b></div><p class="fbx-exp">${exp}</p></div>
+      <div class="bnav"><button class="btn primary" onclick="mpNext()">${MPQ.i<MPQ.qs.length-1?'Volgende →':'Bekijk je uitslag →'}</button></div>`:''}
+    </div></div>`); }
+function mpAnswer(j){ const Q=MPQ.qs[MPQ.i]; if(Q.a!==null) return; Q.a=j; if(j===Q.c){ MPQ.ok++; try{ sfx('correct'); }catch(e){} } else { try{ sfx('wrong'); }catch(e){} }
+  mpView(); setTimeout(()=>{ const f=document.getElementById('fb'); if(f) f.scrollIntoView({behavior:'smooth',block:'center'}); },60); }
+function mpNext(){ if(MPQ.i<MPQ.qs.length-1){ MPQ.i++; mpView(); window.scrollTo(0,0); return; } mpDone(); }
+function mpQuit(){ if(MPQ&&!MPQ.practice&&MPQ.qs.some(q=>q.a!==null)){ if(!confirmStop()) return; const o=mpTry(MPQ.t); o.fails++; o.day=dqDay(); save(); } MPQ=null; mpExit(); }
+function confirmStop(){ return window.__mpStopOk?true:(window.__mpStopOk=true, (()=>{ try{ toast('Tik nog een keer op Stoppen. Een afgebroken meesterproef telt als poging.'); }catch(e){} return false; })()); }
+function mpExit(){ window.__mpStopOk=false; try{ if(st.t&&TRACKS[st.t]) return home(); }catch(e){} hub(); }
+function mpDone(){ const t=MPQ.t, C=MPCFG[t], n=MPQ.qs.length, ok=MPQ.ok, pass=ok>=C.need, pr=MPQ.practice; const o=mpTry(t);
+  if(!pr){ o.best=Math.max(o.best||0,ok); if(pass){ st.mpPass=st.mpPass||{}; if(!st.mpPass[t]) st.mpPass[t]=dqDay(); try{ xpAdd(25,'meesterproef geslaagd'); }catch(e){} } else { o.fails++; o.day=dqDay(); } save(); }
+  const nx=DEEL_CHAIN[DEEL_CHAIN.indexOf(t)+1], nxT=TRACKS[nx], left=mpLeft(t);
+  const wrong=MPQ.qs.filter(q=>q.a!==q.c).map(q=>q.kind==='sym'?`<small><b>${SYMB[q.i].n}</b>: ${SYMB[q.i].m}</small>`:`<small><b>${q.q.name||''}</b>: ${q.q.opts[q.q.c]}</small>`);
+  MPQ=null; window.__mpStopOk=false;
+  const btns = pr ? `<button class="btn primary" onclick="mpStart('${t}',true)">Nog een oefenronde</button>${mpPassed(t)||left<=0?'':`<button class="btn" style="margin-top:8px" onclick="mpStart('${t}')">Start de meesterproef</button>`}`
+    : pass ? (isOpen(nx)?`<button class="btn primary" onclick="setTrack('${nx}');openRound(0)">Door naar ${SHORT[nx]||nxT.title} →</button>`:`<p class="muted">${SHORT[nx]||nxT.title} gaat morgen om 8:00 open.</p>`)
+    : left>0 ? `<button class="btn primary" onclick="mpStart('${t}',true)">Eerst een oefenronde</button><button class="btn" style="margin-top:8px" onclick="mpStart('${t}')">Nog een poging (${left} over vandaag)</button>`
+    : `<p class="muted">Je drie pogingen van vandaag zitten erop. Morgen om 8:00 krijg je er weer drie. Een oefenronde kan altijd.</p><button class="btn primary" onclick="mpStart('${t}',true)">Oefenronde</button>`;
+  $(`<div><div class="hdr"><button class="chip" onclick="mpExit()">‹ Terug</button></div>
+    <div class="card center award" style="margin-top:16px"><div class="eyebrow">${pr?'Oefenronde':'Meesterproef'} · Deel ${C.deel}</div>
+    <div class="serif" style="font-size:2.4rem;color:var(--gold2)">${ok} / ${n}</div>
+    <p>${pr?`In de echte meesterproef heb je er <b>${C.need}</b> goed nodig.`:pass?`<b>Geslaagd!</b> Je had er ${C.need} nodig.`:`Net niet: je had er <b>${C.need}</b> goed nodig.`}</p>
+    ${wrong.length?`<div class="card" style="text-align:left;margin-top:10px"><b>Nog even herhalen:</b><br>${wrong.join('<br>')}</div>`:''}
+    <div style="display:flex;flex-direction:column;margin-top:12px">${btns}</div></div></div>`); window.scrollTo(0,0); }
+function mpLockModal(t){ const G=GUIDES[guideOf(t)], m=document.createElement('div'); m.className='lb gl-modal'; m.onclick=()=>m.remove();
+  m.innerHTML=`<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${G.svg(0,false)}</div><div class="ob-bubble"><b>Je drie pogingen van vandaag zitten erop.</b><br>Morgen om 8:00 krijg je er weer drie. Doe vanavond nog een oefenronde, dan lukt het morgen vast.</div><button class="btn primary big" onclick="this.closest('.lb').remove();mpStart('${t}',true)">Oefenronde</button><button class="btn" style="margin-top:8px" onclick="this.closest('.lb').remove()">Tot morgen!</button></div>`; document.body.appendChild(m); }
+function mpCard(){ const t=st.t; if(!mpOn(t)) return ''; const C=MPCFG[t], o=mpTry(t), done=trackDone(t)||st.beta;
+  if(!done) return `<div class="round soon tlcard"><div class="num">🎓</div><div><div class="t">Meesterproef Deel ${C.deel}</div><div class="s">${C.n} vragen over alles uit dit deel${C.prev?', plus herhaling van eerdere delen':''}. Haal je er ${C.need}, dan gaat het volgende deel open. Beschikbaar als je de vier lessen hebt afgerond.</div></div></div>`;
+  if(mpPassed(t)) return `<div class="round resume tlcard"><div class="num">🎓</div><div><div class="t">Meesterproef Deel ${C.deel} ✓</div><div class="s">Geslaagd${o.best?` · beste score ${o.best}/${C.n}`:''}. <a href="#" onclick="event.preventDefault();mpStart('${t}',true)">Oefenronde doen</a></div></div></div>`;
+  const left=mpLeft(t);
+  return `<div class="round resume tlcard"><div class="num">🎓</div><div><div class="t">Meesterproef Deel ${C.deel}</div><div class="s">${C.n} vragen${C.prev?' (met herhaling)':''}, je hebt er ${C.need} goed nodig. Daarna gaat het volgende deel open. Pogingen vandaag: ${left} van 3.</div>
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn small" onclick="mpStart('${t}',true)">Oefenronde</button><button class="btn small primary" onclick="mpStart('${t}')" ${left?'':'disabled'}>Start meesterproef</button></div></div></div>`; }
+
 /* SYMPIN: pijltje naar het symbool, per afbeelding (x,y in %) */
 const SYMPIN={s204:{x:31.5,y:54}};
 function sspView(){ if(!SSQ) return hub(); st.view='ssp'; const Q=SSQ.qs[SSQ.i], Sy=SYMB[Q.i], a=Q.a, src=symImg(Q.img[0]);
@@ -15410,7 +15495,7 @@ const groupOf=t=>(ROUTE_GROUPS.find(g=>g.tr.includes(t))||ROUTE_GROUPS[0]).id;
 let routeTab=null;
 function tilesHtml(tab){ const g=ROUTE_GROUPS.find(x=>x.id===tab); return `<div class="tiles">${g.tr.map(t=>{ const b=trackBar(t),lock=!isOpen(t),cur=st.t===t,dn=trackDone(t),d=diffOf(t);
     return `<button class="tile ${cur?'cur':''} ${lock?'locked':''}" ${lock?'':`onclick="pickRoute('${t}')"`}>${cur?'<span class="now">nu bezig</span>':''}${grandSVG(t,lock,!dn)}
-      <div class="tn">${SHORT[t]||TRACKS[t].title}</div><div class="tm">${lock?(DEEL_CHAIN.includes(t)?(trackDone(DEEL_CHAIN[DEEL_CHAIN.indexOf(t)-1])?'🔒 Morgen om 8:00 open':'🔒 Gaat open na '+(SHORT[DEEL_CHAIN[DEEL_CHAIN.indexOf(t)-1]]||'').replace(/^Deel \d: /,'')):'🔒 Gaat open na De basis'):dn?'🏅 voltooid':(CITY[t]?CITY[t]+' · ':'')+b.d+'/'+b.n+(' lessen')}${d&&!lock?' · '+DIFFS[d].ic:''}</div>
+      <div class="tn">${SHORT[t]||TRACKS[t].title}</div><div class="tm">${lock?(DEEL_CHAIN.includes(t)?(trackDone(DEEL_CHAIN[DEEL_CHAIN.indexOf(t)-1])?(mpOn(DEEL_CHAIN[DEEL_CHAIN.indexOf(t)-1])&&!mpPassed(DEEL_CHAIN[DEEL_CHAIN.indexOf(t)-1])?'🔒 Na de meesterproef':'🔒 Morgen om 8:00 open'):'🔒 Gaat open na '+(SHORT[DEEL_CHAIN[DEEL_CHAIN.indexOf(t)-1]]||'').replace(/^Deel \d: /,'')):'🔒 Gaat open na De basis'):dn?'🏅 voltooid':(CITY[t]?CITY[t]+' · ':'')+b.d+'/'+b.n+(' lessen')}${d&&!lock?' · '+DIFFS[d].ic:''}</div>
       ${lock?'':`<div class="pbar"><i style="width:${b.pct}%"></i></div>`}</button>`; }).join('')}</div>`; }
 const segHtml=(tab,fn)=>`<div class="seg">${ROUTE_GROUPS.filter(g=>fn!=='setRouteTab'||g.id!=='mus').map(g=>`<button class="${g.id===tab?'on':''}" onclick="${fn}('${g.id}')">${g.ic}<br>${SEGN[g.id]}</button>`).join('')}</div>`;
 const segNote=tab=>tab==='spec'?(basisDone()||st.beta?'':`<p class="muted" style="font-size:.84rem;margin:-4px 2px 10px">Gaan open zodra je <b>De basis</b> hebt afgerond.</p>`):tab==='symb'?`<p class="muted" style="font-size:.84rem;margin:-4px 2px 10px">Begin met <b>De basis</b>${basisDone()||st.beta?'':'; daarna gaan de volgende delen en de specialisaties open'}.</p>`:tab==='mus'?`<p class="muted" style="font-size:.84rem;margin:-4px 2px 10px">Twaalf musea, elk in drie lessen. Ideaal als voorbereiding op een bezoek.</p>`:tab==='hg'?`<p class="muted" style="font-size:.84rem;margin:-4px 2px 10px">Acht niveaus kunst- en vaderlandse geschiedenis, van de middeleeuwen tot nu.</p>`:'';
@@ -15833,7 +15918,7 @@ function home(){
       </div>`).join('')}
     </div>
     ${badgeShelf()}
-    ${finalCard()}
+    ${typeof mpCard==='function'?mpCard():''}${finalCard()}
     <div class="row" style="justify-content:center;margin-top:12px"><button class="chip gold" onclick="openFav('home')">♥ Mijn museum${favCount()?' ('+favCount()+')':''}</button><button class="chip" onclick="glossary()">📖 Begrippenlijst</button><button class="chip" onclick="startIntro('paths')">🎓 Startcursus</button></div><button class="sym-card" onclick="startSym()"><span class="hk-gilt sm sc-fr"><span class="hk-mat"><img src="${P('q1')}" alt=""></span></span><span><b class="sc-t">Symbolen oefenen</b><br><span class="muted">${lvCount()} levels · record ${st.symBest||0}</span></span><span class="sc-go">›</span></button>
     ${betaToggle()}
     <p class="muted center" id="cloud" style="font-size:.82rem;margin-top:14px">${cloudLabel()}</p>
@@ -16129,7 +16214,7 @@ function big(){
       <div class="row" style="justify-content:center;margin-top:12px">${[['b','Te moeilijk'],['m','Precies goed'],['g','Te makkelijk']].map(([k,t])=>`<button class="btn ${k==='m'?'primary':''}" onclick="diffAnswer('${k}')">${t}</button>`).join('')}</div></div>`;
   }
   const bd=st.bigStep>=0&&st.bigStep<n&&(st.bigStep in bres(st.r));
-  $(h+(bd||st.bigStep===-1?'':st.bigStep>=n?(roundComplete(st.r)?(()=>{ const nx=DEEL_CHAIN[DEEL_CHAIN.indexOf(st.t)+1]; if(DEEL_CHAIN.includes(st.t)&&nx&&trackDone(st.t)) return isOpen(nx)?nextBar('Door naar '+(SHORT[nx]||TRACKS[nx].title)+' →',`setTrack('${nx}');openRound(0)`,null,'hub()'):nextBar('Naar het hoofdmenu','hub()',null,'hub()'); return nextBar(st.t==='basis'?'Naar de kunstkennersles 🎓':nextLabel(),st.t==='basis'?'nav(1)':'goNext()',null,'hub()'); })().replace('aria-label="Vorige vraag">‹','aria-label="Hoofdmenu">⌂'):`<div class="bnav"><button class="btn" onclick="nav(-1)">‹ Vorige</button><button class="btn primary" onclick="hub()">Naar het hoofdmenu</button></div>`):`<button class="bnav-s" onclick="nav(-1)">‹ Vorige</button>`)+'</div>'); fmtScroll(); qLayout();
+  $(h+(bd||st.bigStep===-1?'':st.bigStep>=n?(roundComplete(st.r)?(()=>{ const nx=DEEL_CHAIN[DEEL_CHAIN.indexOf(st.t)+1]; if(DEEL_CHAIN.includes(st.t)&&nx&&trackDone(st.t)) return (mpOn(st.t)&&!mpPassed(st.t))?nextBar('Naar de meesterproef →','home()',null,'hub()'):isOpen(nx)?nextBar('Door naar '+(SHORT[nx]||TRACKS[nx].title)+' →',`setTrack('${nx}');openRound(0)`,null,'hub()'):nextBar('Naar het hoofdmenu','hub()',null,'hub()'); return nextBar(st.t==='basis'?'Naar de kunstkennersles 🎓':nextLabel(),st.t==='basis'?'nav(1)':'goNext()',null,'hub()'); })().replace('aria-label="Vorige vraag">‹','aria-label="Hoofdmenu">⌂'):`<div class="bnav"><button class="btn" onclick="nav(-1)">‹ Vorige</button><button class="btn primary" onclick="hub()">Naar het hoofdmenu</button></div>`):`<button class="bnav-s" onclick="nav(-1)">‹ Vorige</button>`)+'</div>'); fmtScroll(); qLayout();
 }
 function bigAnswer(k){ const wasA=(st.bigStep in bres(st.r)); bres(st.r)[st.bigStep]=k; try{ const ok=k===TR(st.r).big.details[st.bigStep].c; cameoNote(ok); if(!wasA){ if(ok) try{ sfx('correct'); }catch(e){} firstMark(K(st.r,st.t)+'|b|'+st.bigStep,ok); ansReward(ok,'b'); } }catch(e){} big(); setTimeout(()=>{const c=document.getElementById('fb'); c&&c.scrollIntoView({behavior:'smooth',block:'start'});},80); }
 
@@ -18007,9 +18092,10 @@ function splitDeel3(){ if(TRACKS.d3) return; const B=TRACKS.basis, M=TRACKS.mix;
   try{ ROUNDS=TRACKS[st.t].rounds; BADGES=TRACKS[st.t].badges; }catch(e){}
 }
 function deelOpen(t){ const i=DEEL_CHAIN.indexOf(t); if(i<=0) return true; if(st.beta||st.devAll) return true;
-  if(TRACKS[t].rounds.some((x,r)=>roundDone(r,t)>0)) return true; const p=DEEL_CHAIN[i-1]; if(!trackDone(p)) return false; if(i<=2) return true;
+  if(TRACKS[t].rounds.some((x,r)=>roundDone(r,t)>0)) return true; const p=DEEL_CHAIN[i-1]; if(!trackDone(p)) return false; if(mpOn(p)&&!mpPassed(p)) return false; if(i<=2) return true;
   const d=(st.deelDone||{})[p]; return !d||dqDay()>d; }
 function deelLockText(t){ const i=DEEL_CHAIN.indexOf(t), p=DEEL_CHAIN[i-1], T=TRACKS[t], P=TRACKS[p];
+  if(trackDone(p)&&mpOn(p)&&!mpPassed(p)) return `<b>Eerst de meesterproef van ${P.title}.</b><br>Je hebt alle lessen afgerond. Haal nu de meesterproef, dan gaat ${T.title} open.`;
   return trackDone(p)?`<b>${T.title} gaat morgen om 8:00 open.</b><br>Je hebt ${P.title} afgerond. Na een nachtje slapen onthoud je het veel beter. Tot morgen!`:`<b>Eerst ${P.title}.</b><br>${i<=2?`Rond ${P.title} af, dan kun je meteen door.`:`Rond ${P.title} af. ${T.title} gaat de ochtend daarna om 8:00 open.`}`; }
 function deelLockModal(t){ const G=GUIDES[guideOf(t)], m=document.createElement('div'); m.className='lb gl-modal'; m.onclick=()=>m.remove();
   m.innerHTML=`<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${G.svg(0,false)}</div><div class="ob-bubble">${deelLockText(t)}</div><button class="btn primary big" onclick="this.closest('.lb').remove()">Oké</button></div>`; document.body.appendChild(m); }
@@ -18030,7 +18116,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612082355';
+const BUILD='202612090010';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
