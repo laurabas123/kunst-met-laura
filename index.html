@@ -398,7 +398,7 @@ b,strong{font-weight:800}
 .hk-plaque{margin:-8px auto 0;position:relative;max-width:270px;padding:9px 18px;background:linear-gradient(180deg,#e2c27a,#a9803a);color:#1d1408;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.45)}.hk-plaque b{display:block;font-family:var(--serif);font-weight:600;font-size:1.2rem;line-height:1.15}.hk-plaque small{display:block;font-size:.78rem;margin-top:2px}
 .hk-cta{display:block;margin:14px auto 4px;min-height:48px;padding:0 32px;border-radius:24px;border:1px solid var(--gold);background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:1rem;cursor:pointer}.hk-cta:hover{background:rgba(215,180,106,.12)}
 .rv-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer;margin:0 0 14px;padding:12px 14px;border-radius:14px;border:1px solid rgba(215,180,106,.55);background:linear-gradient(135deg,rgba(215,180,106,.16),rgba(31,58,120,.25));position:relative;overflow:hidden}.rv-card.done{border-color:rgba(215,180,106,.3);background:rgba(255,255,255,.04)}
-.rv-ic{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;color:#1a1408;background:var(--gold2,#d7b46a)}.rv-card.done .rv-ic{background:rgba(215,180,106,.25);color:var(--gold2,#d7b46a)}
+.rv-ic{flex:0 0 44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--gold2,#d7b46a);background:rgba(10,16,32,.55);box-shadow:inset 0 0 0 1px rgba(215,180,106,.55)}.rv-ic .ico{width:22px;height:22px}.rv-card.done .rv-ic{color:#8fc4a4;box-shadow:inset 0 0 0 1px rgba(143,196,164,.5)}.t3-tr{width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:var(--gold2,#d7b46a)}.t3-md{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:.7rem;font-weight:700;color:#1a1408}.t3-md.m1{background:linear-gradient(145deg,#f3d98b,#c99a3a)}.t3-md.m2{background:linear-gradient(145deg,#e6e9ef,#9aa3b2)}.t3-md.m3{background:linear-gradient(145deg,#e7b08a,#a8673f)}
 .rv-tx{flex:1;display:flex;flex-direction:column;gap:2px}.rv-tx small{color:var(--muted);font-size:.8rem}.rv-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.06)}.rv-bar i{display:block;height:100%;background:var(--gold2,#d7b46a)}
 .rv-also{display:flex;gap:10px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);font-size:.85rem}.rv-also img{width:56px;height:68px;object-fit:cover;border:3px solid #c9a24e;border-radius:3px;flex:0 0 auto}
 .km{border:1px solid rgba(215,180,106,.35);border-radius:16px;padding:14px;margin:0 0 16px;background:rgba(255,255,255,.03)}.km-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:10px}.km-big{font-family:'Corm',serif;font-size:1.6rem;color:var(--gold2,#d7b46a)}.km-big small{font-family:inherit;font-size:.9rem;color:var(--muted)}
@@ -1613,7 +1613,7 @@ function spotPool(){ if(SPOT_POOL) return SPOT_POOL; const P0={}, seen=new Set()
 function spotTip(k){ return STYLE_TELL[k]||''; }
 function spotNote(img){ const N=window.KGC_NOTE||{}; for(const t in N){ if(N[t]&&N[t][img]) return N[t][img]; } return KGC_DNOTE[img]?'Het is '+KGC_DNOTE[img]+'.':''; }
 function spotDay(){ const d=dqDay(); if(!st.spot||st.spot.day!==d) st.spot={day:d,done:false}; return st.spot; }
-function spotCard(){ const S=spotDay(); return `<button class="rv-card" onclick="spotStart()"><span class="rv-ic">🔍</span><span class="rv-tx"><b>Stijlspotter</b><small>${S.done?`Vandaag ${S.score}/${SPOT_N} goed · morgen weer`:'10 schilderijen uit alle stijlen: welke stijl?'}</small></span></button>`; }
+function spotCard(){ const S=spotDay(); return `<button class="rv-card" onclick="spotStart()"><span class="rv-ic">${ico('spot')}</span><span class="rv-tx"><b>Stijlspotter</b><small>${S.done?`Vandaag ${S.score}/${SPOT_N} goed · morgen weer`:'10 schilderijen uit alle stijlen: welke stijl?'}</small></span></button>`; }
 function spotTopConf(){ return Object.entries(st.spotConf||{}).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>0); }
 function spotStart(){ const S=spotDay(); if(S.done) return spotDone(true); const P0=spotPool(), keys=SPOT_ORD.filter(k=>P0[k].length);
   if(st.spotConf&&Object.keys(st.spotConf).some(x=>!SPOT_ORD.includes(x.split('>')[0]))) st.spotConf={};
@@ -4991,12 +4991,13 @@ function napExit(){ const d=document.querySelector('.nap'); if(!d) return; const
   setTimeout(()=>{ d.classList.add('gone'); },2700);
   setTimeout(()=>{ try{ musStop(); }catch(e){} d.remove(); NAP_BUSY=false; if(st.view==='board') boardView(); },4300); }
 
+const ICO={"route": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5l-2 5-5 2 2-5z\"/><circle cx=\"12\" cy=\"12\" r=\".6\" fill=\"currentColor\"/>", "spot": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5\"/><path d=\"M8 10.5a2.5 2.5 0 0 1 2.5-2.5\"/>", "redo": "<path d=\"M19 12a7 7 0 1 1-2.05-4.95\"/><path d=\"M19 4.5v3.5h-3.5\"/>", "check": "<path d=\"M6 12.5l4 4 8-9\"/>", "fame": "<circle cx=\"12\" cy=\"9\" r=\"5\"/><path d=\"M9 13.2L7.5 21l4.5-2.5 4.5 2.5L15 13.2\"/>", "glass": "<path d=\"M7 3h10M7 21h10M8 3c0 4 8 5 8 9s-8 5-8 9M16 3c0 4-8 5-8 9s8 5 8 9\"/>", "museum": "<path d=\"M3 9.5L12 4l9 5.5M4.5 20h15M6 10.5v7M10 10.5v7M14 10.5v7M18 10.5v7M3.5 20h17\"/>", "cap": "<path d=\"M2.5 9L12 5l9.5 4-9.5 4z\"/><path d=\"M6.5 11v4.5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11M21.5 9v5\"/>", "heart": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.3 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z\"/>", "trophy": "<path d=\"M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6M10 17h4v3h-4z\"/>"}; function ico(k,c){ return `<svg class="ico${c?" "+c:""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]||""}</svg>`; }
 /* ---------- top 3 op het startscherm ---------- */
 let TOP3=null, TOP3T=0;
 function top3HTML(){ if(Date.now()-TOP3T>60000) top3Load(); const me=st.comp&&st.comp.ok===true; const medal=['🥇','🥈','🥉'];
   const rows=(TOP3||[]).slice(0,3);
-  return `<button class="t3" onclick="boardView()"><div class="t3-h"><b>🏆 Testerscompetitie</b><span>${me?'Je doet mee':'Doe mee'} ›</span></div>
-   ${rows.length?rows.map((x,i)=>`<div class="t3-r ${x.id===st.uid?'me':''}"><span>${medal[i]}</span><b>${esc(x.name)}</b><small>${rankOk(x.xp)} punten</small></div>`).join(''):`<div class="t3-e">${TOP3===null?'Scorebord laden…':'Nog niemand op het scorebord. Word jij de eerste?'}</div>`}<div class="t3-u">1 punt per goed antwoord in de modules · bij gelijke stand wint wie de minste fouten maakte</div></button>`; }
+  return `<button class="t3" onclick="boardView()"><div class="t3-h"><b>${ico('trophy','t3-tr')}Testerscompetitie</b><span>${me?'Je doet mee':'Doe mee'} ›</span></div>
+   ${rows.length?rows.map((x,i)=>`<div class="t3-r ${x.id===st.uid?'me':''}"><span><i class="t3-md m${i+1}">${i+1}</i></span><b>${esc(x.name)}</b><small>${rankOk(x.xp)} punten</small></div>`).join(''):`<div class="t3-e">${TOP3===null?'Scorebord laden…':'Nog niemand op het scorebord. Word jij de eerste?'}</div>`}<div class="t3-u">1 punt per goed antwoord in de modules · bij gelijke stand wint wie de minste fouten maakte</div></button>`; }
 async function top3Load(){ if(!sbOn()) return; TOP3T=Date.now(); try{ const r=await sbFetch('scoreboard?select=id,name,xp&order=xp.desc&limit=3'); const j=await r.json(); TOP3=Array.isArray(j)?j:[]; }catch(e){ TOP3=TOP3||[]; } const el=document.getElementById('top3'); if(el&&st.view==='start') el.innerHTML=top3HTML(); }
 /* ---------- scorebord ---------- */
 async function boardView(){ lauraTip('board'); st.view='board'; save(); const me=st.comp&&st.comp.ok===true;
@@ -6883,7 +6884,7 @@ function hofEnc(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o))))
 function hofDec(x){ try{ x=x.replace(/-/g,'+').replace(/_/g,'/'); return JSON.parse(decodeURIComponent(escape(atob(x)))); }catch(e){ return null; } }
 function hofLink(){ return 'https://kunstmetlaura.nl/#hof='+hofEnc(hofData()); }
 function hofCard(){ const D=hofData(), nf=Object.keys(st.friends||{}).length; const no=D.d.length+D.ic;
-  return `<button class="rv-card ew-card" onclick="hofView()"><span class="rv-ic">🏆</span><span class="rv-tx"><b>Hall of Fame</b><small>${D.nb} ${D.nb===1?'badge':'badges'} · ${no} ${no===1?'oorkonde':'oorkondes'}${nf?` · ${nf} ${nf===1?'vriend':'vrienden'}`:''}</small></span></button>`; }
+  return `<button class="rv-card ew-card" onclick="hofView()"><span class="rv-ic">${ico('fame')}</span><span class="rv-tx"><b>Hall of Fame</b><small>${D.nb} ${D.nb===1?'badge':'badges'} · ${no} ${no===1?'oorkonde':'oorkondes'}${nf?` · ${nf} ${nf===1?'vriend':'vrienden'}`:''}</small></span></button>`; }
 function withTrack(t,fn){ const o=st.t; setTrack(t); try{ return fn(); } finally{ setTrack(o); } }
 const TIERNM={g:'goud',z:'zilver',b:'brons'};
 function hofMedal(t,r,tk){ return `<span class="hof-m t-${tk}" title="Les ${r+1} · ${TIERNM[tk]}"><b>${['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][r]||r+1}</b></span>`; }
@@ -8075,7 +8076,7 @@ function rvBadCount(){ const {badDue,badFresh}=rvQueue(); return badDue.length+b
 function rvDone(){ return st.rvDay===rvNow(); }
 function rvCard(){ const n=rvReady(), done=rvDone(), M=rvMeter();
   const sub=done?`Klaar voor vandaag · ${M.mast} van ${M.seen} beheerst`:n?`${n} kaarten klaar${(()=>{const b=rvBadCount();return b?` · ${Math.min(b,n)} eerder fout`:''})()} · 3 minuten`:'Speel een les, dan komen de vragen hier terug';
-  return `<button class="rv-card ${done?'done':''}" onclick="${n||done?'rvStart()':'meterView()'}"><span class="rv-ic">${done?'✓':'↻'}</span><span class="rv-tx"><b>Herhaalronde</b><small>${sub}</small></span><span class="rv-bar"><i style="width:${M.seen?Math.round(M.mast/M.seen*100):0}%"></i></span></button>`; }
+  return `<button class="rv-card ${done?'done':''}" onclick="${n||done?'rvStart()':'meterView()'}"><span class="rv-ic">${ico(done?'check':'redo')}</span><span class="rv-tx"><b>Herhaalronde</b><small>${sub}</small></span><span class="rv-bar"><i style="width:${M.seen?Math.round(M.mast/M.seen*100):0}%"></i></span></button>`; }
 function rvStart(){ try{ setTimeout(()=>lauraTip('rv'),300); }catch(e){} const items=rvPick(); if(!items.length){ return meterView(); } RV={items,i:0,ans:[]}; st.view='rv'; save(); rvView(); scrollTo(0,0); }
 function rvView(){ if(!RV) return hub(); st.view='rv'; const x=RV.items[RV.i], q=x.q, a=RV.ans[RV.i], box=(rvS()[x.k]||{}).box||0;
   $(`<div class="dq rv"><div class="top"><button class="btn small" onclick="rvQuit()">✕ Stoppen</button><span class="dq-clock">${RV.i+1}/${RV.items.length}</span></div>
@@ -8178,7 +8179,7 @@ function ewFeedback(E){ try{ const M=st.ewMix||{}, G=(E&&E.mix)||{}; let best=nu
   const col=c=>{ const E2=EW_EX[c]; if(!E2) return ''; const x=imgMeta(E2.img); return `<div class="ew-fb-c"><div class="ew-fb-img" onclick="lb('${x.img}','${String((x.a||'')+' · '+(x.t||'')).replace(/'/g,'&#39;')}')"><img src="${P(x.img)}" alt=""></div><b>${c}e eeuw</b><small>${E2.p}</small><span class="ew-fb-cap">${x.a||''}, <i>${x.t||''}</i></span><ul>${E2.c.map(t=>`<li>${t}</li>`).join('')}</ul></div>`; };
   return `<div class="ew-fb"><div class="ew-fb-h"><span class="ew-fb-av">${lauraSVG(0,true)}</span><p>Ik zie dat je vaak de <b>${a}e</b> en de <b>${b}e eeuw</b> door elkaar haalt${nm}. Geen zorgen, dat overkomt kenners ook. Let hierop:</p></div><div class="ew-fb-g">${col(a)}${col(b)}</div><button class="btn" style="width:100%;margin-top:10px" onclick="ewPractice(${a},${b})">Oefen dit in Stijlen herkennen →</button></div>`; }catch(e){ return ''; } }
 function ewPractice(a,b){ const r={13:0,14:0,15:1,16:2,17:3,18:4,19:5}[Math.min(a,b)]??6; try{ setTrack('stijl'); go(r,{view:'q',i:0},'stijl'); }catch(e){ try{ setTrack('stijl'); home(); }catch(e2){ hub(); } } }
-function ewCard(){ return `<button class="rv-card ew-card" onclick="ewStart()"><span class="rv-ic">⏳</span><span class="rv-tx"><b>Raad de eeuw</b><small>${st.ewBest?'Record: '+st.ewBest+' van 100':'Plaats 10 schilderijen in hun tijd'}</small></span></button>`; }
+function ewCard(){ return `<button class="rv-card ew-card" onclick="ewStart()"><span class="rv-ic">${ico('glass')}</span><span class="rv-tx"><b>Raad de eeuw</b><small>${st.ewBest?'Record: '+st.ewBest+' van 100':'Plaats 10 schilderijen in hun tijd'}</small></span></button>`; }
 
 /* ---------- Museummodus: in het museum kies je een werk en Laura vertelt ---------- */
 let MMQ='';
@@ -8212,7 +8213,7 @@ function mmWork(img){ const x=mmAll().find(o=>o.img===img); if(!x) return mmView
     <button class="btn ${seen?'':'primary'} big" style="margin-top:14px" onclick="mmSeen('${img}')">${seen?'✓ Gezien in het echt':'Ik sta ervoor!'}</button>
     <button class="btn" style="margin-top:8px;width:100%" onclick="setTrack('${x.t0}');openRound(${x.r})">Speel de les bij dit werk</button></div>`); scrollTo(0,0); }
 function mmSeen(img){ st.mmSeen=st.mmSeen||{}; if(!st.mmSeen[img]){ st.mmSeen[img]=Date.now(); xpAdd(15); try{ sfx('correct'); }catch(e){} toast('✓ In het echt gezien: +15 XP'); } save(); mmWork(img); }
-function mmCard(){ const n=Object.keys(st.mmSeen||{}).length; return `<button class="rv-card ew-card" onclick="mmView()"><span class="rv-ic">🏛</span><span class="rv-tx"><b>Museummodus</b><small>${n?n+' werken in het echt gezien':'Sta je in een museum? Laura vertelt bij elk werk'}</small></span></button>`; }
+function mmCard(){ const n=Object.keys(st.mmSeen||{}).length; return `<button class="rv-card ew-card" onclick="mmView()"><span class="rv-ic">${ico('museum')}</span><span class="rv-tx"><b>Museummodus</b><small>${n?n+' werken in het echt gezien':'Sta je in een museum? Laura vertelt bij elk werk'}</small></span></button>`; }
 
 /* ---------- Eindexamen en diploma Iconoloog ---------- */
 let DX=null; const DX_N=10, DX_PASS=8;
@@ -8237,7 +8238,7 @@ function icoDiploma(ok){ st.view='diploma'; const D=st.diploma||{d:Date.now(),sc
    <p>de opleiding Kunst met Laura heeft voltooid en de eindtoets heeft behaald met ${D.score} van ${DX_N} punten.<br>Zij of hij kan een schilderij beschrijven, herkennen, dateren, in zijn tijd plaatsen en op echtheid beoordelen.</p>
    <div class="dip-f"><span>${dt}</span><span class="dip-sig">Laura Bas</span></div></div></div>
    <button class="btn primary big" style="margin-top:14px" onclick="try{navigator.share({title:'Diploma Iconoloog',text:'Ik heb het diploma Iconoloog gehaald bij Kunst met Laura! Zie wat anderen missen.',url:'https://kunstmetlaura.nl'})}catch(e){}">Deel je diploma</button></div>`); }
-function dxCard(){ if(!dxOpen()) return ''; return `<button class="rv-card" onclick="${st.diploma?'icoDiploma()':'dxStart()'}"><span class="rv-ic">🎓</span><span class="rv-tx"><b>${st.diploma?'Diploma Iconoloog':'Eindexamen'}</b><small>${st.diploma?'Behaald! Bekijk en deel je diploma':'10 vragen uit alles wat je leerde · 8 goed = diploma'}</small></span></button>`; }
+function dxCard(){ if(!dxOpen()) return ''; return `<button class="rv-card" onclick="${st.diploma?'icoDiploma()':'dxStart()'}"><span class="rv-ic">${ico('cap')}</span><span class="rv-tx"><b>${st.diploma?'Diploma Iconoloog':'Eindexamen'}</b><small>${st.diploma?'Behaald! Bekijk en deel je diploma':'10 vragen uit alles wat je leerde · 8 goed = diploma'}</small></span></button>`; }
 
 /* ---------- Jouw route: zes fasen ---------- */
 const ROUTE = [
@@ -8266,7 +8267,7 @@ function rtMission(P){ const seen=Object.keys(st.mmSeen||{}).length, need=3*P.n;
 function rtShare(n){ const P=ROUTE[n]; const url='https://kunstmetlaura.nl/#vq='+n+'&n='+encodeURIComponent(st.name||''); const text=P.share+' Test jezelf met mijn vriendenquiz:';
   try{ if(navigator.share){ navigator.share({title:'Kunst met Laura',text,url}); } else { navigator.clipboard.writeText(text+' '+url); toast('Link gekopieerd: plak hem in een berichtje'); } }catch(e){ try{ navigator.clipboard.writeText(text+' '+url); toast('Link gekopieerd'); }catch(_){} } }
 function routeCard2(){ const P=rtCurrent(), N=rtNextStep(); const tot=ROUTE.filter(p=>rtPhase(p).done).length;
-  return `<button class="rv-card rt-card" onclick="routeView()"><span class="rv-ic">🧭</span><span class="rv-tx"><b>Jouw route</b><small>${P?`Fase ${P.n} van 5 · ${P.t} · ${rtPhase(P).pct}%`:'Alle fasen voltooid'}</small></span><span class="rv-bar"><i style="width:${Math.round(tot/ROUTE.length*100)}%"></i></span></button>`; }
+  return `<button class="rv-card rt-card" onclick="routeView()"><span class="rv-ic">${ico('route')}</span><span class="rv-tx"><b>Jouw route</b><small>${P?`Fase ${P.n} van 5 · ${P.t} · ${rtPhase(P).pct}%`:'Alle fasen voltooid'}</small></span><span class="rv-bar"><i style="width:${Math.round(tot/ROUTE.length*100)}%"></i></span></button>`; }
 function routeView(){ try{ setTimeout(()=>lauraTip('route'),300); }catch(e){} st.view='route'; save(); const cur=rtCurrent(), N=rtNextStep();
   const row=P=>{ const ph=rtPhase(P), isCur=cur&&cur.n===P.n, lock=cur&&P.n>cur.n, M=rtMission(P);
     const trs=P.tr.map(t=>{ const L=rtLessons(t); return `<button class="rt-tr ${L.d>=L.n&&L.n?'done':''}" ${lock?'disabled':''} onclick="chooseTrack('${t}')"><span>${SHORT[t]||TRACKS[t].title}</span><small>${L.d}/${L.n}</small></button>`; }).join('');
@@ -8327,7 +8328,7 @@ function lsPopCheck(){ if(st.lauraStory||st.lsPop===dqDay()||(st.lsPopN||0)>=2||
   setTimeout(()=>{ if(st.view!=='start'||document.querySelector('.lb')) return; st.lsPop=dqDay(); st.lsPopN=(st.lsPopN||0)+1; save(); const m=document.createElement('div'); m.className='lb gl-modal';
     m.innerHTML=`<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${lauraSVG(0,false)}</div><div class="ob-bubble"><b>Mag ik je iets vertellen${st.name?', '+esc(st.name):''}?</b><br>Hoe ik zelf verliefd werd op de verhalen in schilderijen, en waarom ik deze app maakte. Het duurt maar twee minuten.</div>
      <button class="btn primary big" onclick="this.closest('.lb').remove();lsStart()">Vertel maar</button><button class="btn small" style="margin-top:8px" onclick="this.closest('.lb').remove()">Een andere keer</button></div>`; qModal?qModal(m):document.body.appendChild(m); },2600); }
-function lsCard(){ if(st.lauraStory||!st.introDone) return ''; return `<button class="rv-card ls-card" onclick="lsStart()"><span class="rv-ic">💛</span><span class="rv-tx"><b>Waarom ik deze app maakte</b><small>Laura vertelt · 2 minuten</small></span></button>`; }
+function lsCard(){ if(st.lauraStory||!st.introDone) return ''; return `<button class="rv-card ls-card" onclick="lsStart()"><span class="rv-ic">${ico('heart')}</span><span class="rv-tx"><b>Waarom ik deze app maakte</b><small>Laura vertelt · 2 minuten</small></span></button>`; }
 
 /* vierde symbool per les (basis 1-4, deel 2, deel 3): ABC-vraag, ook in de koppelpuzzel */
 const SYM4={
@@ -17505,7 +17506,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612081840';
+const BUILD='202612081850';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
