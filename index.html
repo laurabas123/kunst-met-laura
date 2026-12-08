@@ -5068,7 +5068,7 @@ let ARTCAP=null;
 function artCap(k){ if(!ARTCAP){ ARTCAP={}; STORIES.forEach(S=>S.chapters.forEach(C=>C.beats.forEach(b=>{ if(b.art&&!ARTCAP[b.art]) ARTCAP[b.art]={t:b.t,a:b.a,yr:b.yr}; }))); } return ARTCAP[k]||{t:'',a:''}; }
 function storyLb(k){ const c=artCap(k); const d=document.createElement('div'); d.className='lb'; d.innerHTML=`<img src="${storyImg(k)}" alt=""><div class="cap"><i>${c.t}</i>${c.a?' · '+c.a:''}${c.yr?', '+c.yr:''}</div><button class="btn primary lbclose">Sluit afbeelding</button><div class="hint">of tik ergens op het scherm</div>`; d.onclick=()=>d.remove(); document.body.appendChild(d); st.waTap=(st.waTap||0)+1; save(); const h=document.querySelector('.wa-hint'); if(h) h.remove(); }
 function wallArts(S,c,b){ const seen=[], all=[]; S.chapters.forEach((C,ci)=>C.beats.forEach((x,bi)=>{ if(x.art&&!x.obj){ all.push(x.art); if(ci<c||(ci===c&&bi<=b)) seen.push(x.art); } })); return [...new Set([...seen.slice().reverse(),...all])]; }
-function wallArtHTML(bg,S,c,b){ const F=WALLF[bg]; if(!F) return ''; const W0=storySceneState(S,c,b).wall; if(!W0&&!window.STIMG) return ''; const L=W0||wallArts(S,c,b); if(!L.length) return '';
+function wallArtHTML(bg,S,c,b){ const F=(window.ART2&&(window.BG2STORIES||[]).includes(S&&S.id)&&window.WALLF2&&WALLF2[bg])||WALLF[bg]; if(!F) return ''; const W0=storySceneState(S,c,b).wall; if(!W0&&!window.STIMG) return ''; const L=W0||wallArts(S,c,b); if(!L.length) return '';
   const imgs=F.slice(0,L.length).map((f,i)=>{ const k=L[i]; const [x,y,w,h]=f; return `<g class="wa" onclick="event.stopPropagation();storyLb('${k}')"><image ${k.startsWith('P:')?`data-pk="${k.slice(2)}"`:''} href="${storyImg(k)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent" class="wa-r"/></g>`; }).join('');
   return `<svg class="wa-svg" viewBox="0 0 360 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${imgs}</svg>${(st.waTap||0)<2?'<div class="wa-hint">👆 Tik op een schilderij om het te bekijken</div>':''}`; }
 
@@ -5747,7 +5747,10 @@ const PROPS = {
 };
 const PROPPOS = {l:'4%',c:'34%',r:'62%',b:'40%',ll:'-2%',rr:'72%'};
 const PROPW = {easel:'26%',table:'34%',statue:'20%',horse:'44%',bonfire:'40%',chest:'24%',podium:'24%',rope:'8%',candle:'18%',sunflowers:'20%',flyer:'40%',throne:'26%',canvas:'36%',crates:'32%',letter:'14%',bed:'46%'};
-function propsHTML(props){ return Object.entries(props||{}).map(([k,at])=>`<div class="prop p-${k}" style="left:${PROPPOS[at]||at};width:${PROPW[k]||'24%'}">${PROPS[k]||''}</div>`).join(''); }
+function bgFor(S,bg){ return (window.ART2&&window.BG2&&(window.BG2STORIES||[]).includes(S&&S.id)&&BG2[bg])||BG[bg]||BG.white; }
+function propsHTML(props){ return Object.entries(props||{}).map(([k,at0])=>{ const [at,img]=String(at0).split('@'); let svg=PROPS[k]||'';
+  if(img&&k==='easel') svg=`<svg viewBox="0 0 100 140"><path d="M30 140 L50 10 L70 140 M50 10 V140 M20 100 H80" stroke="#6a4a2a" stroke-width="5" fill="none"/><rect x="16" y="26" width="68" height="62" fill="#8a6a3a"/><image href="${storyImg(img)}" ${img.startsWith('P:')?`data-pk="${img.slice(2)}"`:''} x="19" y="29" width="62" height="56" preserveAspectRatio="xMidYMid slice"/></svg>`;
+  return `<div class="prop p-${k}" style="left:${PROPPOS[at]||at};width:${PROPW[k]||'24%'}" ${img?`onclick="event.stopPropagation();storyLb('${img}')"`:''}>${svg}</div>`; }).join(''); }
 
 /* ---------- weer en effecten ---------- */
 function weatherHTML(w){ if(!w) return ''; const ws=w.split(' '); let h='';
@@ -6796,7 +6799,7 @@ function storyPlay(id,c){ voxLoad(id); auResume(); STQ={id,c,b:0,ans:{},intro:tr
 function storyIntro(){ const S=storyById(STQ.id), C=S.chapters[STQ.c]; const first=storySceneState(S,STQ.c,0);
   { const tr=musTrackFor(STQ.id,first.mood); if(tr){ auStopMusic(); musPlay(tr); } else { try{ musStop(); }catch(e){} auMood(first.mood); } } sfx('sting');
   $(`<div class="storyv"><div class="hdr"><button class="chip" onclick="STQ=null;storyOpen('${S.id}')">‹ ${S.t}</button><button class="chip snd-btn" onclick="soundPanel()">${auOn()?'🔊':'🔇'}</button></div>
-    <div class="stage intro-stage" onclick="storyStart()"><div class="s-bg">${BG[first.bg]||BG.white}</div>
+    <div class="stage intro-stage" onclick="storyStart()"><div class="s-bg">${bgFor(S,first.bg)}</div>
       <div class="curtain cl"></div><div class="curtain cr"></div>
       <div class="ch-card"><div class="eyebrow">${S.pre?(S.secs?'Introductie · '+S.secs+' seconden':'Voorkenniscursus · '+(S.min===1?'15 seconden':(S.min||3)+' minuten')):'Hoofdstuk '+(STQ.c+1)+' van '+S.chapters.length}</div><div class="serif ch-t">${C.t}</div><div class="ch-y">${C.y||''}</div><div class="ch-fig">${scSVG(S.who,0,false,true)}</div></div></div>
     <div class="s-ctrl one"><button class="btn primary big" onclick="storyStart()">${S.pre?'Start ▶':'Start het hoofdstuk ▶'}</button></div>${auOn()?`<p class="center muted small" style="margin-top:8px">🔊 Met muziek en geluid. Hoor je niets? Zet het volume hoger.</p>`:`<p class="center muted small" style="margin-top:8px">🔇 Geluid staat uit. Tik rechtsboven op 🔇 om het aan te zetten.</p>`}</div>`);
@@ -7162,7 +7165,7 @@ function storyView(still){ const S=storyById(STQ.id), C=S.chapters[STQ.c], beats
   const thr=!still&&x.throw?`<div class="throw" style="--x0:${pos[x.throw.from]||'10%'};--x1:${pos[x.throw.to]||'70%'}"><div class="thy">${{plate:'🥗',stone:'🪨',coin:'🪙',flower:'🌹',letter:'✉️',hat:'🎩',brush:'🖌️',book:'📕',mirror:'🪞',cards:'🃏'}[x.throw.k]||'💥'}</div></div>`:'';
   const canNext=!((x.q||x.yn)&&STQ.ans[STQ.b]===undefined);
   $(`<div class="storyv"><div class="hdr"><button class="chip" onclick="STQ=null;auLeave();storyOpen('${S.id}')">‹ ${S.t}</button><span class="muted small">H${STQ.c+1} · ${STQ.b+1}/${beats.length}</span><button class="chip snd-btn" onclick="event.stopPropagation();soundToggle()">${auOn()?'🔊':'🔇'}</button></div>
-    <div class="stage ${fx}" onclick="${canNext?'storyNext()':''}"><div class="cam ${cam}"><div class="s-bg ${bgChanged?'fade':''}">${BG[cur.bg]||BG.white}${wallArtHTML(cur.bg,S,STQ.c,STQ.b)}</div>
+    <div class="stage ${fx}" onclick="${canNext?'storyNext()':''}"><div class="cam ${cam}"><div class="s-bg ${bgChanged?'fade':''}">${bgFor(S,cur.bg)}${wallArtHTML(cur.bg,S,STQ.c,STQ.b)}</div>
       ${crowdHTML(cur.crowd,cur.crowdN,crowdNew)}<div class="props">${propsHTML(cur.props)}</div>${actors}${leaving}${thr}${x.anim&&!still?animHTML(x.anim):''}</div>
       <div class="weather">${weatherHTML(cur.weather)}</div>${x.key?(KF_STILL=!!still,keyFlyHTML(x.key)):''}${bubble}${over}${x.y&&!x.n?`<span class="sy sy-c">${x.y}</span>`:''}</div>
     ${panel}
@@ -7973,7 +7976,7 @@ rubens:{ mood:'court',
  set:{
   '0.0':{crowd:'street',e:'happy'},
   '0.1':{e:'sad',crowd:null},
-  '0.3':{crowd:'street',prop:{easel:'r'},mood:'dutch'},
+  '0.3':{crowd:'street',prop:{easel:'r@P:u3c'},mood:'dutch'},
   '0.4':{e:'happy'},
   '1.0':{crowd:'nobles',mood:'renaissance',e:'happy'},
   '1.2':{bg:'storm',weather:'storm',crowd:null,mood:'sea',prop:{crates:'r'},emo:{rubens:'scared'},in:'rubens',at:'l'},
@@ -7995,7 +7998,7 @@ rubens:{ mood:'court',
   '4.6':{bg:'antwerp',crowd:'admire',weather:'',wall:null,out:'rubens'}
  },
  ins:{
-  '1.3':[{bg:'workshop',wall:['P:o3b','P:yy85'],weather:'',prop:{easel:'c'},emo:{rubens:'proud'},act:{rubens:'jump'},sfx:'whoosh',mood:'court',n:'Rubens rolt zijn mouwen op, herstelt wat kan en schildert er in een paar weken een gloednieuw doek bij.'}]
+  '1.3':[{bg:'workshop',wall:['P:o3b','P:yy85'],weather:'',prop:{easel:'c@P:jl2'},emo:{rubens:'proud'},act:{rubens:'jump'},sfx:'whoosh',mood:'court',n:'Rubens rolt zijn mouwen op, herstelt wat kan en schildert er in een paar weken een gloednieuw doek bij.'}]
  }},
 vincent:{ mood:'provence', set:{}, ins:{} }};
 
@@ -8126,7 +8129,7 @@ function a2BG(){ const sv=inner=>`<svg viewBox="0 0 360 440" preserveAspectRatio
    <path d="M0 0 L150 0 L330 440 L120 440Z" fill="url(#gl)"/>
    <rect width="360" height="440" fill="url(#gv)"/>`)
   }; }
-if(window.ART2){ try{ Object.assign(BG,a2BG()); }catch(e){} }
+window.BG2=window.BG2||{}; window.BG2STORIES=['rubens']; if(window.ART2){ try{ Object.assign(BG2,a2BG()); }catch(e){} }
 
 function crowdFig2(type,i){ const C=CROWD[type]||CROWD.street, sk=SKINS[(i*3+1)%SKINS.length], coat0=C.coats[i%C.coats.length], coat=a2mix(coat0,.28,'#6a6058'), cs=a2mix(coat,.35,'#000000');
   const hat=C.hat?C.hat[i%C.hat.length]:null, item=C.item?C.item[i%C.item.length]:null; let s='';
@@ -8241,8 +8244,9 @@ function bg2Make(){ const K=bg2Kit(), {sv,mix,sky,glow,clouds,birds,smoke,flag,h
     ${haze(180,90,'#f2e2c4',.45)}${vign(.3)}`);
   return B;
 }
-if(window.ART2){ try{ Object.assign(BG,bg2Make()); }catch(e){ console.warn('bg2',e); } }
+if(window.ART2){ try{ Object.assign(BG2,bg2Make()); }catch(e){ console.warn('bg2',e); } }
 
+window.WALLF2={palace:[[45,52,68,96],[145,52,68,96],[245,52,68,96]], gallery:[[12,112,76,100],[272,112,76,100],[146,128,68,84]], court:[[132,104,96,124]]};
 function bg2Make2(){ const K=bg2Kit(), {sv,mix,sky,glow,clouds,birds,smoke,flag,house,cobbles,vign,haze,cypress,tree,water,people,R}=K;
   let U=0; const uid=p=>'b2'+p+(U++);
   const lin=(c1,c2,v)=>{ const id=uid('l'); return [id,`<defs><linearGradient id="${id}" x1="0" y1="0" x2="${v?0:1}" y2="${v?1:0}"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>`]; };
@@ -8262,18 +8266,18 @@ function bg2Make2(){ const K=bg2Kit(), {sv,mix,sky,glow,clouds,birds,smoke,flag,
     <defs><pattern id="b2dam" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M11 2 q5 6 0 9 q-5 3 0 9 M2 11 q6 5 9 0 q3 -5 9 0" stroke="#000" stroke-width=".8" fill="none" opacity=".18"/></pattern></defs><rect y="30" width="360" height="270" fill="url(#b2dam)"/>
     <rect width="360" height="26" fill="#3a1410"/><rect y="22" width="360" height="10" fill="${gold}"/><path d="M0 32 H360" stroke="#7a5a1e" stroke-width="1.2"/>
     ${[20,120,220,320].map(x=>pilaster(x-2,44,300,'#d9c9a6')).join('')}
-    ${[[60,94,36,52],[160,94,36,52],[260,94,36,52]].map(f=>gframe(...f,5)).join('')}
-    ${[78,178,278].map(x=>`${candle(x-26,190)}${candle(x+26,190)}`).join('')}
+    ${WALLF2.palace.map(f=>gframe(...f,6)).join('')}
+    ${[79,179,279].map(x=>`${candle(x-24,196)}${candle(x+24,196)}`).join('')}
     <rect y="230" width="360" height="70" fill="#3a1a14" opacity=".55"/>${[0,90,180,270].map(x=>`<rect x="${x+10}" y="240" width="70" height="50" fill="none" stroke="${gold}" stroke-width="1" opacity=".5"/>`).join('')}
     ${marble(300,'#cbb994','#8e7a5a')}
-    ${chand(90,70,.9)}${chand(270,70,.9)}${vign(.45)}`); }
+    ${vign(.45)}`); }
   /* HOF: troonzaal met baldakijn; frame [[138,108,84,114]] */
   { const [w,wd]=lin('#2c3c50','#18222e',1); B.court=sv(`${wd}<rect width="360" height="440" fill="url(#${w})"/>
     ${[0,1,2,3,4,5].map(i=>`<path d="M${i*64+8} 270 V90 Q${i*64+30} 62 ${i*64+52} 90 V270Z" fill="#3a4e66"/><path d="M${i*64+12} 266 V92 Q${i*64+30} 68 ${i*64+48} 92" stroke="${gold}" stroke-width="1" fill="none" opacity=".5"/>`).join('')}
     <rect y="40" width="360" height="14" fill="${gold}"/><rect y="54" width="360" height="3" fill="#7a5a1e"/>
     <path d="M110 60 H250 L262 96 H98Z" fill="#7a1e22"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M${104+i*22} 96 q11 10 22 0" fill="#7a1e22" stroke="${gold}" stroke-width="1"/>`).join('')}
     ${curtain(98,40,250,'#8a2026',1)}${curtain(222,40,250,'#8a2026',0)}
-    ${gframe(138,108,84,114,8)}
+    ${gframe(...WALLF2.court[0],8)}
     <path d="M140 270 h80 l10 30 h-100z" fill="#7a1e22"/><path d="M130 300 h100" stroke="${gold}" stroke-width="2"/>
     ${marble(300,'#6a5a48','#3e3428')}${candle(60,250)}${candle(300,250)}${chand(180,0,1.1)}${vign(.5)}`); }
   /* GALERIJ: museumzaal met bovenlicht; frames [[16,122,66,86],[278,122,66,86],[152,142,56,66]] */
@@ -8281,7 +8285,7 @@ function bg2Make2(){ const K=bg2Kit(), {sv,mix,sky,glow,clouds,birds,smoke,flag,
     <path d="M0 0 L110 96 H250 L360 0Z" fill="#d6c9ae"/><path d="M110 96 H250" stroke="#b8a888" stroke-width="2"/><rect x="140" y="12" width="80" height="50" fill="#f8f2e4"/><path d="M180 12 v50 M140 37 h80" stroke="#c9bc9e" stroke-width="2"/>
     ${shaft('M140 62 L220 62 L250 300 L110 300Z',.22)}${motes(120,240,80,290,14)}
     <path d="M110 96 V300 M250 96 V300" stroke="#c4b598" stroke-width="2"/><rect x="110" y="96" width="140" height="204" fill="#f3ecdd"/>
-    ${[[16,122,66,86],[278,122,66,86],[152,142,56,66]].map(f=>gframe(...f,6)).join('')}
+    ${WALLF2.gallery.map(f=>gframe(...f,6)).join('')}
     <rect x="0" y="270" width="360" height="6" fill="#b8a888"/>
     ${boards(300,'#a88e68','#7a6446')}
     <g transform="translate(180 330)"><rect x="-34" y="-8" width="68" height="8" fill="#5a3e28"/><rect x="-30" y="0" width="4" height="14" fill="#3a2818"/><rect x="26" y="0" width="4" height="14" fill="#3a2818"/></g>${vign(.3)}`); }
@@ -8350,7 +8354,7 @@ function bg2Make2(){ const K=bg2Kit(), {sv,mix,sky,glow,clouds,birds,smoke,flag,
     <g><path d="M0 280 Q45 248 90 280 T180 276 T270 282 T360 274 V440 H0Z" fill="#163048"/><path d="M0 280 Q45 248 90 280 T180 276 T270 282 T360 274" stroke="#cfe0ea" stroke-width="2" fill="none" opacity=".5"/><animateTransform attributeName="transform" type="translate" values="0 0;16 -6;0 0" dur="2.4s" repeatCount="indefinite"/></g>${vign(.6)}`);
   return B;
 }
-if(window.ART2){ try{ Object.assign(BG,bg2Make2()); }catch(e){ console.warn('bg2b',e); } }
+if(window.ART2){ try{ Object.assign(BG2,bg2Make2()); }catch(e){ console.warn('bg2b',e); } }
 
 function bg2Make3(){ const K=bg2Kit(), {sv,mix,sky,glow,clouds,birds,smoke,flag,house,cobbles,vign,haze,cypress,tree,water,people,R}=K;
   let U=0; const uid=p=>'b3'+p+(U++);
@@ -8428,7 +8432,7 @@ function bg2Make3(){ const K=bg2Kit(), {sv,mix,sky,glow,clouds,birds,smoke,flag,
     ${Array.from({length:12},(_,i)=>`<circle cx="${R(i+180)*360}" cy="${R(i+181)*120+40}" r="2" fill="${['#ffd36a','#ff7a5a','#9ad0ff'][i%3]}" opacity="0"><animate attributeName="r" values="1;10;12" dur="${2+R(i+182)*2}s" begin="${(R(i+183)*4).toFixed(1)}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="${2+R(i+182)*2}s" begin="${(R(i+183)*4).toFixed(1)}s" repeatCount="indefinite"/></circle>`).join('')}${vign(.45)}`);
   return B;
 }
-if(window.ART2){ try{ Object.assign(BG,bg2Make3()); }catch(e){ console.warn('bg2c',e); } }
+if(window.ART2){ try{ Object.assign(BG2,bg2Make3()); }catch(e){ console.warn('bg2c',e); } }
 
 applyStaging();
 
@@ -17938,7 +17942,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612082150';
+const BUILD='202612082200';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
