@@ -1830,7 +1830,7 @@ function sduNext(){ if(SDU.i<SDU.items.length-1){ SDU.i++; SDU.a=null; return sd
    <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${mpOn(t)&&!mpPassed(t)&&trackDone(t)?`<button class="btn primary" onclick="mpStart('${t}',true)">Naar de oefenronde →</button>`:''}<button class="btn ${mpOn(t)&&!mpPassed(t)&&trackDone(t)?'':'primary'}" onclick="sduStart('${t}')">Nog een duel</button><button class="btn" onclick="svkStart('${t}')">Verschilkaarten</button></div></div></div>`); scrollTo(0,0); }
 
 /* SYMPIN: pijltje naar het symbool, per afbeelding (x,y in %) */
-const SYMPIN={s204:{x:31.5,y:54},s53:{x:56,y:58},s0:{x:15.5,y:2},s1:{x:17,y:18}};
+const SYMPIN={s204:{x:31.5,y:54},s53:{x:56,y:58},s0:{x:15.5,y:2},s1:{x:17,y:18},s351:{x:26,y:76},s466:{x:35,y:76}};
 function sspView(){ if(!SSQ) return hub(); st.view='ssp'; const Q=SSQ.qs[SSQ.i], Sy=SYMB[Q.i], a=Q.a, src=symImg(Q.img[0]);
   if(isBlank(src)&&!Q.w){ Q.w=1; symLoadChunk(symChunk(Q.i)); setTimeout(sspView,500); }
   const lc=t=>/^[A-Z][a-zë]+(\s|$)/.test(t)&&!/^(Sint|Maria|Christus|God|Venus|Jupiter|Apollo|Mars|Diana|Minerva|Fortuna|Cupido|Bacchus|Mercurius|Neptunus|Vulcanus|Hercules|Medusa|Danaë|Pan|Tobias|Johannes|Petrus|Mozes|Eva|Adam)/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t;
@@ -18185,7 +18185,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612091615';
+const BUILD='202612091620';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
