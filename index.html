@@ -9125,7 +9125,7 @@ function meView(){ st.view='me'; save(); const I=xpInfo(), alive=st.dqLast===dqD
       ${row('✉️','Stel Laura een vraag','Over kunst, de app of een idee','askLaura()')}
       ${row('🔐','Voortgang bewaren','Je persoonlijke link en herstelcode','keepView()')}
       ${row('🧹','Alle voortgang wissen','Opnieuw beginnen bij 0','resetAsk()')}${resetOld()?row('↩️','Vorige voortgang terugzetten','Van vóór het wissen, '+resetOld().d,'resetUndoAsk()'):''}
-      ${row('🎓','Startcursus','De 8 basisbegrippen',"introPrev='start';startIntro('paths')")}
+      ${row('🎓','Startcursus','De 5 basisbegrippen',"introPrev='start';startIntro('paths')")}
       ${row('📖','Begrippenlijst','Alle termen op een rij','glossary()')}
       ${row('ℹ️','Over deze app','Bronnen, muziek en makers','creditsView()')}${(()=>{try{return localStorage.getItem('kml-statskey')}catch(e){return null}})()?row('📊','Statistieken','Waar haken gebruikers af?','statsView()'):''}
       ${DEV?row('✨','Opening opnieuw bekijken','De eerste minuut voor nieuwe gebruikers','wowStart()'):''}
@@ -9204,7 +9204,7 @@ function onbView(){ st.view='onb'; const nm=st.name?`, ${st.name}`:'';
     + `</div>`;
   else if(ob.s===5) body = obBubble(`Leuk je te ontmoeten${nm}! <b>Ben je nieuw in de kunstgeschiedenis of de symboliek?</b>`)
     + `<div class="ob-picks">`
-    + obPick('q1','Ja, ik ben (bijna) nieuw','Eerst zes begrippen, zoals allegorie en vanitas, met korte vragen','startIntro(\'onb\')')
+    + obPick('q1','Ja, ik ben (bijna) nieuw','Eerst vijf begrippen, zoals allegorie en vanitas, met korte vragen','startIntro(\'onb\')')
     + obPick('pB','Nee, ik weet er al wat van','Kies meteen waar je mee wilt beginnen','st.introSkip=true;save();obGo(2)')
     + `</div>`;
   else if(ob.s===3) body = obBubble(`Welk museum wil je${nm?nm:''} straks met andere ogen bekijken?`)
@@ -9237,11 +9237,6 @@ const INTRO = [
   q:'Op dit schilderij blaast een jongen zeepbellen, en rechtsboven, in het donker, ligt een schedel. Wat is de boodschap?',
   o:['Geniet nu van je jeugd','Het leven is kort en vergankelijk','Kinderen moeten niet met vuur en zeep spelen'], c:1,
   e:'Een zeepbel is prachtig, maar spat in een tel uit elkaar, net als het leven. De schedel erboven zegt <i>memento mori</i>: gedenk dat je sterven zult. Samen maken ze er een <b>vanitas</b> van. “Geniet nu” klinkt verleidelijk, maar de schilder bedoelt juist: denk aan wat blijvend is.'},
- {id:'temperament', img:'s274', cap:'Rembrandt, Man aan een tafel vol boeken', t:'De vier temperamenten', g:'temperament',
-  u:'Vroeger dacht men dat vier lichaamssappen je karakter bepaalden. Zo ontstonden de vier <b>temperamenten</b>: <b>sanguinisch</b> (vrolijk), <b>cholerisch</b> (opvliegend), <b>flegmatisch</b> (rustig, traag) en <b>melancholisch</b> (somber en peinzend).',
-  q:'Op deze tekening zit een geleerde diep over een boek gebogen, tussen stapels boeken, helemaal in gedachten verzonken. Welk temperament past daarbij?',
-  o:['Flegmatisch: rustig en traag','Cholerisch: driftig en opvliegend','Melancholisch: somber en peinzend'], c:2,
-  e:'Peinzende geleerden golden als <b>melancholisch</b>: de melancholie stond niet alleen voor somberheid, maar ook voor diep nadenken en genialiteit. Let op schilderijen ook op de typische houding: het hoofd op de hand. Een flegmaticus is eerder lui en tevreden dan piekerend.'},
  {id:'genre', img:'s700', cap:'Jan Steen, Het gebed voor de maaltijd', t:'Genrestuk', g:'genre',
   u:'Een <b>genrestuk</b> toont het dagelijks leven van gewone, naamloze mensen: een feest, een herberg, een gezin aan tafel. Vaak zit er een grap of een les in. Jan Steen is de bekendste genreschilder.',
   q:'Een eenvoudig gezin bidt aan tafel voor het eten. Waarom is dit schilderij een genrestuk?',
@@ -9291,7 +9286,7 @@ function introRoute(){ if(!st.onb){ ob.s=2; return onbView(); } paths(); }
 let introPrev='paths';
 function introAsk(){ if(!['introAsk','intro','introDone','onb'].includes(st.view)) introPrev=st.view||'paths'; st.view='introAsk'; const nm=st.name?` ${st.name}`:'';
   $(`<div class="onb"><div class="eyebrow center">Kunst met Laura</div><div class="ob-stage">${lauraSVG()}</div>
-    ${obBubble(`Hoi${nm}! <b>Ben je nieuw in de kunstgeschiedenis of de symboliek?</b> Dan leren we eerst even zes begrippen, zoals <i>allegorie</i> en <i>temperament</i>. Zo begrijp je de symboliek straks meteen beter.`)}
+    ${obBubble(`Hoi${nm}! <b>Ben je nieuw in de kunstgeschiedenis of de symboliek?</b> Dan leren we eerst even vijf begrippen, zoals <i>allegorie</i> en <i>temperament</i>. Zo begrijp je de symboliek straks meteen beter.`)}
     ${obChoice('🎓','Ja, leer me eerst de begrippen','Een korte startcursus van zes vragen','startIntro(\'paths\')')}
     ${obChoice('🖼️','Nee, ik weet er al wat van','Ga meteen naar de cursuss','introNo()')}
     <p class="center"><button class="btn small" onclick="introLater()">Misschien later</button></p></div>`); }
@@ -18178,7 +18173,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612091230';
+const BUILD='202612091520';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
