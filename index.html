@@ -1683,10 +1683,10 @@ function sspStart(){ const S=sspDay(); if(S.done) return sspDone(true);
 /* ===== Symboliek: meesterproef per deel (oefenronde, max 3 pogingen per dag, steeds moeilijker) ===== */
 const MPCFG={
   basis:{deel:1,n:10,need:8,prev:0,opt:3,tr:.5,fm:['mean']},
-  mix:{deel:2,n:12,need:10,prev:2,opt:3,tr:.5,fm:['mean','which']},
-  d3:{deel:3,n:12,need:10,prev:3,opt:4,tr:.6,fm:['mean','which']},
-  n3:{deel:4,n:15,need:13,prev:4,opt:4,tr:.7,fm:['which','mean']},
-  n4:{deel:5,n:15,need:13,prev:5,opt:4,tr:.7,fm:['which','mean']}
+  mix:{deel:2,n:12,need:10,prev:2,opt:3,tr:.5,fm:['mean']},
+  d3:{deel:3,n:12,need:10,prev:3,opt:4,tr:.6,fm:['mean']},
+  n3:{deel:4,n:15,need:13,prev:4,opt:4,tr:.7,fm:['mean']},
+  n4:{deel:5,n:15,need:13,prev:5,opt:4,tr:.7,fm:['mean']}
 };
 const MPSYM={'De schedel':'Schedel','De witte lelie':'Witte lelie','De pauw':'Pauw','De appel':'Appel','De granaatappel':'Granaatappel','De tulp':'Tulp','De maansikkel':'Maansikkel','De zandloper':'Zandloper','De sleutels':'Sleutels','De witte duif':'Duif','De spiegel':'Spiegel','De pijlen':'Pijlen','Het puttertje (distelvink)':'Putter (distelvink)','De zeepbel':'Zeepbel','De uil':'Uil','De brief':'Brief','Druiven en wijnranken':'Druiven','De roos':'Rode roos','De aap':'Aap','De papegaai':'Papegaai','De kat':'Kat','De vlinder':'Vlinder','Ridder en draak':'Draak','De toren':'Toren met drie ramen','De reus met het kind':'Reus met kind op zijn schouders','De adelaar bij de schrijver':'Adelaar','Klimop en distel':'Distel','De eenhoorn':'Eenhoorn','De sirene':'Sirene','De sfinx':'Sfinx','Bidden bij een schedel':'Schedel','De slang onder de voet':'Slang','De koningin en de wereldbol':'Wereldbol','Het raadsel van het onweer':'Onweer en storm'};
 let MPQ=null;
@@ -1811,7 +1811,7 @@ function svkView(){ if(!SVKS) return mpExit(); const t=SVKS.t, Vs=SVK[t], V=Vs[S
 function sduStart(t){ const Vs=SVK[t]; if(!Vs) return; svkLoad(t); const k=DEEL_CHAIN.indexOf(t), C=MPCFG[t]||{deel:1};
   let sets=Vs.slice(); if(C.deel>=3) DEEL_CHAIN.slice(0,k).forEach(p=>(SVK[p]||[]).forEach(V=>{ if(Math.random()<.35) sets.push(V); }));
   const N=C.deel>=3?8:6, items=[];
-  for(let n=0;n<N;n++){ const V=sets[n%sets.length], ids=mpSh(V.tiles.map(x=>x[0])).slice(0,2); const tg=Math.random()<.5?0:1; items.push({ids,tg,ask:Math.random()<.5||C.deel<2?'m':'n',V}); }
+  for(let n=0;n<N;n++){ const V=sets[n%sets.length], ids=mpSh(V.tiles.map(x=>x[0])).slice(0,2); const tg=Math.random()<.5?0:1; items.push({ids,tg,ask:'m',V}); }
   SDU={t,items:mpSh(items),i:0,ok:0,a:null}; st.view='sdu'; let w=0; const go=()=>{ const ok=SDU.items.slice(0,2).every(it=>it.ids.every(id=>!isBlank(svkImg(id)))); if(ok||w++>25) sduView(); else setTimeout(go,150); }; go(); }
 function sduView(){ if(!SDU) return mpExit(); const it=SDU.items[SDU.i], a=SDU.a, done=a!==null, right=done&&a===it.tg, S=it.ids.map(id=>SYMB[symById(id)]), T=S[it.tg], C=MPCFG[SDU.t]||{deel:''};
   const lc=x=>/^(Sint|De heilige|Maria|Christus|Jupiter|Neptunus|Mercurius|Diana|Hercules|Minerva|Apollo|Bacchus|Johannes|Petrus|De evangelist|Het )/.test(x)?x:x.charAt(0).toLowerCase()+x.slice(1);
@@ -18185,7 +18185,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612091750';
+const BUILD='202612091755';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
