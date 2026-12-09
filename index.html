@@ -18178,7 +18178,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612092140';
+const BUILD='202612091200';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -18232,7 +18232,7 @@ new MutationObserver(()=>mwWide()).observe(document.getElementById('app')||docum
     {s:'laura', x:'Het verschil met het maniërisme: niet meer koel en vreemd, maar <b>echt en overweldigend</b>. Kunst moet je raken.'},
     {art:'P:k9a', t:'De roeping van Mattheüs', a:'Caravaggio', yr:'1599–1600', x:'Herkenning één: <b>fel licht uit het donker</b>, als een spotlight.'},
     {art:'P:gB', t:'De Nachtwacht', a:'Rembrandt', yr:'1642', x:'Herkenning twee: <b>beweging</b>. Schuine lijnen, gebaren, een moment dat even bevriest.'},
-    {s:'laura', x:'Van Rome tot Amsterdam: tijd voor drama!'}
+    {s:'laura', x:'Van Rome tot Amsterdam: tijd voor spanning en sensatie!'}
   ]}]},
 { id:'kgf_G', mood:'renaissance', pre:'kgG', les:0, t:'Welkom bij rococo en classicisme', sub:'Hoofdstuk 7 in 30 seconden', yrs:'1720–1820', who:'laura', col:'#3a3050', min:1, secs:30, intro:'', outro:'Onthoud: pastel en plezier is rococo, plicht en marmer is classicisme.',
   chapters:[{ t:'Hoofdstuk 7 · Rococo en classicisme', y:'ca. 1720–1820', end:'', beats:[
