@@ -9197,10 +9197,10 @@ function onbView(){ st.view='onb'; const nm=st.name?`, ${st.name}`:'';
   else if(ob.s===2) body = obBubble(st.introDone||st.introSkip?`Mooi${nm}! <b>Waar wil je mee beginnen?</b>`:`Leuk je te ontmoeten${nm}! <b>Wat wil je leren?</b>`)
     + `<div class="ob-picks">`
     + obPick('q2','De basis van symboliek','Begin bij les 1: lelies, schedels en hondjes leren lezen','obFinish(\'basis\')')
+    + obPick('kg1b','Kunstgeschiedenis','Van de middeleeuwen tot de moderne kunst: tien stijlen, elke dag één les','obFinish(\'kgA\')')
     + obPick('haB','Hollandse glorie','Acht eeuwen kunst en geschiedenis, van Bosch tot Mondriaan','obFinish(\'hg\')')
     + obPick('ma1','Kunst in Nederlandse musea','Bereid je bezoek voor aan het Rijksmuseum, het Mauritshuis en meer','obGo(3)')
     + obPick('kb4','Verhalen van beroemde kunstenaars','Beleef het leven van Caravaggio, Rembrandt, Van Gogh en anderen','obStories()')
-    + obPick('kg1b','Kunstgeschiedenis','Van de middeleeuwen tot de moderne kunst: tien stijlen, elke dag één les','obFinish(\'kgA\')')
     + `</div>`;
   else if(ob.s===5) body = obBubble(`Leuk je te ontmoeten${nm}! <b>Ben je nieuw in de kunstgeschiedenis of de symboliek?</b>`)
     + `<div class="ob-picks">`
@@ -18173,7 +18173,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612091520';
+const BUILD='202612091530';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
