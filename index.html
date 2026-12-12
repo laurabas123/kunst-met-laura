@@ -5462,6 +5462,12 @@ const STORY_WALL={
  rubens:['P:o3b','P:q11b','P:n4a','P:t1','P:r5b','P:z5'],
  vincent:['P:ka1','P:ka2','P:ka3','P:ka4b','P:hgB','P:va1'],
  zeus:['P:godjuno','P:y2a','P:m1c','P:z5','P:r3c','P:t1'],
+ hildegard:['P:ns_hil1','P:ns_hil2','P:t2'],
+ botticelli:['P:m2','P:y2c','P:t4','P:d3','P:m2b','P:t2'],
+ artemisia:['P:m4a','P:j5','P:r4','P:ns_art1'],
+ morisot:['P:ns_mor1','P:nki18','P:nki19','P:ns_mor2'],
+ christine:['P:ns_chr1','P:ns_chr2'],
+ leyster:['P:h3b','P:g4b','P:g2c','P:ns_ley1'],
  _:['P:t2','P:o3b','P:ka1','P:ra3']};
 function wallArtHTML(bg,S,c,b){ const F=(window.ART2&&(window.BG2STORIES||[]).includes(S&&S.id)&&window.WALLF2&&WALLF2[bg])||WALLF[bg]; if(!F) return ''; const W0=storySceneState(S,c,b).wall; const B2=window.ART2&&(window.BG2STORIES||[]).includes(S&&S.id)&&window.WALLF2&&WALLF2[bg]; if(!W0&&!window.STIMG&&!B2) return ''; let L=W0||(window.STIMG?wallArts(S,c,b):[]); if(!L.length&&B2){ const D=STORY_WALL[S.id]||STORY_WALL._; const o=(c*3+b)%D.length; L=F.map((_,i)=>D[(o+i)%D.length]); } if(!L.length) return '';
   const imgs=F.slice(0,L.length).map((f,i)=>{ const k=L[i]; const [x,y,w,h]=f; return `<g class="wa" onclick="event.stopPropagation();storyLb('${k}')"><image ${k.startsWith('P:')?`data-pk="${k.slice(2)}"`:''} href="${storyImg(k)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent" class="wa-r"/></g>`; }).join('');
@@ -7172,11 +7178,19 @@ const STORY_OPEN=['cara','louis'];
 const STORY_EARN={ medici:{how:'Rond één les af in een specialisatie (Deugden, Bijbelse verhalen, Gouden Eeuw of Goede kunst herkennen). Catharina wacht daar op je.', ok:()=>['deugden','bijbel','ge','kenner','myth'].some(t=>TRACKS[t]&&TRACKS[t].rounds.some((r,i)=>{ try{ return roundComplete(i,t); }catch(e){ return false; } })), go:"setTrack('deugden');openCourse()"},
   rem:{how:'Speel de cursus <b>Hollandse glorie</b> helemaal uit. Rembrandt is daar je gids.', ok:()=>{ try{ return trackDone('hg'); }catch(e){ return false; } }, go:"setTrack('hg');openCourse()"},
   zeus:{how:'Rond de eerste vier lessen van <b>Mythologie</b> af en verdien je oorkonde. Zeus loodst je er zelf doorheen.', ok:()=>{ try{ return !!((st.half||{}).myth)||trackDone('myth'); }catch(e){ return false; } }, go:"setTrack('myth');openCourse()"} };
+Object.assign(STORY_EARN,{
+  hildegard:{lab:'Verdien je in Kunstgeschiedenis, hoofdstuk 1', how:'Rond in <b>Kunstgeschiedenis</b> hoofdstuk 1, <b>De middeleeuwen</b>, af. Daarna vertelt Hildegard je haar verhaal.', ok:()=>{ try{ return trackDone('kgA'); }catch(e){ return false; } }, go:"setTrack('kgA');openCourse()"},
+  botticelli:{lab:'Verdien je in Kunstgeschiedenis, hoofdstuk 2', how:'Rond in <b>Kunstgeschiedenis</b> hoofdstuk 2, <b>De vroege renaissance</b>, af. Dan neemt Botticelli je mee naar Florence.', ok:()=>{ try{ return trackDone('kgB'); }catch(e){ return false; } }, go:"setTrack('kgB');openCourse()"},
+  artemisia:{lab:'Verdien je in Kunstgeschiedenis, hoofdstuk 6', how:'Rond in <b>Kunstgeschiedenis</b> hoofdstuk 6, <b>De barok</b>, af. Dan vertelt Artemisia haar verhaal.', ok:()=>{ try{ return trackDone('kgF'); }catch(e){ return false; } }, go:"setTrack('kgF');openCourse()"},
+  morisot:{lab:'Verdien je in Kunstgeschiedenis, hoofdstuk 9', how:'Rond in <b>Kunstgeschiedenis</b> hoofdstuk 9, <b>Het impressionisme</b>, af. Dan neemt Berthe Morisot je mee naar Parijs.', ok:()=>{ try{ return trackDone('kgI'); }catch(e){ return false; } }, go:"setTrack('kgI');openCourse()"},
+  christine:{lab:'Verdien je met Deugden & ondeugden', how:'Rond de eerste vier lessen van <b>Deugden & ondeugden</b> af en verdien je oorkonde. Dan bouwt Christine de Pizan haar stad voor je.', ok:()=>{ try{ return !!((st.half||{}).deugden)||trackDone('deugden'); }catch(e){ return false; } }, go:"setTrack('deugden');openCourse()"},
+  leyster:{lab:'Verdien je met Gouden Eeuw & Verlichting', how:'Rond de eerste vier lessen van <b>Gouden Eeuw & Verlichting</b> af en verdien je oorkonde. Dan laat Judith Leyster je haar Haarlem zien.', ok:()=>{ try{ return !!((st.half||{}).ge)||trackDone('ge'); }catch(e){ return false; } }, go:"setTrack('ge');openCourse()"}
+});
 const storyIsOpen = id => !!(STORY_OPEN.includes(id) || (st.storyUnl&&st.storyUnl[id]) || (st.story&&st.story[id]) || (STORY_EARN[id]&&STORY_EARN[id].ok()) || (DEV&&st.beta));
 const storyCredits = () => (basisDone()?1:0) - Object.keys(st.storyUnl||{}).filter(k=>!STORY_EARN[k]&&!STORY_OPEN.includes(k)).length;
 function storyEarnCheck(){ st.storyEarned=st.storyEarned||{}; Object.entries(STORY_EARN).forEach(([id,E])=>{ if(st.storyEarned[id]||!E.ok()) return; st.storyEarned[id]=Date.now(); save(); const S=storyById(id); if(!S) return;
-  const g=id==='medici'?'catharina':id==='rem'?'rembrandt':'zeus';
-  rewardModal(g,'Nieuw verhaal ontgrendeld!',id==='zeus'?'Donder en bliksem, wat een prestatie! Als beloning staat <b>mijn levensverhaal</b> nu voor je klaar bij Verhalen.':`${id==='rem'?'Wat heb jij goed gekeken!':'Brava!'} Als beloning staat het levensverhaal van <b>${S.t}</b> nu voor je klaar bij Verhalen.`,null,id==='zeus'?'guides|unlock_zeus':'guides|unlock_story_'+g); }); }
+  const g=id==='medici'?'catharina':id==='rem'?'rembrandt':id==='zeus'?'zeus':((S.who in GUIDES)?S.who:'laura');
+  rewardModal(g,'Nieuw verhaal ontgrendeld!',id==='zeus'?'Donder en bliksem, wat een prestatie! Als beloning staat <b>mijn levensverhaal</b> nu voor je klaar bij Verhalen.':`${id==='rem'?'Wat heb jij goed gekeken!':'Goed gedaan!'} Als beloning staat het levensverhaal van <b>${S.t}</b> nu voor je klaar bij Verhalen.`,null,id==='zeus'?'guides|unlock_zeus':'guides|unlock_story_'+g); }); }
 function storyLocked(id){ const S=storyById(id); if(STORY_EARN[id]){ const E=STORY_EARN[id]; const m=document.createElement('div'); m.className='lb gl-modal'; m.onclick=()=>m.remove();
   m.innerHTML=`<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${scSVG(S.who,0,false)}</div><div class="ob-bubble"><b>${S.t}</b> moet je verdienen.<br><br>${E.how}</div><button class="btn primary big" onclick="this.closest('.lb').remove();${E.go}">Breng me erheen →</button><button class="btn" style="margin-top:8px" onclick="this.closest('.lb').remove()">Sluiten</button></div>`; document.body.appendChild(m); return; }
   const m=document.createElement('div'); m.className='lb gl-modal'; m.onclick=()=>m.remove(); const cr=storyCredits();
@@ -7196,7 +7210,7 @@ function storiesView(){ st.view='stories'; save(); setTimeout(storiesGift,500); 
    <h1 style="margin:8px 0 2px">Levensverhalen</h1><p class="serif" style="margin:0 0 6px;color:var(--gold2);font-size:1.15rem;font-style:italic">Kunst aan de hand van bekende personen</p><p class="muted" style="margin:0 0 12px">Stap in het leven van schilders, vorsten en verzamelaars. Beleef hun avonturen in geanimeerde scènes, raad wat er gebeurde, en bewonder onderweg de kunst die ze maakten of lieten maken.</p>
    ${storyCredits()>0?`<button class="dq-card ready" onclick="storyChoiceModal()"><span class="dq-ic">🎁</span><span class="dq-tx"><b>Je hebt een nieuw verhaal verdiend</b><small>Tik om zelf te kiezen welk verhaal je vrijspeelt</small></span></button>`:''}
    ${STORIES.slice().sort((a,b)=>storyIsOpen(b.id)-storyIsOpen(a.id)).map(S=>{ const d=storyDone(S.id), n=S.chapters.length, open=storyIsOpen(S.id);
-     if(!open) return `<button class="story-card locked" onclick="storyLocked('${S.id}')" style="--sc:${S.col}"><div class="stc-fig">${scSVG(S.who,0,true)}</div><div class="stc-tx"><div class="eyebrow">${S.yrs}</div><b>${S.t}</b><small>${S.sub}</small><small class="muted">🔒 ${S.id==='medici'?'Verdien je in een specialisatie':S.id==='rem'?'Verdien je met Hollandse glorie':S.id==='zeus'?'Verdien je met Mythologie':storyCredits()>0?'Klaar om vrij te spelen':basisDone()?'Binnenkort te verdienen':'Speel vrij via De basis'}</small></div></button>`;
+     if(!open) return `<button class="story-card locked" onclick="storyLocked('${S.id}')" style="--sc:${S.col}"><div class="stc-fig">${scSVG(S.who,0,true)}</div><div class="stc-tx"><div class="eyebrow">${S.yrs}</div><b>${S.t}</b><small>${S.sub}</small><small class="muted">🔒 ${(STORY_EARN[S.id]&&STORY_EARN[S.id].lab)?STORY_EARN[S.id].lab:S.id==='medici'?'Verdien je in een specialisatie':S.id==='rem'?'Verdien je met Hollandse glorie':S.id==='zeus'?'Verdien je met Mythologie':storyCredits()>0?'Klaar om vrij te spelen':basisDone()?'Binnenkort te verdienen':'Speel vrij via De basis'}</small></div></button>`;
      const askChip=(ASK[S.id]&&d>=n)?`<button class="chip ask-chip" onclick="askOpen('${S.id}')">💬 Stel ${ASK[S.id].name} een vraag</button>`:'';
      return askChip.replace(/^/,'')+`<button class="story-card" onclick="storyOpen('${S.id}')" style="--sc:${S.col}"><div class="stc-fig">${scSVG(S.who,0,true)}</div>
       <div class="stc-tx"><div class="eyebrow">${S.yrs}</div><b>${S.t}</b><small>${S.sub}</small><div class="pbar"><i style="width:${Math.round(d/n*100)}%"></i></div><small class="muted">${d>=n?'🏅 uitgespeeld':`${d} van ${n} hoofdstukken`}</small></div></button>`; }).join('')}
@@ -8245,6 +8259,341 @@ const STORIES=[
 ]}
 
 ];
+/* ---------- NIEUWE VERHALEN (dec 2026): Hildegard, Botticelli, Artemisia, Morisot, Christine de Pizan, Judith Leyster ---------- */
+window.IMGO=Object.assign(window.IMGO||{},{ns_hil1:'img/ns_hil1.jpg',ns_hil2:'img/ns_hil2.jpg',ns_bot1:'img/ns_bot1.jpg',ns_bot2:'img/ns_bot2.jpg',ns_mor1:'img/ns_mor1.jpg',ns_mor2:'img/ns_mor2.jpg',ns_mor3:'img/ns_mor3.jpg',ns_chr1:'img/ns_chr1.jpg',ns_chr2:'img/ns_chr2.jpg',ns_art1:'img/ns_art1.jpg',ns_ley1:'img/ns_ley1.jpg'});
+Object.assign(SC,{
+  hildegard:{name:'Hildegard van Bingen', hood:'#1a1a1a', hair:'#6a4a2e', hairDk:'#4a321e', coat:'#1e1c1c', coatSh:'#2e2a2a', trim:'#efe8dc', cuff:'#efe8dc', collar:'white'},
+  hildegardkid:{name:'Hildegard (8 jaar)', hairStyle:'bun', hood:null, hair:'#8a5a32', hairDk:'#5a3a1e', coat:'#6a7a4a', coatSh:'#4e5c36', trim:'#d8cdb8', cuff:'#efe8dc', collar:'shirt'},
+  jutta:{name:'Jutta van Sponheim', hood:'#3a3a3e', hair:'#3a2a1e', coat:'#3a3a3e', coatSh:'#4a4a50', trim:'#efe8dc', cuff:'#efe8dc', collar:'white'},
+  volmar:{name:'Broeder Volmar', male:1, hairStyle:'bald', hair:'#8a7a66', hat:'hood', hatC:'#2a2420', coat:'#2a2420', coatSh:'#1a1612', cuff:'#d8cdb8', hose:'#1a1612'},
+  richardis:{name:'Richardis van Stade', hood:'#efe8dc', hair:'#c9a46a', coat:'#2a2622', coatSh:'#3a3430', trim:'#efe8dc', cuff:'#efe8dc', collar:'white'},
+  eugenius:{name:'Paus Eugenius III', male:1, hairStyle:'short', hair:'#9a948a', hat:'mitre', hatC:'#efe8dc', coat:'#efe8dc', coatSh:'#cfc4ab', cuff:'#d7b46a', hose:'#cfc4ab', chain:1},
+  giuliano:{name:'Giuliano de’ Medici', male:1, hairStyle:'long', hair:'#2a1a10', hairDk:'#160e08', coat:'#2a4a7a', coatSh:'#1a3258', cuff:'#e9dfcc', hose:'#1a2a40', collar:'shirt'},
+  simonetta:{name:'Simonetta Vespucci', hairStyle:'bun', hood:null, hair:'#d9a95a', hairDk:'#a8782e', coat:'#e9dfcc', coatSh:'#c9bc9e', trim:'#d7b46a', cuff:'#f4efe4', collar:'white', pearls:1},
+  savonarola:{name:'Girolamo Savonarola', male:1, hairStyle:'bald', hair:'#2a1e16', coat:'#1a1a1a', coatSh:'#0e0e0e', cuff:'#efe8dc', hose:'#1a1a1a', collar:'white'},
+  lippi:{name:'Fra Filippo Lippi', male:1, hairStyle:'bald', hair:'#6a5a4a', coat:'#2a2420', coatSh:'#1a1612', cuff:'#e9dfcc', hose:'#1a1612', collar:'white'},
+  artemisia:{name:'Artemisia Gentileschi', hairStyle:'bun', hood:null, hair:'#3a2214', hairDk:'#22140a', coat:'#7a2a3a', coatSh:'#a03a4e', trim:'#d7b46a', cuff:'#f4efe4', collar:'white', pearls:1},
+  orazio:{name:'Orazio Gentileschi', male:1, hairStyle:'short', hair:'#8a8278', beard:'full', coat:'#2a2420', coatSh:'#1a1612', cuff:'#e9dfcc', hose:'#1a1612', collar:'white'},
+  tassi:{name:'Agostino Tassi', male:1, hairStyle:'curly', hair:'#1e1612', beard:'goatee', coat:'#4a3a2a', coatSh:'#2e2418', cuff:'#e9dfcc', hose:'#2a2018', collar:'shirt'},
+  rechter:{name:'Rechter', male:1, hairStyle:'short', hair:'#5a5048', hat:'cap', hatC:'#1a1a1a', coat:'#1a1a1a', coatSh:'#0e0e0e', cuff:'#f4efe4', hose:'#111', collar:'white'},
+  berthe:{name:'Berthe Morisot', hairStyle:'bun', hood:null, hair:'#2a1a12', hairDk:'#140c08', coat:'#1e1e26', coatSh:'#34343e', trim:'#efe8dc', cuff:'#f4efe4', collar:'white'},
+  edma:{name:'Edma Morisot', hairStyle:'bun', hood:null, hair:'#3a2a1e', hairDk:'#22160e', coat:'#6a8aaa', coatSh:'#8aaac8', trim:'#efe8dc', cuff:'#f4efe4', collar:'white'},
+  manet:{name:'Édouard Manet', male:1, hairStyle:'short', hair:'#a8743e', hairDk:'#7a5228', beard:'full', hat:'bighat', hatC:'#141414', coat:'#1a1a1a', coatSh:'#0e0e0e', cuff:'#f4efe4', hose:'#3a3a3a', collar:'white'},
+  eugene:{name:'Eugène Manet', male:1, hairStyle:'short', hair:'#8a5a32', beard:'full', coat:'#2a2a3a', coatSh:'#1a1a26', cuff:'#f4efe4', hose:'#2a2a2a', collar:'white'},
+  julie:{name:'Julie Manet', hairStyle:'long', hood:null, hair:'#a8743e', hairDk:'#7a5228', coat:'#efe0e4', coatSh:'#d4bcc2', trim:'#c98a9a', cuff:'#f4efe4', collar:'white'},
+  christine:{name:'Christine de Pizan', hood:'#efe8dc', hair:'#5a3a22', coat:'#1f3f8a', coatSh:'#2f55aa', trim:'#efe8dc', cuff:'#f4efe4', collar:'white'},
+  tommaso:{name:'Tommaso da Pizzano', male:1, hairStyle:'short', hair:'#9a948a', beard:'full', hat:'cap', hatC:'#5a1a2a', coat:'#5a1a2a', coatSh:'#3a1018', cuff:'#e9dfcc', hose:'#2a1418', collar:'fur', fur:'#6a5038', furHi:'#8a6e52'},
+  karel5:{name:'Koning Karel V', male:1, hairStyle:'short', hair:'#4a3420', hat:'crown', hatC:'#d7b46a', coat:'#1f3f8a', coatSh:'#142c66', cuff:'#f4efe4', hose:'#142c66', collar:'fur', fur:'#efe8dc', furHi:'#c9c0b0', chain:1},
+  isabeau:{name:'Koningin Isabeau', hairStyle:'bun', hood:null, hat:'crown', hatC:'#d7b46a', hair:'#c9a46a', hairDk:'#8a6a3a', coat:'#8a1a2a', coatSh:'#aa2a3a', trim:'#d7b46a', cuff:'#f4efe4', collar:'fur', fur:'#efe8dc', furHi:'#c9c0b0', pearls:1},
+  rede:{name:'Vrouwe Rede', hairStyle:'bun', hood:null, hat:'crown', hatC:'#d7b46a', hair:'#c9a46a', coat:'#efe8dc', coatSh:'#cfc4ab', trim:'#d7b46a', cuff:'#f4efe4', pearls:1},
+  leyster:{name:'Judith Leyster', hairStyle:'bun', hood:null, hair:'#7a4a24', hairDk:'#4e2e14', coat:'#2a2a2a', coatSh:'#3e3e3e', trim:'#d7b46a', cuff:'#f4efe4', collar:'ruff'},
+  hals:{name:'Frans Hals', male:1, hairStyle:'long', hair:'#4a3020', beard:'goatee', hat:'bighat', hatC:'#141414', coat:'#1a1a1a', coatSh:'#0e0e0e', cuff:'#f4efe4', hose:'#111', collar:'white'},
+  molenaer:{name:'Jan Miense Molenaer', male:1, hairStyle:'long', hair:'#6a4a2a', beard:'mous', hat:'bighat', hatC:'#2a2018', coat:'#4a3a2a', coatSh:'#2e2418', cuff:'#f4efe4', hose:'#2a2018', collar:'white'}
+});
+STORIES.push(
+{ id:'hildegard', t:'Hildegard van Bingen', sub:'Een non met visioenen', yrs:'1098–1179', who:'hildegard', col:'#4a3a5a',
+  intro:'Ze schreef boeken vol visioenen, componeerde muziek, beschreef geneeskrachtige kruiden, preekte in kathedralen en schreef brieven aan pausen en keizers. Allemaal in een tijd waarin vrouwen vooral moesten zwijgen. Volg Hildegard van het klooster op de Disibodenberg tot haar eigen abdij aan de Rijn.',
+  outro:'Hildegard stierf in 1179, 81 jaar oud. In 2012 werd ze heilig verklaard en kreeg ze, als een van de weinige vrouwen, de titel kerkleraar. In de kunst herken je haar aan de vlammen boven haar hoofd en de wastafel waarop ze schrijft: het levende licht dat haar woorden gaf.',
+  chapters:[
+  { t:'Het tiende kind', y:'1098–1136', end:'Jutta is overleden. De nonnen kiezen een nieuwe leidster.', beats:[
+    {bg:'field', in:'hildegardkid', at:'c', n:'In 1098 wordt Hildegard geboren in Bermersheim, in het Rijnland, als tiende kind van een adellijke familie. Ze is vaak ziek en heel stil.', y:'1098', weather:'birds'},
+    {s:'hildegardkid', x:'Al toen ik drie was, zag ik een licht dat niemand anders zag. Zo fel dat mijn ziel ervan trilde. Ik leerde snel: daar kun je beter niet over praten.'},
+    {q:'Hildegards ouders beloofden hun tiende kind aan de kerk. Waarom juist het tiende?', o:['Het was een tiende deel van hun gezin, zoals je ook een tiende van je oogst afstond','Het jongste kind erfde toch niets, dus was het klooster de enige veilige plek','Een priester had voorspeld dat het tiende kind een heilige zou worden'], c:0,
+      e:'Gelovigen gaven een <b>tiende</b> van hun oogst en inkomen aan de kerk. Hildegard werd zo een soort levend tiende: een geschenk aan God.'},
+    {bg:'church', crowd:'monks', n:'In 1106, ze is acht, gaat Hildegard naar het klooster op de <b>Disibodenberg</b>. Daar wordt ze toevertrouwd aan <b>Jutta van Sponheim</b>, een jonge adellijke vrouw die zich heeft laten insluiten.', y:'1106', weather:'candles'},
+    {in:'jutta', at:'r', s:'jutta', x:'Onze cel was een paar kamertjes tegen de kerkmuur. Door een luikje kregen we eten en hoorden we de mis. Ik leerde Hildegard de psalmen lezen en zingen.', move:'hildegardkid', to:'l'},
+    {n:'Langzaam groeit er rond Jutta een kleine vrouwengemeenschap. Hildegard wordt non. Ze leert Latijn, maar niet zo goed als de monniken: zelf noemt ze zich later “ongeletterd”.'},
+    {q:'Een vrouw die zich liet insluiten in een cel aan een kerk: hoe heette zij?', o:['Een kluizenares','Een begijn','Een abdis'], c:0,
+      e:'Een <b>kluizenares</b> (inclusa) liet zich levenslang insluiten, soms met een echte dodenmis erbij. Begijnen woonden juist vrij samen in een hof; een abdis leidde een heel klooster.'},
+    {n:'In 1136 sterft Jutta. De nonnen kiezen Hildegard, inmiddels 38, als hun nieuwe <b>magistra</b>, hun leidster.', y:'1136', out:['jutta','hildegardkid'], in:'hildegard', at:'c', mood:'sad'}
+  ]},
+  { t:'Het levende licht', y:'1141–1151', end:'De paus heeft gesproken: Hildegard mag schrijven.', beats:[
+    {bg:'cell', in:'hildegard', at:'c', weather:'sparkle', n:'1141. Hildegard is 42 als ze een visioen krijgt dat alles verandert. Een vurig licht stroomt door haar hoofd en haar hart.', y:'1141', mood:'mystery'},
+    {s:'hildegard', x:'Een stem zei: “Schrijf op wat je ziet en hoort.” Ik durfde niet. Ik werd ziek, tot ik eindelijk ging schrijven.'},
+    {in:'volmar', at:'r', s:'volmar', x:'Ik ben broeder Volmar. Hildegard schreef op wastafels, ik zette het in het Latijn op perkament. Dertig jaar lang was ik haar secretaris.'},
+    {art:'P:ns_hil1', t:'Hildegard ontvangt een visioen (Scivias)', a:'Rupertsberger Codex', yr:'ca. 1165–1180', x:'Vlammen dalen neer op haar hoofd: het goddelijke licht. Ze schrijft op een wastafel. Rechts kijkt Volmar door een opening naar binnen. Zo herken je Hildegard in de kunst.'},
+    {q:'Wat betekenen de vlammen die op Hildegards hoofd neerdalen?', o:['De Heilige Geest, zoals de vlammetjes bij Pinksteren','Haar koorts, want ze was vaak ernstig ziek','Haar woede over de monniken van het klooster'], c:0,
+      e:'De tongen van vuur verwijzen naar <b>Pinksteren</b>, toen de Heilige Geest als vlammetjes op de apostelen neerdaalde. Zo laat de verluchter zien: haar kennis komt van God, niet uit boeken.'},
+    {n:'Haar eerste boek heet <b>Scivias</b>: “Ken de wegen”. Het staat vol beelden: een berg van ijzer, een kosmisch ei, een toren vol deugden. Tien jaar werkt ze eraan.', y:'1141–1151'},
+    {bg:'court', in:'eugenius', at:'r', out:'volmar', crowd:'church', n:'In 1147–1148 houdt paus <b>Eugenius III</b> een synode in Trier. Daar leest hij hardop voor uit Hildegards nog onaffe boek.', y:'1148'},
+    {s:'eugenius', x:'Ga door met schrijven, dochter. Wat je ziet, komt van God.', emo:{hildegard:'happy'}, sfx:'murmur'},
+    {q:'Waarom was die steun van de paus zo belangrijk?', o:['Een vrouw die preekte of over God schreef, kon makkelijk als ketter worden gezien','De paus betaalde voortaan het dure perkament en de inkt','Zonder zijn zegel mocht geen enkel boek in Duitsland worden verkocht'], c:0,
+      e:'Vrouwen mochten niet onderwijzen over het geloof. Met de zegen van de paus, en steun van de beroemde abt <b>Bernardus van Clairvaux</b>, kon niemand Hildegard nog zomaar het zwijgen opleggen.'}
+  ]},
+  { t:'Een eigen klooster', y:'1150–1165', end:'Hildegard heeft haar abdij. Nu wil ze de wereld in.', beats:[
+    {bg:'garden', in:'hildegard', at:'l', n:'Hildegard wil weg van de Disibodenberg en een eigen klooster stichten, op de <b>Rupertsberg</b> bij Bingen. De monniken willen haar, en haar beroemde naam, niet kwijt.', y:'1150', weather:'leaves'},
+    {s:'hildegard', x:'Ik werd zo ziek dat ik als een steen op mijn bed lag. Pas toen de abt toegaf, kon ik weer opstaan.', e:'sad'},
+    {n:'Rond 1150 trekt ze met twintig nonnen naar de Rupertsberg. Op feestdagen dragen haar nonnen witte sluiers en kronen. Dat leverde boze brieven op: zo deftig, voor nonnen?'},
+    {in:'richardis', at:'r', s:'richardis', x:'Ik was haar liefste zuster en hielp haar met de Scivias. Maar mijn familie regelde dat ik abdis werd van een ander klooster.', emo:{hildegard:'sad'}},
+    {s:'hildegard', x:'Ik smeekte de bisschop en zelfs de paus om haar terug te sturen. Het mocht niet baten. Kort daarna stierf ze.', e:'sad', out:'richardis', mood:'sad'},
+    {n:'Hildegard componeert tientallen liederen en het zangspel <b>Ordo Virtutum</b>, het spel van de deugden. Een ziel wordt verleid door de duivel en gered door zestien Deugden.', weather:'candles', crowd:'church'},
+    {q:'In de Ordo Virtutum zingen alle personages. Behalve één. Wie?', o:['De duivel: hij kan alleen schreeuwen en praten','De ziel: zij zwijgt van schaamte tot het einde','Nederigheid: de koningin van de deugden is stil'], c:0,
+      e:'De <b>duivel</b> mag niet zingen. Voor Hildegard was muziek de taal van de hemel, en daar heeft de duivel geen deel aan.'},
+    {n:'Ze schrijft ook over geneeskunde en de natuur: honderden planten, stenen en dieren, en wat ze doen met je lichaam. Ze bedenkt zelfs een eigen geheimtaal, de <b>Lingua Ignota</b>.'},
+    {q:'Welk graan prees Hildegard als het allerbeste voor de mens?', o:['Spelt','Rogge','Gerst'], c:0,
+      e:'Ze vond <b>spelt</b> het beste graan: warm, krachtig en goed voor een blij gemoed. Daarom staat haar naam nu op pakken speltbrood.'}
+  ]},
+  { t:'Preken en verzet', y:'1158–1179', end:'', beats:[
+    {bg:'duomo', in:'hildegard', at:'c', crowd:{k:'audience',n:8}, n:'Vanaf 1158, ze is al zestig, maakt Hildegard preektochten langs de Rijn en de Main. Ze spreekt in kathedralen voor monniken, priesters en burgers.', y:'1158', mood:'triumph'},
+    {s:'hildegard', x:'Jullie herders slapen, terwijl de wolven de kudde verscheuren! Ik, een arme vrouw, moet jullie wakker schudden.', act:{hildegard:'shake'}, e:'angry'},
+    {q:'Wat maakte die preektochten zo bijzonder?', o:['Een vrouw die in het openbaar preekte, was in die tijd vrijwel ondenkbaar','Ze preekte als eerste in het Duits in plaats van in het Latijn','Ze reisde als eerste non helemaal alleen, zonder begeleiding'], c:0,
+      e:'Vrouwen mochten niet preken. Dat Hildegard het toch deed, en daarvoor gevraagd werd, laat zien hoe groot haar gezag was.'},
+    {bg:'cell', crowd:null, art:'P:ns_hil2', t:'De universele mens (Liber Divinorum Operum)', a:'Naar Hildegard van Bingen', yr:'ca. 1220–1230', x:'In haar laatste grote boek staat de mens midden in de kosmos, met gespreide armen, omringd door winden, sterren en elementen. De mens als kleine wereld in de grote wereld.'},
+    {n:'Dan, in 1178, laat ze een edelman begraven op het kerkhof van haar klooster. Hij was ooit in de ban gedaan. De bisschop eist dat het lichaam wordt opgegraven.', y:'1178', mood:'tension', weather:'storm'},
+    {s:'hildegard', x:'Hij had gebiecht en de sacramenten ontvangen. Ik weigerde. Ik liet het graf zelfs onvindbaar maken.', e:'angry'},
+    {q:'Welke straf kreeg het hele klooster daarvoor?', o:['Ze mochten geen mis meer vieren en niet meer zingen','Ze moesten hun gronden afstaan aan de bisschop','Hildegard werd uit haar eigen klooster gezet'], c:0,
+      e:'Het klooster kreeg een <b>interdict</b>: geen mis, geen sacramenten, geen gezang. Voor Hildegard, voor wie muziek een gebed was, was dat het ergste. Pas vlak voor haar dood werd het opgeheven.'},
+    {n:'Op 17 september 1179 sterft Hildegard. Volgens de verhalen verschijnen er boven haar cel twee lichtende bogen aan de hemel.', y:'1179', weather:'sparkle', mood:'sad'},
+    {out:'hildegard', in:'laura', at:'c', s:'laura', x:'Zie je in een middeleeuws handschrift een non met vlammen boven haar hoofd en een wastafeltje op schoot? Dan weet je nu wie het is.', mood:'triumph', weather:''}
+  ]}
+]},
+{ id:'botticelli', t:'Sandro Botticelli', sub:'Venus, de Medici en het vreugdevuur', yrs:'1445–1510', who:'botticelli', col:'#9a6a2a',
+  intro:'Hij schilderde de beroemdste Venus ter wereld, was kind aan huis bij de Medici en zag hoe Florence in vlammen opging. Volg Sandro Botticelli van werkplaats tot vreugdevuur.',
+  outro:'Na zijn dood raakte Botticelli bijna vergeten. Pas in de 19e eeuw ontdekten Engelse schilders en schrijvers hem opnieuw. Nu staan er elke dag rijen mensen voor zijn Venus in de Uffizi.',
+  chapters:[
+  { t:'Het tonnetje', y:'1445–1474', end:'Sandro heeft een eigen werkplaats. Nu de grote opdrachten nog.', beats:[
+    {bg:'florence', in:'botticelli', at:'c', n:'Rond 1445 wordt Alessandro Filipepi geboren in Florence, de jongste zoon van een leerlooier. Iedereen noemt hem <b>Botticelli</b>.', y:'1445', weather:'birds', mood:'renaissance'},
+    {q:'Wat betekent de bijnaam Botticelli?', o:['Tonnetje','Gouden lokken','Kleine bakker'], c:0,
+      e:'<b>Botticello</b> betekent “tonnetje”. Het was eigenlijk de bijnaam van zijn dikke oudere broer Giovanni, maar hij bleef aan de hele familie hangen.'},
+    {bg:'workshop', in:'lippi', at:'r', s:'lippi', x:'Ik ben Fra Filippo Lippi, monnik én schilder, al was ik niet de braafste monnik. Sandro leerde bij mij die sierlijke lijnen en zachte gezichten.', y:'ca. 1461'},
+    {s:'botticelli', x:'Van Lippi leerde ik dat een madonna ook een mooie jonge vrouw uit Florence mag zijn.', emo:{lippi:'happy'}},
+    {art:'P:m2b', t:'Madonna van de rozentuin', a:'Sandro Botticelli', yr:'ca. 1469–1470', x:'Een vroeg werk, nog helemaal in de lijn van Lippi: een tedere Maria voor een haag van rozen, het teken van haar zuiverheid.'},
+    {n:'In 1470 heeft Sandro een eigen werkplaats. Hij krijgt zijn eerste openbare opdracht: een deugd voor de rechtbank van de koopmannen.', y:'1470', out:'lippi'},
+    {art:'P:d3', t:'Fortitudo', a:'Sandro Botticelli', yr:'1470', x:'De Kracht zit in harnas, met een knots op schoot. Ze kijkt peinzend, bijna moe. Zo’n gevoelige deugd had Florence nog niet gezien.'},
+    {q:'Welke Florentijnse familie zou Botticelli’s belangrijkste opdrachtgever worden?', o:['De Medici','De Strozzi','De Sforza'], c:0,
+      e:'De bankiers <b>de Medici</b> regeerden Florence. Rondom hen ontstond een kring van dichters, filosofen en kunstenaars, en Botticelli hoorde erbij.'}
+  ]},
+  { t:'Bij de Medici', y:'1475–1478', end:'Giuliano is vermoord. Florence rouwt, en Botticelli schildert de daders.', beats:[
+    {bg:'palace', in:'botticelli', at:'l', n:'Rond 1475 schildert Sandro een Aanbidding der Koningen voor de kapel van een bankier, een vriend van de Medici.', y:'1475'},
+    {art:'P:ns_bot1', t:'Aanbidding der Koningen', a:'Sandro Botticelli', yr:'ca. 1475', x:'De drie koningen hebben de gezichten van Cosimo de’ Medici en zijn zonen. Rechts, in een gele mantel, staat een jongeman die ons recht aankijkt.'},
+    {q:'Wie is die jongeman in de gele mantel die ons aankijkt?', o:['Botticelli zelf','Lorenzo de’ Medici','De bankier die het betaalde'], c:0,
+      e:'Bijna alle kenners zien er een <b>zelfportret</b> in: de schilder die ons aankijkt, terwijl de rest naar het kind kijkt. Hij zet zichzelf zo midden tussen de machtigen van de stad.'},
+    {in:'giuliano', at:'r', s:'giuliano', x:'Ik ben Giuliano, de jongere broer van Lorenzo. In 1475 won ik een groot toernooi. Op mijn vaandel: een geschilderde dame van Sandro.', y:'1475', emo:{botticelli:'happy'}},
+    {in:'simonetta', at:'c', n:'De “koningin van de schoonheid” bij dat toernooi is <b>Simonetta Vespucci</b>. Heel Florence vereert haar. Maar in 1476 sterft ze, pas 22 jaar oud.', y:'1476', mood:'sad', weather:'petals'},
+    {out:'simonetta', bg:'duomo', crowd:'church', n:'26 april 1478. Tijdens de mis in de Dom van Florence vallen samenzweerders de Medici aan. Ze willen de macht grijpen.', y:'1478', mood:'tension', fx:'shake', sfx:'clash'},
+    {q:'Hoe liep die aanslag af?', o:['Giuliano werd gedood; Lorenzo ontsnapte gewond naar de sacristie','Lorenzo werd gedood; Giuliano nam de macht over','Beide broers ontsnapten, maar de paus werd gevangengenomen'], c:0,
+      e:'Bij de <b>Pazzi-samenzwering</b> werd Giuliano doodgestoken. Lorenzo ontkwam. Zijn wraak was hard: tientallen samenzweerders werden opgehangen.'},
+    {out:'giuliano', in:'lorenzo', at:'r', s:'lorenzo', x:'Sandro, schilder de verraders op de muur van het paleis. Zo ziet heel Florence wat er gebeurt met wie de Medici aanvalt.', e:'angry'},
+    {s:'botticelli', x:'Ik schilderde ze levensgroot, hangend aan de muur. Na de val van de Medici werden ze weer overgeschilderd.', e:'sad'}
+  ]},
+  { t:'Venus', y:'1481–1486', end:'Venus is aan land gekomen. Botticelli is op zijn hoogtepunt.', beats:[
+    {bg:'rome', in:'botticelli', at:'c', out:'lorenzo', n:'In 1481 roept paus Sixtus IV de beste schilders van Italië naar Rome. Botticelli beschildert met onder anderen Perugino en Ghirlandaio de wanden van de nieuwe <b>Sixtijnse Kapel</b>.', y:'1481', weather:'candles'},
+    {q:'Wie beschilderde ruim twintig jaar later het plafond van diezelfde kapel?', o:['Michelangelo','Rafaël','Leonardo da Vinci'], c:0,
+      e:'<b>Michelangelo</b> beschilderde het plafond van 1508 tot 1512. Daardoor kijkt bijna niemand nog naar Botticelli’s wanden eronder.'},
+    {bg:'tuscany', weather:'petals', mood:'renaissance', n:'Terug in Florence maakt hij voor de Medici-familie schilderijen vol goden en nimfen, zoals de Romeinen die beschreven. Dat had sinds de oudheid bijna niemand meer zo groot gedaan.'},
+    {art:'P:y2c', t:'Primavera', a:'Sandro Botticelli', yr:'ca. 1480', x:'Een sinaasappelboomgaard vol bloemen. Venus staat in het midden, Cupido zweeft boven haar, de drie Gratiën dansen. Botanici telden er zo’n 190 verschillende bloemen in.'},
+    {art:'P:m2', t:'De geboorte van Venus', a:'Sandro Botticelli', yr:'ca. 1484–1486', x:'Venus wordt door de westenwind op een schelp naar de kust geblazen. Een van de eerste grote naakten sinds de oudheid, en geschilderd op doek in plaats van op hout.'},
+    {q:'Voor de filosofen rond de Medici was deze Venus geen gewone verleidster. Waar stond ze voor?', o:['Hemelse liefde: schoonheid die de ziel naar God leidt','Aardse wellust: een waarschuwing voor jonge mannen','De stad Florence, geboren uit de zee van de handel'], c:0,
+      e:'De <b>neoplatonisten</b> onderscheidden een aardse en een hemelse Venus. Schoonheid zien was voor hen een eerste stap naar het goddelijke.'},
+    {s:'botticelli', x:'Ze zeggen dat mijn Venus het gezicht van Simonetta heeft. Dat mogen ze denken. Ik schilder schoonheid, niet één vrouw.', e:'happy'},
+    {art:'P:t2', t:'Venus en Mars', a:'Sandro Botticelli', yr:'ca. 1485', x:'Mars slaapt als een blok, terwijl kleine saters met zijn wapens spelen. Venus is klaarwakker. De liefde overwint de oorlog.'}
+  ]},
+  { t:'Het vreugdevuur', y:'1490–1510', end:'', beats:[
+    {bg:'duomo', in:'savonarola', at:'r', crowd:{k:'audience',n:8}, n:'In 1492 sterft Lorenzo de’ Medici. In de Dom preekt een strenge monnik: <b>Girolamo Savonarola</b>.', y:'1492', mood:'tension'},
+    {s:'savonarola', x:'Bekeer u! Weg met de ijdelheden: spiegels, juwelen, kaartspellen, heidense boeken en schilderijen van naakte vrouwen!', e:'angry', act:{savonarola:'shake'}},
+    {in:'botticelli', at:'l', n:'De Medici worden verdreven. Savonarola krijgt Florence in zijn greep. Ook Botticelli raakt onder de indruk van zijn preken.', y:'1494'},
+    {bg:'florence', prop:{bonfire:'c'}, weather:'fire', crowd:{k:'angry',n:8}, n:'7 februari 1497. Op het grote plein brandt een torenhoog <b>vreugdevuur der ijdelheden</b>. Kinderen gingen langs de deuren om ijdelheden op te halen.', y:'1497', sfx:'fire'},
+    {q:'Volgens een bekend verhaal gooide Botticelli zelf schilderijen in het vuur. Hoe zeker is dat?', o:['Onzeker: het staat pas decennia later bij Vasari','Zeker: er bestaat een lijst van zijn verbrande werken','Onmogelijk: hij woonde toen al lang in Rome'], c:0,
+      e:'Het verhaal komt van <b>Vasari</b>, die het in 1550 opschreef. Er is geen bewijs, maar het past bij Botticelli’s ommekeer: zijn latere werk wordt strenger en vromer.'},
+    {art:'P:t4', t:'De laster van Apelles', a:'Sandro Botticelli', yr:'ca. 1494–1495', x:'Een onschuldige wordt aan zijn haren voor een rechter met ezelsoren gesleept. Lasterpraat, Bedrog en Wrok duwen hem voort. Helemaal links kijkt de naakte Waarheid omhoog.'},
+    {prop:null, weather:'', crowd:null, n:'In 1498 keert Florence zich tegen Savonarola. Hij wordt opgehangen en verbrand, op hetzelfde plein waar het vreugdevuur brandde.', y:'1498', out:'savonarola', mood:'sad'},
+    {art:'P:ns_bot2', t:'Mystieke geboorte', a:'Sandro Botticelli', yr:'ca. 1500', x:'Engelen dansen in een kring boven de stal, en omhelzen mensen. Boven staat een Griekse tekst over de eindtijd. Het is het enige werk dat Botticelli ooit signeerde en dateerde.'},
+    {n:'Botticelli schildert steeds minder. Hij sterft in 1510 en wordt begraven in de Ognissanti-kerk, dezelfde kerk waar Simonetta Vespucci begraven ligt.', y:'1510', mood:'sad'},
+    {out:'botticelli', in:'laura', at:'c', s:'laura', x:'Kijk bij Botticelli naar de lijn: wapperend haar, doorzichtige stof, figuren die bijna zweven. Niemand tekende zo sierlijk als het tonnetje.', mood:'renaissance'}
+  ]}
+]},
+{ id:'artemisia', t:'Artemisia Gentileschi', sub:'Een vrouw met de ziel van Caesar', yrs:'1593–ca. 1656', who:'artemisia', col:'#7a2a3a',
+  intro:'Ze was de eerste vrouw in de kunstacademie van Florence, werkte voor groothertogen en koningen en schreef brieven aan Galileï. Maar eerst moest ze een vreselijk proces doorstaan. Volg Artemisia van Rome naar Florence, Londen en Napels.',
+  outro:'Na haar dood raakte Artemisia lang uit beeld. Veel werk werd aan haar vader of aan anderen toegeschreven. Pas in de 20e eeuw werd ze herontdekt. Nu geldt ze als een van de grote schilders van de barok.',
+  chapters:[
+  { t:'Dochter van Orazio', y:'1593–1611', end:'Een nieuwe leraar komt over de vloer.', beats:[
+    {bg:'rome', in:'artemisia', at:'l', n:'In 1593 wordt Artemisia geboren in Rome, als oudste kind en enige dochter van de schilder <b>Orazio Gentileschi</b>.', y:'1593', weather:'candles', mood:'night'},
+    {in:'orazio', at:'r', s:'orazio', x:'Haar moeder stierf toen Artemisia twaalf was. Van mijn kinderen had zij als enige echt talent. Ze leerde in mijn werkplaats verf wrijven, tekenen, schilderen.', bg:'studio', prop:{easel:'c'}},
+    {q:'Welke schilder kwam over de vloer bij de Gentileschi’s en liet een grote indruk achter?', o:['Caravaggio','Rubens','Velázquez'], c:0,
+      e:'<b>Caravaggio</b> was een vriend van Orazio. Ze werden in 1603 zelfs samen aangeklaagd voor smaadgedichten. Zijn fel licht in het donker zie je terug bij Artemisia.'},
+    {s:'artemisia', x:'Een meisje kon niet naar een academie of de stad in om naar naakt modellen te tekenen. Ik leerde van mijn vader, en van mijn spiegel.'},
+    {art:'P:j5', t:'Susanna en de ouderlingen', a:'Artemisia Gentileschi', yr:'1610', x:'Haar eerste gesigneerde schilderij, ze is pas zeventien. Twee oude mannen fluisteren boven Susanna, die zich angstig van hen afwendt. Geen verleidelijke vrouw, maar een bang meisje.'},
+    {q:'Wat is er anders aan Artemisia’s Susanna dan bij veel mannelijke schilders?', o:['Susanna is echt bang en weert de mannen af','Susanna lacht en lijkt van de aandacht te genieten','Susanna is gekleed en staat helemaal in de schaduw'], c:0,
+      e:'Veel schilders maakten van Susanna een excuus om een naakte vrouw te tonen. Bij Artemisia voel je haar <b>angst en afkeer</b>.'},
+    {in:'tassi', at:'c', move:'orazio', to:'r', n:'In 1611 neemt Orazio een collega in de arm om Artemisia perspectief te leren: de schilder <b>Agostino Tassi</b>.', y:'1611', mood:'tension'}
+  ]},
+  { t:'Het proces', y:'1611–1612', end:'Artemisia trouwt en vertrekt naar Florence.', beats:[
+    {bg:'rome', out:['tassi','orazio'], in:'artemisia', at:'c', mood:'sad', n:'Tassi misbruikt zijn positie. Hij verkracht Artemisia, en belooft daarna met haar te trouwen om het goed te maken. Die belofte komt hij nooit na.', y:'1611'},
+    {in:'orazio', at:'r', s:'orazio', x:'Toen ik ontdekte dat hij al getrouwd was, stapte ik naar de paus. Ik klaagde Tassi aan.', y:'1612', e:'angry'},
+    {bg:'court', in:'rechter', at:'l', move:'orazio', to:'r', crowd:{k:'court',n:5}, n:'Het proces duurt zeven maanden. Niet Tassi, maar Artemisia moet steeds opnieuw bewijzen dat ze de waarheid spreekt.', mood:'tension'},
+    {q:'Hoe werd “getest” of Artemisia de waarheid sprak?', o:['Ze werd onder ede gemarteld met duimschroeven','Ze moest een hele nacht biddend in een kerk blijven','Ze moest haar verhaal tien keer woordelijk herhalen'], c:0,
+      e:'Ze werd verhoord terwijl touwen om haar vingers werden aangetrokken, een <b>duimschroef</b>. Voor een schilder die met haar handen werkt, gruwelijk. Steeds herhaalde ze: “Het is waar, het is waar.”'},
+    {s:'artemisia', x:'Ik heb niets anders gezegd dan de waarheid. Mijn handen deden pijn, maar mijn woorden bleven gelijk.'},
+    {n:'Tassi wordt veroordeeld en verbannen uit Rome. Maar hij heeft machtige vrienden. Hij hoeft zijn straf nooit uit te zitten.', emo:{artemisia:'sad'}},
+    {out:['rechter','orazio'], crowd:null, bg:'church', n:'Een maand na het proces trouwt Artemisia met de Florentijnse schilder Pierantonio Stiattesi. Ze vertrekken naar Florence, weg van alle praatjes.', y:'1612', weather:'candles'}
+  ]},
+  { t:'Florence', y:'1613–1620', end:'Artemisia keert terug naar Rome, nu als beroemd schilder.', beats:[
+    {bg:'florence', in:'artemisia', at:'c', n:'In Florence begint Artemisia opnieuw. Ze leert eindelijk goed lezen en schrijven. Ze krijgt opdrachten van het hof van de groothertog, Cosimo II de’ Medici.', y:'1613', mood:'renaissance', weather:'birds'},
+    {q:'In 1616 bereikt Artemisia iets wat geen vrouw vóór haar lukte. Wat?', o:['Ze werd lid van de Accademia delle Arti del Disegno','Ze kreeg een fresco in de Dom van Florence','Ze werd hofschilder van de groothertog'], c:0,
+      e:'Ze werd als <b>eerste vrouw</b> toegelaten tot de academie die Vasari had opgericht. Nu mocht ze zelf verf kopen, contracten tekenen en reizen zonder toestemming van haar man.'},
+    {in:'galileo', at:'r', s:'galileo', x:'Ik leerde Artemisia kennen aan het hof. Jaren later schreef ze me nog of ik haar wilde helpen met een betaling die maar niet kwam.', emo:{artemisia:'happy'}},
+    {art:'P:ns_art1', t:'Zelfportret als de heilige Catharina van Alexandrië', a:'Artemisia Gentileschi', yr:'ca. 1615–1617', x:'Artemisia als Catharina, met het gebroken rad waarop de heilige gemarteld zou worden. Ze kijkt ons rustig aan: een martelares die overeind blijft.'},
+    {art:'P:m4a', t:'Judith onthoofdt Holofernes', a:'Artemisia Gentileschi', yr:'ca. 1620', x:'Judith en haar dienstmeid drukken de vijandelijke generaal neer. Het bloed spuit. Geen aarzelende jonge vrouw, maar twee vrouwen die samen een zware klus klaren.', out:'galileo'},
+    {q:'Ook Caravaggio schilderde Judith en Holofernes. Wat is het grootste verschil met Artemisia?', o:['Bij Caravaggio houdt Judith afstand, bij Artemisia zet ze al haar kracht','Bij Caravaggio is het licht fel, bij Artemisia alles juist zacht','Bij Caravaggio zie je geen bloed, bij Artemisia stroomt het'], c:0,
+      e:'Caravaggio’s Judith staat wat terug, bijna vies van haar daad. Bij Artemisia <b>werken de vrouwen echt</b>: mouwen opgestroopt, armen gestrekt.'},
+    {s:'artemisia', x:'Veel mensen zien in mijn Judith een wraak op Tassi. Misschien. Maar ik schilderde vooral wat er in de Bijbel staat: een heldin die haar volk redt.'}
+  ]},
+  { t:'Pittora', y:'1620–ca. 1656', end:'', beats:[
+    {bg:'naples', in:'artemisia', at:'c', n:'Artemisia gaat haar eigen weg: Rome, Venetië en vanaf 1630 <b>Napels</b>. Ze runt een eigen werkplaats en voedt haar dochter op.', y:'1630', weather:'birds'},
+    {bg:'palace', in:'charles', at:'r', n:'In 1638 reist ze naar Londen, naar het hof van koning <b>Karel I</b>. Haar vader werkt daar al jaren als hofschilder. Ze helpen elkaar aan een plafond.', y:'1638'},
+    {art:'P:r4', t:'Zelfportret als de Schilderkunst (La Pittura)', a:'Artemisia Gentileschi', yr:'ca. 1638–1639', x:'Ze schildert zichzelf als de personificatie van de Schilderkunst, met een gouden ketting en een maskertje, het attribuut van de nabootsing. Een man kon zo’n zelfportret niet maken: de Schilderkunst is een vrouw.'},
+    {q:'Waarom kon alleen een vrouw zichzelf als “La Pittura” schilderen?', o:['De Schilderkunst wordt bij Ripa als vrouw voorgesteld','Alleen vrouwen mochten van de koning een gouden ketting dragen','Mannen mochten zichzelf niet aan het werk schilderen'], c:0,
+      e:'In de <b>Iconologia van Ripa</b> is de Schilderkunst een vrouw met een masker aan een ketting, verward haar en een penseel. Artemisia gebruikte dat slim.'},
+    {in:'orazio', at:'l', n:'In 1639 sterft Orazio in Londen. Kort daarna vertrekt Artemisia weer naar Napels.', y:'1639', mood:'sad', out:'orazio'},
+    {bg:'naples', out:'charles', s:'artemisia', x:'Aan een verzamelaar die op de prijs afdong, schreef ik: “Ik zal u laten zien wat een vrouw kan. U zult de ziel van Caesar vinden in de geest van een vrouw.”', e:'proud'},
+    {n:'Artemisia sterft rond 1656 in Napels, misschien tijdens een pestepidemie. Lange tijd werd haar werk vergeten of aan mannen toegeschreven.', y:'ca. 1656', mood:'sad'},
+    {out:'artemisia', in:'laura', at:'c', s:'laura', x:'Kom je een Judith, een Susanna of een Lucretia tegen met sterke, echte vrouwen? Kijk dan even naar het bordje. Grote kans dat het Artemisia is.', mood:'triumph'}
+  ]}
+]},
+{ id:'morisot', t:'Berthe Morisot', sub:'De impressionist die “geen beroep” had', yrs:'1841–1895', who:'berthe', col:'#5a7a9a',
+  intro:'Ze exposeerde vanaf het allereerste begin met de impressionisten, was de muze van Manet en schilderde het leven van vrouwen van binnenuit. Toch stond op haar overlijdensakte: zonder beroep. Volg Berthe Morisot door Parijs.',
+  outro:'Berthe Morisot stierf in 1895. Een jaar later organiseerden Degas, Monet en Renoir een grote overzichtstentoonstelling van haar werk. Nu hangt ze naast hen in het Musée d’Orsay.',
+  chapters:[
+  { t:'Twee zussen', y:'1857–1868', end:'Edma trouwt en legt haar penseel neer. Berthe gaat door.', beats:[
+    {bg:'paris', in:'berthe', at:'l', n:'Berthe Morisot wordt in 1841 geboren in een welgestelde familie. Vanaf 1857 krijgt ze samen met haar zus <b>Edma</b> tekenles.', y:'1857', weather:'birds'},
+    {in:'edma', at:'r', s:'edma', x:'We waren onafscheidelijk. Elke dag gingen we naar het Louvre om oude meesters te kopiëren.', bg:'gallery', crowd:{k:'admire',n:4}},
+    {q:'Waarom leerden Berthe en Edma schilderen door te kopiëren in het Louvre?', o:['Vrouwen mochten niet naar de École des Beaux-Arts','Hun vader vond lessen thuis te duur','Het Louvre gaf gratis les aan meisjes'], c:0,
+      e:'De officiële kunstacademie, de <b>École des Beaux-Arts</b>, liet pas in 1897 vrouwen toe. Kopiëren in het museum was een van de weinige manieren om de oude meesters te bestuderen.'},
+    {bg:'field', crowd:null, n:'De zussen krijgen les van de landschapschilder <b>Corot</b>. Hij leert ze buiten te schilderen, in het echte licht.', weather:'leaves', mood:'provence'},
+    {n:'In 1864 wordt Berthe voor het eerst toegelaten tot de <b>Salon</b>, de grote officiële tentoonstelling van Parijs.', y:'1864', emo:{berthe:'happy'}, act:{berthe:'jump'}},
+    {s:'edma', x:'In 1869 trouwde ik met een marineofficier en verhuisde naar Lorient. Ik stopte met schilderen. Zo ging dat toen.', e:'sad', y:'1869'},
+    {s:'berthe', x:'Ik mis je verschrikkelijk, schreef ik haar. Maar ik zou doorgaan.', e:'proud'}
+  ]},
+  { t:'Manet', y:'1868–1874', end:'De impressionisten hebben hun eerste tentoonstelling. Berthe is erbij.', beats:[
+    {bg:'gallery', out:'edma', in:'manet', at:'r', crowd:{k:'admire',n:4}, n:'In 1868 maakt Berthe in het Louvre kennis met de schilder <b>Édouard Manet</b>. Hij is beroemd én berucht.', y:'1868'},
+    {s:'manet', x:'Mademoiselle Morisot, wilt u voor mij poseren?', e:'happy'},
+    {art:'P:ns_mor2', t:'Berthe Morisot met een boeket viooltjes', a:'Édouard Manet', yr:'1872', x:'Manet schilderde haar zo’n twaalf keer. Hier in het zwart, met een hoed en een boeketje viooltjes, en die donkere, levendige ogen.'},
+    {q:'Viooltjes stonden in de bloementaal voor bescheidenheid en trouw. Wat bedoelde Manet volgens velen?', o:['Een stille liefdesverklaring, die hij niet uitsprak','Een verwijzing naar haar rouw om haar vader','Gewoon een seizoensbloem: het was voorjaar'], c:0,
+      e:'Manet was getrouwd. Veel kenners zien in de viooltjes, en in het boeketje dat hij haar later apart schilderde en stuurde, een <b>verborgen genegenheid</b>.'},
+    {bg:'bedroom', out:'manet', crowd:null, art:'P:ns_mor1', t:'De wieg', a:'Berthe Morisot', yr:'1872', x:'Edma kijkt naar haar slapende dochtertje Blanche, achter een doorzichtig gordijn. Haar hand onder haar kin, de baby’s hand onder haar kinnetje: moeder en kind spiegelen elkaar.'},
+    {bg:'paris', in:'berthe', at:'c', crowd:{k:'artists',n:6}, n:'15 april 1874. Een groep jonge kunstenaars houdt een eigen tentoonstelling, buiten de Salon om, in het oude atelier van de fotograaf Nadar.', y:'1874', mood:'triumph'},
+    {q:'Wie van deze schilders hoorde níét bij de exposanten in 1874?', o:['Édouard Manet','Claude Monet','Edgar Degas'], c:0,
+      e:'<b>Manet</b> bleef weg: hij wilde slagen in de officiële Salon. Berthe deed wel mee, als enige vrouw. Ze hing <i>De wieg</i> op. Een criticus noemde de groep spottend “impressionisten”.'},
+    {s:'berthe', x:'Manet had me afgeraden mee te doen. Ik deed het toch.', e:'proud'}
+  ]},
+  { t:'Madame Manet', y:'1874–1885', end:'Berthe is een gevestigde schilder. Haar man steunt haar door dik en dun.', beats:[
+    {bg:'garden', in:'eugene', at:'r', n:'In december 1874 trouwt Berthe met <b>Eugène Manet</b>, de jongere broer van Édouard. Ook hij schildert, maar vooral steunt hij haar.', y:'1874', weather:'petals', emo:{berthe:'happy'}},
+    {s:'eugene', x:'Ik regelde de tentoonstellingen, de lijsten, de praktische zaken. Zodat Berthe kon schilderen.', e:'happy'},
+    {in:'julie', at:'c', n:'In 1878 wordt hun dochter <b>Julie</b> geboren. Ze wordt Berthes lievelingsmodel.', y:'1878'},
+    {q:'De impressionisten hielden acht groepstentoonstellingen. Aan hoeveel deed Berthe mee?', o:['Zeven: ze miste er één vlak na Julies geboorte','Drie: daarna mocht het van haar familie niet meer','Alle acht, net als Monet en Renoir'], c:0,
+      e:'Berthe deed mee aan <b>zeven van de acht</b>, vaker dan Monet of Renoir. Alleen in 1879 sloeg ze over, een paar maanden na de geboorte van Julie.'},
+    {art:'P:nki18', t:'De roze jurk', a:'Berthe Morisot', yr:'ca. 1870', x:'Snelle, losse toetsen, licht dat over de stof glijdt. Berthe schilderde zo vluchtig dat sommige critici dachten dat haar werk onaf was.'},
+    {art:'P:ns_mor3', t:'Zomerdag', a:'Berthe Morisot', yr:'ca. 1879', x:'Twee jonge vrouwen in een bootje in het Bois de Boulogne. Water, stof en zonlicht lossen bijna op in zigzaggende streken.'},
+    {s:'berthe', x:'Mannen schilderden cafés, bordelen en renbanen. Daar mocht ik niet alleen komen. Dus schilderde ik wat ik wél zag: tuinen, salons, kinderkamers. Van binnenuit.'}
+  ]},
+  { t:'Julie', y:'1885–1895', end:'', beats:[
+    {bg:'studio', in:'berthe', at:'l', n:'In 1883 sterft Édouard Manet. In 1892 ook Eugène. Berthe blijft achter met Julie, dan dertien.', y:'1892', mood:'sad', out:'eugene'},
+    {art:'P:nki19', t:'Breiende jonge vrouw', a:'Berthe Morisot', yr:'ca. 1883', x:'Een meisje breit, verzonken in haar werk. Geen verhaal, geen symboliek: alleen een stil moment en licht.'},
+    {n:'In 1892 krijgt Berthe haar eerste solotentoonstelling in Parijs. Ze is dan al vijftig.', y:'1892', crowd:{k:'admire',n:6}, mood:'triumph'},
+    {q:'Wat stond er in 1895 als beroep op Berthes overlijdensakte?', o:['Zonder beroep','Kunstschilderes','Weduwe van Eugène Manet'], c:0,
+      e:'Er staat <b>“sans profession”</b>, zonder beroep. Voor een vrouw uit de gegoede burgerij was “kunstschilder” geen officieel beroep, ook al had ze honderden werken gemaakt en verkocht.'},
+    {bg:'bedroom', crowd:null, n:'Begin 1895 wordt Julie ziek. Berthe verzorgt haar dag en nacht, wordt zelf ziek, en sterft op 2 maart, 54 jaar oud.', y:'1895', mood:'sad', weather:'candles'},
+    {s:'berthe', x:'Mijn kleine Julie, ik hou van je terwijl ik sterf. Ik zal je nog liefhebben als ik dood ben. Huil niet.', e:'sad'},
+    {out:'berthe', in:'julie', at:'c', s:'julie', x:'Degas, Monet en Renoir zorgden voor mij. Een jaar later hingen ze samen een grote tentoonstelling van mama’s werk op.', crowd:{k:'admire',n:7}, mood:'triumph'},
+    {out:'julie', in:'laura', at:'c', s:'laura', x:'Kijk bij Berthe naar de toets: snel, licht, bijna zwevend. En kijk naar wie er op haar schilderijen staan: vrouwen en kinderen, gezien door een vrouw.'}
+  ]}
+]},
+{ id:'christine', t:'Christine de Pizan', sub:'De eerste vrouw die leefde van haar pen', yrs:'1364–ca. 1430', who:'christine', col:'#1f3f8a',
+  intro:'Ze werd op haar 25e weduwe, met drie kinderen en schulden. Dus ging ze schrijven, voor geld. Ze werd de eerste vrouw in Europa die van haar pen leefde, ruziede met de beroemdste schrijvers van haar tijd en bouwde een hele stad, van woorden.',
+  outro:'Christine de Pizan schreef meer dan veertig werken. In haar Stad der Vrouwen bewees ze, zes eeuwen geleden, dat vrouwen net zo wijs, dapper en deugdzaam zijn als mannen. In handschriften herken je haar aan haar blauwe jurk en witte kap.',
+  chapters:[
+  { t:'Van Venetië naar Parijs', y:'1364–1390', end:'Christine is gelukkig getrouwd. Maar dat blijft niet zo.', beats:[
+    {bg:'court', in:'christine', at:'l', n:'Christine wordt in 1364 geboren in Venetië. Haar vader, <b>Tommaso da Pizzano</b>, is arts en astroloog. In 1368 haalt koning Karel V van Frankrijk hem naar Parijs.', y:'1368'},
+    {in:'tommaso', at:'r', s:'tommaso', x:'Mijn dochter wilde alles weten. Ik leerde haar lezen, Latijn, filosofie. Haar moeder vond dat ze beter kon spinnen.', emo:{christine:'happy'}},
+    {in:'karel5', at:'c', s:'karel5', x:'Ik ben koning Karel V, de Wijze. In het Louvre bouwde ik een bibliotheek met meer dan negenhonderd boeken.', crowd:{k:'nobles',n:5}},
+    {q:'Wat was er bijzonder aan Karels bibliotheek?', o:['Het was een van de grootste van Europa, en Christine mocht er lezen','Er stonden alleen boeken in het Frans, geen enkele in het Latijn','Vrouwen mochten er de boeken overschrijven als kopiist'], c:0,
+      e:'De <b>koninklijke bibliotheek in het Louvre</b> was een van de grootste van haar tijd. Dankzij haar vader kreeg Christine toegang tot kennis die bijna geen vrouw had.'},
+    {out:'karel5', crowd:null, n:'Op haar vijftiende trouwt Christine met <b>Étienne du Castel</b>, een jonge secretaris van de koning. Het is een gelukkig huwelijk. Ze krijgen drie kinderen.', y:'1379', weather:'petals'},
+    {n:'Maar dan slaat het noodlot toe. In 1380 sterft koning Karel. Haar vader verliest zijn positie en sterft rond 1387. En in 1390 sterft Étienne, aan een epidemie.', y:'1380–1390', mood:'sad', out:'tommaso', weather:'rain'}
+  ]},
+  { t:'Weduwe met een pen', y:'1390–1400', end:'Christine is schrijver. Haar boeken gaan naar hertogen en koninginnen.', beats:[
+    {bg:'cell', in:'christine', at:'c', n:'Christine is 25. Ze moet zorgen voor drie kinderen, haar moeder en een nichtje. Schuldeisers staan aan de deur. Rechtszaken slepen jaren.', mood:'sad'},
+    {s:'christine', x:'Ik voelde me een man worden: ik moest het schip van mijn huishouden alleen besturen. Dus pakte ik de pen.', e:'proud'},
+    {n:'Ze begint met gedichten over haar verdriet. Ze zijn mooi, en ze verkopen. Al snel schrijft ze voor rijke opdrachtgevers aan het Franse hof.', y:'ca. 1394'},
+    {q:'Wat maakte Christine uniek in Europa?', o:['Ze was de eerste vrouw die leefde van haar pen','Ze was de eerste vrouw die in het Latijn dichtte','Ze was de eerste vrouw met een eigen drukpers'], c:0,
+      e:'Ze geldt als de eerste <b>beroepsschrijfster</b> van Europa: ze verdiende de kost voor haar hele gezin met schrijven. Een drukpers bestond overigens nog niet: die kwam pas rond 1450.'},
+    {bg:'workshop', crowd:{k:'workers',n:4}, n:'Christine houdt toezicht op het maken van haar boeken: kopiisten schrijven over, verluchters schilderen de miniaturen. Een van hen is zo goed dat hij nu de “Meester van de Stad der Vrouwen” heet.'},
+    {n:'Christine draagt in elk boek dezelfde blauwe jurk en witte kap, zodat je haar altijd herkent. Vaak zit er een hondje aan haar voeten: het teken van trouw.'}
+  ]},
+  { t:'Ruzie om de Roos', y:'1401–1404', end:'Christine heeft zich laten horen. Nu gaat ze een stad bouwen.', beats:[
+    {bg:'court', in:'christine', at:'l', crowd:{k:'nobles',n:6}, n:'Het populairste boek van de middeleeuwen is de <b>Roman van de Roos</b>, een lang gedicht over de liefde. In het tweede deel schrijft Jean de Meun vol spot over vrouwen.', y:'1401'},
+    {s:'christine', x:'Vrouwen zouden wispelturig zijn, leugenachtig, wellustig. Wie schrijft dat? Mannen. Wie heeft ooit een vrouw gevraagd?', e:'angry'},
+    {q:'Wat deed Christine tegen dat boek?', o:['Ze schreef brieven tegen geleerde verdedigers, en maakte die openbaar','Ze vroeg de koning om alle exemplaren te laten verbranden','Ze herschreef het gedicht en liet het onder eigen naam verkopen'], c:0,
+      e:'In de <b>Querelle de la Rose</b> schreef ze brieven tegen hoge ambtenaren die het boek verdedigden. Ze bundelde de brieven en gaf ze aan de koningin. Het geldt als het eerste openbare debat over vrouwen.'},
+    {n:'Haar tegenstanders noemen haar een vrouw die zich met dingen bemoeit waar ze geen verstand van heeft. Maar ze krijgt ook steun, van de kanselier van de universiteit van Parijs.'},
+    {in:'karel5', at:'r', n:'In 1404 vraagt de hertog van Bourgondië haar om de levensbeschrijving van wijlen koning Karel V te schrijven. Een eervolle opdracht, voor een vrouw!', y:'1404', mood:'triumph', emo:{christine:'proud'}},
+    {s:'christine', x:'Ik schreef over de koning die ik als meisje had gekend. Over zijn wijsheid, en zijn boeken.', out:'karel5'}
+  ]},
+  { t:'De Stad der Vrouwen', y:'1405–1430', end:'', beats:[
+    {bg:'cell', in:'christine', at:'l', crowd:null, n:'1405. Christine zit in haar studeerkamer en leest weer zo’n boek vol scheldwoorden over vrouwen. Ze wordt er moedeloos van.', y:'1405', mood:'sad'},
+    {in:'rede', at:'r', weather:'sparkle', sfx:'magic', n:'Dan valt er een lichtstraal op haar schoot. Drie gekroonde vrouwen verschijnen: <b>Rede</b>, <b>Rechtschapenheid</b> en <b>Rechtvaardigheid</b>.', mood:'mystery'},
+    {s:'rede', x:'Wij komen je helpen een stad te bouwen, Christine. Een stad voor alle deugdzame vrouwen, met muren zo sterk dat geen laster ze kan neerhalen.'},
+    {q:'Elke vrouwe heeft een attribuut. Wat draagt Vrouwe Rede?', o:['Een spiegel','Een meetlat','Een weegschaal'], c:0,
+      e:'Rede draagt een <b>spiegel</b>: wie erin kijkt, kent zichzelf. Rechtschapenheid draagt een <b>meetlat</b> om goed van kwaad te scheiden, Rechtvaardigheid een gouden <b>schaal</b> om iedereen het zijne te geven.'},
+    {art:'P:ns_chr2', t:'Christine en de drie vrouwen bouwen de Stad der Vrouwen', a:'Meester van de Stad der Vrouwen', yr:'ca. 1405', x:'Links verschijnen de drie gekroonde vrouwen in haar studeerkamer. Rechts metselt Christine samen met Rede aan de stadsmuur. Elke steen is een beroemde vrouw.'},
+    {s:'christine', x:'De stenen van mijn stad zijn vrouwen uit de geschiedenis: koninginnen, geleerden, uitvinders, heiligen. En de koningin van de stad is Maria.', out:'rede', weather:''},
+    {bg:'palace', in:'isabeau', at:'r', crowd:{k:'nobles',n:6}, n:'Rond 1414 biedt Christine een prachtig verlucht boek met haar verzamelde werken aan aan koningin <b>Isabeau</b> van Beieren.', y:'ca. 1414'},
+    {art:'P:ns_chr1', t:'Christine biedt haar boek aan koningin Isabeau aan', a:'Meester van de Stad der Vrouwen', yr:'ca. 1410–1414', x:'De koningin zit tussen haar hofdames in een kamer met wandkleden vol lelies. Christine knielt in haar blauwe jurk. Een van de bekendste beelden van een schrijfster aan het werk.'},
+    {out:'isabeau', bg:'church', crowd:'church', n:'Frankrijk raakt in oorlog. Christine trekt zich rond 1418 terug in het klooster van Poissy, waar haar dochter non is. Daar wordt ze stil.', y:'1418', mood:'sad'},
+    {q:'In 1429 schrijft Christine nog één laatste gedicht. Over wie?', o:['Jeanne d’Arc','Koningin Isabeau','Maria Magdalena'], c:0,
+      e:'Haar <b>Ditié de Jehanne d’Arc</b> viert het boerenmeisje dat het Franse leger naar de overwinning leidt. Voor Christine het bewijs van alles wat ze schreef. Kort daarna sterft ze.'},
+    {out:'christine', in:'laura', at:'c', s:'laura', x:'Zie je in een middeleeuws handschrift een vrouw in het blauw met een witte kap aan een lessenaar? Dan is dat Christine. Ze zorgde er zelf voor dat je haar herkent.', crowd:null, mood:'triumph'}
+  ]}
+]},
+{ id:'leyster', t:'Judith Leyster', sub:'De leidster van Haarlem', yrs:'1609–1660', who:'leyster', col:'#6a4a22',
+  intro:'Ze had een eigen werkplaats met leerlingen, sleepte Frans Hals voor het gilde en signeerde met een ster. Toch werden haar schilderijen eeuwenlang voor die van Hals verkocht. Volg Judith Leyster door Haarlem in de Gouden Eeuw.',
+  outro:'Sinds de herontdekking in 1893 zijn er tientallen werken van Judith Leyster teruggevonden. Haar zelfportret hangt in Washington, haar vrolijke drinker in het Rijksmuseum. De ster van Haarlem schittert weer.',
+  chapters:[
+  { t:'De Leidster', y:'1609–1629', end:'Judith schildert zoals de Utrechtse caravaggisten: kaarslicht in het donker.', beats:[
+    {bg:'amsterdam', in:'leyster', at:'l', n:'Judith wordt in 1609 in Haarlem geboren, als achtste kind van een lakenwever die ook een brouwerij had: <b>De Leyster</b>.', y:'1609', weather:'birds', mood:'dutch'},
+    {q:'Hoe signeerde Judith haar schilderijen?', o:['Met de letters JL en een ster','Met een klein ingeschilderd bierkruikje','Met haar volledige naam en het jaartal'], c:0,
+      e:'Een <b>leyster</b> of leidster is de Poolster, de ster waarop schippers varen. Judith zette haar initialen <b>JL</b> met een sterretje erdoor. Een slim merkteken.'},
+    {s:'leyster', x:'In 1628 noemde een Haarlemse schrijver mij al in zijn stadsbeschrijving, als schilderes met een goed en scherp verstand. Ik was negentien.'},
+    {n:'Dan gaat de brouwerij van haar vader failliet. Het gezin verhuist naar de buurt van Utrecht. Daar ziet Judith het werk van de <b>Utrechtse caravaggisten</b>, die in Rome Caravaggio hadden bestudeerd.', y:'1628', mood:'sad', bg:'tavern', weather:'candles'},
+    {art:'P:h3b', t:'De vrolijke drinker', a:'Judith Leyster', yr:'1629', x:'Een man met een kan bier en een pijp lacht ons toe. Snelle, losse toetsen, net als bij Frans Hals. Het schilderij hangt in het Rijksmuseum.'},
+    {q:'In de Gouden Eeuw was zo’n vrolijke drinker vaak meer dan grappig. Waar kon hij voor staan?', o:['De smaak, een van de vijf zintuigen','Gastvrijheid, een Hollandse deugd','De vrede na het Twaalfjarig Bestand'], c:0,
+      e:'Drinkers, rokers en zangers stonden vaak voor de <b>vijf zintuigen</b>: smaak, reuk, gehoor. Of als waarschuwing tegen <b>onmatigheid</b>. De kijker mocht lachen én er iets van leren.'}
+  ]},
+  { t:'Meester in het gilde', y:'1630–1635', end:'Judith heeft gewonnen van Frans Hals.', beats:[
+    {bg:'studio', in:'leyster', at:'c', prop:{easel:'r'}, n:'Rond 1630 schildert Judith haar zelfportret. Ze zit aan de ezel, draait zich naar ons om en lijkt iets te gaan zeggen.', y:'ca. 1630'},
+    {art:'P:ns_ley1', t:'Zelfportret', a:'Judith Leyster', yr:'ca. 1630', x:'In een deftige jurk met kanten kraag, het penseel losjes in de hand. Op de ezel staat een vrolijke vioolspeler. Ze laat zien: ik kan portretten én genrestukken, en ik doe het met plezier.'},
+    {q:'Waarom draagt Judith haar beste kleren aan de ezel, terwijl verf vlekken maakt?', o:['Het portret toont haar status: schilderen is een kunst, geen vies handwerk','Ze had dat jaar geen andere kleren, want de familie was failliet','Het was een feestdag, en op feestdagen schilderde men in het zwart'], c:0,
+      e:'Schilders wilden laten zien dat schilderkunst een <b>vrije kunst</b> was, iets voor geleerde mensen. Ook mannen portretteerden zich vaak in hun mooiste kleren.'},
+    {n:'In 1633 wordt Judith lid van het Haarlemse <b>Sint-Lucasgilde</b>. Ze is een van de eerste vrouwen die dat lukt. Nu mag ze een eigen werkplaats en leerlingen hebben.', y:'1633', crowd:{k:'artists',n:5}, mood:'triumph', act:{leyster:'jump'}},
+    {bg:'amsterdam', crowd:null, in:'hals', at:'r', n:'Ze heeft al snel drie leerlingen. Maar in 1635 loopt een van hen weg en gaat werken bij een andere meester: <b>Frans Hals</b>.', y:'1635', mood:'tension'},
+    {s:'leyster', x:'Hals had hem aangenomen zonder het bij het gilde te melden. Dat mocht niet. Dus stapte ik naar het gilde.', e:'angry'},
+    {q:'Hoe liep die zaak tegen de beroemde Frans Hals af?', o:['Judith won: Hals moest een boete betalen','Hals won, omdat de leerling zelf mocht kiezen','Het gilde zette Judith eruit wegens brutaliteit'], c:0,
+      e:'Het gilde gaf <b>Judith gelijk</b>. Hals moest een boete betalen, en de moeder van de leerling ook. Een jonge vrouw tegen de grootste portretschilder van de stad, en ze won.'},
+    {s:'hals', x:'Mevrouw weet van wanten, dat moet gezegd.', e:'happy', out:'hals'}
+  ]},
+  { t:'Het aanzoek', y:'1631', end:'Judith schildert de vrouwen in haar werk anders dan haar collega’s.', beats:[
+    {bg:'bedroom', in:'leyster', at:'l', weather:'candles', mood:'night', n:'In de Gouden Eeuw waren schilderijen met verleiding populair: een man biedt geld, een vrouw lacht verleidelijk. Judith maakt er iets heel anders van.', y:'1631'},
+    {art:'P:g4b', t:'Het aanzoek', a:'Judith Leyster', yr:'1631', x:'Bij een lampje zit een vrouw te naaien. Een man buigt zich over haar heen, met muntstukken in zijn hand. Zij kijkt niet op en blijft gewoon doorwerken.'},
+    {q:'Wat is er anders dan bij de gebruikelijke “bordeeltjes” van die tijd?', o:['De vrouw negeert hem en blijft deugdzaam werken','De vrouw is de baas en eist meer geld van hem','De man is een rijke koopman, geen soldaat'], c:0,
+      e:'Normaal lacht de vrouw en pakt ze het geld aan. Bij Judith <b>wijst ze hem af</b> door simpelweg door te werken. Naaiwerk was het teken van huiselijke deugd.'},
+    {art:'P:g2c', t:'Meisje met een luit', a:'Judith Leyster', yr:'1631', x:'Een meisje met een luit kijkt vrolijk op van haar spel. Muziek stond voor liefde en harmonie, maar ook voor verleiding. Bij Judith is het vooral plezier.'},
+    {s:'leyster', x:'Ik schilderde vrouwen zoals ik ze kende. Niet als prooi, maar als mensen met een eigen wil.'}
+  ]},
+  { t:'Vergeten en teruggevonden', y:'1636–1893', end:'', beats:[
+    {bg:'amsterdam', in:'molenaer', at:'r', n:'In 1636 trouwt Judith met de schilder <b>Jan Miense Molenaer</b>. Ze verhuizen naar Amsterdam, waar meer kopers zijn.', y:'1636', weather:'petals', emo:{leyster:'happy'}},
+    {s:'molenaer', x:'We kregen vijf kinderen. Judith hielp in de zaak, regelde de verkoop en de schulden. Zelf schilderde ze steeds minder.'},
+    {n:'In 1637 barst de <b>tulpenmanie</b> uit: één tulpenbol kost soms meer dan een grachtenhuis. Wie zich geen bol kan veroorloven, laat hem schilderen.', y:'1637'},
+    {art:'P:q6', t:'Tulp (uit een tulpenboek)', a:'Judith Leyster', yr:'1643', x:'Een gestreepte tulp, haarscherp in waterverf. Zulke tulpenboeken dienden als catalogus voor kwekers en handelaren.'},
+    {n:'Judith sterft in 1660 in Heemstede. En dan wordt ze vergeten. Haar schilderijen worden verkocht als werk van Frans Hals, haar ster verdwijnt onder vernis en valse signaturen.', y:'1660', mood:'sad', out:'molenaer'},
+    {bg:'gallery', crowd:{k:'admire',n:6}, n:'1892. Het Louvre koopt een vrolijk schilderij van “Frans Hals”. Maar bij een rechtszaak tussen kunsthandelaren wordt iets ontdekt onder het vernis.', y:'1892', mood:'mystery'},
+    {q:'Wat werd er onder het vernis gevonden?', o:['Het monogram JL met een sterretje','Een briefje van Judith aan Frans Hals','Een tweede, ouder schilderij van Hals'], c:0,
+      e:'Onder de valse signatuur van Hals verscheen haar <b>ster</b>. In 1893 publiceerde de kunsthistoricus Hofstede de Groot een artikel over Judith Leyster. Sindsdien worden er steeds meer werken van haar herkend.'},
+    {s:'leyster', x:'Zie je wel: een leidster raakt nooit echt kwijt.', e:'happy', weather:'sparkle'},
+    {out:'leyster', in:'laura', at:'c', s:'laura', x:'Lijkt een Haarlems schilderij op een Frans Hals, maar is het net iets anders? Zoek dan eens naar een klein sterretje.', mood:'dutch', crowd:null}
+  ]}
+]}
+);
+
 
 const STAGE = {
 cara:{ mood:'renaissance',
@@ -17152,7 +17501,7 @@ const KGC=[
     ['q3c','Noordelijke renaissance',['Internationale gotiek','Vroege renaissance'],'Lucas Cranach: een strak hofportret uit Duitsland.'],
     ['kg6b','Vroege renaissance',['Noordelijke renaissance','Internationale gotiek'],'Piero di Cosimo uit Florence: goden uit de oudheid in een landschap.'],
     ['ma5','Noordelijke renaissance',['Vroege renaissance','Gotiek'],'Holbein: een scherp portret met een valk.'],
-    ['o5','Noordelijke renaissance',['Gotiek','Vroege renaissance'],'Memling: kalme heiligen in een helder landschap.']],
+    ['nkb06','Vroege renaissance',['Noordelijke renaissance','Hoogrenaissance'],'Ghirlandaio: een Florentijns portret, helder en rustig. Mooi gedetailleerd, maar het is Italiaans. Strikvraag!']],
     big:{ img:'dy6', intro:'Bruegels ekster op de galg: een landschap met een raadsel.',
       d:[['Op de galg zit een ekster.','Waar staat een ekster in de volksmond voor?',['Voor kletsen en roddelen','Voor geluk','Voor wijsheid'],'Een ekster stond voor <b>roddel</b>. ‘Roddelaars brengen je aan de galg’, zeggen sommigen.'],
          ['Onder de galg dansen boeren.','Wat is daar vreemd aan?',['Ze dansen vrolijk naast een plek van de dood','Ze hebben geen muziek','Het is midden in de nacht'],'Bruegel zet leven en dood naast elkaar, zonder te preken. De kijker mag zelf nadenken.'],
@@ -17523,7 +17872,7 @@ const KGC=[
     ['q20','Barok',['Noordelijke renaissance','Hoogrenaissance'],'Vermeer: een doorkijkje naar stil licht en een brief.'],
     ['n3_14b','Hoogrenaissance',['Barok','Maniërisme'],'Giorgione en Titiaan: een rustig liggende Venus in een zacht landschap.'],
     ['z4','Barok',['Maniërisme','Hoogrenaissance'],'Velázquez: spinsters in een werkplaats, met losse toets en licht.'],
-    ['w3a','Barok',['Maniërisme','Noordelijke renaissance'],'Van Dyck: drama, beweging en licht in het donker.'],
+    ['q5c','Noordelijke renaissance',['Barok','Maniërisme'],'Cranach: een tedere Madonna onder een appelboom, met fijne details en een Duits landschap. Herhaling uit hoofdstuk 3.'],
     ['jB','Barok',['Hoogrenaissance','Maniërisme'],'Rembrandt: een schrikmoment in fel licht en goud.']],
     big:{ img:'uB', intro:'Rembrandts terugkeer van de verloren zoon, kort voor zijn dood.',
       d:[['De zoon knielt in vodden; zijn kale hoofd rust tegen zijn vader.','Waarom is hij kaalgeschoren?',['Hij heeft alles verloren, als een gevangene of bedelaar','Het was de mode','Hij was monnik'],'De verloren zoon heeft zijn erfdeel verspild en komt <b>berooid</b> terug. Eén schoen is hij kwijt.'],
@@ -17645,9 +17994,9 @@ const KGC=[
     ['n3_8','Barok',['Rococo','Classicisme'],'Gerrit Dou: kaarslicht en donker, Hollandse barok. Strikvraag!'],
     ['kh106','Classicisme',['Rococo','Barok'],'David: een vrouw op een Romeinse sofa, sober en strak.'],
     ['q17b','Rococo',['Classicisme','Barok'],'Tiepolo: zachte, lichte kleuren en een luchtige toets.'],
-    ['kh84','Rococo',['Classicisme','Barok'],'Gainsborough: een elegante jongen in blauw satijn.'],
+    ['z2','Hoogrenaissance',['Rococo','Barok'],'Titiaan: Diana en Actaeon, warme Venetiaanse kleur en losse toets. Herhaling uit hoofdstuk 4.'],
     ['kh107','Classicisme',['Barok','Rococo'],'Ingres: Napoleon frontaal op een troon, glad en streng.'],
-    ['n3_11c','Rococo',['Barok','Classicisme'],'Fragonard: een stormachtige liefdesscène in zachte kleuren.']],
+    ['nke14','Maniërisme',['Rococo','Barok'],'Spranger: kronkelende, gladde naakten en een gekunstelde pose. Herhaling uit hoofdstuk 5.']],
     big:{ img:'kh108', intro:'Canova beeldhouwde Napoleons zus Paolina als de godin Venus.',
       d:[['Paolina ligt half naakt op een rustbed, met een appel in haar hand.','Waarom een appel?',['Als Venus: de godin die de gouden appel van Paris kreeg','Omdat ze honger had','Als symbool van de zondeval'],'In de mythe gaf Paris de gouden appel aan <b>Venus</b>, de mooiste godin. Paolina is Venus Victrix, de overwinnende Venus.'],
          ['Het marmer glanst als huid.','Hoe kreeg Canova dat voor elkaar?',['Door het te polijsten en met was af te werken','Door het te schilderen','Door het nat te houden'],'Canova werkte zijn beelden af met <b>was</b>. Bij kaarslicht leken ze levend.'],
@@ -17769,8 +18118,8 @@ const KGC=[
     ['kh103','Realisme',['Romantiek','Classicisme'],'Daumier: een spotprent op de koning, scherp en hedendaags.'],
     ['kh74','Romantiek',['Classicisme','Realisme'],'Géricault: een ruiter in volle beweging, met wilde verf.'],
     ['kh105','Realisme',['Classicisme','Rococo'],'Corot: een brug in Italië, in de buitenlucht geschilderd.'],
-    ['kh78','Romantiek',['Realisme','Classicisme'],'Turner: een slavenschip in een vurige storm.'],
-    ['kh76','Realisme',['Romantiek','Classicisme'],'Courbet: een ontmoeting op een gewone landweg, met de schilder zelf.']],
+    ['v3b','Rococo',['Realisme','Classicisme'],'Chardin: een jongen met een tol, stil en intiem. Rococo in zijn eenvoudige, burgerlijke kant. Herhaling uit hoofdstuk 7.'],
+    ['q1b','Barok',['Realisme','Romantiek'],'Frans Hals: losse, snelle toetsen en een schedel als memento mori. Herhaling uit hoofdstuk 6.']],
     big:{ img:'kh79', intro:'Friedrichs monnik aan zee: een van de leegste schilderijen van de negentiende eeuw.',
       d:[['Een piepkleine monnik staat aan een strand, voor een enorme zee en lucht.','Wat voel je bij die verhouding?',['De mens is nietig tegenover de natuur','De monnik is de baas over de zee','Het is een vakantiekiekje'],'De monnik is bijna een stipje. Het <b>sublieme</b>: we voelen ons klein.'],
          ['Er is geen schip, geen boom, geen horizonlijn met iets erop.','Waarom vonden tijdgenoten dit vreemd?',['Er was bijna niets te zien: een radicale leegte','Omdat het te druk was','Omdat het niet af was'],'Een schrijver zei dat het was alsof je <b>oogleden waren weggesneden</b>. Zo leeg had nog niemand geschilderd.'],
@@ -17918,8 +18267,8 @@ const KGC=[
     ['kh59','Post-impressionisme',['Impressionisme','Realisme'],'Gauguin: vlakke kleuren en contouren op Tahiti.'],
     ['kc3','Post-impressionisme',['Impressionisme','Realisme'],'Signac: puntjes kleur in een gepland interieur.'],
     ['kh114','Impressionisme',['Post-impressionisme','Realisme'],'Monet: sneeuw vol blauw en paars licht, met een ekster op een hek.'],
-    ['kh60','Impressionisme',['Post-impressionisme','Realisme'],'Monet: een Japanse brug in zijn tuin, vol losse streken.'],
-    ['kh119','Post-impressionisme',['Impressionisme','Romantiek'],'Gauguin: een geel kruisbeeld met dikke contouren.']],
+    ['nkr06','Romantiek',['Impressionisme','Realisme'],'Turner: de brand van het Parlement, een overweldigend natuurgeweld van vuur en lucht. Herhaling uit hoofdstuk 8.'],
+    ['nkc02','Classicisme',['Realisme','Impressionisme'],'David: een strak, plechtig portret van een generaal. Herhaling uit hoofdstuk 7.']],
     big:{ img:'kh02', intro:'Monets waterlelies: zijn tuin in Giverny als laatste, grote onderwerp.',
       d:[['Er is geen horizon en geen oever te zien.','Wat is het effect?',['Je verliest elk houvast: alleen water, licht en weerspiegeling','Het is onaf','Het is een plattegrond'],'Monet liet de <b>horizon</b> weg. Water en lucht lopen in elkaar over.'],
          ['Monet legde de vijver zelf aan.','Waarom?',['Om er zijn eigen onderwerp te scheppen','Om te vissen','Voor de buren'],'Monet liet een rivierarm omleiden en plantte waterlelies. De tuin werd zijn <b>atelier</b>.'],
@@ -18066,8 +18415,8 @@ const KGC=[
     ['kh96','De Stijl',['Abstracte kunst','Kubisme'],'Mondriaan: rechte lijnen en primaire kleuren.'],
     ['kh92','Expressionisme',['Fauvisme','Kubisme'],'Schiele: een gespannen, hoekig zelfportret.'],
     ['kh117','Post-impressionisme',['Kubisme','Fauvisme'],'Cézanne: badende figuren als bouwstenen. Strikvraag!'],
-    ['kh123','Abstracte kunst',['De Stijl','Expressionisme'],'Kandinsky: kleuren en lijnen die als muziek klinken.'],
-    ['kh97','Expressionisme',['Fauvisme','Kubisme'],'Nolde: een avondmaal met maskerachtige gezichten en felle kleur.'],
+    ['nkl12','Realisme',['Expressionisme','Impressionisme'],'Jules Breton: wiedsters op het land, het gewone werk in avondlicht. Herhaling uit hoofdstuk 8.'],
+    ['nki02','Impressionisme',['Fauvisme','Post-impressionisme'],'Monet: eb bij Pourville, losse streken en buitenlicht. Herhaling uit hoofdstuk 9.'],
     ['hhB','De Stijl',['Abstracte kunst','Kubisme'],'Mondriaans laatste, onvoltooide werk.']],
     big:{ img:'kh30', intro:'Een laatste blik: Klimts kus, in Wenen geschilderd in 1907–1908. Goud, net als in de eerste les.',
       d:[['Een paar omhelst elkaar, gehuld in een mantel vol goud.','Aan welke oude kunst doet dat goud denken?',['Aan Byzantijnse mozaïeken','Aan Rembrandt','Aan Vermeer'],'Klimt zag de <b>mozaïeken van Ravenna</b>. De cirkel is rond: je begon de route bij Byzantijns goud.'],
@@ -18426,7 +18775,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612121115';
+const BUILD='202612121200';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
