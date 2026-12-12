@@ -1735,11 +1735,13 @@ function mpBuild(t){ const C=MPCFG[t], k=DEEL_CHAIN.indexOf(t);
   const prevAll=mpSh([...new Set(DEEL_CHAIN.slice(0,k).flatMap(mpSet))].filter(i=>!own.includes(i)));
   const prv=prevAll.slice(0,C.prev), ownN=own.slice(0,C.n-prv.length);
   const fam=[...new Set(DEEL_CHAIN.slice(0,k+1).flatMap(mpSet))];
+  const ANS=new Set([...ownN,...prv].map(i=>SYMB[i].m)), USED=new Set();
   const mk=(si,from)=>{ const Sy=SYMB[si], f=C.fm[Math.floor(Math.random()*C.fm.length)], key=f==='which'?'n':'m';
     let cand=(C.deel>=3?mpSh(fam):[]).filter(j=>j!==si&&SYMB[j].m!==Sy.m&&SYMB[j].g!==Sy.g&&mKind(SYMB[j].m)===mKind(Sy.m));
     cand=cand.concat(mpSh(SYMB.map((_,j)=>j)).filter(j=>j!==si&&SYMB[j].i&&SYMB[j].i.length&&SYMB[j].m!==Sy.m&&SYMB[j].g!==Sy.g&&!cand.includes(j)&&mKind(SYMB[j].m)===mKind(Sy.m)));
     const MS=mpSplit(Sy).mp, imgs2=symGood(Sy).filter(x=>!lesImgs.has(x[0])), pool=MS.length?MS:(imgs2.length?imgs2:symGood(Sy)), img=pool[Math.floor(Math.random()*pool.length)];
-    const opts=mpSh([Sy[key],...cand.slice(0,C.opt-1).map(j=>SYMB[j][key])]);
+    const seen=new Set(), c2=cand.filter(j=>{ const v=SYMB[j][key]; if(seen.has(v)) return false; seen.add(v); return true; }); const fresh=c2.filter(j=>!USED.has(SYMB[j][key])&&!ANS.has(SYMB[j][key])); const pick=(fresh.length>=C.opt-1?fresh:c2).slice(0,C.opt-1).map(j=>SYMB[j][key]); pick.forEach(v=>USED.add(v));
+    const opts=mpSh([Sy[key],...pick]);
     return {kind:'sym',f,i:si,img,opts,c:opts.indexOf(Sy[key]),a:null,from}; };
   return mpSh([...ownN.map(i=>mk(i,t)),...prv.map(i=>mk(i,'prev'))]); }
 function mpStart(t,practice){ if(!mpOn(t)) return; if(!practice&&!mpPassed(t)&&mpLeft(t)<=0) return mpLockModal(t);
@@ -18803,7 +18805,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612121640';
+const BUILD='202612121650';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
