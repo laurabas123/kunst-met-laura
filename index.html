@@ -18900,7 +18900,7 @@ PRE_LIST.push(...KGC_FILMS);
 let SWQ=null;
 function warmPool(t,r){ const k=DEEL_CHAIN.indexOf(t); const qs=[]; DEEL_CHAIN.slice(0,k).forEach(p=>qs.push(...mpPool(p))); (TRACKS[t].rounds.slice(0,r)).forEach(R=>{ if(!R||R.soon) return; (R.q||[]).forEach(q=>{ if(q.in&&q.name) qs.push(q); }); });
   const out=[], seen=new Set(); qs.forEach(q=>{ const si=mpSymIdx(q); if(si<0||seen.has(si)) return; const MI=st.mpImgs||[], imgs=symGood(SYMB[si]).filter(x=>x[0]!==q.in.img&&!MI.includes(x[0])); if(!imgs.length) return; seen.add(si); out.push({si,imgs,les:q.in.img}); }); return out; }
-{ const _mpb=mpBuild; mpBuild=function(t){ const Q=_mpb.apply(this,arguments); try{ const L=st.mpImgs||(st.mpImgs=[]); (Q||[]).forEach(q=>{ if(q&&q.in&&q.in.img&&!L.includes(q.in.img)) L.push(q.in.img); }); st.mpImgs=L.slice(-300); }catch(e){} return Q; }; }
+{ const _mpb=mpBuild; mpBuild=function(t){ const Q=_mpb.apply(this,arguments); try{ const L=st.mpImgs||(st.mpImgs=[]); (Q||[]).forEach(q=>{ const k=q&&(Array.isArray(q.img)?q.img[0]:q.img); if(k&&!L.includes(k)) L.push(k); }); st.mpImgs=L.slice(-300); }catch(e){} return Q; }; }
 function warmBuild(t,r){ const P0=warmPool(t,r); if(P0.length<2) return null; const WS=st.warmSeen||(st.warmSeen={s:[],i:[]}); const fresh=P0.filter(w=>!WS.s.includes(w.si)), pick=[...mpSh(fresh),...mpSh(P0.filter(w=>WS.s.includes(w.si)))].slice(0,2);
   return pick.map(w=>{ const Sy=SYMB[w.si], nimg=w.imgs.filter(x=>!WS.i.includes(x[0])), img=(nimg.length?nimg:w.imgs)[Math.floor(Math.random()*(nimg.length||w.imgs.length))]; WS.s.push(w.si); WS.i.push(img[0]); WS.s=WS.s.slice(-40); WS.i=WS.i.slice(-80);
     const k0=mKind(Sy.m), pool=[...mpSh(P0.map(x=>SYMB[x.si])),...mpSh(SYMB.slice())].filter(S=>S.m!==Sy.m&&mKind(S.m)===k0);
