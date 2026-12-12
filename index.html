@@ -1706,11 +1706,11 @@ function sspStart(){ const S=sspDay(); if(S.done) return sspDone(true);
 const MPCFG={
   basis:{deel:1,n:10,need:8,prev:0,opt:3,tr:.5,fm:['mean']},
   mix:{deel:2,n:10,need:8,prev:2,opt:3,tr:.5,fm:['mean']},
-  d3:{deel:3,n:10,need:8,prev:3,opt:4,tr:.6,fm:['mean']},
-  n3:{deel:4,n:10,need:8,prev:3,opt:4,tr:.7,fm:['mean']},
-  n4:{deel:5,n:10,need:8,prev:3,opt:4,tr:.7,fm:['mean']},
-  e1:{deel:5,n:10,need:8,prev:3,opt:4,tr:.7,fm:['mean']},
-  e2:{deel:6,n:10,need:8,prev:3,opt:4,tr:.7,fm:['mean']}
+  d3:{deel:3,n:10,need:8,prev:3,opt:3,tr:.6,fm:['mean']},
+  n3:{deel:4,n:10,need:8,prev:3,opt:3,tr:.7,fm:['mean']},
+  n4:{deel:5,n:10,need:8,prev:3,opt:3,tr:.7,fm:['mean']},
+  e1:{deel:5,n:10,need:8,prev:3,opt:3,tr:.7,fm:['mean']},
+  e2:{deel:6,n:10,need:8,prev:3,opt:3,tr:.7,fm:['mean']}
 };
 const MPSYM={'De schedel':'Schedel','De witte lelie':'Witte lelie','De pauw':'Pauw','De appel':'Appel','De granaatappel':'Granaatappel','De tulp':'Tulp','De maansikkel':'Maansikkel','De zandloper':'Zandloper','De sleutels':'Sleutels','De witte duif':'Duif','De spiegel':'Spiegel','De pijlen':'Pijlen','Het puttertje (distelvink)':'Putter (distelvink)','De zeepbel':'Zeepbel','De uil':'Uil','De brief':'Brief','Druiven en wijnranken':'Druiven','De roos':'Rode roos','De aap':'Aap','De papegaai':'Papegaai','De kat':'Kat','De vlinder':'Vlinder','Ridder en draak':'Draak','De toren':'Toren met drie ramen','De reus met het kind':'Reus met kind op zijn schouders','De adelaar bij de schrijver':'Adelaar','Klimop en distel':'Distel','De eenhoorn':'Eenhoorn','De sirene':'Sirene','De sfinx':'Sfinx','Bidden bij een schedel':'Schedel','De slang onder de voet':'Slang','De koningin en de wereldbol':'Wereldbol','Het raadsel van het onweer':'Onweer en storm'};
 let MPQ=null;
@@ -1757,7 +1757,7 @@ function mpView(){ if(!MPQ) return mpExit(); const C=MPCFG[MPQ.t], Q=MPQ.qs[MPQ.
   else { ask=Q.q.question; cap=`${Q.q.in.a||''}${Q.q.in.t?', <i>'+Q.q.in.t+'</i>':''}`; fbh=`${Q.q.name||''}`; exp=Q.q.exp||''; }
   const pin=a!==null&&Q.kind==='sym'&&SYMPIN[Q.img[0]];
   const title=MPQ.practice?'Oefenronde':'Meesterproef';
-  $(`<div>
+  $(`<div class="mpv">
     <div class="hdr"><button class="chip" onclick="mpQuit()">✕ Stoppen</button><span class="muted" style="font-size:.85rem">${MPQ.i+1} van ${MPQ.qs.length}</span></div>
     <div class="progress"><i style="width:${(MPQ.i+(a===null?0:1))/MPQ.qs.length*100}%"></i></div>
     <div class="mini"><div class="photo">${pin?`<span class="ph-pinw"><img src="${src}" alt="">${[].concat(pin).map(p=>`<span class="sa-pin" style="left:${p.x}%;top:${p.y}%"><i></i><b></b></span>`).join('')}</span>`:`<img src="${src}" alt="">`}</div>${a!==null&&cap?`<p class="muted" style="font-size:.85rem;margin:4px 0 0">${cap}</p>`:''}</div>
@@ -1767,7 +1767,8 @@ function mpView(){ if(!MPQ) return mpExit(); const C=MPCFG[MPQ.t], Q=MPQ.qs[MPQ.
       return `<button class="opt ${cls}" ${a!==null?'disabled':''} onclick="mpAnswer(${j})"><span class="l">${L[j]}</span><span>${o}</span></button>`; }).join('')}</div>
     ${a!==null?`<div class="fbx ${right?'ok':'bad'}" id="fb"><div class="fbx-head"><span class="fbx-ic">${right?'✓':'✗'}</span><b>${right?'Goed!':'Helaas.'} ${fbh}</b></div><p class="fbx-exp">${exp}</p></div>
       <div class="bnav"><button class="btn primary" onclick="mpNext()">${MPQ.i<MPQ.qs.length-1?'Volgende →':'Bekijk je uitslag →'}</button></div>`:''}
-    </div></div>`); }
+    </div></div>`); if(a===null) mpFitLater(); }
+function mpFitLater(){ if(innerWidth>=900) return; setTimeout(qFit,60); const im=document.querySelector('.mpv .mini>.photo img'); if(im&&!im.complete) im.addEventListener('load',()=>setTimeout(qFit,30),{once:true}); }
 function mpAnswer(j){ const Q=MPQ.qs[MPQ.i]; if(Q.a!==null) return; Q.a=j; if(Q.kind==='sym') mastAdd('sym',SYMB[Q.i].id,j===Q.c); if(j===Q.c){ MPQ.ok++; try{ sfx('correct'); }catch(e){} } else { try{ sfx('wrong'); }catch(e){} }
   mpView(); setTimeout(()=>{ const f=document.getElementById('fb'); if(f) f.scrollIntoView({behavior:'smooth',block:'center'}); },60); }
 function mpNext(){ if(MPQ.i<MPQ.qs.length-1){ MPQ.i++; mpView(); window.scrollTo(0,0); return; } mpDone(); }
@@ -1993,7 +1994,7 @@ function godCard(){ const left=godLeft();
 function godNextGod(){ st.godDeck=(st.godDeck||[]).filter(id=>GODS.some(G=>G.id===id)); if(!st.godDeck.length){ st.godDeck=GODS.map(G=>G.id).sort(()=>Math.random()-.5); } const id=st.godDeck.shift(); return GODS.find(G=>G.id===id); }
 function godStart(){ if(!godLeft()) return godLocked(); const qs=[];
   for(let i=0;i<GOD_N;i++){ const G=godNextGod(), W=G.w[Math.floor(Math.random()*G.w.length)];
-    const wrong=GODS.filter(x=>x.id!==G.id).sort(()=>Math.random()-.5).slice(0,3); const opts=[G,...wrong].sort(()=>Math.random()-.5);
+    const wrong=GODS.filter(x=>x.id!==G.id).sort(()=>Math.random()-.5).slice(0,2); const opts=[G,...wrong].sort(()=>Math.random()-.5);
     qs.push({G,W,opts,a:null}); }
   GQ={qs,i:0,ok:0}; save(); godView(); }
 function godLocked(){ $(`<div><div class="hdr"><button class="chip" onclick="home()">‹ Mythologie</button></div>
@@ -7562,7 +7563,7 @@ function fmtVerdict(f,good,item,key){ const pe=window._pairErr||0;
   return good?'Goed gezien!':'Bijna!'; }
 function fmtScroll(){ setTimeout(()=>{ if(document.getElementById('fb')) return; const b=document.querySelector('.fm-tf:not(.done) .fm-tfb,.fm-tapimg:not(.done),.fm-four,.fm-pair:not(.done)'); if(!b) return; const r=b.getBoundingClientRect(); if(r.bottom>innerHeight-8){ const top=document.querySelector('.fm-tag'); const maxUp=top?top.getBoundingClientRect().top-8:r.bottom; scrollBy({top:Math.min(r.bottom-innerHeight+16,maxUp),behavior:'smooth'}); } },120); }
 /* staande schilderijen: vraag naast het schilderij, zodat het schilderij groter kan */
-function qFit(){ if(innerWidth>=900) return; const o=[...document.querySelectorAll('.opts.open .opt')]; const last=o.at(-1)||document.querySelector('.fm-tf:not(.done) .fm-tfb')||document.querySelector('.fm-duo:not(.done)'); const img=document.querySelector('.fade>.photo img,.fade>.mini>.photo img,.qtall .photo img'); if(!last||!img) return;
+function qFit(){ if(innerWidth>=900) return; const o=[...document.querySelectorAll('.opts.open .opt')]; const last=o.at(-1)||document.querySelector('.fm-tf:not(.done) .fm-tfb')||document.querySelector('.fm-duo:not(.done)'); const img=document.querySelector('.fade>.photo img,.fade>.mini>.photo img,.qtall .photo img,.mpv .mini>.photo img'); if(!last||!img) return;
   const bar=document.querySelector('.bnav'); img.style.setProperty('max-height','none','important'); const tgt=last; const lim=innerHeight-10; const over=tgt.getBoundingClientRect().bottom+scrollY-lim; const h=img.getBoundingClientRect().height, z=parseFloat(getComputedStyle(document.getElementById('app')||document.body).zoom)||1; img.style.setProperty('max-height',((over>0?Math.max(150,h-over):h)/z)+'px','important'); }
 { let _qft=0; addEventListener('resize',()=>{ clearTimeout(_qft); _qft=setTimeout(()=>{ try{ if(document.querySelector('.opts.open,.fm-tf:not(.done)')) qFit(); }catch(e){} },150); }); }
 function mwFit(){ const L=document.querySelector('.mw-meta')||document.querySelector('.mw-lead'), im=document.querySelector('.mw-pic img'), bar=document.querySelector('.nxbar'); if(!L||!im||innerWidth>=900) return; scrollTo(0,0);
@@ -18802,7 +18803,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612121630';
+const BUILD='202612121640';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
