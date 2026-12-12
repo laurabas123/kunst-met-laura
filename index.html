@@ -1086,6 +1086,8 @@ html.fs-1 #app{zoom:1.12} html.fs-2 #app{zoom:1.25}
 .fs-row{display:flex;gap:8px;margin-bottom:10px}.fs-b{flex:1;padding:10px 6px;border-radius:12px;border:1px solid rgba(201,164,92,.35);background:rgba(255,255,255,.04);color:inherit;cursor:pointer}.fs-b.on{background:rgba(201,164,92,.22);border-color:#c9a45c;font-weight:600}
 
 .hx-aa{margin-left:auto;margin-right:8px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(201,164,92,.45);background:transparent;color:#e7d3a3;font:600 1rem Georgia,serif;cursor:pointer}
+
+.gl-search{width:100%;box-sizing:border-box;margin:6px 0 12px;padding:12px 14px;border-radius:12px;border:1px solid rgba(201,164,92,.35);background:rgba(255,255,255,.05);color:inherit;font-size:1rem}
 </style>
 </head>
 <body>
@@ -2360,7 +2362,106 @@ const GLOSS = {
   kunst:'Schilders als Jan Steen en Vermeer haalden hun symbolen uit emblemenboeken, zoals Cesare Ripa’s <i>Iconologia</i>.'},
  doop:{t:'Doop van Christus', re:'[Dd]oop van Christus|[Bb]ij de doop',
   wat:'Jezus laat zich in de rivier de Jordaan dopen door Johannes de Doper. Volgens de evangeliën opent de hemel zich, daalt de Geest neer als een duif en klinkt een stem: “Dit is mijn geliefde Zoon.”',
-  kunst:'Christus in de rivier, Johannes die water over zijn hoofd giet, de duif erboven en vaak engelen die zijn kleren vasthouden.'}
+  kunst:'Christus in de rivier, Johannes die water over zijn hoofd giet, de duif erboven en vaak engelen die zijn kleren vasthouden.'},
+ perspectief:{t:'Centraal perspectief', re:'[Cc]entraal perspectief|[Ll]ijnperspectief',
+  wat:'Een wiskundige manier om diepte te tekenen: alle lijnen die van je af lopen, komen samen in één <b>verdwijnpunt</b>.',
+  kunst:'Uitgevonden in Florence rond 1420 door Brunelleschi en beschreven door Alberti. Masaccio’s <i>Drie-eenheid</i> is een van de eerste voorbeelden.'},
+ sfumato:{t:'Sfumato', re:'[Ss]fumato',
+  wat:'Italiaans voor ‘in rook opgegaan’: zachte overgangen zonder harde contouren, alsof er een waas over ligt.',
+  kunst:'Leonardo da Vinci is de meester: kijk naar de mondhoeken van de Mona Lisa.'},
+ chiaroscuro:{t:'Clair-obscur (chiaroscuro)', re:'[Cc]lair-obscur|[Cc]hiaroscuro',
+  wat:'Sterk contrast tussen licht en donker om vormen en drama te laten spreken.',
+  kunst:'Caravaggio maakte het extreem (dat heet <i>tenebrisme</i>); Rembrandt gebruikte het warmer en geheimzinniger.'},
+ contrapposto:{t:'Contrapposto', re:'[Cc]ontrapposto',
+  wat:'Een houding waarbij het gewicht op één been rust: heupen en schouders kantelen tegen elkaar in, waardoor een figuur ontspannen en levend lijkt.',
+  kunst:'Uitgevonden door de Grieken, herontdekt in de renaissance: Donatello’s David, Michelangelo’s David.'},
+ fresco:{t:'Fresco', re:'[Ff]resco(?:’s|s)?',
+  wat:'Schilderen in natte kalk op een muur. De verf trekt in de kalk en wordt er één mee.',
+  kunst:'Je moet snel werken, per dagdeel (<i>giornata</i>). Giotto in Padua, Michelangelo in de Sixtijnse Kapel, Tiepolo in Würzburg.'},
+ tempera:{t:'Tempera', re:'[Tt]empera',
+  wat:'Verf met eigeel als bindmiddel. Droogt snel en mat, met heldere kleuren.',
+  kunst:'Gebruikelijk tot ongeveer 1450, bijvoorbeeld bij Botticelli. Daarna nam olieverf het over.'},
+ olieverf:{t:'Olieverf', re:'[Oo]lieverf',
+  wat:'Verf met lijnolie als bindmiddel. Droogt langzaam, waardoor je kunt mengen, glaceren en heel fijne details kunt schilderen.',
+  mis:'Jan van Eyck heeft olieverf niet uitgevonden, maar hij perfectioneerde de techniek zo dat het lang zo werd verteld.'},
+ impasto:{t:'Impasto', re:'[Ii]mpasto',
+  wat:'Verf zo dik opgebracht dat je de streken en bergjes ziet.',
+  kunst:'De late Rembrandt en Van Gogh: verf als iets tastbaars.'},
+ bladgoud:{t:'Bladgoud', re:'[Bb]ladgoud',
+  wat:'Flinterdun geslagen goud, op het paneel gelegd en vaak met stempels versierd.',
+  kunst:'In middeleeuwse kunst staat goud voor het hemelse licht: geen ruimte, maar eeuwigheid.'},
+ icoon:{t:'Icoon', re:'[Ii]co(?:on|nen)\\b',
+  wat:'Een heilig beeld uit de oosters-orthodoxe traditie, vaak op goud, frontaal en tijdloos.',
+  kunst:'Een icoon is geen illustratie maar een ‘venster’ naar het heilige. Daarom zijn de regels streng en veranderen de vormen eeuwenlang nauwelijks.'},
+ beeldenstorm:{t:'Beeldenstorm', re:'[Bb]eeldenstorm',
+  wat:'Het vernielen van religieuze beelden, uit overtuiging dat ze tot afgoderij leiden.',
+  kunst:'In de Nederlanden in 1566. Daarom zijn er hier zo weinig middeleeuwse altaarstukken bewaard.'},
+ contrareformatie:{t:'Contrareformatie', re:'[Cc]ontrareformatie',
+  wat:'De katholieke vernieuwing als antwoord op de Reformatie, vastgelegd op het Concilie van Trente (1545–1563).',
+  kunst:'Kunst moest duidelijk, waar en ontroerend zijn: de barok van Caravaggio, Rubens en Bernini.'},
+ humanisme:{t:'Humanisme', re:'[Hh]umanis(?:me|ten|t)\\b',
+  wat:'Een beweging die teruggreep op de klassieke oudheid en de mens en zijn mogelijkheden centraal zette.',
+  kunst:'Daarom vind je in de renaissance mythologie, antieke gebouwen en filosofische beeldraadsels.'},
+ studiolo:{t:'Studiolo', re:'[Ss]tudiolo',
+  wat:'Een kleine studeerkamer van een vorst of geleerde, vol boeken, kunst en curiosa.',
+  kunst:'De studiolo van Isabella d’Este in Mantua had schilderijen van Mantegna en Perugino met ingewikkelde allegorieën.'},
+ getijdenboek:{t:'Getijdenboek', re:'[Gg]etijdenbo(?:ek|eken)',
+  wat:'Een persoonlijk gebedenboek voor leken, met gebeden voor elk uur van de dag en vaak een kalender.',
+  kunst:'De <i>Très Riches Heures</i> van de gebroeders Van Limburg is het beroemdste: elke maand met een eigen tafereel.'},
+ diptiek:{t:'Diptiek en polyptiek', re:'[Dd]iptiek|[Pp]olyptiek|[Tt]weeluik',
+  wat:'Een <b>diptiek</b> (tweeluik) bestaat uit twee panelen, een <b>polyptiek</b> uit vele.',
+  kunst:'Een diptiek kon je dichtklappen en meenemen, zoals het Wilton-diptiek van Richard II.'},
+ pieta:{t:'Piëta', re:'[Pp]iëta',
+  wat:'Maria met haar dode zoon op schoot.',
+  kunst:'Michelangelo’s Piëta in de Sint-Pieter is de bekendste. De houding werd later ook gebruikt voor seculiere ‘martelaren’, zoals Davids Marat.'},
+ extase:{t:'Extase', re:'[Ee]xtase',
+  wat:'Letterlijk ‘buiten jezelf staan’: een mystieke ervaring waarin iemand zich één voelt met God.',
+  kunst:'Bernini’s heilige Teresa is het beroemdste barokke voorbeeld.'},
+ compassio:{t:'Compassio', re:'[Cc]ompassio',
+  wat:'Latijn voor ‘mee-lijden’: Maria die het lijden van haar zoon in haar eigen lichaam meebeleeft.',
+  kunst:'Bij Rogier van der Weyden valt Maria flauw in dezelfde houding als de dode Christus.'},
+ rugfiguur:{t:'Rugfiguur', re:'[Rr]ugfiguur',
+  wat:'Een figuur die je op de rug ziet, kijkend naar wat jij ook ziet.',
+  kunst:'Handelsmerk van Caspar David Friedrich: de rugfiguur is een plaatsvervanger voor de kijker.'},
+ sublieme:{t:'Het sublieme', re:'[Ss]ubliem(?:e)?\\b',
+  wat:'Een gevoel van ontzag, bijna angst, tegenover iets overweldigends: storm, bergen, de zee.',
+  kunst:'Kernbegrip van de romantiek: Friedrich, Turner.'},
+ femmefatale:{t:'Femme fatale', re:'[Ff]emmes? fatales?',
+  wat:'De verleidelijke, gevaarlijke vrouw die mannen in het ongeluk stort.',
+  kunst:'Geliefd rond 1900: Salome, sirenes, de sfinx bij Khnopff en Waterhouse.'},
+ theosofie:{t:'Theosofie', re:'[Tt]heosofi(?:e|sch)',
+  wat:'Een spirituele beweging rond 1900 die een verborgen, universele orde achter alle religies zocht.',
+  kunst:'Mondriaan en Kandinsky waren erdoor gegrepen: abstractie als weg naar het geestelijke.'},
+ primair:{t:'Primaire kleuren', re:'[Pp]rimaire kleuren',
+  wat:'Rood, geel en blauw: kleuren die je niet kunt mengen uit andere kleuren.',
+  kunst:'Mondriaan beperkte zich ertoe, met wit, grijs en zwart.'},
+ grisaille:{t:'Grisaille', re:'[Gg]risaille',
+  wat:'Schilderen in alleen grijstinten, vaak om beeldhouwwerk na te bootsen.',
+  kunst:'Op de buitenkant van Vlaamse altaarstukken, zoals het Lam Gods.'},
+ sacra:{t:'Sacra conversazione', re:'[Ss]acra conversazione',
+  wat:'‘Heilig gesprek’: Maria met kind, omringd door heiligen in één ruimte, alsof ze samen zijn.',
+  kunst:'Typisch voor de Italiaanse renaissance, bijvoorbeeld bij Giovanni Bellini.'},
+ pentimento:{t:'Pentimento', re:'[Pp]entiment(?:o|i)',
+  wat:'Italiaans voor ‘berouw’: een verandering die de schilder tijdens het werk maakte en die later door de verf heen zichtbaar wordt.',
+  kunst:'Met röntgen en infrarood zien onderzoekers hoe Rembrandt figuren verschoof.'},
+ ondertekening:{t:'Ondertekening', re:'[Oo]ndertekening',
+  wat:'De schets die onder de verf op het paneel of doek staat.',
+  kunst:'Met infraroodreflectografie maken onderzoekers haar zichtbaar: zo zie je hoe een schilder dacht.'},
+ herkomst:{t:'Herkomst (provenance)', re:'[Pp]rovenance|[Hh]erkomstonderzoek',
+  wat:'De geschiedenis van een kunstwerk: wie het bezat, kocht en verkocht.',
+  kunst:'Belangrijk om echtheid vast te stellen, en om roofkunst te herkennen.'},
+ manierisme:{t:'Maniërisme', re:'[Mm]aniëris(?:me|tisch)',
+  wat:'De stijl na de hoogrenaissance (ca. 1520–1600): uitgerekte figuren, gedraaide houdingen, onverwachte kleuren.',
+  kunst:'Pontormo, Parmigianino, Bronzino en El Greco.'},
+ classicisme:{t:'Classicisme', re:'[Cc]lassicis(?:me|tisch)',
+  wat:'Kunst die teruggrijpt op de strenge vormen van de oudheid: helder, rustig, plechtig.',
+  kunst:'Poussin in de 17e eeuw; Jacques-Louis David rond de Franse Revolutie.'},
+ romantiek:{t:'Romantiek', re:'[Rr]omantiek',
+  wat:'Een beweging (ca. 1790–1850) die gevoel, verbeelding en de overweldigende natuur boven de rede stelde.',
+  kunst:'Friedrich, Turner, Delacroix, Goya.'},
+ symbolisme:{t:'Symbolisme', re:'[Ss]ymbolis(?:me|ten|t)\\b',
+  wat:'Een stroming rond 1880–1910 die dromen, mythen en innerlijke werelden wilde verbeelden in plaats van de zichtbare werkelijkheid.',
+  kunst:'Moreau, Redon, Khnopff, Klimt en de vroege Munch.'}
 };
 const GL_RE = Object.entries(GLOSS).map(([id,g])=>[id,new RegExp('('+g.re+')')]);
 function termsIn(txt){ const plain=String(txt).replace(/<[^>]+>/g,' '); return GL_RE.filter(([id,re])=>re.test(plain)).map(([id])=>id); }
@@ -2377,12 +2478,14 @@ function term(id){ const d=document.createElement('div'); d.className='lb gl-mod
   d.onclick=()=>d.remove(); document.body.appendChild(d); }
 const termBox = ids => false&&ids.length ? `<div class="gl-list"><h3>📖 Begrippen uit deze uitleg</h3>${ids.map(id=>`<details><summary>${GLOSS[id].t}${GLOSS[id].mis?' <span class="gl-tag">misvatting!</span>':''}</summary>${termHTML(id)}</details>`).join('')}</div>` : '';
 let glossBack=null;
+function glFilter(v){ v=String(v||'').toLowerCase().trim(); document.querySelectorAll('.gl-list details').forEach(d=>{ d.style.display=!v||d.dataset.q.includes(v)?'':'none'; }); }
 function glossary(){ if(st.view!=='gloss') glossBack=st.view; st.view='gloss';
   const ids=Object.keys(GLOSS).sort((a,b)=>GLOSS[a].t.localeCompare(GLOSS[b].t,'nl'));
   $(`<div><div class="top"><button class="btn small" onclick="${glossBack==='start'?'hub()':glossBack==='paths'?'paths()':'home()'}">${glossBack==='start'?'‹ Hoofdmenu':glossBack==='paths'?'‹ Routes':'☰ Overzicht'}</button></div>
     <div class="eyebrow">Naslag</div><h1>Begrippenlijst</h1>
-    <p class="muted">Alle termen uit de quiz, met de misvattingen die vaak de ronde doen. Tik op een begrip om het open te klappen.</p>
-    <div class="gl-list">${ids.map(id=>`<details><summary>${GLOSS[id].t}${GLOSS[id].mis?' <span class="gl-tag">misvatting!</span>':''}</summary>${termHTML(id)}</details>`).join('')}</div></div>`); }
+    <p class="muted">Alle ${ids.length} termen uit de app, met de misvattingen die vaak de ronde doen. Tik op een begrip om het open te klappen.</p>
+    <input class="gl-search" type="search" placeholder="Zoek een begrip…" oninput="glFilter(this.value)" aria-label="Zoek een begrip">
+    <div class="gl-list">${ids.map(id=>`<details data-q="${(GLOSS[id].t+' '+GLOSS[id].wat).replace(/<[^>]+>/g,'').toLowerCase().replace(/"/g,'')}"><summary>${GLOSS[id].t}${GLOSS[id].mis?' <span class="gl-tag">misvatting!</span>':''}</summary>${termHTML(id)}</details>`).join('')}</div></div>`); }
 
 /* ---------- Badges ---------- */
 const BASIS_BADGES = [
@@ -18247,7 +18350,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612120850';
+const BUILD='202612120910';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
