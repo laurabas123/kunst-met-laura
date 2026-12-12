@@ -1103,7 +1103,7 @@ html.fs-k #app{zoom:.9} html.fs-1 #app{zoom:1.12} html.fs-2 #app{zoom:1.25}
 @keyframes anDust{0%{opacity:.9;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(-60%,-40%) scale(1.6)}}
 .an-sign{position:absolute;right:6%;bottom:30%;padding:4px 8px;background:#7a5a32;color:#f6e7c1;border:2px solid #4a3420;border-radius:3px;font:600 12px/1.2 system-ui;animation:anIn .6s ease-out .2s both}
 @media (prefers-reduced-motion:reduce){.an-cart{animation:none;left:20%}.an-cbob,.an-wh,.an-hl,.an-dust{animation:none}}
-</style>
+/*BIGTXT*/@media (max-width:899px){  html body:has(.opts.open) .fade>h2{display:none}  html body:has(.opts.open) .fade>p{font-size:19.5px!important;line-height:1.3;margin:2px 0 8px}  html body .opts.open .opt{font-size:19.5px!important;padding-top:8px;padding-bottom:8px;line-height:1.22}  html body .opts.open .opt span:not(.l){font-size:inherit!important}  html body:has(.opts.open) .fade>.top .btn.small:first-child{white-space:nowrap} } </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -18805,7 +18805,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612121650';
+const BUILD='202612121700';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
