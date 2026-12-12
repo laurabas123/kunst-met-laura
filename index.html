@@ -5296,7 +5296,17 @@ let ARTCAP=null;
 function artCap(k){ if(!ARTCAP){ ARTCAP={}; STORIES.forEach(S=>S.chapters.forEach(C=>C.beats.forEach(b=>{ if(b.art&&!ARTCAP[b.art]) ARTCAP[b.art]={t:b.t,a:b.a,yr:b.yr}; }))); } return ARTCAP[k]||{t:'',a:''}; }
 function storyLb(k){ const c=artCap(k); const d=document.createElement('div'); d.className='lb'; d.innerHTML=`<img src="${storyImg(k)}" alt=""><div class="cap"><i>${c.t}</i>${c.a?' · '+c.a:''}${c.yr?', '+c.yr:''}</div><button class="btn primary lbclose">Sluit afbeelding</button><div class="hint">of tik ergens op het scherm</div>`; d.onclick=()=>d.remove(); document.body.appendChild(d); st.waTap=(st.waTap||0)+1; save(); const h=document.querySelector('.wa-hint'); if(h) h.remove(); }
 function wallArts(S,c,b){ const seen=[], all=[]; S.chapters.forEach((C,ci)=>C.beats.forEach((x,bi)=>{ if(x.art&&!x.obj){ all.push(x.art); if(ci<c||(ci===c&&bi<=b)) seen.push(x.art); } })); return [...new Set([...seen.slice().reverse(),...all])]; }
-function wallArtHTML(bg,S,c,b){ const F=(window.ART2&&(window.BG2STORIES||[]).includes(S&&S.id)&&window.WALLF2&&WALLF2[bg])||WALLF[bg]; if(!F) return ''; const W0=storySceneState(S,c,b).wall; if(!W0&&!window.STIMG) return ''; const L=W0||wallArts(S,c,b); if(!L.length) return '';
+const STORY_WALL={
+ cara:['P:k9a','P:o1a','P:m1','P:w5','P:j3','P:z1','P:o2b'],
+ medici:['P:t2','P:yy72','P:q4a','P:r5','P:q2c','P:dy5','P:m2b'],
+ leo:['P:k1a','P:q9','P:q2','P:q14b','P:q17a','P:u3','P:m5c'],
+ louis:['P:yy73','P:yy82','P:r3b','P:t1','P:r5b','P:r3c'],
+ rem:['P:ra3','P:u5','P:j2','P:j1a','P:p3','P:j5a'],
+ rubens:['P:o3b','P:q11b','P:n4a','P:t1','P:r5b','P:z5'],
+ vincent:['P:ka1','P:ka2','P:ka3','P:ka4b','P:hgB','P:va1'],
+ zeus:['P:godjuno','P:y2a','P:m1c','P:z5','P:r3c','P:t1'],
+ _:['P:t2','P:o3b','P:ka1','P:ra3']};
+function wallArtHTML(bg,S,c,b){ const F=(window.ART2&&(window.BG2STORIES||[]).includes(S&&S.id)&&window.WALLF2&&WALLF2[bg])||WALLF[bg]; if(!F) return ''; const W0=storySceneState(S,c,b).wall; const B2=window.ART2&&(window.BG2STORIES||[]).includes(S&&S.id)&&window.WALLF2&&WALLF2[bg]; if(!W0&&!window.STIMG&&!B2) return ''; let L=W0||(window.STIMG?wallArts(S,c,b):[]); if(!L.length&&B2){ const D=STORY_WALL[S.id]||STORY_WALL._; const o=(c*3+b)%D.length; L=F.map((_,i)=>D[(o+i)%D.length]); } if(!L.length) return '';
   const imgs=F.slice(0,L.length).map((f,i)=>{ const k=L[i]; const [x,y,w,h]=f; return `<g class="wa" onclick="event.stopPropagation();storyLb('${k}')"><image ${k.startsWith('P:')?`data-pk="${k.slice(2)}"`:''} href="${storyImg(k)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent" class="wa-r"/></g>`; }).join('');
   return `<svg class="wa-svg" viewBox="0 0 360 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${imgs}</svg>${(st.waTap||0)<2?'<div class="wa-hint">👆 Tik op een schilderij om het te bekijken</div>':''}`; }
 
@@ -8388,7 +8398,7 @@ function a2BG(){ const sv=inner=>`<svg viewBox="0 0 360 440" preserveAspectRatio
    <path d="M0 0 L150 0 L330 440 L120 440Z" fill="url(#gl)"/>
    <rect width="360" height="440" fill="url(#gv)"/>`)
   }; }
-window.BG2=window.BG2||{}; window.BG2STORIES=['rubens']; if(window.ART2){ try{ Object.assign(BG2,a2BG()); }catch(e){} }
+window.BG2=window.BG2||{}; window.BG2STORIES=(typeof STORIES!=='undefined'?STORIES.map(x=>x.id):['rubens']); if(window.ART2){ try{ Object.assign(BG2,a2BG()); }catch(e){} }
 
 function crowdFig2(type,i){ const C=CROWD[type]||CROWD.street, sk=SKINS[(i*3+1)%SKINS.length], coat0=C.coats[i%C.coats.length], coat=a2mix(coat0,.28,'#6a6058'), cs=a2mix(coat,.35,'#000000');
   const hat=C.hat?C.hat[i%C.hat.length]:null, item=C.item?C.item[i%C.item.length]:null; let s='';
@@ -8505,7 +8515,7 @@ function bg2Make(){ const K=bg2Kit(), {sv,mix,sky,glow,clouds,birds,smoke,flag,h
 }
 if(window.ART2){ try{ Object.assign(BG2,bg2Make()); }catch(e){ console.warn('bg2',e); } }
 
-window.WALLF2={palace:[[45,52,68,96],[145,52,68,96],[245,52,68,96]], gallery:[[12,112,76,100],[272,112,76,100],[146,128,68,84]], court:[[132,104,96,124]]};
+window.WALLF2={hall:[[22,14,92,78],[134,14,92,78],[246,14,92,78]],palace:[[45,52,68,96],[145,52,68,96],[245,52,68,96]], gallery:[[12,112,76,100],[272,112,76,100],[146,128,68,84]], court:[[132,104,96,124]]};
 function bg2Make2(){ const K=bg2Kit(), {sv,mix,sky,glow,clouds,birds,smoke,flag,house,cobbles,vign,haze,cypress,tree,water,people,R}=K;
   let U=0; const uid=p=>'b2'+p+(U++);
   const lin=(c1,c2,v)=>{ const id=uid('l'); return [id,`<defs><linearGradient id="${id}" x1="0" y1="0" x2="${v?0:1}" y2="${v?1:0}"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>`]; };
@@ -18215,7 +18225,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612101500';
+const BUILD='202612120840';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
