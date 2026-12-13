@@ -16524,7 +16524,9 @@ function steps(r){ const n=ROUNDS[r].big.details.length; const s=[]; for(let i=0
 function pos(){ const s=steps(st.r); return s.findIndex(x=> x.view===st.view && ((x.view==='q'||x.view==='kq')? x.i===st.i : x.view==='big'? x.bigStep===st.bigStep : true)); }
 function go(r,step,t){ if(t) setTrack(t); if(ROUNDS[r]&&ROUNDS[r].soon) return; st.r=r; Object.assign(st,step); resumeFrom={t:st.t,view:st.view,r:st.r,i:st.i,bigStep:st.bigStep}; render(); }
 /* Wat komt hierna? Volgende les in deze cursus, dan de eindtoets, anders het eerstvolgende open pad. */
-function nextUp(){ const t=st.t, R=TRACKS[t].rounds, n=R.length;
+function roundOpenInfo(r,t=st.t){ const R=TR(r,t); if(!R) return {q:[],b:[],n:0}; const a=res(r,t), b=bres(r,t); const q=R.q.map((x,i)=>i).filter(i=>!(i in a)), bb=((R.big&&R.big.details)||[]).map((D,i)=>(!D.bonus&&!(i in b))?i:-1).filter(i=>i>=0); return {q,b:bb,n:q.length+bb.length}; }
+function roundOpenTxt(r,t=st.t){ const O=roundOpenInfo(r,t), parts=[]; if(O.q.length) parts.push(O.q.length===1?`vraag ${O.q[0]+1}`:`vragen ${O.q.map(i=>i+1).join(', ').replace(/, (\d+)$/,' en $1')}`); if(O.b.length) parts.push(O.b.length===1?`detail ${O.b[0]+1} van het meesterwerk`:`details ${O.b.map(i=>i+1).join(', ').replace(/, (\d+)$/,' en $1')} van het meesterwerk`); return parts.join(' en '); }
+function nextUp(){ const t=st.t, R=TRACKS[t].rounds, n=R.length; if(TRACKS[t].daily&&R[st.r]&&!R[st.r].soon&&!roundComplete(st.r,t)&&roundOpenInfo(st.r,t).n) return {t,r:st.r,open:true};
   for(let k=1;k<=n;k++){ const r=(st.r+k)%n; if(!R[r].soon && !roundComplete(r,t) && !(r===st.r)) return {t,r}; }
   const allBuiltDone=R.every((x,r)=>x.soon||roundComplete(r,t));
   if(!TRACKS[t].noGames && !finalState(t).score && (trackDone(t) || (st.beta && allBuiltDone))) return {t,final:true};
@@ -16532,7 +16534,7 @@ function nextUp(){ const t=st.t, R=TRACKS[t].rounds, n=R.length;
     const RR=TRACKS[tt].rounds; for(let r=0;r<RR.length;r++) if(!RR[r].soon && !roundComplete(r,tt)) return {t:tt,r}; }
   return null; }
 function nextLabel(){ const x=nextUp(); if(!x) return 'Kies je volgende cursus →'; if(x.final) return 'Naar de eindtoets 🏁';
-  if(x.t===st.t) return `Door naar les ${x.r+1} →`; return `Verder met ${TRACKS[x.t].title}, les ${x.r+1} →`; }
+  if(x.open) return `Maak les ${x.r+1} af: nog ${roundOpenTxt(x.r,x.t)} →`; if(x.t===st.t) return `Door naar les ${x.r+1} →`; return `Verder met ${TRACKS[x.t].title}, les ${x.r+1} →`; }
 function nextNote(){ const x=nextUp(), R=TRACKS[st.t].rounds, nx=R[st.r+1]; if(x&&x.t!==st.t&&nx&&nx.soon) return `<p class="muted" style="font-size:.85rem;margin-top:10px">Les ${st.r+2} van deze cursus is nog in de maak. Je gaat verder waar wel nieuwe stof klaarstaat.</p>`; return ''; }
 function goNext(){ const x=nextUp(); if(!x) return paths(); if(x.t!==st.t) setTrack(x.t); if(x.final){ finSel=null; return finalView(); } st.r=x.r; openRound(x.r); }
 function nav(d){ { const R=TR(st.r); if(d>0&&R&&R.proefRound&&st.view==='q'&&st.i>=R.q.length-1){ const A=res(st.r)||{}, u=R.q.findIndex((_,i)=>!(i in A)); if(u>=0) return go(st.r,{view:'q',i:u}); return bigDone(); } }
@@ -18673,8 +18675,8 @@ function kgcOpen(t){ const p=kgcPrev(t); if(!p||st.beta||st.devAll) return true;
 { const _pl=partLocked; partLocked=function(t,r){ if(TRACKS[t]&&TRACKS[t].daily){ if(st.devAll||st.beta||r===0) return false; return !roundComplete(r-1,t); if((st.kgEarly||{})[t+'|'+r]) return false; const d=(st.dday||{})[t+'|'+(r-1)]; if(!d) return true; return dqDay()<=d; } return _pl(t,r); };
   const _plm=partLockModal; partLockModal=function(t){ if(!(TRACKS[t]&&TRACKS[t].daily)) return _plm(t); const R=TRACKS[t].rounds; let r=1; while(r<R.length&&!partLocked(t,r)) r++; if(r>=R.length) return;
     const done=false, G=GUIDES[guideOf(t)], last=r===R.length-1, nm=last?'De meesterproef':'Les '+(r+1), m=document.createElement('div'); m.className='lb gl-modal'; m.onclick=()=>m.remove();
-    m.innerHTML=`<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${G.svg(0,false)}</div><div class="ob-bubble">${done?`<b>${nm} gaat morgen om 8:00 open.</b><br>Elke dag één les: na een nachtje slapen onthoud je het veel beter. Tot morgen!`:`<b>Eerst les ${r}.</b><br>Rond les ${r} af, dan gaat ${nm.toLowerCase()} meteen open.`}</div>
-     <button class="btn primary big" onclick="this.closest('.lb').remove()">${done?'Tot morgen!':'Oké'}</button>${st.beta&&done?`<button class="btn" style="margin-top:8px" onclick="st.kgEarly=st.kgEarly||{};st.kgEarly['${t}|${r}']=1;save();this.closest('.lb').remove();lessonGo('${t}',${r})">Toch openen (testmodus)</button>`:''}</div>`; document.body.appendChild(m); };
+    m.innerHTML=`<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${G.svg(0,false)}</div><div class="ob-bubble">${done?`<b>${nm} gaat morgen om 8:00 open.</b><br>Elke dag één les: na een nachtje slapen onthoud je het veel beter. Tot morgen!`:`<b>Eerst les ${r} afmaken.</b><br>Je mist nog: <b>${roundOpenTxt(r-1,t)||'een paar opdrachten'}</b>. Maak die af, dan gaat ${nm.toLowerCase()} meteen open.`}</div>
+     <button class="btn primary big" onclick="this.closest('.lb').remove();${done?'':`setTrack('${t}');openRound(${r-1})`}">${done?'Tot morgen!':'Maak les '+r+' af'}</button>${st.beta&&done?`<button class="btn" style="margin-top:8px" onclick="st.kgEarly=st.kgEarly||{};st.kgEarly['${t}|${r}']=1;save();this.closest('.lb').remove();lessonGo('${t}',${r})">Toch openen (testmodus)</button>`:''}</div>`; document.body.appendChild(m); };
   const _bd=bigDone; bigDone=function(){ const t=st.t, r=st.r, T=TRACKS[t];
     if(T&&T.daily&&roundComplete(r)){ st.dday=st.dday||{}; const k=t+'|'+r, first=!st.dday[k]; if(first){ st.dday[k]=dqDay(); save(); }
       if(T.rounds[r].proefRound) return kgcProefDone(t,r); }
@@ -18921,7 +18923,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612130310';
+const BUILD='202612130320';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
