@@ -6358,7 +6358,8 @@ Object.assign(BG,(()=>{ const sv=inner=>`<svg viewBox="0 0 360 440" preserveAspe
     <rect x="150" y="318" width="60" height="9" rx="3" fill="#6a4a2a"/><rect x="150" y="306" width="60" height="5" rx="2" fill="#7a5a3a"/><rect x="154" y="327" width="4" height="22" fill="#4a3018"/><rect x="202" y="327" width="4" height="22" fill="#4a3018"/>`)
 
   }; })());
-Object.assign(WALLF,{ mus_hall:[[28,191,24,32],[98,191,24,32],[168,191,24,32],[238,191,24,32],[308,191,24,32]], mus_med:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_ren:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_bar:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_neo:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_imp:[[22,112,78,98],[141,98,78,112],[260,112,78,98]] });
+try{ BG.mus_hallm=String(BG.mus_hall).replace('MIDDELEEUWEN','FAUVISME').replace('RENAISSANCE','EXPRESSIONISME').replace('>BAROK<','>KUBISME<').replace('NEOCLASSICISME','ABSTRACT').replace('IMPRESSIONISME','DE STIJL'); }catch(e){}
+Object.assign(WALLF,{ mus_hall:[[28,191,24,32],[98,191,24,32],[168,191,24,32],[238,191,24,32],[308,191,24,32]], mus_hallm:[[28,191,24,32],[98,191,24,32],[168,191,24,32],[238,191,24,32],[308,191,24,32]], mus_med:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_ren:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_bar:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_neo:[[22,112,78,98],[141,98,78,112],[260,112,78,98]], mus_imp:[[22,112,78,98],[141,98,78,112],[260,112,78,98]] });
 { const _bl=window.bundleLoaded; window.bundleLoaded=id=>{ try{ _bl&&_bl(id); }catch(e){} try{ document.querySelectorAll('image[data-pk]').forEach(im=>{ const u=P(im.dataset.pk); if(u&&!isBlank(u)) im.setAttribute('href',u); }); }catch(e){} }; }
 
 /* ---------- extra personages ---------- */
@@ -18939,7 +18940,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612131420';
+const BUILD='202612131425';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -19021,7 +19022,7 @@ new MutationObserver(()=>mwWide()).observe(document.getElementById('app')||docum
   ]}]},
 { id:'kgf_J', mood:'renaissance', pre:'kgJ', les:0, t:'Welkom bij de moderne kunst', sub:'Hoofdstuk 10 in 30 seconden', yrs:'1905–1945', who:'laura', col:'#3a3050', min:1, secs:30, intro:'', outro:'Onthoud: kunst hoeft de werkelijkheid niet meer na te doen.',
   chapters:[{ t:'Hoofdstuk 10 · Moderne kunst', y:'ca. 1905–1945', end:'', beats:[
-    {bg:'mus_hall', mus:'frescobaldi', wall:['P:kh100','P:kh24','P:s4f6','P:hh5','P:kh32'], in:'laura', at:'c', s:'laura', x:'De laatste zaal, en de wildste: de <b>moderne kunst</b>.'},
+    {bg:'mus_hallm', mus:'frescobaldi', wall:['P:kh100','P:kh24','P:kh32','P:s4f6','P:hh5'], in:'laura', at:'c', s:'laura', x:'De laatste zaal, en de wildste: de <b>moderne kunst</b>.'},
     {s:'laura', x:'Het verschil met alles hiervoor: de fotografie kan de werkelijkheid al vastleggen. Dus mag de schilderkunst iets anders: <b>kleur, vorm en gevoel</b>.'},
     {art:'P:kh100', t:'Levensvreugde', a:'Henri Matisse', yr:'1905–1906', x:'Fauvisme: <b>pure, felle kleuren</b> die niet hoeven te kloppen.'},
     {art:'P:kh24', t:'De schreeuw', a:'Edvard Munch', yr:'1893', x:'Expressionisme: <b>vervormd en schreeuwend</b>, om een gevoel te laten zien.'},
