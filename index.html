@@ -16745,7 +16745,9 @@ try{ (function(){
       0:{x:51,y:12,r:8,boxes:[[22,34,35,53],[6,38,19,54],[44,3,59,22],[82,68,98,90],[65,0,81,16],[13,24,24,40],[18,35,28,48]],p:'Zoek een <b>eerste detail</b> dat laat zien dat het in dit huis misgaat. Tik erop.'},
       1:{x:51,y:12,r:8,boxes:[[22,34,35,53],[6,38,19,54],[44,3,59,22],[82,68,98,90],[65,0,81,16],[13,24,24,40],[18,35,28,48]],p:'Zoek nu een <b>tweede, ander detail</b> dat hetzelfde vertelt. Tik erop.'}}}};
   try{ Object.assign(TFS,{'pb|q|0|3':'De lier en de lauwerkrans helpen je deze god te herkennen: dit is {}.','pb|q|1|3':'De zeepbel van deze jongen staat voor {l}.','pb|q|2|3':'Het broertje huilt, want: {l}.','pb|q|3|3':'{}.','pb|b|0|0':"De vrouw in het midden is {}.",'pb|b|0|3':"Deze god is {}.",'pb|b|1|0':"De vreemde vorm op de voorgrond is {l}.",'pb|b|1|3':"Linksboven, half achter het gordijn, zie je {l}.",'pb|b|3|0':"De meest gangbare lezing van die ene brandende kaars is: {l}.",'pb|b|3|3':"Volgens kunsthistorici zijn de twee figuren in de spiegel: {l}."}); }catch(e){}
-  try{ if(/proef/.test(location.hash)){ st.proef=1; save(); } }catch(e){}
+  try{ if(/proef/.test(location.hash+location.search)){ st.proef=1; save(); } }catch(e){}
+  try{ const go2=()=>{ if(!/proef/.test(location.hash+location.search)) return; st.proef=1; save(); try{ const G=ROUTE_GROUPS.find(g=>g.id==='symb'); if(G&&!G.tr.includes('pb')) G.tr.unshift('pb'); }catch(e){} setTimeout(()=>{ try{ chooseTrack('pb'); }catch(e){} },400); };
+    addEventListener('hashchange',go2); addEventListener('load',()=>setTimeout(go2,1200)); }catch(e){}
 })(); }catch(e){ console.error('PB',e); }
 /* PROEF_END */
 
@@ -18937,7 +18939,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612130335';
+const BUILD='202612131040';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
