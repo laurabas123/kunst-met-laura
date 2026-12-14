@@ -16822,10 +16822,10 @@ try{ (function(){
       {s:'laura', x:'Eerst kijken, dan wie. Dat oefen je in deze les. Kom mee!'}],
       'Onthoud: eerst kijken, dan pas wie.'),
     F(2,'Les 2 · Het attribuut','Introductie in 45 seconden',[
-      first({x:'Je kunt nu kijken en zien wat voor figuur iemand is. Nu stap twee: het attribuut.'}),
-      {s:'laura', x:'Een attribuut is een voorwerp dat bij één figuur hoort. Sleutels bij Petrus. Een rad bij Catharina. Daaraan herken je wie het precies is.'},
-      art('Terug naar ons echtpaar. Kijk naar de stoel achter hen. In het houtsnijwerk staat een kleine heilige.',[P_MARG]),
-      art('Aan haar voeten zit een draak. Die draak is haar attribuut: dit is Margaretha, de beschermheilige van zwangere vrouwen en bevallingen.',[P_MARG]),
+      first({wall:['P:o4c','P:q13a','P:o3a'], x:'Je kunt nu kijken en zien wat voor figuur iemand is. Nu stap twee: het attribuut. We kijken naar een nieuw schilderij.'}),
+      {art:'P:q13a', t:'De heilige Catharina van Alexandrië', a:'Rafaël', yr:'ca. 1507', x:'Rafaël schilderde deze jonge vrouw. Stap één: ze kijkt vol vuur omhoog, naar de hemel, en draagt eenvoudige, antieke kleren. Een heilige. Maar welke?'},
+      {art:'P:q13a', t:'De heilige Catharina van Alexandrië', a:'Rafaël', yr:'ca. 1507', pins:[{x:82,y:71,l:'het rad'}], x:'Kijk naar waar ze op leunt: een groot houten rad. Dat is haar attribuut. Dit is Catharina van Alexandrië. Ze zou op zo’n rad gemarteld worden, maar het brak.'},
+      {s:'laura', x:'Een attribuut is een voorwerp dat bij één figuur hoort. Sleutels bij Petrus. Een toren bij Barbara. Een weegschaal bij de Rechtvaardigheid.'},
       {s:'laura', x:'Mijn tip: zoek altijd twee aanwijzingen. Eén attribuut kan bij meerdere figuren passen. Twee maken het zeker.'},
       {s:'laura', x:'Klaar om attributen te zoeken? Daar gaan we!'}],
       'Onthoud: zoek het attribuut, en dan een tweede aanwijzing.'),
@@ -19055,7 +19055,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612142145';
+const BUILD='202612142150';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
