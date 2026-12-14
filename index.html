@@ -16584,7 +16584,7 @@ function home(){
         <button class="btn primary" onclick="paths()">Kies je vervolg →</button></div>`:''}
     <div class="rounds" style="margin-top:12px">
     ${PRE_OF(st.t)?`<div class="round pre-round" onclick="preStart('${st.t}')"><div class="num">✦</div><div><div class="t">${PRE_OF(st.t).secs?'🎬 Introfilmpje':'Voorkenniscursus'}</div><div class="s">${PRE_OF(st.t).secs?PRE_OF(st.t).t+' · '+PRE_OF(st.t).secs+' seconden':PRE_OF(st.t).sub+' · '+(PRE_OF(st.t).min===1?'15 seconden':(PRE_OF(st.t).min||3)+' minuten')}</div></div><span class="badge ${(st.pre||{})[st.t]==='done'?'bdone':''}">${(st.pre||{})[st.t]==='done'?'✓ gedaan':'aanbevolen'}</span></div>`:''}
-    ${st.t==='myth'?godCard():''}${TRACKS[st.t]&&TRACKS[st.t].kgc?kgTimeline(st.t):''}
+    ${st.t==='myth'?godCard():''}${TRACKS[st.t]&&TRACKS[st.t].kgc?kgFinCard()+kgTimeline(st.t):''}
     ${st.t==='kg'?`<div class="round pre-round" onclick="spotStart()"><div class="num">🔍</div><div><div class="t">Stijlspotter</div><div class="s">Elke dag 10 schilderijen, alle stijlen door elkaar · 90 seconden</div></div><span class="badge ${spotDay().done?'bdone':''}">${spotDay().done?'✓ vandaag':'dagelijks'}</span></div>`:''}
     ${ROUNDS.map((R,r)=> R.soon ? `<div class="round soon">
         <div class="num">${['I','II','III','IV','V','VI','VII','VIII','IX','X'][r]}</div>
@@ -18940,12 +18940,157 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612131500';
+const BUILD='202612141740';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
 function mwWide(){ if(innerWidth>=900) return; document.querySelectorAll('.mw-pic:not(.mwchk)').forEach(b=>{ const im=b.querySelector('img'); if(!im) return; const f=()=>{ if(!im.naturalWidth||isBlank(im.src)) return; b.classList.add('mwchk'); if(im.naturalWidth/im.naturalHeight>1.45){ b.classList.add('wide'); requestAnimationFrame(()=>{ b.scrollLeft=(b.scrollWidth-b.clientWidth)/2; }); if(!b.nextElementSibling||!b.nextElementSibling.classList.contains('mw-swipe')) b.insertAdjacentHTML('afterend','<span class="mw-swipe">↔ Veeg over het schilderij om alles te zien</span>'); } }; if(im.complete) f(); im.addEventListener('load',f); }); }
 new MutationObserver(()=>mwWide()).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
+/* KGFIN start: eindmoment na de hele cursus Kunstgeschiedenis */
+const KGFIN={
+  lines:['Wauw, je hebt het gedaan!','Je begon bij gouden iconen in de middeleeuwen,','via de renaissance en de barok,','helemaal tot de moderne kunst.','Je bent nu een echte kunstkenner. Ik ben zó trots op je!'],
+  t:[0,3,6,9,12,15],
+  yr:[500,500,1285,1642,1930,1950],
+  art:[{k:'kg1b',t:'Rucellai-Madonna',a:'Duccio',y:'1285',era:'Middeleeuwen'},{k:'k11a',t:'De Nachtwacht',a:'Rembrandt',y:'1642',era:'Barok'},{k:'hh2',t:'Compositie met rood, geel en blauw',a:'Piet Mondriaan',y:'1930',era:'Moderne kunst'}],
+  audio:'vox/kg_finale.mp3'
+};
+(function(){ const css=`
+.kgfin{position:fixed;inset:0;z-index:100000;background:radial-gradient(120% 80% at 50% 30%,#4a3a5e 0%,#241b30 60%,#120d18 100%);color:#f6ecd6;overflow:hidden;font-family:Hanken,system-ui,sans-serif}
+.kgfin .kf-art{position:absolute;left:0;right:0;top:7vh;height:52vh;display:flex;justify-content:center;align-items:center}
+.kgfin .kf-pic{position:absolute;opacity:0;transform:scale(.9) translateY(14px);transition:opacity .55s ease,transform .6s ease;text-align:center;max-width:88vw}
+.kgfin .kf-pic img{max-height:44vh;max-width:84vw;border:6px solid #c9a24e;box-shadow:0 0 0 2px #6b4f1d,0 18px 50px rgba(0,0,0,.6);display:block;margin:0 auto}
+.kgfin .kf-pic .kf-l{margin-top:10px;font-size:14px;color:#e9d8ad;letter-spacing:.02em}
+.kgfin .kf-pic .kf-l b{font-family:Corm,Georgia,serif;font-size:19px;font-weight:600;color:#fff;display:block}
+.kgfin .kf-pic.on{opacity:1;transform:none}
+.kgfin .kf-pic.on img{animation:kfkb 3.4s ease-out forwards}
+@keyframes kfkb{from{transform:scale(1)}to{transform:scale(1.05)}}
+.kgfin .kf-lau{position:absolute;left:50%;bottom:17vh;width:min(56vw,270px);transform:translateX(-50%);transition:all .7s cubic-bezier(.5,0,.2,1);z-index:3}
+.kgfin .kf-lau svg{width:100%;height:auto;animation:kfbob 1.6s ease-in-out infinite}
+@keyframes kfbob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+.kgfin.s1 .kf-lau,.kgfin.s2 .kf-lau,.kgfin.s3 .kf-lau{left:4vw;bottom:13vh;width:min(26vw,130px);transform:none}
+.kgfin .kf-cap{position:absolute;left:6vw;right:6vw;bottom:calc(13vh - 4px);text-align:center;font-family:Corm,Georgia,serif;font-size:clamp(21px,5.6vw,30px);line-height:1.2;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8);z-index:4;min-height:2.4em;display:flex;align-items:flex-end;justify-content:center}
+.kgfin.s1 .kf-cap,.kgfin.s2 .kf-cap,.kgfin.s3 .kf-cap{left:calc(4vw + min(26vw,130px) + 8px);text-align:left;justify-content:flex-start}
+.kgfin .kf-cap span{animation:kfin .45s ease both}
+@keyframes kfin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kgfin .kf-tl{position:absolute;left:6vw;right:6vw;bottom:6vh;height:4px;background:rgba(255,255,255,.15);border-radius:4px}
+.kgfin .kf-tl i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#c9a24e,#f6e2a4);border-radius:4px}
+.kgfin .kf-tl .kf-yr{position:absolute;top:-30px;transform:translateX(-50%);font-family:Corm,Georgia,serif;font-size:22px;font-weight:700;color:#f6e2a4}
+.kgfin .kf-tl .kf-e{position:absolute;top:10px;font-size:11px;color:#bfae8a}
+.kgfin .kf-skip{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:12px;z-index:6;background:rgba(0,0,0,.35);color:#f6ecd6;border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:7px 14px;font:inherit;font-size:14px}
+.kgfin .kf-snd{position:absolute;top:calc(env(safe-area-inset-top) + 12px);left:12px;z-index:6;background:rgba(0,0,0,.35);color:#f6ecd6;border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:7px 12px;font:inherit;font-size:14px}
+.kgfin .kf-glow{position:absolute;left:50%;top:44%;width:120vmax;height:120vmax;transform:translate(-50%,-50%) scale(.2);background:radial-gradient(circle,rgba(246,226,164,.35),rgba(246,226,164,0) 55%);opacity:0;transition:all 1.2s ease;pointer-events:none}
+.kgfin.s4 .kf-glow{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.kgfin.s4 .kf-lau{bottom:22vh;width:min(62vw,300px)}
+.kgfin .confetti{z-index:5}
+.kgfin .confetti i{animation-duration:3.6s}
+.kgfin .kf-go{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:7;background:inherit;text-align:center;padding:24px}
+.kgfin .kf-go h2{font-family:Corm,Georgia,serif;font-size:32px;margin:0;color:#f6e2a4}
+.kgcert{position:fixed;inset:0;z-index:100001;background:radial-gradient(120% 80% at 50% 20%,#4a3a5e 0%,#1c1524 70%);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 20px);color:#f6ecd6;text-align:center}
+.kgcert .confetti{position:fixed;z-index:0}
+.kgcert .kc-in{position:relative;z-index:1;max-width:460px;margin:0 auto}
+.kgcert h2{font-family:Corm,Georgia,serif;font-size:28px;margin:4px 0 2px;color:#f6e2a4}
+.kgcert p.kc-sub{margin:0 0 12px;color:#d9ccb0;font-size:15px}
+.kgcert img.kc-img{width:100%;max-height:58vh;object-fit:contain;border-radius:6px;box-shadow:0 14px 40px rgba(0,0,0,.55);animation:kcpop .7s cubic-bezier(.2,1.4,.4,1) both;-webkit-touch-callout:default}
+@keyframes kcpop{from{opacity:0;transform:scale(.8) rotate(-2deg)}to{opacity:1;transform:none}}
+.kgcert .kc-name{display:flex;gap:8px;margin:12px 0 10px}
+.kgcert .kc-name input{flex:1;min-width:0;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;padding:10px 12px;font:inherit;font-size:16px}
+.kgcert .kc-name label{font-size:13px;color:#d9ccb0;align-self:center;white-space:nowrap}
+.kgcert .kc-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kgcert .kc-btns .btn{margin:0}
+.kgcert .kc-btns .wide{grid-column:1/-1}
+@media (prefers-reduced-motion:reduce){.kgfin .kf-pic.on img,.kgfin .kf-lau svg{animation:none}}
+`; const s=document.createElement('style'); s.textContent=css; document.head.appendChild(s); })();
+function kgAllPassed(){ return KGC_IDS.length>0&&KGC_IDS.every(t=>(st.kgPass||{})[t]); }
+{ const _kpd=kgcProefDone; kgcProefDone=function(t,r){ const had=(st.mile||{}).kgFin; const out=_kpd.apply(this,arguments);
+  if(!had&&kgAllPassed()){ st.mile=st.mile||{}; st.mile.kgFin=dqDay(); save(); setTimeout(()=>{ document.querySelectorAll('.lb.kcel').forEach(x=>x.remove()); kgFinale(); },700); }
+  return out; }; }
+let KF=null;
+function kgFinale(){ kgFinStop(); try{ auResume(); }catch(e){} try{ auLeave(); }catch(e){}
+  const A=KGFIN.art, d=document.createElement('div'); d.className='kgfin s0';
+  d.innerHTML=`<div class="kf-glow"></div><div class="kf-art">${A.map((a,i)=>`<div class="kf-pic" data-i="${i}"><img src="${P(a.k)}" alt=""><div class="kf-l"><b>${a.era}</b>${a.a}, <i>${a.t}</i> (${a.y})</div></div>`).join('')}</div>
+   <div class="kf-lau">${lauraSVG(0,false,false,true)}</div><div class="kf-cap"></div>
+   <div class="kf-tl"><i></i><span class="kf-yr">500</span><span class="kf-e" style="left:0">500</span><span class="kf-e" style="right:0">1950</span></div>
+   <button class="kf-snd" onclick="kgFinSound()">${auOn()?'🔊':'🔇'}</button><button class="kf-skip" onclick="kgFinEnd(true)">Overslaan ›</button>`;
+  document.body.appendChild(d);
+  KF={el:d,t0:0,dur:15,scene:-1,raf:0,au:null,done:false};
+  // muziek: feestelijk, zacht onder de stem
+  try{ if(auOn()){ musPlay('orfeo'); setTimeout(()=>{ try{ musDuck(true); }catch(e){} },200); } }catch(e){}
+  // stem van Laura (los ingesproken), ondertitels staan er altijd
+  const au=new Audio(KGFIN.audio+'?v='+BUILD); au.preload='auto'; KF.au=au; let started=false;
+  const go=()=>{ if(started) return; started=true; if(au.duration&&isFinite(au.duration)&&au.duration>8) KF.dur=Math.min(22,au.duration+.6); KF.t0=performance.now(); if(auOn()) au.play().catch(()=>{}); KF.raf=requestAnimationFrame(kgFinTick); };
+  au.addEventListener('loadedmetadata',go,{once:true}); au.addEventListener('error',go,{once:true}); setTimeout(go,900); }
+function kgFinSound(){ try{ soundPanel(); }catch(e){} }
+function kgFinTick(now){ if(!KF||KF.done) return; const el=KF.el, k=KF.dur/15, s=Math.min(15,(now-KF.t0)/1000/k); // s in 'script-seconden'
+  const T=KGFIN.t; let sc=0; for(let i=0;i<5;i++) if(s>=T[i]) sc=i;
+  if(sc!==KF.scene){ KF.scene=sc; el.className='kgfin s'+sc; el.querySelector('.kf-cap').innerHTML=`<span>${KGFIN.lines[sc]}</span>`;
+    el.querySelectorAll('.kf-pic').forEach(p=>p.classList.toggle('on',+p.dataset.i===sc-1));
+    if(sc===0) try{ sfx('magic'); }catch(e){}
+    if(sc>=1&&sc<=3) try{ sfx('whoosh'); }catch(e){}
+    if(sc===4){ try{ sfx(['fanfare','cheer']); }catch(e){} el.insertAdjacentHTML('beforeend',confHTML(70)); } }
+  // tijdlijn en jaartal
+  const Y=KGFIN.yr; let y=Y[5]; for(let i=0;i<5;i++) if(s<T[i+1]){ const f=Math.min(1,(s-T[i])/Math.min(1.4,T[i+1]-T[i])); y=Math.round(Y[i]+(Y[i+1]-Y[i])*(1-Math.pow(1-f,3))); break; }
+  const pct=(y-500)/(1950-500)*100; el.querySelector('.kf-tl i').style.width=pct+'%'; const yy=el.querySelector('.kf-yr'); yy.style.left=pct+'%'; yy.textContent=y;
+  if(s>=15){ return kgFinEnd(false); }
+  KF.raf=requestAnimationFrame(kgFinTick); }
+function kgFinStop(){ if(!KF) return; KF.done=true; cancelAnimationFrame(KF.raf); try{ KF.au&&KF.au.pause(); }catch(e){} }
+function kgFinEnd(skip){ if(!KF) return; const el=KF.el; kgFinStop(); KF=null; setTimeout(()=>{ el.remove(); kgCert(true); },skip?0:1600); }
+function kgFinStats(){ let les=0; const W=new Set(); KGC_IDS.forEach(t=>{ const T=TRACKS[t]; if(!T) return; T.rounds.forEach(R=>{ if(!R||R.soon) return; if(!R.proefRound) les++; (R.q||[]).forEach(q=>q&&q.in&&q.in.img&&W.add(q.in.img)); if(R.big&&R.big.img) W.add(R.big.img); (R.sets||[]).forEach(S=>S.forEach(q=>q&&q.in&&q.in.img&&W.add(q.in.img))); }); });
+  return {ch:KGC_IDS.length,les,works:W.size}; }
+function kgCertName(){ return (st.certName!==undefined?st.certName:(st.name||'')).trim(); }
+function kgCertDate(){ const d=(st.mile||{}).kgFin; let dt=new Date(); if(d&&/^\d{4}-\d{2}-\d{2}$/.test(d)) dt=new Date(d+'T12:00:00'); return dt.toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}); }
+async function kgCertDraw(){ const W=1080,H=1440, c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
+  try{ await Promise.all(['600 80px Corm','italic 80px Corm','500 30px Hanken','700 30px Hanken'].map(f=>document.fonts.load(f))); }catch(e){}
+  const imgs=await Promise.all(KGFIN.art.map(a=>new Promise(res=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>res(null); im.src=P(a.k); })));
+  // papier
+  const bg=g.createRadialGradient(W/2,H*.38,100,W/2,H/2,H*.8); bg.addColorStop(0,'#fbf4e2'); bg.addColorStop(1,'#eadbb5'); g.fillStyle=bg; g.fillRect(0,0,W,H);
+  // randen
+  const gold=g.createLinearGradient(0,0,W,H); gold.addColorStop(0,'#9c7630'); gold.addColorStop(.5,'#e3c27a'); gold.addColorStop(1,'#9c7630');
+  g.strokeStyle=gold; g.lineWidth=14; g.strokeRect(36,36,W-72,H-72); g.lineWidth=3; g.strokeRect(62,62,W-124,H-124);
+  g.fillStyle='#b08a3e'; [[62,62],[W-62,62],[62,H-62],[W-62,H-62]].forEach(([x,y])=>{ g.save(); g.translate(x,y); g.rotate(Math.PI/4); g.fillRect(-11,-11,22,22); g.restore(); });
+  const ctr=(txt,y,font,col)=>{ g.font=font; g.fillStyle=col; g.textAlign='center'; g.fillText(txt,W/2,y); };
+  const wrap=(txt,y,font,col,maxW,lh)=>{ g.font=font; const ws=txt.split(' '); let line='', yy=y; ws.forEach(w=>{ const t=line?line+' '+w:w; if(g.measureText(t).width>maxW&&line){ ctr(line,yy,font,col); line=w; yy+=lh; } else line=t; }); if(line) ctr(line,yy,font,col); return yy; };
+  g.letterSpacing='6px'; ctr('KUNST MET LAURA',150,'600 26px Hanken','#8a6a2a'); g.letterSpacing='0px';
+  ctr('Oorkonde',265,'600 128px Corm','#5b3f12');
+  // ornament
+  g.strokeStyle='#b08a3e'; g.lineWidth=2; g.beginPath(); g.moveTo(W/2-220,305); g.lineTo(W/2-30,305); g.moveTo(W/2+30,305); g.lineTo(W/2+220,305); g.stroke(); g.save(); g.translate(W/2,305); g.rotate(Math.PI/4); g.fillStyle='#b08a3e'; g.fillRect(-8,-8,16,16); g.restore();
+  ctr('Hierbij verklaren wij met trots dat',385,'italic 40px Corm','#4a3a28');
+  const nm=kgCertName()||'onze kunstkenner'; let fs=104; g.font=`italic 600 ${fs}px Corm`; while(g.measureText(nm).width>W-240&&fs>50){ fs-=4; g.font=`italic 600 ${fs}px Corm`; }
+  ctr(nm,505,`italic 600 ${fs}px Corm`,'#2e2210');
+  g.strokeStyle='#b08a3e'; g.lineWidth=2; g.beginPath(); g.moveTo(W/2-300,535); g.lineTo(W/2+300,535); g.stroke();
+  let yy=wrap('de volledige cursus Kunstgeschiedenis heeft afgerond, van de middeleeuwen tot de moderne kunst, en daarmee officieel de titel draagt van',605,'36px Corm','#4a3a28',W-260,48);
+  ctr('Kunstkenner',yy+105,'700 92px Corm','#8a5a10');
+  // drie werken
+  const ty=yy+165, th=210, gap=36; const ws=imgs.map(im=>im?Math.round(th*im.width/im.height):150); const tot=ws.reduce((a,b)=>a+b,0)+gap*2; let x=(W-tot)/2;
+  imgs.forEach((im,i)=>{ const w=ws[i]; g.fillStyle='#c9a24e'; g.fillRect(x-7,ty-7,w+14,th+14); g.fillStyle='#6b4f1d'; g.fillRect(x-2,ty-2,w+4,th+4); if(im) g.drawImage(im,x,ty,w,th); g.font='500 22px Hanken'; g.fillStyle='#6b5634'; g.textAlign='center'; g.fillText(KGFIN.art[i].era,x+w/2,ty+th+44); x+=w+gap; });
+  const S=kgFinStats(); ctr(`${S.ch} hoofdstukken  ·  ${S.les} lessen  ·  ${S.ch} meesterproeven  ·  ${S.works} kunstwerken`,ty+th+110,'500 25px Hanken','#5b4a30');
+  // datum en handtekening
+  const by=H-150; g.textAlign='left'; g.font='italic 34px Corm'; g.fillStyle='#2e2210'; g.fillText(kgCertDate(),130,by); g.strokeStyle='#8a6a2a'; g.lineWidth=1.5; g.beginPath(); g.moveTo(130,by+16); g.lineTo(450,by+16); g.stroke(); g.font='500 21px Hanken'; g.fillStyle='#6b5634'; g.fillText('datum',130,by+46);
+  g.textAlign='right'; g.font='italic 600 54px Corm'; g.fillStyle='#2e2210'; g.fillText('Laura Bas',W-130,by); g.beginPath(); g.moveTo(W-450,by+16); g.lineTo(W-130,by+16); g.stroke(); g.font='500 21px Hanken'; g.fillStyle='#6b5634'; g.fillText('jouw gids',W-130,by+46);
+  // lakzegel
+  const sx=W/2, sy=by-6; g.save(); g.translate(sx,sy); g.fillStyle='#8e1b1f'; g.beginPath(); for(let i=0;i<24;i++){ const a=i/24*Math.PI*2, r=i%2?62:70; g.lineTo(Math.cos(a)*r,Math.sin(a)*r); } g.closePath(); g.fill(); g.fillStyle='#a8282c'; g.beginPath(); g.arc(0,0,52,0,Math.PI*2); g.fill(); g.strokeStyle='#d9a0a0'; g.lineWidth=2; g.beginPath(); g.arc(0,0,44,0,Math.PI*2); g.stroke(); g.fillStyle='#f6dede'; g.font='700 40px Corm'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('KmL',0,3); g.restore(); g.textBaseline='alphabetic';
+  return c; }
+let KC_CANVAS=null;
+async function kgCert(celebrate){ document.querySelectorAll('.kgcert').forEach(x=>x.remove()); const d=document.createElement('div'); d.className='kgcert';
+  d.innerHTML=`${celebrate?confHTML(60):''}<div class="kc-in"><h2>Gefeliciteerd${kgCertName()?', '+kgCertName().replace(/</g,'&lt;'):''}!</h2><p class="kc-sub">Je oorkonde als Kunstkenner</p><img class="kc-img" alt="Oorkonde Kunstkenner">
+   <div class="kc-name"><label for="kcn">Naam op oorkonde</label><input id="kcn" maxlength="40" placeholder="Jouw naam" value="${kgCertName().replace(/"/g,'&quot;')}"></div>
+   <div class="kc-btns"><button class="btn primary" onclick="kgCertSave()">Bewaar afbeelding</button><button class="btn primary" onclick="kgCertMail()">Stuur per mail</button>
+   <button class="btn wide" onclick="this.closest('.kgcert').remove();kgFinale()">Bekijk het filmpje opnieuw</button><button class="btn wide" onclick="kgCertClose()">Sluiten</button></div></div>`;
+  document.body.appendChild(d); if(celebrate) try{ sfx('firework'); }catch(e){}
+  const inp=d.querySelector('#kcn'); let tm=0; inp.addEventListener('input',()=>{ clearTimeout(tm); tm=setTimeout(()=>{ st.certName=inp.value.trim(); save(); d.querySelector('h2').textContent='Gefeliciteerd'+(st.certName?', '+st.certName:'')+'!'; kgCertRender(); },400); });
+  kgCertRender(); }
+async function kgCertRender(){ const c=await kgCertDraw(); KC_CANVAS=c; const im=document.querySelector('.kgcert .kc-img'); if(im) im.src=c.toDataURL('image/jpeg',.92); }
+function kgCertClose(){ document.querySelectorAll('.kgcert').forEach(x=>x.remove()); try{ auLeave(); }catch(e){} try{ hub(); }catch(e){} }
+function kgCertBlob(){ return new Promise(res=>{ if(!KC_CANVAS) return res(null); KC_CANVAS.toBlob(b=>res(b),'image/png'); }); }
+const KC_FN='oorkonde-kunstkenner.png';
+async function kgCertSave(){ const b=await kgCertBlob(); if(!b) return; const f=new File([b],KC_FN,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f]}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=KC_FN; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); toast('Oorkonde bewaard'); }
+async function kgCertMail(){ const b=await kgCertBlob(); if(!b) return; const f=new File([b],KC_FN,{type:'image/png'}); const subj='Mijn oorkonde Kunstkenner', txt='Ik heb de hele cursus Kunstgeschiedenis van Kunst met Laura afgerond, van de middeleeuwen tot de moderne kunst. Ik ben nu officieel Kunstkenner! https://kunstmetlaura.nl';
+  if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],title:subj,text:txt}); return; }catch(e){ if(e&&e.name==='AbortError') return; } }
+  kgCertSave(); setTimeout(()=>{ location.href='mailto:?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(txt+'\n\n(De oorkonde staat in je downloads: voeg hem toe als bijlage.)'); },600); }
+function kgFinCard(){ if(!(st.mile||{}).kgFin) return ''; return `<div class="round kgfin-row" onclick="kgCert(false)" style="border-color:#c9a24e;background:linear-gradient(90deg,rgba(201,162,78,.18),transparent)"><div class="num">🎓</div><div><div class="t">Jouw oorkonde: Kunstkenner</div><div class="s">Bewaar of mail je oorkonde, of kijk het filmpje nog eens</div></div></div>`; }
+if(/[?&#]kgfinale(=1)?\b/.test(location.href)) setTimeout(()=>{ try{ kgFinale(); }catch(e){ console.warn('kgfinale',e); } },1200);
+/* KGFIN end */
 /* KGC_FILMS start */const KGC_FILMS=[
 { id:'kgf_A', mood:'renaissance', pre:'kgA', les:0, t:'Welkom in de middeleeuwen', sub:'Hoofdstuk 1 in 30 seconden', yrs:'500–1450', who:'laura', col:'#3a3050', min:1, secs:30, intro:'', outro:'Onthoud: in de middeleeuwen gaat het niet om hoe iets eruitziet, maar om wat het betekent.',
   chapters:[{ t:'Hoofdstuk 1 · De middeleeuwen', y:'ca. 500–1450', end:'', beats:[
