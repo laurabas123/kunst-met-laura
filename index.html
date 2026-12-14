@@ -472,6 +472,18 @@ body:has(.fm-tf:not(.done)) .context{padding-top:8px;padding-bottom:8px}
 .fm-cols{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}.fm-cols>div{display:flex;flex-direction:column;gap:8px}
 .fm-pb{padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;font:inherit;text-align:left;cursor:pointer}.fm-pb.sel{border-color:var(--gold);box-shadow:0 0 0 2px rgba(215,180,106,.4)}.fm-pb.ok{border-color:#5fae6a;opacity:.6}.fm-pb.shake{animation:shake .3s 2}
 .fm-prow{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);cursor:zoom-in}.fm-prow img{width:56px;height:56px;object-fit:cover;border-radius:8px;flex:0 0 auto}.fm-prow b{display:block}.fm-prow small{display:block;color:var(--muted);font-size:.9rem}
+.an-ckid .an-ckr{position:absolute;bottom:8%;left:-18%;width:15%;animation:anCkRun 3.2s cubic-bezier(.3,.1,.5,1) forwards;animation-delay:calc(.3s + var(--el,0s))}
+.an-ckid.boy .an-ckr{width:21%}.an-ckid.boy .an-ckr{animation-name:anCkRun2}@keyframes anCkRun2{0%{left:-25%}60%{left:60%}80%{left:30%}100%{left:40%}}
+.an-ckid .an-ckb{display:block;animation:anCkBob .32s ease-in-out 10 alternate,anCkWave 1.6s ease-in-out infinite alternate;animation-delay:var(--el,0s),calc(3.6s + var(--el,0s));transform-origin:50% 100%}
+.an-ckid .an-ckb svg{width:100%;height:auto;display:block}
+@keyframes anCkRun{0%{left:-18%}70%{left:46%}85%{left:41%}100%{left:43%}}
+@keyframes anCkBob{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-12%) rotate(4deg)}}
+@keyframes anCkWave{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.an-bfly{position:absolute;font-size:22px;left:-8%;bottom:40%;animation:anBfly 4.2s ease-in-out forwards;animation-delay:calc(.1s + var(--el,0s))}.an-bfly.b2{font-size:16px;animation-delay:calc(.9s + var(--el,0s));bottom:52%}
+@keyframes anBfly{0%{left:-8%;transform:translateY(0)}25%{transform:translateY(-30px)}50%{transform:translateY(10px)}75%{transform:translateY(-20px)}100%{left:78%;transform:translateY(-60px);opacity:0}}
+.an-cteen .an-easel{position:absolute;left:3%;bottom:8%;width:17%;animation:anIn .6s ease-out both;animation-delay:calc(.2s + var(--el,0s))}.an-cteen .an-easel svg{width:100%;height:auto;display:block}
+.an-cteen .an-ctb{position:absolute;left:19%;bottom:8%;width:19%;animation:anIn .6s ease-out both;animation-delay:calc(.5s + var(--el,0s))}.an-cteen .an-ctb svg{width:100%;height:auto;display:block;transform:scaleX(-1)}
+@media (prefers-reduced-motion:reduce){.an-ckid .an-ckr{animation:none;left:43%}.an-ckid .an-ckb,.an-bfly{animation:none}}
 .an{position:absolute;inset:0;pointer-events:none;z-index:4}
 .an-rule i{position:absolute;left:50%;top:58%;width:10px;height:10px;margin:-5px;border-radius:50%;background:radial-gradient(#fff6cf,#d7b46a 60%,transparent 70%);animation:anRule 3.2s ease-in-out var(--d) infinite;opacity:0}
 @keyframes anRule{0%{opacity:0;transform:rotate(var(--a)) translateX(0) scale(.4)}40%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(110px) scale(1.2)}}
@@ -7269,6 +7281,9 @@ const AN_HORN=`<svg viewBox="0 0 120 80"><path d="M8 20 Q30 70 96 58 L104 30 Q50
 const AN_COACH=`<svg viewBox="0 0 260 120"><g class="an-cbob"><path d="M150 28 h70 q10 0 12 10 l6 40 h-96 l6 -40 q2 -10 12 -10Z" fill="#5b1f22" stroke="#c9a24e" stroke-width="3"/><rect x="160" y="38" width="24" height="20" rx="3" fill="#f2d9a0" stroke="#c9a24e" stroke-width="2"/><rect x="192" y="38" width="24" height="20" rx="3" fill="#f2d9a0" stroke="#c9a24e" stroke-width="2"/><rect x="146" y="20" width="96" height="8" rx="3" fill="#3a2a1e"/><rect x="170" y="8" width="42" height="12" rx="2" fill="#7a5a32" stroke="#4a3420" stroke-width="2"/><circle cx="168" cy="47" r="6" fill="#f2c9a8"/><path d="M162 45 q6 -9 12 0" fill="#3a2a1e"/><path d="M134 66 H100" stroke="#3a2a1e" stroke-width="4"/></g><g class="an-horse"><path d="M28 56 q4 -16 26 -16 h26 q12 0 14 12 l2 14 q-4 6 -14 6 h-38 q-12 0 -16 -16Z" fill="#6b4226" stroke="#3f2614" stroke-width="2"/><path d="M34 50 q-8 -20 -4 -30 l-10 -2 q-8 4 -6 12 q4 4 10 2 l4 18Z" fill="#6b4226" stroke="#3f2614" stroke-width="2"/><path d="M30 20 q6 -6 12 2 q2 10 -6 16" fill="#2b1a0e"/><circle cx="20" cy="22" r="1.6" fill="#111"/><path d="M96 52 q14 2 12 20" fill="none" stroke="#2b1a0e" stroke-width="5" stroke-linecap="round"/><g fill="#3f2614"><rect class="an-hl" x="38" y="66" width="6" height="30" rx="3"/><rect class="an-hl b" x="50" y="66" width="6" height="30" rx="3"/><rect class="an-hl b" x="78" y="66" width="6" height="30" rx="3"/><rect class="an-hl" x="90" y="66" width="6" height="30" rx="3"/></g></g><g class="an-wh" style="transform-origin:160px 92px"><circle cx="160" cy="92" r="18" fill="none" stroke="#3a2a1e" stroke-width="5"/><path d="M142 92h36M160 74v36M147 79l26 26M173 79l-26 26" stroke="#3a2a1e" stroke-width="2.5"/></g><g class="an-wh" style="transform-origin:222px 92px"><circle cx="222" cy="92" r="18" fill="none" stroke="#3a2a1e" stroke-width="5"/><path d="M204 92h36M222 74v36M209 79l26 26M235 79l-26 26" stroke="#3a2a1e" stroke-width="2.5"/></g></svg>`;
 const AN_FRUIT=['#c0392b','#e67e22','#8e44ad','#27ae60','#f1c40f','#d35400'];
 function animHTML(k){
+  if(k==='cara_kid'||k==='cara_boy'||k==='cara_teen'){ const kid=charSVG(Object.assign({},SC.cara,{beard:''}),0,false,false,'stand');
+    if(k!=='cara_teen') return `<div class="an an-ckid ${k==='cara_boy'?'boy':''}"><span class="an-ckr"><span class="an-ckb">${kid}</span></span><span class="an-bfly">🦋</span><span class="an-bfly b2">🦋</span></div>`;
+    return `<div class="an an-cteen"><span class="an-easel"><svg viewBox="0 0 80 110"><path d="M14 108 L36 6 M66 108 L44 6 M40 6 L40 108" stroke="#6b4a2a" stroke-width="5" stroke-linecap="round"/><rect x="10" y="22" width="60" height="46" rx="2" fill="#2a1f18" stroke="#c9a24e" stroke-width="3"/><circle cx="30" cy="50" r="7" fill="#b8402e"/><circle cx="42" cy="47" r="6" fill="#d9a441"/><circle cx="52" cy="52" r="6" fill="#6f8f3a"/><path d="M20 58 Q40 64 60 58" stroke="#8a6a3a" stroke-width="3" fill="none"/><rect x="8" y="68" width="64" height="5" fill="#6b4a2a"/></svg></span><span class="an-ctb">${kid}</span><span class="an-brush"></span></div>`; }
   if(k==='coach') return `<div class="an an-coach"><div class="an-road"></div><span class="an-sign">Antwerpen →</span><span class="an-cart">${AN_COACH}${[0,1,2].map(i=>`<i class="an-dust" style="--d:${(i*.45).toFixed(2)}s"></i>`).join('')}</span></div>`;
   if(k==='rule') return `<div class="an an-rule">${[0,1,2,3,4,5].map(i=>`<i style="--a:${i*60}deg;--d:${(i*.35).toFixed(2)}s"></i>`).join('')}</div>`;
   if(k==='vision') return `<div class="an an-vision"><div class="an-cloud"><span class="an-mth">${AN_THRONE}</span><span class="an-mbolt">${AN_BOLT}</span></div></div>`;
@@ -7645,7 +7660,7 @@ function storyView(still){ const S=storyById(STQ.id), C=S.chapters[STQ.c], beats
   const canNext=!((x.q||x.yn)&&STQ.ans[STQ.b]===undefined);
   $(`<div class="storyv"><div class="hdr"><button class="chip" onclick="STQ=null;auLeave();storyOpen('${S.id}')">‹ ${S.t}</button><span class="muted small">H${STQ.c+1} · ${STQ.b+1}/${beats.length}</span><button class="chip snd-btn" onclick="event.stopPropagation();soundToggle()">${auOn()?'🔊':'🔇'}</button></div>
     <div class="stage ${fx}" onclick="${canNext?'storyNext()':''}"><div class="cam ${cam}"><div class="s-bg ${bgChanged?'fade':''}">${bgFor(S,cur.bg)}${wallArtHTML(cur.bg,S,STQ.c,STQ.b)}</div>
-      ${crowdHTML(cur.crowd,cur.crowdN,crowdNew)}<div class="props">${propsHTML(cur.props)}</div>${actors}${leaving}${thr}${x.anim&&!still?animHTML(x.anim):''}</div>
+      ${crowdHTML(cur.crowd,cur.crowdN,crowdNew)}<div class="props">${propsHTML(cur.props)}</div>${actors}${leaving}${thr}${x.anim?(!still?(STQ._at=performance.now(),animHTML(x.anim)):(/^cara_/.test(x.anim)&&STQ._at?animHTML(x.anim).replace('class="an ','style="--el:-'+((performance.now()-STQ._at)/1000).toFixed(2)+'s" class="an '):'')):''}</div>
       <div class="weather">${weatherHTML(cur.weather)}</div>${x.key?(KF_STILL=!!still,keyFlyHTML(x.key)):''}${bubble}${over}${x.y&&!x.n?`<span class="sy sy-c">${x.y}</span>`:''}</div>
     ${panel}
     <div class="s-ctrl"><button class="btn" ${STQ.b?'':'disabled'} onclick="storyBack()">‹</button><button class="btn primary big" ${canNext?'':'disabled'} onclick="storyNext()">${STQ.b===beats.length-1?'Einde hoofdstuk ✓':'Verder ›'}</button></div>
@@ -7673,9 +7688,9 @@ const STORIES=[
   outro:'Bravo! Je hebt Caravaggio gevolgd van de straten van Rome tot zijn eenzame einde. Zijn harde licht en donker (het <b>clair-obscur</b>) werd na zijn dood een rage in heel Europa, tot in Utrecht en bij Rembrandt toe.',
   chapters:[
   { t:'Een jongen uit Lombardije', y:'1571–1592', end:'Caravaggio is in Rome. Nu moet hij nog zien te overleven…', beats:[
-    {bg:'tuscany', n:'In 1571 wordt in Milaan <b>Michelangelo Merisi</b> geboren. Zijn familie komt uit het stadje <b>Caravaggio</b>: daar ontleent hij later zijn bijnaam aan.', y:'1571'},
+    {bg:'tuscany', anim:'cara_kid', n:'In 1571 wordt in Milaan <b>Michelangelo Merisi</b> geboren. Zijn familie komt uit het stadje <b>Caravaggio</b>: daar ontleent hij later zijn bijnaam aan.', y:'1571'},
     {in:'cara', at:'c', s:'cara', x:'Toen ik vijf was, brak de pest uit. Mijn vader en mijn opa stierven op één dag. Ik leerde vroeg dat het leven kort is.'},
-    {n:'Op zijn dertiende gaat hij in de leer bij de Milanese schilder Simone Peterzano. Daar leert hij vier jaar lang het vak.', y:'1584'},
+    {anim:'cara_teen', n:'Op zijn dertiende gaat hij in de leer bij de Milanese schilder Simone Peterzano. Daar leert hij vier jaar lang het vak.', y:'1584'},
     {q:'Rond 1592 vertrekt de jonge schilder naar Rome. Wat denk je dat hij meenam?', o:['Een kist vol schilderijen en een brief van een kardinaal','Weinig: hij was arm en kwam zonder werk aan','Een vaste opdracht van de paus voor een kapel'], c:1,
       e:'Hij kwam vrijwel berooid aan. Volgens vroege biografen leefde hij eerst van klusjes en schilderde hij <b>bloemen en fruit</b> in het atelier van anderen, zoals de Cavaliere d’Arpino.'},
     {bg:'romeday', s:'cara', x:'Rome! De stad van de pausen, de kardinalen… en van de schilders die allemaal hetzelfde mooie, nette werk maken. Ik ga het anders doen.'},
@@ -8652,7 +8667,7 @@ cara:{ mood:'renaissance',
   '4.8':{mood:'church',weather:'',crowd:'artists',cn:6,e:'happy'}
  },
  ins:{
-  '0.0':[{in:'cara',at:'c',emo:{cara:'happy'},act:{cara:'jump'},n:'Een jongen met zwarte krullen rent door de velden van Lombardije. Niemand weet nog dat hij de schilderkunst op zijn kop zal zetten.',weather:'birds'}],
+  '0.0':[{anim:'cara_boy',n:'Een jongen met zwarte krullen rent door de velden van Lombardije. Niemand weet nog dat hij de schilderkunst op zijn kop zal zetten.',weather:'birds'}],
   '1.7':[{crowd:{k:'admire',n:9},sfx:'murmur',weather:'sparkle',n:'De kapel gaat open. Heel Rome komt kijken: kardinalen, kunstenaars, en gewone mensen die zichzelf herkennen in de apostelen.',emo:{cara:'proud'}}],
   '2.5':[{throw:{k:'plate',from:'l',to:'r'},sfx:['whoosh','crash'],act:{ober:'fall',cara:'jump'},emo:{cara:'angry',ober:'scared'},crowd:{k:'cheer',n:6},n:'KLETTER! De schaal artisjokken vliegt door de herberg en raakt de ober vol in het gezicht. Het hele café joelt.',cam:'in-r'}],
   '2.7':[{in:'tomassoni',at:'r',out:'sbirro',crowd:null,bg:'rome',weather:'night',mood:'chase',e:'angry',s:'tomassoni',x:'Merisi! Jij hebt nog een rekening met mij te vereffenen.',sfx:'steps'},
@@ -19040,7 +19055,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612142130';
+const BUILD='202612142235';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
