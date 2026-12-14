@@ -16599,7 +16599,7 @@ function home(){
         <button class="btn primary" onclick="paths()">Kies je vervolg →</button></div>`:''}
     <div class="rounds" style="margin-top:12px">
     ${PRE_OF(st.t)?`<div class="round pre-round" onclick="preStart('${st.t}')"><div class="num">✦</div><div><div class="t">${PRE_OF(st.t).secs?'🎬 Introfilmpje':'Voorkenniscursus'}</div><div class="s">${PRE_OF(st.t).secs?PRE_OF(st.t).t+' · '+PRE_OF(st.t).secs+' seconden':PRE_OF(st.t).sub+' · '+(PRE_OF(st.t).min===1?'15 seconden':(PRE_OF(st.t).min||3)+' minuten')}</div></div><span class="badge ${(st.pre||{})[st.t]==='done'?'bdone':''}">${(st.pre||{})[st.t]==='done'?'✓ gedaan':'aanbevolen'}</span></div>`:''}
-    ${st.t==='myth'?godCard():''}${TRACKS[st.t]&&TRACKS[st.t].kgc?kgFinCard()+kgTimeline(st.t):''}${st.t==='pb'&&window.pbFilmRow?pbFilmRow():''}
+    ${st.t==='myth'?godCard():''}${TRACKS[st.t]&&TRACKS[st.t].kgc?kgFinCard()+kgTimeline(st.t):''}${(st.t==='pb'||st.t==='pb2')&&window.pbFilmRow?pbFilmRow():''}
     ${st.t==='kg'?`<div class="round pre-round" onclick="spotStart()"><div class="num">🔍</div><div><div class="t">Stijlspotter</div><div class="s">Elke dag 10 schilderijen, alle stijlen door elkaar · 90 seconden</div></div><span class="badge ${spotDay().done?'bdone':''}">${spotDay().done?'✓ vandaag':'dagelijks'}</span></div>`:''}
     ${ROUNDS.map((R,r)=> R.soon ? `<div class="round soon">
         <div class="num">${['I','II','III','IV','V','VI','VII','VIII','IX','X'][r]}</div>
@@ -16675,82 +16675,82 @@ try{ (function(){
   const T1='<span class="pbtag">① Kijk en wie</span>', T2='<span class="pbtag">② Attribuut</span>', T3='<span class="pbtag">③ Dubbele betekenis</span>', T4='<span class="pbtag">④ Hoe zeker?</span>', RV='<span class="pbtag rv">Herhaling</span>';
   const IN={q1:CL(TRACKS.basis.rounds[0].q[0].in), v1:CL(TRACKS.ge.rounds[3].q[0].in), g3:CL(TRACKS.ge.rounds[0].q[2].in), q3:CL(TRACKS.basis.rounds[0].q[2].in), q11:CL(TRACKS.basis.rounds[2].q[0].in), dy7:{img:'dy7', t:'De heilige Lucia', a:'Francesco del Cossa', y:'ca. 1473–1474', where:'National Gallery of Art, Washington', s:''}, o3:CL(TRACKS.mix.rounds[2].q[2].in)};
   /* ---------- Les 1: kijk eerst, en wie is dit? ---------- */
+  const W2=(q,question,opts,exp)=>Object.assign(q,{name:'Opwarmen', question, opts, c:0, exp:RV+exp, warmUp:1});
+  const INX={dy5:{img:'dy5',t:'Madonna met de granaatappel',a:'Sandro Botticelli',y:'ca. 1487',where:'Galleria degli Uffizi, Florence',s:''},dy4:{img:'dy4',t:'De gebroken kruik',a:'Jean-Baptiste Greuze',y:'1771',where:'Musée du Louvre, Parijs',s:''},dy2:{img:'dy2',t:'Meisje dat rouwt om haar dode vogel',a:'Jean-Baptiste Greuze',y:'1765',where:'Scottish National Gallery, Edinburgh',s:''},o4a:CL(TRACKS.e1.rounds[1].q[1].in)};
   const L1=[
-    Q('mix',0,0,{name:'Eerst kijken', question:'Stap ①: kijk eerst alleen naar wat je ziet, zonder te raden wat het betekent. Wat zie je letterlijk?', opts:['Een jonge man met druivenbladeren in zijn haar biedt je een glas wijn aan','Een jonge priester heft de kelk tijdens de mis','Een fruitverkoper prijst zijn waren aan op de markt'], c:0,
-      exp:T1+'<b>Zichtbaar:</b> een jonge man met wijnbladeren en druiven in zijn haar, een glas rode wijn in zijn hand, een schaal fruit voor zich. Pas als je dat hebt gezien, ga je naar <b>wie</b>: wijn, druiven en een antiek gewaad wijzen op <b>Bacchus</b>, de god van de wijn.'}),
+    Q('basis',0,4,{name:'Eerst kijken', question:'Stap ①: kijk eerst alleen naar wat je ziet, zonder te raden wat het betekent. Wat gebeurt er?', opts:['Een naakte vrouw reikt een man een vrucht aan, onder een boom','Twee goden picknicken in een tuin','Een bruidspaar wisselt ringen in de tuin'], c:0,
+      exp:T1+'<b>Zichtbaar:</b> een naakte man en vrouw, een boom, een slang, en zij geeft hem een appel. Pas dan komt <b>wie</b>: dit zijn <b>Adam en Eva</b>, uit het Bijbelverhaal van de zondeval.'}),
+    Q('basis',0,1,{name:'Wat voor verhaal?', question:'Een engel met vleugels knielt voor een jonge vrouw met een boek. Wat voor verhaal is dit?', opts:['Een Bijbels verhaal','Een mythologisch verhaal','Een portret van een Florentijnse familie'], c:0,
+      exp:T1+'<b>Zichtbaar:</b> een engel met vleugels, een jonge vrouw met een boek, een tuin. Dit is de <b>Annunciatie</b>: de engel Gabriël vertelt Maria dat ze de moeder van Jezus wordt. Let op de witte lelie in zijn hand: die komt terug in les 2.'}),
+    Q('basis',3,0,{name:'Een martelaar', question:'Een jonge man, vastgebonden aan een zuil tussen Romeinse ruïnes, is doorboord met pijlen. Wat voor figuur is dit?', opts:['Een christelijke martelaar','Een Romeinse god','Een personificatie van de Oorlog'], c:0,
+      exp:T1+'<b>Zichtbaar:</b> een man die gemarteld wordt, met zijn blik naar de hemel. Dat maakt hem een <b>martelaar</b>: iemand die stierf voor zijn geloof. Dit is <b>Sint-Sebastiaan</b>. De pijlen zijn zijn attribuut, daarover meer in les 2.'}),
+    Q('basis',2,4,{name:'Een godin', question:'Een naakte vrouw bekijkt zichzelf in een spiegel, die Cupido voor haar ophoudt. Wat voor figuur is zij?', opts:['Een godin uit de mythologie','Een heilige','Een gewone Venetiaanse vrouw'], c:0,
+      exp:T1+'<b>Zichtbaar:</b> naakt, met Cupido met zijn vleugeltjes naast zich. Dat wijst op de <b>klassieke mythologie</b>: dit is <b>Venus</b>, de godin van de liefde. De spiegel zegt nog meer: ijdelheid.'}),
+    Q('basis',1,3,{name:'Gewoon een mens?', question:'Een jonge vrouw in eigentijdse kleren houdt een wit diertje vast en kijkt opzij. Wat voor figuur is dit?', opts:['Een portret van een echte persoon','Een heilige','Een personificatie van de Zuiverheid'], c:0,
+      exp:T1+'<b>Zichtbaar:</b> modieuze kleren uit haar eigen tijd, een herkenbaar gezicht, geen stralenkrans. Een <b>portret</b>: Leonardo schilderde <b>Cecilia Gallerani</b>. En het hermelijntje? Dat staat voor <b>zuiverheid</b>: zo kan ook een portret een tweede laag hebben.'}),
     {icon:null, name:'Een heilige?', pin:[{x:50,y:7,l:'stralenkrans'}], in:IN.dy7, question:'Wat voor figuur is dit?', opts:['Een heilige','Een godin','Een portret'], c:0,
-      exp:T1+'<b>Zichtbaar:</b> een gouden ring met stralen achter haar hoofd: een <b>stralenkrans</b> (aureool). Ook de palmtak in haar hand hoort bij heiligen: het teken van een <b>martelaar</b>. Wie ze precies is, leer je in les 2 aan haar attribuut. Dit is de heilige Lucia, met haar ogen op een steeltje.', also:[]},
-    Q('myth',0,4,{name:'Goden of heiligen?', question:'Op een berg speelt een man in antieke kleren muziek, omringd door negen vrouwen en een groep dichters. Niemand heeft een stralenkrans. Wat voor figuren zijn dit?', opts:['Goden en muzen uit de klassieke mythologie','Heiligen in de hemel','Een Romeinse familie op een feest'], c:0,
-      exp:T1+'<b>Zichtbaar:</b> antieke gewaden, lauwerkransen, een heilige berg en <b>geen stralenkrans</b>. Dat wijst op de <b>klassieke mythologie</b>: Apollo met de negen muzen op de berg Parnassus. Rafaël schilderde dit in het Vaticaan, naast christelijke scènes: in de renaissance konden die twee werelden naast elkaar bestaan.'}),
-    Q('deugden',0,1,{name:'Een idee als vrouw', question:'Een vrouw voedt een baby en beschermt nog twee kinderen. Ze heeft geen stralenkrans en geen goddelijke attributen. Wie is dit waarschijnlijk?', opts:['Een personificatie: de Liefde (Caritas)','Maria met Jezus en Johannes de Doper','Een gewone moeder uit Bologna'], c:0,
-      exp:T1+'<b>Zichtbaar:</b> een vrouw met <b>meerdere</b> kinderen, die ze voedt en beschermt, zonder stralenkrans. <b>Traditie:</b> zo werd de deugd <b>Caritas</b>, de naastenliefde, verbeeld. Maria heeft er meestal één kind en een stralenkrans. Een <b>personificatie</b> is een vrouw die een idee uitbeeldt.'}),
-    Q('genres',0,3,{name:'Gewoon een mens', question:'Een oude vrouw in zwarte kleren met een witte molensteenkraag kijkt je rustig aan. Wat voor figuur is dit?', opts:['Een portret van een echte persoon','Een heilige weduwe','Een personificatie van de Ouderdom'], c:0,
-      exp:T1+'<b>Zichtbaar:</b> eigentijdse kleding uit de 17e eeuw, een herkenbaar gezicht, geen stralenkrans en geen symbolen. Dit is een <b>portret</b>: Margaretha de Geer op 86-jarige leeftijd. Niet elke figuur is symbolisch. Goed kijken betekent ook: zien wanneer iets gewoon is wat het lijkt.'}),
-    Q('myth',0,0,{name:'God of mens?', question:'Een gespierde man, half naakt, met een drietand. Het is een Genuese admiraal uit de 16e eeuw. Wat zie je hier?', opts:['Allebei: een echte admiraal, geschilderd in de rol van de zeegod Neptunus','Alleen een god: de admiraal heeft er niets mee te maken','Alleen een portret: de drietand is een visgerei'], c:0,
-      exp:T1+'<b>Zichtbaar:</b> een herkenbaar gezicht met een antiek, naakt lichaam en een <b>drietand</b>. Bronzino schilderde admiraal Andrea Doria <b>als Neptunus</b>, de god van de zee. Zo’n rollenportret zegt: deze man heerst over de zee. Categorieën kunnen dus overlappen.'}),
+      exp:T1+'<b>Zichtbaar:</b> een gouden ring met stralen achter haar hoofd: een <b>stralenkrans</b> (aureool). Ook de palmtak in haar hand hoort bij heiligen: het teken van een <b>martelaar</b>. Dit is de heilige Lucia, met haar ogen op een steeltje.', also:[]},
     {icon:null, name:'Koppel: wat voor figuur?', in:IN.dy7, question:'Koppel wat je ziet aan wat voor figuur het is.', opts:['Alles goed gekoppeld','Nog niet'], c:0, pairIds:[1,2,3,4],
-      pairL:{1:'Een stralenkrans boven het hoofd',2:'Antieke kleren, op een heilige berg',3:'Een vrouw die een idee uitbeeldt',4:'Eigentijdse kleren, geen symbolen'}, pairR:{1:'Een heilige',2:'Goden uit de mythologie',3:'Een personificatie',4:'Een portret'}, pairP:'Koppel wat je ziet aan wat voor figuur het is. Tik eerst links en daarna rechts.',
+      pairL:{1:'Een engel met vleugels bij een jonge vrouw',2:'Vastgebonden en vol pijlen',3:'Naakt, met Cupido ernaast',4:'Eigentijdse kleren, geen stralenkrans'}, pairR:{1:'Een Bijbels verhaal',2:'Een martelaar',3:'Een godin',4:'Een portret'}, pairP:'Koppel wat je ziet aan wat voor figuur het is. Tik eerst links en daarna rechts.',
       exp:T1+'Zo begin je bij elk schilderij: eerst <b>kijken</b>, dan bepalen <b>wat voor figuur</b> je ziet. Volgende les zoek je uit <b>wie</b> precies, aan het attribuut.', also:[]}];
   /* ---------- Les 2: het attribuut ---------- */
   const L2=[
-    Q('heilig',1,1,{name:'Herhaling: wat zie je?', question:'Herhaling van stap ①. Rembrandt schilderde zichzelf met een tulband en een stapel brieven in zijn handen. Onder zijn mantel steekt het gevest van een zwaard uit, heel donker geschilderd. Wat voor figuur is dit?', pin:[{x:58,y:52,l:'zwaard'}], opts:['Allebei: een zelfportret in de rol van een heilige','Alleen een portret: het zwaard is gewoon van hem','Alleen een heilige: Rembrandt verzon dit gezicht'], c:0,
-      exp:RV+T1+'Een zelfportret in een rol, net als Andrea Doria als Neptunus in les 1. En nu stap ②: het <b>zwaard</b> en de <b>brieven</b> zijn de attributen van de apostel <b>Paulus</b>. Hij werd onthoofd met een zwaard en schreef veel brieven in de Bijbel.'}),
-    Q('basis',2,0,{name:'Het attribuut', question:'Christus geeft een knielende man twee sleutels, een gouden en een zilveren. Wie is de knielende man?', opts:['Paulus','Petrus','Johannes'], c:1,
-      exp:T2+'<b>Zichtbaar:</b> twee sleutels. <b>Traditie:</b> de sleutels zijn het vaste <b>attribuut</b> van <b>Petrus</b>: Christus belooft hem “de sleutels van het koninkrijk der hemelen”. Paulus herkende je in de vorige vraag aan het zwaard. <b>Uitleg, geen zekerheid:</b> goud en zilver worden vaak gelezen als macht in de hemel en op aarde.'}),
+    W2(Q('basis',3,0),'Opwarmen: de pijlen zijn het attribuut van een heilige. Van wie?',['Sint-Sebastiaan','Sint-Joris'],'De <b>pijlen</b> horen bij <b>Sebastiaan</b>: hij werd vastgebonden en beschoten. Joris herken je aan een draak.'),
+    W2(Q('basis',0,1),'Opwarmen: de engel Gabriël houdt bij Maria een bloem vast. Welke?',['Een witte lelie','Een rode roos'],'De <b>witte lelie</b> staat voor Maria’s <b>zuiverheid</b>. Hij komt bij bijna elke Annunciatie terug.'),
     Q('basis',2,2,{name:'Zoek het attribuut', pin:[{x:14,y:25,l:'rad'}], question:'Een vrouw in rijke kleren leunt op een groot houten rad met spijkers, met een zwaard in haar hand. Wie is zij?', opts:['Catharina van Alexandrië','Barbara','Margaretha'], c:0,
       exp:T2+'<b>Zichtbaar:</b> een gebroken rad met spijkers én een zwaard. <b>Traditie:</b> Catharina zou op een rad gemarteld worden, maar het brak; daarna werd ze onthoofd. Daarom: <b>twee aanwijzingen</b>. Eén attribuut wijst de richting, de tweede maakt het zeker.'}),
+    Q('basis',2,0,{name:'Het attribuut', question:'Christus geeft een knielende man twee sleutels, een gouden en een zilveren. Wie is de knielende man?', opts:['Paulus','Petrus','Johannes'], c:1,
+      exp:T2+'<b>Zichtbaar:</b> twee sleutels. <b>Traditie:</b> de sleutels zijn het vaste <b>attribuut</b> van <b>Petrus</b>: Christus belooft hem “de sleutels van het koninkrijk der hemelen”. <b>Uitleg, geen zekerheid:</b> goud en zilver worden vaak gelezen als macht in de hemel en op aarde.'}),
+    Q('basis',1,2,{name:'Een maan onder haar voeten', question:'Een vrouw in wit en blauw zweeft op wolken, gedragen door engeltjes, met een maansikkel onder haar voeten. Wie is zij?', opts:['Maria','Diana, de godin van de maan','Barbara'], c:0,
+      exp:T2+'<b>Zichtbaar:</b> wit en blauw, engeltjes, een <b>maansikkel</b> onder haar voeten. <b>Traditie:</b> zo werd <b>Maria</b> geschilderd als de vrouw uit het boek Openbaring, “met de maan onder haar voeten”. Diana draagt de maan juist óp haar hoofd, en heeft pijl en boog.'}),
     Q('e1',1,1,{name:'Zoek het attribuut', pin:[{x:13,y:33,l:'toren'}], question:'Een vrouw leest bij de haard. Haar attribuut staat niet in de kamer, maar buiten: door het raam wordt een toren gebouwd. Wie is zij?', opts:['Barbara','Catharina','Maria'], c:0,
-      exp:T2+'<b>Zichtbaar:</b> een toren in aanbouw, buiten het raam. <b>Traditie:</b> de <b>toren</b> is het attribuut van <b>Barbara</b>: haar vader sloot haar op in een toren. Let op hoe klein het attribuut hier is: Campin verstopte het in het landschap. Catharina zou een rad hebben, Maria meestal een blauwe mantel en een kind.'}),
-    Q('deugden',0,0,{name:'Een deugd herkennen', question:'Zoek eerst haar attributen. Deze vrouw op een wolk houdt in haar ene hand een weegschaal en in de andere een zwaard. Wie is zij?', opts:['Justitia, de Rechtvaardigheid','Prudentia, de Voorzichtigheid','Temperantia, de Matigheid'], c:0,
-      exp:T2+'<b>Zichtbaar:</b> een <b>weegschaal</b> en een <b>zwaard</b>. <b>Traditie:</b> met de weegschaal weegt de Rechtvaardigheid af, met het zwaard straft ze. Ook deugden herken je aan hun attributen, net als heiligen en goden.'}),
-    Q('mix',3,0,{name:'Een godin van het lot', question:'Een naakte vrouw zweeft op een wereldbol en strooit munten. Wie is zij?', opts:['Fortuna, het lot','Venus, de liefde','Caritas, de naastenliefde'], c:0,
-      exp:T2+'<b>Twee aanwijzingen:</b> de <b>wankele wereldbol</b> (het geluk staat nooit stil) en de <b>munten</b> die ze rondstrooit (rijkdom komt en gaat). Samen maken ze het zeker: dit is <b>Fortuna</b>. Venus heeft eerder Cupido of een schelp, Caritas kinderen.'}),
-    {icon:null, name:'Koppel: welk attribuut?', in:IN.q11, question:'Koppel elk attribuut aan de figuur die je ermee herkent.', opts:['Alles goed gekoppeld','Nog niet'], c:0, pairIds:[1,2,3,4],
-      pairL:{1:'Twee sleutels',2:'Een rad met spijkers',3:'Een toren',4:'Weegschaal en zwaard'}, pairR:{1:'Petrus',2:'Catharina',3:'Barbara',4:'Justitia'}, pairP:'Koppel elk attribuut aan de figuur die je ermee herkent. Tik eerst links en daarna rechts.',
-      exp:T2+'Heiligen, goden en deugden herken je op dezelfde manier: eerst <b>kijken</b>, dan het <b>attribuut</b>, en dan een <b>tweede aanwijzing</b>. Volgende les: wat een voorwerp <b>nog meer</b> kan betekenen.', also:[]}];
+      exp:T2+'<b>Zichtbaar:</b> een toren in aanbouw, buiten het raam. <b>Traditie:</b> de <b>toren</b> is het attribuut van <b>Barbara</b>: haar vader sloot haar op in een toren. Campin verstopte het attribuut in het landschap. Goed zoeken loont.'}),
+    {icon:null, name:'Koppel: welk attribuut?', in:IN.q11, question:'Koppel elk attribuut aan de figuur die je ermee herkent.', opts:['Alles goed gekoppeld','Nog niet'], c:0, pairIds:[2,3,4,5],
+      pairL:{2:'Een rad met spijkers',3:'Twee sleutels',4:'Een maansikkel onder de voeten',5:'Een toren'}, pairR:{2:'Catharina',3:'Petrus',4:'Maria',5:'Barbara'}, pairP:'Koppel elk attribuut aan de figuur die je ermee herkent. Tik eerst links en daarna rechts.',
+      exp:T2+'Eerst <b>kijken</b>, dan het <b>attribuut</b>, en dan een <b>tweede aanwijzing</b>. Volgende les: wat een voorwerp <b>nog meer</b> kan betekenen.', also:[]}];
   /* ---------- Les 3: dubbele betekenis ---------- */
   const L3=[
-    Q('bijbel',0,2,{name:'Herhaling: het attribuut', pin:[{x:86,y:57,l:'Goliath'}], question:'Herhaling van stap ②. Een jongen houdt een zwaard en het afgehakte hoofd van een reus vast. Wie is hij?', opts:['David','Judith','Perseus'], c:0,
-      exp:RV+T2+'Het <b>hoofd van Goliath</b> is het attribuut van <b>David</b>. En hier begint stap ③: Caravaggio gaf Goliath <b>zijn eigen gezicht</b>. Een schilderij over David is zo ook een bekentenis van de schilder zelf. Dat is een <b>dubbele betekenis</b>.'}),
-    Q('mix',2,2,{name:'Herhaling: wie is de ridder?', question:'Herhaling van stap ②. Een ridder op een wit paard doorsteekt een draak. Hij heeft geen vleugels. Wie is hij?', opts:['Sint-Joris','De aartsengel Michaël','Perseus'], c:0,
-      exp:RV+T2+'<b>Ridder, paard, draak en geen vleugels:</b> Sint-Joris. Michaël vecht ook met een draak, maar heeft <b>vleugels</b>; Perseus vliegt op Pegasus. En de draak zelf? Die staat ook voor <b>het kwaad</b>: een eerste dubbele betekenis.'}),
-    Q('basis',0,0,{name:'Wat zegt het nog meer?', question:'In een geschilderde nis liggen een schedel, papieren, boeken en een gedoofde kaars. Wat zeggen die voorwerpen samen nog meer?', opts:['Het leven is eindig: gedenk te sterven','Hier woonde een geleerde dokter','Studeer hard, dan word je rijk'], c:0,
-      exp:T3+'<b>Letterlijk:</b> spullen van een studeerkamer. <b>Tweede betekenis:</b> de schedel en de uitgebrande kaars zeggen dat al die kennis en bezit eindigen: een <b>vanitas</b>. Twee voorwerpen die dezelfde kant op wijzen, maken je lezing sterk.'}),
-    {icon:null, name:'Het detail met een les', pin:[{x:11,y:79,l:'honden'}], in:IN.v1, question:'Letterlijk zie je een gesprek over geld en een bruidspaar. Welk detail vertelt nog meer?', opts:['De honden','Iets anders'], c:0,
-      exp:T3+'<b>Letterlijk:</b> twee honden linksonder. <b>Tweede betekenis:</b> ze zitten <b>aan één ketting</b>, net als het jonge stel, dat van elkaar wegkijkt. Hogarth laat zien: dit is een huwelijk om geld, zonder liefde.', also:[]},
-    Q('basis',3,2,{name:'Een zeepbel', question:'Een jongen blaast geconcentreerd een grote zeepbel. Wat kan die zeepbel nog meer betekenen?', opts:['De vergankelijkheid: het leven is zo kort als een zeepbel','Rijkdom: zeep was duur','Geduld: wie rustig blaast, krijgt de grootste bel'], c:0,
-      exp:T3+'<b>Letterlijk:</b> een kinderspel. <b>Tweede betekenis:</b> in de 17e en 18e eeuw stond de zeepbel voor het <b>korte, breekbare leven</b>: homo bulla, de mens is een zeepbel. Chardin laat beide betekenissen tegelijk bestaan.'}),
-    Q('basis',1,1,{name:'Een oester', question:'Een jonge vrouw strooit zout op een oester en kijkt ons recht aan. Wat zegt de oester nog meer?', opts:['Een erotische uitnodiging: oesters golden als lustopwekkend','Een waarschuwing tegen gulzigheid','Dat ze de dochter van een visser is'], c:0,
-      exp:T3+'<b>Letterlijk:</b> een meisje met een oester. <b>Tweede betekenis:</b> oesters golden als <b>lustopwekkend</b>, en ze kijkt jóú aan. De 17e-eeuwse kijker begreep de knipoog meteen.'}),
-    {icon:null, name:'Koppel: de tweede betekenis', in:IN.v1, question:'Koppel wat je ziet aan de tweede betekenis.', opts:['Alles goed gekoppeld','Nog niet'], c:0, pairIds:[1,3,4,5],
-      pairL:{1:'Een draak onder een ridder',3:'Twee honden aan één ketting',4:'Een zeepbel',5:'Een oester'}, pairR:{1:'Het kwaad wordt overwonnen',3:'Een huwelijk zonder liefde',4:'Het leven is kort',5:'Een verleidelijke uitnodiging'}, pairP:'Koppel wat je ziet aan de tweede betekenis. Tik eerst links en daarna rechts.',
+    W2(Q('basis',0,0),'Opwarmen: een schedel, een gedoofde kaars en papieren in een nis. Wat zeggen ze?',['Gedenk te sterven','Studeer hard, dan word je rijk'],'Schedel en uitgebrande kaars zeggen allebei: het leven is eindig. Een <b>vanitas</b>.'),
+    W2(Q('basis',1,1),'Opwarmen: een jonge vrouw strooit zout op een oester en kijkt je aan. Wat bedoelt Jan Steen?',['Een verleidelijke uitnodiging','Een waarschuwing tegen gulzigheid'],'Oesters golden als <b>lustopwekkend</b>, en ze kijkt jóú aan. De 17e-eeuwse kijker begreep de knipoog.'),
+    Q('basis',2,3,{name:'Wat zegt het nog meer?', question:'Letterlijk zie je een lam op een altaar, met bloed dat in een kelk stroomt. Wie stelt het lam nog meer voor?', opts:['Christus als offerlam','Johannes de Doper, die naar Christus wijst','Het volk van God, als kudde'], c:0,
+      exp:T3+'<b>Letterlijk:</b> een lam. <b>Tweede betekenis:</b> Johannes de Doper noemde Christus “het Lam Gods”, dat zich opoffert. Het bloed in de kelk verwijst naar de mis. Een dier dat een persoon is.'}),
+    Q('basis',3,1,{name:'Een klein vogeltje', question:'De kleine Johannes geeft het kindje Jezus een puttertje met een rood vlekje.', opts:['Het lijden van Christus','De opstanding','De ziel die naar de hemel vliegt'], c:0,
+      exp:T3+'<b>Letterlijk:</b> kinderen met een vogeltje. <b>Tweede betekenis:</b> volgens de legende kreeg het puttertje zijn rode vlek toen het een doorn uit Christus’ kroon trok. Een lief tafereel met een vooruitblik op het kruis.'}),
+    {icon:null, name:'Een vrucht vol pitten', in:INX.dy5, question:'Het Christuskind houdt een opengebroken granaatappel vast, vol rode pitten. Wat zegt die vrucht nog meer?', opts:['De Kerk en de opstanding: veel zaden in één schil','De herfst en de tijd van de oogst','Rijkdom: granaatappels waren duur'], c:0,
+      exp:T3+'<b>Letterlijk:</b> een vrucht. <b>Tweede betekenis:</b> veel zaden in één schil werden gelezen als de vele gelovigen in één <b>Kerk</b>; de vrucht die openbarst, als de <b>opstanding</b>. Het rode sap kan ook naar het lijden verwijzen.', also:[]},
+    Q('basis',3,2,{name:'Zoek het voorwerp', pin:[{x:66,y:64,l:'zeepbel'}], question:'Een jongen is geconcentreerd bezig. Wat betekent het voorwerp dat hij maakt nog meer?', opts:['Het leven is breekbaar en kort','Rijkdom: zeep was duur','Geduld wordt beloond'], c:0,
+      exp:T3+'<b>Letterlijk:</b> een kinderspel. <b>Tweede betekenis:</b> in de 17e en 18e eeuw stond de zeepbel voor het <b>korte, breekbare leven</b>: homo bulla, de mens is een zeepbel.'}),
+    {icon:null, name:'Koppel: de tweede betekenis', in:INX.dy5, question:'Koppel wat je ziet aan de tweede betekenis.', opts:['Alles goed gekoppeld','Nog niet'], c:0, pairIds:[2,3,4,5],
+      pairL:{2:'Een lam op een altaar',3:'Een puttertje met een rood vlekje',4:'Een opengebroken granaatappel',5:'Een zeepbel'}, pairR:{2:'Christus als offerlam',3:'Het lijden van Christus',4:'De Kerk en de opstanding',5:'Het leven is kort'}, pairP:'Koppel wat je ziet aan de tweede betekenis. Tik eerst links en daarna rechts.',
       exp:T3+'Eerst wat je <b>letterlijk</b> ziet, dan wat het <b>nog meer</b> zegt. Maar niet alles heeft een tweede betekenis. Hoe zeker je dat weet, leer je in les 4.', also:[]}];
   /* ---------- Les 4: hoe zeker weet je dat? ---------- */
   const L4=[
-    Q('basis',1,0,{name:'Herhaling: dubbele betekenis', question:'Herhaling van stap ③. Eén gevlamde tulp, geschilderd voor een tulpenboek. Wat kan die tulp nog meer zeggen?', opts:['Luxe én vergankelijkheid','Liefde en verlangen','Handelsgeest en eerlijkheid'], c:0,
-      exp:RV+T3+'<b>Letterlijk:</b> een peperdure tulp. <b>Tweede betekenis:</b> zo’n bloem verwelkt binnen een week: <b>luxe die vergaat</b>. En nu stap ④: is dat zeker? Het is een <b>gangbare lezing</b>, maar dit blad was ook gewoon een verkoopcatalogus.'}),
-    Q('basis',0,2,{name:'Het hondje', pin:[{x:88,y:58,l:'hondje'}], question:'Aan het voeteneind van het bed slaapt een klein hondje opgerold. Wat betekent het volgens de gangbare lezing?', opts:['Waakzaamheid over het huis','Trouw binnen het huwelijk','Rijkdom en adellijke afkomst'], c:1,
-      exp:T4+'<b>Zichtbaar:</b> een slapend hondje op het bed. <b>Gangbare lezing:</b> een hondje staat voor <b>trouw</b>, en het past bij een schilderij dat waarschijnlijk bij een huwelijk hoorde. <b>Hoe zeker:</b> Titiaan schreef het nergens op. Het is een traditie, geen feit.'}),
-    Q('e2',3,3,{name:'Hetzelfde motief, later', question:'Een dame houdt een wit schoothondje omhoog. Fragonard schilderde dit 250 jaar na Titiaan. Wat zeg je over dat hondje?', opts:['Vooral een modieus huisdier, misschien met een knipoog naar trouw','Zeker een teken van huwelijkstrouw, net als bij Titiaan','Een jachthond voor de vossenjacht'], c:0,
-      exp:T4+'Hetzelfde motief betekent niet altijd hetzelfde. In de 18e eeuw waren schoothondjes <b>mode</b>. De oude betekenis kan nog meeklinken, maar <b>zeker is het niet</b>. Hoe later het werk, hoe voorzichtiger je moet zijn met oude betekenissen.'}),
-    {icon:null, name:'Dezelfde zeepbel?', in:{img:'q18c', t:'Jongen die bellen blaast', a:'Édouard Manet', y:'1867', where:'Museu Calouste Gulbenkian, Lissabon', s:''}, question:'Een jongen blaast zeepbellen, net als bij Chardin in les 3. Maar Manet schilderde dit in 1867. Hoe zeker is de vanitasboodschap hier?', opts:['Je kunt niet zeker zijn dat de zeepbel hier nog een vanitasboodschap draagt','De zeepbel betekent hier zeker hetzelfde als in een 17e-eeuwse vanitas'], c:0,
-      exp:T4+'In de 17e eeuw was de zeepbel een duidelijke vanitas. Bij Manet <b>fluistert die boodschap misschien nog</b>, maar het draait vooral om het schilderen zelf. Een goede kijker zegt: “misschien”.', also:[]},
-    Q('ge',0,2,{name:'Zwanger of verliefd?', question:'Een dokter voelt de pols van een bleek meisje. Sommigen zien een zwangerschap, anderen liefdesverdriet. Wat voor uitspraak is “zij is zwanger”?', opts:['Een zichtbaar detail','Een gangbare beeldtraditie','Een betwiste lezing'], c:2,
-      exp:T4+'<b>Zichtbaar:</b> een bleek meisje, een dokter die haar pols voelt, een Cupido aan de muur. <b>Traditie:</b> het “doktersbezoek” was een geliefd grapje over minneziekte. <b>Betwist:</b> of zij zwanger is, daarover verschillen kenners van mening.'}),
-    Q('n5',3,2,{name:'Wie is zij echt?'}),
-    {icon:null, name:'Koppel: hoe zeker?', in:IN.q3, question:'Koppel elke uitspraak aan hoe zeker die is.', opts:['Alles goed gekoppeld','Nog niet'], c:0, pairIds:[1,0,4],
-      pairL:{1:'Er ligt een hondje op het bed',0:'Een gevlamde tulp staat voor vergankelijkheid',4:'Het bleke meisje is zwanger'}, pairR:{1:'Zichtbaar detail',0:'Gangbare beeldtraditie',4:'Betwiste lezing'}, pairP:'Koppel elke uitspraak aan hoe zeker die is. Tik eerst links en daarna rechts.',
-      exp:T4+'Drie lagen: wat je <b>ziet</b>, wat de <b>traditie</b> zegt, en waar kenners het <b>niet over eens</b> zijn. Met die drie lagen kun je elk schilderij eerlijk lezen.', also:[]}];
-  { const s=L4[5]; s.exp=T4+(s.exp||''); }
+    W2(Q('basis',1,0),'Opwarmen: één gevlamde tulp, peperduur in de 17e eeuw. Wat zegt hij nog meer?',['Luxe én vergankelijkheid','Liefde en verlangen'],'Een dure bloem die binnen een week verwelkt: <b>luxe die vergaat</b>.'),
+    W2(Q('basis',0,3),'Opwarmen: boven Maria zit een pauw. Wat betekent de pauw in een christelijk schilderij?',['Eeuwig leven','Trots en hoogmoed'],'Men dacht dat pauwenvlees niet bederft: de pauw stond voor <b>eeuwig leven</b>. Buiten de kerk kon hij juist trots betekenen. De context beslist.'),
+    {icon:null, name:'Hoe zeker?', in:INX.dy4, question:'Een meisje met een verfomfaaide jurk houdt een kruik met een groot gat vast. “De gebroken kruik betekent dat ze haar onschuld kwijt is.” Wat voor uitspraak is dat?', opts:['Een gangbare lezing','Een zichtbaar detail','Een vaststaand feit'], c:0,
+      exp:T4+'<b>Zichtbaar:</b> een kapotte kruik, een losgeraakte jurk, losse bloemen. <b>Gangbaar:</b> in de 18e eeuw las iedereen een gebroken kruik als verloren onschuld. Maar Greuze schreef het nergens op: een sterke lezing, geen feit.', also:[]},
+    Q('basis',1,4,{name:'De Dood met een zandloper', question:'De Dood rijdt naast de ridder en houdt hem een zandloper voor.', opts:['De zandloper staat hier voor de tijd die wegloopt','De zandloper staat hier voor geduld en volharding'], c:0,
+      exp:T4+'Een zandloper staat traditioneel voor de <b>tijd die wegloopt</b>. Hier is die lezing extra zeker, omdat <b>de Dood</b> hem vasthoudt. De context maakt een lezing sterker.'}),
+    {icon:null, name:'Hoe weten we dat?', in:INX.dy2, question:'Een meisje treurt om haar dode vogeltje. Hoe weten we dat dit schilderij een dubbele bodem heeft?', opts:['Een tijdgenoot, de schrijver Diderot, las het al zo in 1765','Greuze schreef het op de achterkant','Het staat in de titel'], c:0,
+      exp:T4+'In 1765 schreef <b>Diderot</b> al dat het meisje om meer treurt dan om haar vogeltje: om haar verloren onschuld. Een <b>bron uit de eigen tijd</b> maakt een lezing veel sterker dan een idee van nu.', also:[]},
+    Q('basis',3,4,{name:'Zoek wat je echt ziet', pin:[{x:43,y:40,l:'brief'}], question:'Een dame met een cister krijgt een brief van haar dienstmeid, die veelbetekenend glimlacht. Waar gaat de brief waarschijnlijk over?', opts:['Liefde en verlangen','Een afgesproken muziekles','Nieuws over een schip op zee'], c:0,
+      exp:T4+'<b>Zichtbaar:</b> een dichte brief, een glimlachende meid, aan de muur een schilderij van een schip op zee. <b>Gangbaar:</b> een liefdesbrief; de zee was een bekend beeld voor de liefde. <b>Hoe zeker:</b> de brief is dicht. Het blijft een waarschijnlijke lezing.'}),
+    {icon:null, name:'Koppel: hoe zeker?', in:INX.dy4, question:'Koppel elke uitspraak aan hoe zeker die is.', opts:['Alles goed gekoppeld','Nog niet'], c:0, pairIds:[3,2,5],
+      pairL:{3:'De Dood houdt een zandloper vast',2:'De gebroken kruik staat voor verloren onschuld',5:'In de brief staat een liefdesverklaring'}, pairR:{3:'Zichtbaar detail',2:'Gangbare lezing',5:'Waarschijnlijk, niet zeker'}, pairP:'Koppel elke uitspraak aan hoe zeker die is. Tik eerst links en daarna rechts.',
+      exp:T4+'Drie lagen: wat je <b>ziet</b>, wat de <b>traditie</b> zegt, en wat <b>niet zeker</b> is. Met die drie lagen lees je elk schilderij eerlijk.', also:[]}];
+  const STIJL=(q,opts,c,e)=>({d:'<b>Afsluiter:</b> uit welke stijl komt dit meesterwerk?', q:q||'Welke stijl?', opts, c, e});
   /* ---------- meesterwerken ---------- */
   const B1=BG('mix',0); B1.intro='Stap ①: kijk eerst rustig rond. Wie staan hier? Een heilige, goden, of gewone mensen?';
+  B1.details.push(STIJL('Vroege renaissance of hoogrenaissance?',['Vroege renaissance','Hoogrenaissance'],0,'Botticelli schilderde dit rond 1480 in Florence: heldere lijnen, sierlijke figuren, nog wat vlak. <b>Vroege renaissance.</b>'));
   B1.story='<p><b>Dit kun je nu:</b> eerst kijken, dan bepalen wat voor figuur je ziet: heilige, god, personificatie of portret.</p><p><b>Volgende les:</b> het attribuut. Daarmee ontdek je wie iemand precies is.</p>';
   const B2=BG('heilig',2); B2.intro='Stap ① en ②: wie zit hier te lezen? Kijk eerst, en zoek dan zijn attributen. Er zijn er meer dan één.';
   B2.details[0]=Object.assign({},B2.details[0],{q:'Waarom staat die leeuw erbij?', opts:['Hij hoort bij de legende: Hiëronymus trok een doorn uit de poot van een leeuw','De leeuw bewaakt de kostbare boeken tegen dieven','De leeuw staat voor de stad Venetië, waar het paneel hing'], c:0});
+  B2.details.push(STIJL('Uit welke stijl komt dit paneel?',['Vroege renaissance, met Vlaamse precisie','Barok'],0,'Antonello was Italiaan, maar leerde van Vlaamse schilders werken met olieverf en kleine details. Italiaans perspectief met Vlaamse precisie: <b>vroege renaissance</b>.'));
   B2.story='<p><b>Dit kun je nu:</b> kijken, de figuur benoemen en hem herkennen aan zijn attributen. Bij Hiëronymus waren dat er drie: de leeuw, de rode kardinaalshoed en de boeken.</p><p><b>Volgende les:</b> wat een voorwerp <b>nog meer</b> kan betekenen.</p>';
   const B3=BG('basis',2); const D3=B3.details; B3.details=[D3[2],D3[1],D3[3],D3[0]];
   B3.details[1]=Object.assign({},D3[1],{d:'Ouders en grootmoeder zingen luidkeels, en de <b>kinderen roken lange pijpen</b> en blazen op fluiten.'});
   B3.intro='Stap ① tot en met ③: kijk eerst wat iedereen doet, de volwassenen én de kinderen. Dan zoek je wat de scène nog meer zegt.';
+  B3.details.push(STIJL('Uit welke tijd komt dit feest?',['Hollandse Gouden Eeuw','Rococo'],0,'Jan Steen schilderde dit rond 1668 in Holland: een alledaags tafereel vol dubbele bodems. <b>Hollandse Gouden Eeuw.</b>'));
   B3.story='<p><b>Dit kun je nu:</b> zien wat er letterlijk gebeurt, en lezen wat het nog meer zegt. Jan Steen maakt van een vrolijk feest een waarschuwing.</p><p><b>Volgende les:</b> hoe zeker weet je dat? Want niet elke lezing is even hard.</p>';
   const MA=BG('n5',1);
   const B4={img:MA.img, t:MA.t, a:MA.a, y:MA.y, where:MA.where, s:MA.s||'', intro:'Alle vier de stappen. Kijk, wie, attribuut, dubbele betekenis, en bij elke stap: hoe zeker weet je dat?',
@@ -16762,7 +16762,8 @@ try{ (function(){
       {d:'Parels konden in de 17e eeuw van alles betekenen: zuiverheid, maar ook ijdelheid en rijkdom.', q:'Stap ③ en ④: heeft deze parel een tweede betekenis?', opts:['Misschien, maar bij een tronie kun je dat niet zeker zeggen','Ja, zeker: het is een vanitas over ijdelheid','Nee, parels betekenden in de 17e eeuw nooit iets'], c:0,
         e:'<b>Traditie:</b> parels hadden verschillende betekenissen. <b>Hoe zeker:</b> bij een tronie is er geen verhaal of opdrachtgever die de betekenis vastlegt. Een goede kijker zegt: “misschien”, en noemt de mogelijkheden.'},
       {d:'Het schilderij heet nu overal <i>Meisje met de parel</i>.', q:'Stap ④: van wie komt die titel?', opts:['Van later: Vermeer gaf het zelf geen titel','Van Vermeer zelf, op de achterkant geschreven','Van de koper, die het zo bestelde'], c:0,
-        e:'<b>Zichtbaar:</b> geen titel op het doek. <b>Bron:</b> bij een veiling in 1696 heette het nog een “tronie in antieke kleren”. De titel <i>Meisje met de parel</i> is veel later bedacht. Ook een titel is dus een lezing, geen feit.'}],
+        e:'<b>Zichtbaar:</b> geen titel op het doek. <b>Bron:</b> bij een veiling in 1696 heette het nog een “tronie in antieke kleren”. De titel <i>Meisje met de parel</i> is veel later bedacht. Ook een titel is dus een lezing, geen feit.'},
+      STIJL('Uit welke tijd komt dit meisje?',['Hollandse Gouden Eeuw','Romantiek'],0,'Vermeer schilderde dit rond 1665 in Delft: stil licht, een donkere achtergrond, een tronie voor de vrije markt. <b>Hollandse Gouden Eeuw.</b>')],
     story:'<p><b>Dit kun je nu:</b> alle vier de stappen. Je kijkt, benoemt, zoekt het attribuut, leest de tweede betekenis, en zegt eerlijk hoe zeker dat is.</p><p><b>Nog één opdracht:</b> een schilderij dat je nog niet kent. Nu zonder hulp.</p>'};
   const SB=BG('deugden',2);
   const B5={img:SB.img, t:SB.t, a:SB.a, y:SB.y, where:SB.where, s:SB.s||'',
@@ -16781,7 +16782,7 @@ try{ (function(){
     {title:'Les 4 — Hoe zeker weet je dat?', sub:'Stap ④: zichtbaar, gangbaar of betwist', q:L4, big:B4},
     {title:'Slotopdracht — Zie het zelf', sub:'Een onbekend schilderij, alle stappen, twee details', q:[], big:B5}];
   const PB_BADGES=[{name:'Kijker',icon:'eye',txt:'Je kijkt eerst en weet wat voor figuur je ziet.'},{name:'Herkenner',icon:'keys',txt:'Je herkent figuren aan hun attributen.'},{name:'Dubbelkijker',icon:'loupe',txt:'Je leest wat een voorwerp nog meer zegt.'},{name:'Twijfelaar',icon:'owl',txt:'Je weet wat zeker is en wat niet.'},{name:'Echte kijker',icon:'skull',txt:'Je onderbouwt een lezing met twee details.'}];
-  window.PB_STEP={q:[[1,1,1,1,1,1,1],[1,2,2,2,2,2,2],[2,2,3,3,3,3,3],[3,4,4,4,4,4,4],[]], b:[[1,1,1,1,1],[2,2,2,2,2],[3,3,3,3],[4,4,4,4],[4,4,4,4]]};
+  window.PB_STEP={q:[[1,1,1,1,1,1,1],[1,1,2,2,2,2,2],[2,2,3,3,3,3,3],[3,3,4,4,4,4,4],[]], b:[[1,1,1,1,1,1],[2,2,2,2,2,2],[3,3,3,3,3],[4,4,4,4,4],[4,4,4,4]]};
   TRACKS.pb={id:'pb', name:'Proef', eyebrow:'Proef · Nieuwe basis', title:'Proef: De basis (nieuw)', rank:'Beginner', grand:'Iconoloog', icon:'skull',
     desc:'Testversie. <b>Eén kijkmethode in vier stappen</b>: ① kijk eerst en bepaal wie je ziet, ② zoek het attribuut, ③ lees de dubbele betekenis, ④ vraag je af hoe zeker je dat weet. Elke les begint met een korte film met Laura en voegt één stap toe. <b>7 opdrachten per les, gevolgd door een meesterwerk.</b> Aan het eind wacht een schilderij dat je nog niet kent.',
     rounds:PB_ROUNDS, badges:PB_BADGES};
@@ -16790,14 +16791,14 @@ try{ (function(){
   const fq=(t,r)=>(t==='basis'?FMT_PILOT[r]:(FMT_T[t]||{})[r])||{q:[],b:[],qtap:{},btap:{}};
   const cat=fq('basis',2).qtap[2], hond=fq('basis',0).qtap[2], steen=fq('basis',2).btap[2], dav=fq('bijbel',0).qtap[2];
   FMT_T.pb={
-    0:{q:['abc','tap','abc','tf','abc','abc','pair'], b:fq('mix',0).b.slice(), qtap:{1:{x:50,y:12,r:9,boxes:[[30,4,70,26],[10,12,36,48]],p:'Eén ding laat meteen zien wat voor figuur dit is, nog voordat je weet wie ze is. <b>Tik erop.</b>'}}, btap:CL(fq('mix',0).btap||{})},
-    1:{q:['abc','abc','tap','tap','tf','abc','pair'], b:fq('heilig',2).b.slice(), qtap:{2:Object.assign({},cat,{p:'Stap ②: deze vrouw herken je aan een voorwerp dat bij haar verhaal hoort, haar <b>attribuut</b>. Tik erop.'}),3:{x:13,y:38,r:8,boxes:[[4,30,26,46]],p:'Stap ②: deze vrouw herken je aan haar <b>attribuut</b>. Dat staat niet in de kamer: kijk door het raam. Zie je het? Tik erop.'}}, btap:CL(fq('heilig',2).btap||{})},
-    2:{q:['tap','abc','abc','tap','tf','abc','pair'], b:['tap','abc','abc','abc'], qtap:{0:Object.assign({},dav,{p:'Herhaling van stap ②: aan welk <b>attribuut</b> herken je deze jongen? Tik erop.'}),3:{x:10,y:88,r:8,boxes:[[1,76,21,99]],p:'Stap ③: één detail in deze scène zegt <b>meer dan je letterlijk ziet</b>. Tik erop.'}}, btap:{0:Object.assign({},steen,{p:'Kijk naar het gedrag. Wie geeft de kinderen hier het <b>slechte voorbeeld</b>? Tik op die persoon.'})}},
-    3:{q:['abc','tap','abc','tf','abc','abc','pair'], b:['abc','abc','abc','abc'], qtap:{1:Object.assign({},hond,{p:'Zoek eerst wat je <b>echt ziet</b>: het hondje. Tik erop.'})}, btap:{}},
+    0:{q:['abc','abc','abc','tf','abc','tap','pair'], b:fq('mix',0).b.concat(['abc']), qtap:{5:{x:50,y:12,r:9,boxes:[[30,4,70,26],[10,12,36,48]],p:'Eén ding laat meteen zien wat voor figuur dit is, nog voordat je weet wie ze is. <b>Tik erop.</b>'}}, btap:CL(fq('mix',0).btap||{})},
+    1:{q:['abc','abc','tap','abc','abc','tap','pair'], b:fq('heilig',2).b.concat(['abc']), qtap:{2:Object.assign({},cat,{p:'Stap ②: deze vrouw herken je aan een voorwerp dat bij haar verhaal hoort, haar <b>attribuut</b>. Tik erop.'}),5:{x:13,y:38,r:8,boxes:[[4,30,26,46]],p:'Stap ②: deze vrouw herken je aan haar <b>attribuut</b>. Dat staat niet in de kamer: kijk door het raam. Zie je het? Tik erop.'}}, btap:CL(fq('heilig',2).btap||{})},
+    2:{q:['abc','abc','abc','tf','abc','tap','pair'], b:['tap','abc','abc','abc','abc'], qtap:{5:Object.assign({},fq('basis',3).qtap[2],{p:'Stap ③: één voorwerp in dit schilderij zegt <b>meer dan je letterlijk ziet</b>. Tik erop.'})}, btap:{0:Object.assign({},steen,{p:'Kijk naar het gedrag. Wie geeft de kinderen hier het <b>slechte voorbeeld</b>? Tik op die persoon.'})}},
+    3:{q:['abc','abc','abc','tf','abc','tap','pair'], b:['abc','abc','abc','abc','abc'], qtap:{5:Object.assign({},fq('basis',3).qtap[4],{p:'Stap ④: begin bij wat je <b>echt ziet</b>. Wat brengt de dienstmeid? Tik erop.'})}, btap:{}},
     4:{q:[], b:['tap','tap','abc','abc'], qtap:{}, btap:{
       0:{img:'sB',prog:1,x:51,y:12,r:8,boxes:[[22,34,35,53],[6,38,19,54],[44,3,59,22],[82,68,98,90],[65,0,81,16],[13,24,24,40],[18,35,28,48]],p:'Zoek een <b>eerste detail</b> dat laat zien dat het in dit huis misgaat. Tik erop.'},
       1:{img:'sB',prog:1,final:1,x:51,y:12,r:8,boxes:[[22,34,35,53],[6,38,19,54],[44,3,59,22],[82,68,98,90],[65,0,81,16],[13,24,24,40],[18,35,28,48]],p:'<b>Er is meer!</b> Ga op zoek naar een <b>ander</b> detail dat hetzelfde vertelt. Tik erop.'}}}};
-  try{ Object.keys(TFS).filter(k=>k.startsWith('pb|')).forEach(k=>delete TFS[k]); Object.assign(TFS,{'pb|q|0|3':'Geen stralenkrans, geen godin, wel een vrouw die kinderen voedt en beschermt. Dit is waarschijnlijk {l}.','pb|q|1|4':'Een weegschaal en een zwaard: deze vrouw is {}.','pb|q|2|4':'De zeepbel kan hier ook staan voor {l}.','pb|q|3|3':'{}.','pb|b|0|0':"De vrouw in het midden is {}.",'pb|b|0|3':"Deze god is {}.",'pb|b|1|0':"De leeuw staat erbij, want {l}.",'pb|b|1|3':"De studeerkamer in de kerk vertelt {l}."}); }catch(e){}
+  try{ Object.keys(TFS).filter(k=>k.startsWith('pb|')).forEach(k=>delete TFS[k]); Object.assign(TFS,{'pb|q|0|3':'Naakt, met Cupido naast zich: deze vrouw is {l}.','pb|q|2|3':'Het puttertje met zijn rode vlekje staat hier voor {l}.','pb|q|3|3':'{}.','pb|b|0|0':"De vrouw in het midden is {}.",'pb|b|0|3':"Deze god is {}.",'pb|b|1|0':"De leeuw staat erbij, want {l}.",'pb|b|1|3':"De studeerkamer in de kerk vertelt {l}."}); }catch(e){}
   try{ if(/proef/.test(location.hash+location.search)){ st.proef=1; save(); } }catch(e){}
   try{ const go2=()=>{ if(!/proef/.test(location.hash+location.search)) return; st.proef=1; save(); try{ const G=ROUTE_GROUPS.find(g=>g.id==='symb'); if(G&&!G.tr.includes('pb')) G.tr.unshift('pb'); }catch(e){} setTimeout(()=>{ try{ chooseTrack('pb'); }catch(e){} },400); };
     addEventListener('hashchange',go2); addEventListener('load',()=>setTimeout(go2,1200)); }catch(e){}
@@ -16849,16 +16850,16 @@ try{ (function(){
       'Succes! Je kunt het.')];
   PRE_LIST.push(...PB_FILMS);
   const _orP=window.openRound; window.openRound=function(r,...a){ const t=st.t; if(t==='pb'){ st.pre=st.pre||{}; if(!st.pre.pb) st.pre.pb='film'; } if(t==='pb'&&!(st.film||{})['pbf_'+(r+1)]&&!Object.keys(res(r,t)||{}).length&&!Object.keys((st.bigRes||{})[K(r,t)]||{}).length){ const id='pbf_'+(r+1); st.pre=st.pre||{}; if(!st.pre.pb) st.pre.pb='film'; st.film=st.film||{}; st.film[id]=1; save(); try{ storyEnsure(); }catch(e){} return storyPlay(id,0); } return _orP.call(this,r,...a); };
-  window.pbFilmRow=function(){ if(st.t!=='pb') return ''; return `<div class="pb-films"><div class="pbf-h">Introfilms met Laura</div><div class="pbf-row">${PB_FILMS.map((f,i)=>`<button class="chip" onclick="storyEnsure();storyPlay('${f.id}',0)">▶ ${i<4?'Les '+(i+1):'Slot'}${(st.film||{})[f.id]?' ✓':''}</button>`).join('')}</div></div>`; };
+  window.pbFilmRow=function(){ if(st.t==='pb2') return `<div class="pb-films"><div class="pbf-row"><button class="chip" onclick="storyEnsure();storyPlay('pb2f_1',0)">▶ Introfilm deel 2</button><button class="chip" onclick="chooseTrack('pb')">‹ Proef deel 1</button></div></div>`; if(st.t!=='pb') return ''; return `<div class="pb-films"><div class="pbf-h">Introfilms met Laura</div><div class="pbf-row">${PB_FILMS.map((f,i)=>`<button class="chip" onclick="storyEnsure();storyPlay('${f.id}',0)">▶ ${i<4?'Les '+(i+1):'Slot'}${(st.film||{})[f.id]?' ✓':''}</button>`).join('')}<button class="chip" onclick="try{const G=ROUTE_GROUPS.find(g=>g.id==='symb'); if(G&&!G.tr.includes('pb2')) G.tr.unshift('pb2');}catch(e){} chooseTrack('pb2')">Proef deel 2 →</button></div></div>`; };
   const css=`.pbtag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(201,162,78,.18);color:var(--gold,#c9a24e);margin:0 6px 6px 0;vertical-align:middle;letter-spacing:.01em}.pbtag.rv{background:rgba(127,174,122,.18);color:#7fae7a}
 .pbsb{display:flex;gap:4px;margin:0 0 8px;font-size:11px;line-height:1.2}.pbsb span{flex:1;text-align:center;padding:4px 2px;border-radius:8px;border:1px solid var(--line,#444);opacity:.45}.pbsb span.done{opacity:.8;border-color:rgba(201,162,78,.5)}.pbsb span.on{opacity:1;background:rgba(201,162,78,.2);border-color:#c9a24e;font-weight:700}
 .pb-films{margin:10px 0}.pbf-h{font-size:13px;opacity:.75;margin-bottom:6px}.pbf-row{display:flex;flex-wrap:wrap;gap:6px}`;
   const s=document.createElement('style'); s.textContent=css; document.head.appendChild(s);
   const LBL=['① Kijk en wie','② Attribuut','③ Dubbel','④ Hoe zeker'];
-  function pbBar(){ try{ if(typeof curT!=='function'||curT()!=='pb') return; const S=window.PB_STEP; let n=0;
+  function pbBar(){ try{ const TT=typeof curT==='function'&&curT(); const S=TT==='pb'?Object.assign({lbl:LBL},window.PB_STEP):(window.PB_STEPS||{})[TT]; if(!S) return; let n=0;
       if(st.view==='q') n=(S.q[st.r]||[])[st.i]||0; else if(st.view==='big'&&typeof st.bigStep==='number'&&st.bigStep>=0) n=(S.b[st.r]||[])[st.bigStep]||0;
       const old=document.querySelector('.pbsb'); if(!n){ if(old) old.remove(); return; }
-      const html=LBL.map((l,k)=>`<span class="${k+1===n?'on':k+1<n?'done':''}">${l}</span>`).join('');
+      const html=S.lbl.map((l,k)=>`<span class="${k+1===n?'on':k+1<n?'done':''}">${l}</span>`).join('');
       if(old){ if(old.dataset.n!==String(n)){ old.innerHTML=html; old.dataset.n=n; } return; }
       const host=document.querySelector('#app .fade')||document.querySelector('#app > div'); if(!host) return;
       const d=document.createElement('div'); d.className='pbsb'; d.dataset.n=n; d.innerHTML=html; const tp=host.querySelector(':scope > .top'); host.insertBefore(d,tp?tp.nextSibling:host.firstChild); }catch(e){} }
@@ -16868,27 +16869,41 @@ try{ (function(){
 /* PBEXAM start: de kijktoets voor de proefversie */
 try{ (function(){
   const IMG=k=>P(k);
-  const EX={
-    p1:[{img:'dy7',t:'De heilige Lucia',a:'Francesco del Cossa',c:0,e:'De gouden <b>stralenkrans</b> achter haar hoofd en de palmtak van een martelaar: een <b>heilige</b>.'},
-        {img:'m2',t:'De geboorte van Venus',a:'Sandro Botticelli',c:1,e:'Naakt, op een schelp, met windgoden die haar naar de kust blazen: een <b>godin</b> uit de mythologie, Venus.'},
+  const EX1={
+    p1:[{img:'q16',t:'Sint-Sebastiaan',a:'Andrea Mantegna',c:0,e:'Vastgebonden, vol pijlen, met de blik naar de hemel: een martelaar, dus een <b>heilige</b>: Sebastiaan.'},
+        {img:'q15',t:'Venus met een spiegel',a:'Titiaan',c:1,e:'Naakt, met Cupido die de spiegel ophoudt: een <b>godin</b> uit de mythologie, Venus.'},
         {img:'r1',t:'De Hoop (Spes)',a:'naar Pieter Bruegel de Oude',c:2,e:'Een vrouw die op een anker staat, midden in rampen op zee en in de stad: een vrouw die een idee uitbeeldt, de <b>Hoop</b>. Een personificatie.'},
         {img:'nkc03',t:'Antoine Lavoisier en zijn vrouw',a:'Jacques-Louis David',c:3,e:'Eigentijdse kleren, herkenbare gezichten, echte instrumenten van een scheikundige: een <b>portret</b>.'}],
     o1:['Een heilige','Een god of godin','Een personificatie','Een portret'],
-    p2:[{img:'q11',L:'Twee sleutels',R:'Petrus'},{img:'o4',L:'Een toren',R:'Barbara'},{img:'o2',L:'Een leeuw en een rode kardinaalshoed',R:'Hiëronymus'},{img:'d1',L:'Een weegschaal en een zwaard',R:'Justitia, de Rechtvaardigheid'}],
-    p3:[{img:'q18',L:'Een jongen blaast een zeepbel',R:'Het leven is breekbaar en kort'},{img:'q7',L:'Een meisje biedt je een oester aan',R:'Een verleidelijke uitnodiging'},{img:'v1',L:'Twee honden aan één ketting',R:'Een huwelijk zonder liefde'},{img:'q6',L:'Eén peperdure gevlamde tulp',R:'Luxe die snel verwelkt'}],
+    p2:[{img:'q11',L:'Twee sleutels',R:'Petrus'},{img:'o4a',L:'Een toren buiten het raam',R:'Barbara'},{img:'q8',L:'Een maansikkel onder de voeten',R:'Maria'},{img:'q13',L:'Een rad met spijkers',R:'Catharina'}],
+    p3:[{img:'q18',L:'Een jongen blaast een zeepbel',R:'Het leven is breekbaar en kort'},{img:'q14',L:'Een lam op een altaar',R:'Christus als offerlam'},{img:'q17',L:'Een puttertje met een rood vlekje',R:'Het lijden van Christus'},{img:'dy5',L:'Een opengebroken granaatappel',R:'De Kerk en de opstanding'}],
     p4:[{img:'q3',s:'Op het bed van Titiaans Venus ligt een hondje.',c:0,e:'Dat zie je gewoon: een <b>zichtbaar detail</b>.'},
         {img:'q3',s:'Dat hondje staat voor trouw in het huwelijk.',c:1,e:'Zo werd een hondje vaak gebruikt, maar Titiaan schreef het nergens op: een <b>gangbare lezing</b>.'},
-        {img:'q18',s:'Bij Chardin staat de zeepbel voor het korte leven.',c:1,e:'Een vaste beeldtraditie in de 17e en 18e eeuw: <b>gangbaar</b>, maar geen vaststaand feit.'},
+        {img:'dy4',s:'Greuzes gebroken kruik staat voor verloren onschuld.',c:1,e:'In de 18e eeuw las iedereen het zo: een <b>gangbare lezing</b>, geen vaststaand feit.'},
         {img:'g3',s:'Het bleke meisje bij de dokter is zwanger.',c:2,e:'Kenners verschillen hierover van mening: liefdesverdriet of zwangerschap. Een <b>betwiste lezing</b>.'},
         {img:'ma1',s:'Het meisje met de parel is Vermeers dochter Maria.',c:2,e:'Een bekende theorie, maar er is geen bewijs. Een <b>betwiste lezing</b>.'}],
     o4:['Zichtbaar detail','Gangbare lezing','Betwiste lezing']};
-  const PARTS=['① Kijk en wie','② Attribuut','③ Dubbele betekenis','④ Hoe zeker?'];
-  const MAX=[EX.p1.length,EX.p2.length,EX.p3.length,EX.p4.length];
+  const PARTS1=['① Kijk en wie','② Attribuut','③ Dubbele betekenis','④ Hoe zeker?'];
+  const EX2={p1:[{img:'z2',t:'Diana en Actaeon',a:'Titiaan',c:0,e:'Een godin met een maansikkel in haar haar, nimfen en een jager die haar betrapt: een verhaal van Ovidius. <b>Mythologie.</b>'},
+      {img:'n4',t:'Huwelijksportret van Isaac Massa en Beatrix van der Laen',a:'Frans Hals',c:1,e:'Klimop die zich vastklampt, een distel: <b>planten</b> met een betekenis, hier trouw en liefde in het huwelijk.'},
+      {img:'o5',t:'Moreel-triptiek (middenpaneel)',a:'Hans Memling',c:2,e:'Een reus die een kind over het water draagt: de legende van <b>Sint-Christoffel</b>.'},
+      {img:'p4',t:'De zomer',a:'Giuseppe Arcimboldo',c:3,e:'Een hoofd van groenten en fruit: een jaargetijde als mens. Een <b>allegorie</b>.'}],
+    o1:['Mythologie','Natuur (dieren en planten)','Heiligenlegende','Allegorie'],
+    p2:[{img:'m1',L:'Druiven en wijnranken',R:'Bacchus'},{img:'m4',L:'Een zwaard en een afgehakt hoofd',R:'Judith'},{img:'o3',L:'Een ridder te paard met een draak',R:'Sint-Joris'},{img:'o1',L:'Een zalfpot en lang los haar',R:'Maria Magdalena'}],
+    p3:[{img:'n1',L:'Een papegaai bij Maria',R:'Maria als nieuwe Eva'},{img:'n2',L:'Een kat die wegschiet',R:'Het kwaad dat vlucht'},{img:'n4',L:'Klimop rond een boom',R:'Trouw in het huwelijk'},{img:'n5',L:'Een vlinder',R:'De jeugd is kort en vluchtig'}],
+    p4:[{img:'p1',s:'Een naakte vrouw zweeft op een wereldbol en strooit munten.',c:0,e:'De wankele bol en de munten: <b>Fortuna</b>, het lot.'},
+        {img:'p2',s:'Een oude man met vleugels trekt een vrouw uit het donker omhoog.',c:1,e:'De Tijd brengt de <b>Waarheid</b> aan het licht.'},
+        {img:'p3',s:'Een brillenverkoper biedt zijn waar aan.',c:2,e:'Een van de <b>vijf zintuigen</b>: het gezicht.'},
+        {img:'p5',s:'Een vrouw zit met haar hoofd in haar hand, terwijl kinderen spelen.',c:3,e:'Het hoofd in de hand is het klassieke gebaar van <b>melancholie</b>.'}],
+    o4:['Het lot (Fortuna)','De Waarheid','De vijf zintuigen','Melancholie']};
+  const PARTS2=['① Mythologie','② Attribuut','③ Natuur','④ Allegorie'];
+  let EX=EX1, PARTS=PARTS1, MAX=[4,4,4,5], FILM=k=>'pbf_'+(k+1), INTRO=['Stap ①: kijk eerst. Wat voor figuur is dit?','Stap ②: links staat het attribuut dat je ziet. Tik het aan, en dan rechts de figuur die je eraan herkent.','Stap ③: links staat wat je letterlijk ziet. Tik het aan, en dan rechts wat het nog meer betekent.','Stap ④: hoe zeker is deze uitspraak?'];
+  const setT=()=>{ if(st.t==='pb2'){ EX=EX2; PARTS=PARTS2; FILM=()=> 'pb2f_1'; INTRO=['Uit welke bron komt dit schilderij?','Koppel het attribuut aan de figuur. Tik eerst links en dan rechts.','Koppel het dier of de plant aan de betekenis. Tik eerst links en dan rechts.','Welk idee beeldt deze figuur uit?']; } else { EX=EX1; PARTS=PARTS1; FILM=k=>'pbf_'+(k+1); INTRO=['Stap ①: kijk eerst. Wat voor figuur is dit?','Stap ②: links staat het attribuut dat je ziet. Tik het aan, en dan rechts de figuur die je eraan herkent.','Stap ③: links staat wat je letterlijk ziet. Tik het aan, en dan rechts wat het nog meer betekent.','Stap ④: hoe zeker is deze uitspraak?']; } MAX=[EX.p1.length,EX.p2.length,EX.p3.length,EX.p4.length]; };
   let X=null;
   const sh=a=>{ const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; };
-  function start(){ X={part:0,i:0,ans:null,sc:[0,0,0,0],sel:null,done:{},err:{},ord:null}; view(); }
+  function start(){ setT(); X={part:0,i:0,ans:null,sc:[0,0,0,0],sel:null,done:{},err:{},ord:null}; view(); }
   function head(){ return `<div class="top"><button class="btn small" onclick="home()">✕ Sluiten</button><button class="btn small" onclick="home()">☰ Overzicht</button></div>
-    <div class="eyebrow">Proef · nieuwe basis</div><h2>🏁 De kijktoets</h2>
+    <div class="eyebrow">${TRACKS[st.t].eyebrow||'Proef'}</div><h2>🏁 De kijktoets</h2>
     <div class="fsteps">${PARTS.concat(['Uitslag']).map((x,k)=>`<span class="${X.part===k?'cur':X.part>k?'done':''}">${x}</span>`).join('')}</div>`; }
   function one(items,opts,intro,fn){ const it=items[X.i], a=X.ans;
     return `<p class="muted">${intro} <b>${X.i+1} van ${items.length}</b></p>
@@ -16902,17 +16917,17 @@ try{ (function(){
       <div class="mcol">${X.ord.map(k=>`<button class="mitem ${Object.values(X.done).includes(k)?'ok':''} ${X.err[k+'r']?'pbx-shake':''}" ${Object.values(X.done).includes(k)?'disabled':''} onclick="pbxPick(${k})"><span>${items[k].R}</span></button>`).join('')}</div></div>
       ${all?`<div class="pbx-fb ok"><b>Alles gekoppeld.</b> ${X.miss?`Je had ${X.miss} ${X.miss===1?'misser':'missers'}.`:'Zonder één fout!'}</div><button class="btn primary big" onclick="pbxNext()">Naar het volgende deel →</button>`:''}`; }
   function result(){ const tot=X.sc.reduce((a,b)=>a+b,0), mx=MAX.reduce((a,b)=>a+b,0), pct=Math.round(tot/mx*100);
-    const rows=PARTS.map((p,k)=>{ const r=X.sc[k]/MAX[k]; return `<tr><td>${p}</td><td><b>${X.sc[k]}/${MAX[k]}</b></td><td>${r>=.75?'✓ Sterk':`<button class="btn small" onclick="storyEnsure();storyPlay('pbf_${k+1}',0)">▶ Film les ${k+1}</button>`}</td></tr>`; }).join('');
+    const rows=PARTS.map((p,k)=>{ const r=X.sc[k]/MAX[k]; return `<tr><td>${p}</td><td><b>${X.sc[k]}/${MAX[k]}</b></td><td>${r>=.75?'✓ Sterk':`<button class="btn small" onclick="storyEnsure();storyPlay('${FILM(k)}',0)">▶ Film${st.t==='pb2'?'':' les '+(k+1)}</button>`}</td></tr>`; }).join('');
     const weak=PARTS.filter((p,k)=>X.sc[k]/MAX[k]<.75);
     return `${pct>=70?confHTML(40):''}<div class="pbx-res"><div class="pbx-big">${pct}%</div><p>${tot} van de ${mx} goed.</p></div>
       <table class="pbx-tab"><tr><th>Stap</th><th>Score</th><th></th></tr>${rows}</table>
       <div class="pbx-fb ${weak.length?'':'ok'}">${weak.length?`<b>Advies:</b> oefen nog even ${weak.join(' en ')}. Kijk de film van die les nog eens en probeer het daarna opnieuw.`:`<b>Prachtig!</b> Je beheerst alle vier de stappen: kijk en wie, het attribuut, de dubbele betekenis en hoe zeker je dat weet.`}</div>
       <button class="btn primary big" onclick="pbxStart()">Toets opnieuw</button><button class="btn" style="margin-top:8px" onclick="home()">Naar het overzicht</button>`; }
   function view(){ st.view='final'; let h=`<div class="pbx">${head()}`;
-    if(X.part===0) h+=one(EX.p1,EX.o1,'Stap ①: kijk eerst. Wat voor figuur is dit?');
-    else if(X.part===1) h+=pair(EX.p2,'Stap ②: links staat het attribuut dat je ziet. Tik het aan, en dan rechts de figuur die je eraan herkent.');
-    else if(X.part===2) h+=pair(EX.p3,'Stap ③: links staat wat je letterlijk ziet. Tik het aan, en dan rechts wat het nog meer betekent.');
-    else if(X.part===3) h+=one(EX.p4,EX.o4,'Stap ④: hoe zeker is deze uitspraak?');
+    if(X.part===0) h+=one(EX.p1,EX.o1,INTRO[0]);
+    else if(X.part===1) h+=pair(EX.p2,INTRO[1]);
+    else if(X.part===2) h+=pair(EX.p3,INTRO[2]);
+    else if(X.part===3) h+=one(EX.p4,EX.o4,INTRO[3]);
     else h+=result();
     $(h+'</div>'); scrollTo(0,0); }
   window.pbxStart=start;
@@ -16922,7 +16937,7 @@ try{ (function(){
   window.pbxNext=function(){ const n=X.part===0?EX.p1.length:X.part===3?EX.p4.length:0;
     if(n&&X.i<n-1){ X.i++; X.ans=null; return view(); }
     X.part++; X.i=0; X.ans=null; X.sel=null; X.done={}; X.err={}; X.ord=null; X.miss=0;
-    if(X.part===4){ const tot=X.sc.reduce((a,b)=>a+b,0), mx=MAX.reduce((a,b)=>a+b,0), pct=Math.round(tot/mx*100); const F=finalState('pb'); F.score=pct; F.best=Math.max(F.best||0,pct); F.stage=3; save(); try{ if(trackDone('pb')&&!(st.mile||{})['pb|d']) setTimeout(()=>courseDone('pb',0),2500); }catch(e){} }
+    if(X.part===4){ const tot=X.sc.reduce((a,b)=>a+b,0), mx=MAX.reduce((a,b)=>a+b,0), pct=Math.round(tot/mx*100); const F=finalState(st.t); F.score=pct; F.best=Math.max(F.best||0,pct); F.stage=3; save(); try{ const tt=st.t; if(trackDone(tt)&&!(st.mile||{})[tt+'|d']) setTimeout(()=>courseDone(tt,0),2500); }catch(e){} }
     view(); };
   const css=`.pbx .pbx-pic{display:flex;justify-content:center;margin:8px 0}.pbx .pbx-pic img{max-width:100%;max-height:42vh;border:4px solid #c9a24e;border-radius:4px}
 .pbx-cap{text-align:center;font-size:14px;opacity:.8;margin:4px 0 10px}.pbx-st{font-family:Corm,Georgia,serif;font-size:21px;text-align:center;margin:6px 0 12px;line-height:1.25}
@@ -16932,13 +16947,82 @@ try{ (function(){
 .pbx-tab{width:100%;border-collapse:collapse;margin:10px 0}.pbx-tab td,.pbx-tab th{padding:8px 6px;border-bottom:1px solid var(--line,#333);text-align:left;font-size:15px}
 .pbx-shake{animation:pbxSh .4s}@keyframes pbxSh{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}`;
   const s=document.createElement('style'); s.textContent=css; document.head.appendChild(s);
-  const _fv=window.finalView; window.finalView=function(){ if(st.t==='pb'){ if(!X) start(); else view(); return; } return _fv.apply(this,arguments); };
-  const _fc=window.finalCard; window.finalCard=function(){ if(st.t!=='pb') return _fc.apply(this,arguments); const F=finalState('pb'), ok=trackDone('pb')||st.beta;
+  const _fv=window.finalView; window.finalView=function(){ if(st.t==='pb'||st.t==='pb2'){ if(!X) start(); else view(); return; } return _fv.apply(this,arguments); };
+  const _fc=window.finalCard; window.finalCard=function(){ if(st.t!=='pb'&&st.t!=='pb2') return _fc.apply(this,arguments); const F=finalState(st.t), ok=trackDone(st.t)||st.beta;
     if(!ok) return `<div class="round soon tlcard"><div class="num">🏁</div><div><div class="t">De kijktoets</div><div class="s">Vier delen, één per stap: kijk en wie, attribuut, dubbele betekenis en hoe zeker. Beschikbaar als je alle lessen hebt afgerond.</div></div></div>`;
     return `<button class="round resume tlcard" onclick="pbxStart()"><div class="num">🏁</div><div><div class="t">🏁 De kijktoets</div><div class="s">${F.best?`Beste score: ${F.best}% · tik om opnieuw te doen`:'Vier delen, één per stap, met een score per stap'}</div></div>${F.best?`<span class="badge">${F.best}%</span>`:''}</button>`; };
   if(/[?&#]kijktoets\b/.test(location.href)) setTimeout(()=>{ try{ setTrack('pb'); pbxStart(); }catch(e){ console.warn(e); } },1600);
 })(); }catch(e){ console.error('PBEXAM',e); }
 /* PBEXAM end */
+/* PB2 start: proefversie deel 2 — waar komt het symbool vandaan? */
+try{ (function(){
+  const CL=o=>JSON.parse(JSON.stringify(o));
+  const fq=(t,r)=>(t==='basis'?FMT_PILOT[r]:(FMT_T[t]||{})[r])||{q:[],b:[],qtap:{},btap:{}};
+  const TG=['<span class="pbtag">① Mythologie</span>','<span class="pbtag">② Natuur</span>','<span class="pbtag">③ Heiligen</span>','<span class="pbtag">④ Allegorie</span>'], RV='<span class="pbtag rv">Opwarmen</span>';
+  const Q=(t,r,i,ov)=>{ const q=CL(TRACKS[t].rounds[r].q[i]); q.also=q.also||[]; q.icon=null; return Object.assign(q,ov||{}); };
+  const W=(t,r,i,question,opts,exp)=>Q(t,r,i,{name:'Opwarmen', question, opts, c:0, exp:RV+exp, warmUp:1});
+  const WARM=[
+    [W('basis',1,3,'Opwarmen uit deel 1: Cecilia Gallerani houdt een hermelijntje vast. Waar staat dat dier voor?',['Zuiverheid','Rijkdom'],'Het witte hermelijn stond voor <b>zuiverheid</b>: men zei dat het liever stierf dan zijn vacht vuil te maken.'),
+     W('basis',2,4,'Opwarmen uit deel 1: Cupido houdt Venus een spiegel voor. Wat betekent die spiegel?',['IJdelheid','Zelfkennis'],'De spiegel bij Venus staat voor <b>ijdelheid</b>: zij bewondert zichzelf.')],
+    [W('mix',0,0,'Opwarmen: een jongen met druivenbladeren in zijn haar biedt je een glas wijn aan. Welke god?',['Bacchus, de god van de wijn','Apollo, de god van de muziek'],'Druiven, wijnranken en wijn: het attribuut van <b>Bacchus</b>. Apollo herken je aan zijn lier en lauwerkrans.'),
+     W('mix',0,3,'Opwarmen: een jonge vrouw met een zwaard onthoofdt een man. Wie is zij?',['Judith','Salome'],'<b>Judith</b> onthoofdt de vijandige generaal Holofernes met zijn eigen zwaard. Salome krijgt het hoofd van Johannes op een schaal.')],
+    [W('mix',1,1,'Opwarmen: bij de Annunciatie van Lotto schiet een kat weg. Waarom?',['Het kwaad vlucht voor de engel','Hij hoort bij een gezellig huis'],'De kat die wegvlucht, wordt gelezen als <b>het kwaad</b> dat wijkt nu Christus komt.'),
+     W('mix',1,4,'Opwarmen: twee meisjes jagen een vlinder na. Wat kan die vlinder betekenen?',['De jeugd is kort en vluchtig','Vrijheid en reizen'],'Een vlinder leeft maar kort: hier een beeld van de <b>vluchtige jeugd</b>.')],
+    [W('mix',2,2,'Opwarmen: een ridder op een wit paard doorsteekt een draak. Hij heeft geen vleugels. Wie is hij?',['Sint-Joris','De aartsengel Michaël'],'Ridder, paard, draak en <b>geen vleugels</b>: Sint-Joris. Michaël heeft vleugels.'),
+     W('basis',3,3,'Opwarmen uit deel 1: bij Goya zwermen uilen rond een slapende man. Wat betekenen ze hier?',['Onwetendheid en dwaasheid','Wijsheid, zoals bij Athena'],'Bij Goya staan de uilen voor <b>onwetendheid</b>: als de rede slaapt, komen de monsters. Dezelfde uil kan bij Athena juist wijsheid betekenen. Dat is de <b>allegorie</b>: een idee in een beeld.')]];
+  const SRC=[[0,1,2,3],[0,1,2,3],[0,2,3,4],[0,1,2,3]];
+  const PAIRP=['Koppel elke god of figuur aan wat je ervan zag.','Koppel elk dier of elke plant aan wat het betekent.','Koppel elk attribuut aan de heilige.','Koppel elke figuur aan het idee dat ze uitbeeldt.'];
+  const BIG=[['myth',0],['mix',1],['mix',2],['mix',3]];
+  const STIJL=(q,opts,c,e)=>({d:'<b>Afsluiter:</b> uit welke stijl komt dit meesterwerk?', q, opts, c, e});
+  const STL=[STIJL('Hoogrenaissance of maniërisme?',['Hoogrenaissance','Maniërisme'],0,'Titiaan schilderde dit in 1520–1523 in Venetië: rijke kleuren, beweging, maar alles in evenwicht. <b>Hoogrenaissance.</b>'),
+    STIJL('Noordelijke of vroege renaissance?',['Noordelijke renaissance','Vroege renaissance'],0,'Dürer werkte in Neurenberg. Hij bestudeerde de ideale verhoudingen uit Italië, maar met Duitse precisie in elk blad en elk dier. <b>Noordelijke renaissance.</b>'),
+    STIJL('Barok of maniërisme?',['Barok','Maniërisme'],0,'Een donkere kamer, één scherpe lichtbundel, gewone mensen als apostelen: Caravaggio rond 1600. <b>Barok.</b>'),
+    STIJL('Hollandse Gouden Eeuw of classicisme?',['Hollandse Gouden Eeuw','Classicisme'],0,'Vermeer schilderde dit rond 1666–1668 in Delft: stil licht en een kamer vol betekenis. <b>Hollandse Gouden Eeuw.</b>')];
+  const TITLES=[['Les 1 — Mythologie','Goden en helden herken je aan hun attribuut'],['Les 2 — Natuur','Dieren en planten met een betekenis'],['Les 3 — Heiligenlegenden','Wie het verhaal kent, herkent de heilige'],['Les 4 — Allegorie','Een idee wordt een mens: van Fortuna tot Ripa']];
+  const rounds=[], fmt={};
+  for(let r=0;r<4;r++){ const t0='mix', q=[...WARM[r]], types=['abc','abc'], qtap={};
+    SRC[r].forEach((oi,k)=>{ const it=Q(t0,r,oi); const ty=(fq(t0,r).q||[])[oi]||'abc'; it.exp=TG[r]+(it.exp||''); q.push(it); types.push(ty==='pair'?'abc':ty);
+      const tp=(fq(t0,r).qtap||{})[oi]; if(tp) qtap[k+2]=CL(tp);
+      const tk=TFS[t0+'|q|'+r+'|'+oi]; if(tk) TFS['pb2|q|'+r+'|'+(k+2)]=tk; });
+    q.push({icon:null, name:'Koppel', in:CL(q[2].in), question:PAIRP[r], opts:['Alles goed gekoppeld','Nog niet'], c:0, pairIds:[2,3,4,5],
+      pairL:{2:q[2].name,3:q[3].name,4:q[4].name,5:q[5].name}, pairR:{2:shortAns(q[2]),3:shortAns(q[3]),4:shortAns(q[4]),5:shortAns(q[5])}, pairP:PAIRP[r]+' Tik eerst links en daarna rechts.', exp:TG[r]+'Dit is de bron van deze les. Volgende les: een nieuwe bron.', also:[]});
+    types.push('pair');
+    const [bt,br]=BIG[r], B=CL(TRACKS[bt].rounds[br].big); B.details.push(STL[r]);
+    (fq(bt,br).b||[]).forEach((x,k)=>{ const tk=TFS[bt+'|b|'+br+'|'+k]; if(tk) TFS['pb2|b|'+r+'|'+k]=tk; });
+    rounds.push({title:TITLES[r][0], sub:TITLES[r][1], q, big:B});
+    fmt[r]={q:types, b:(fq(bt,br).b||[]).slice(0,B.details.length-1).concat(['abc']), qtap, btap:CL(fq(bt,br).btap||{})}; }
+  const AMB=CL(TRACKS.basis.rounds[1].big);
+  const BX=[[28,77,74,100],[57,53,77,64],[53,64,71,70],[0,0,6,8]];
+  rounds.push({title:'Zoekplaat — De Ambassadeurs', sub:'Zoek de verborgen boodschappen', q:[], big:{img:AMB.img,t:AMB.t,a:AMB.a,y:AMB.y,where:AMB.where,s:AMB.s||'',
+    intro:'Twee machtige mannen tussen kostbare spullen. Maar Holbein verstopte er boodschappen tussen. Zoek ze.',
+    details:[{d:'Tussen alle pracht zit iets dat over <b>de dood of onenigheid</b> gaat. Zoek het.', q:'Eerste vondst', opts:['Gevonden','Iets anders'], c:0, e:'Het gouden kader laat <b>één</b> verborgen boodschap zien. Maar er is meer.'},
+      {d:'Er is meer! Zoek een <b>ander</b> detail met zo’n boodschap.', q:'Tweede vondst', opts:['Gevonden','Iets anders'], c:0, e:'Alle gouden kaders: de vervormde <b>schedel</b> (zie je hem schuin van rechts), de <b>luit met een gebroken snaar</b>, het Lutherse <b>gezangboek</b> en het half verborgen <b>crucifix</b> linksboven.'},
+      {d:'Je vond een schedel, een gebroken snaar, een Luthers gezangboek en een verstopt crucifix.', q:'Welke boodschap vertellen ze samen?', opts:['Ondanks alle macht en kennis liggen de dood en de onenigheid op de loer','Het is een reclame voor muziekinstrumenten','Een vrolijk portret van twee vrienden op reis'], c:0,
+        e:'<b>Zichtbaar:</b> een schedel, een kapotte snaar, een kerkboek, een crucifix. <b>Gangbare lezing:</b> in 1533 scheurde de kerk in Europa en dreigde Engeland met Rome te breken. Holbein zegt: alle kennis op de planken helpt niet tegen de dood. Het crucifix biedt hoop.'},
+      STIJL('Uit welke stijl komt dit dubbelportret?',['Noordelijke renaissance','Barok'],0,'Holbein, een Duitser aan het Engelse hof, 1533: haarscherpe details en Italiaanse ruimte. <b>Noordelijke renaissance.</b>')]}});
+  fmt[4]={q:[], b:['tap','tap','abc','abc'], qtap:{}, btap:{0:{img:'b2',prog:1,x:50,y:88,r:8,boxes:BX,p:'Zoek een detail dat over <b>de dood of onenigheid</b> gaat. Tik erop.'},1:{img:'b2',prog:1,final:1,x:50,y:88,r:8,boxes:BX,p:'<b>Er is meer!</b> Zoek een <b>ander</b> detail met een verborgen boodschap. Tik erop.'}}};
+  FMT_T.pb2=fmt;
+  TRACKS.pb2={id:'pb2', name:'Proef deel 2', eyebrow:'Proef · Deel 2', title:'Proef: Deel 2 — Waar komt het symbool vandaan?', rank:'Kenner', grand:'Iconoloog', icon:'skull',
+    desc:'Testversie. <b>Vier bronnen van symbolen</b>: mythologie, natuur, heiligenlegenden en allegorie. Elke les begint met twee opwarmers, daarna 5 opdrachten en een meesterwerk dat afsluit met een stijlvraag. Aan het eind: een zoekplaat en de kijktoets.',
+    rounds, badges:[{name:'Mytholoog',icon:'keys',txt:'Je herkent goden aan hun attribuut.'},{name:'Natuurlezer',icon:'eye',txt:'Je leest dieren en planten.'},{name:'Legendekenner',icon:'loupe',txt:'Je kent de heiligenverhalen.'},{name:'Allegorist',icon:'owl',txt:'Je herkent ideeën in beeld.'},{name:'Zoeker',icon:'skull',txt:'Je vindt verborgen boodschappen.'}]};
+  try{ SHORT.pb2='Proef: deel 2'; THEMES.pb2=THEMES.mix||THEMES.basis; }catch(e){}
+  window.PB_STEPS=window.PB_STEPS||{};
+  window.PB_STEPS.pb2={lbl:['① Mythologie','② Natuur','③ Heiligen','④ Allegorie'], q:[[1,1,1,1,1,1,1],[1,1,2,2,2,2,2],[2,2,3,3,3,3,3],[3,3,4,4,4,4,4],[]], b:[[1,1,1,1,1],[2,2,2,2,2,2],[3,3,3,3,3,3],[4,4,4,4,4,4],[4,4,4,4]]};
+  window.PB_FILMS2=[{ id:'pb2f_1', mood:'renaissance', pre:'pb2', les:0, t:'Deel 2 · Waar komt het symbool vandaan?', sub:'Introductie in 45 seconden', yrs:'', who:'laura', col:'#3a3050', min:1, secs:45, intro:'', outro:'Onthoud: mythologie, natuur, legende en allegorie.',
+    chapters:[{ t:'Deel 2 · Waar komt het symbool vandaan?', y:'', end:'', beats:[
+      {bg:'mus_ren', mus:'josquin', wall:['P:yB','P:pB','P:oB'], in:'laura', at:'c', s:'laura', x:'Welkom in deel 2! Je kunt nu kijken, het attribuut vinden, de dubbele betekenis lezen en zeggen hoe zeker je bent. Nu gaan we een stap verder: waar komen al die symbolen eigenlijk vandaan?'},
+      {s:'laura', x:'Er zijn vier grote bronnen. De eerste is de mythologie: de verhalen van de Grieken en Romeinen, met goden die je herkent aan hun attributen.'},
+      {s:'laura', x:'De tweede is de natuur. Dieren en planten met een betekenis, van een papegaai tot een distel.'},
+      {s:'laura', x:'De derde zijn de heiligenlegenden. Wie weet hoe een heilige leefde en stierf, herkent hem meteen.'},
+      {s:'laura', x:'En de vierde is de allegorie: een idee dat een mens wordt, zoals het Lot of de Tijd. Cesare Ripa schreef er rond 1600 een heel handboek over, de Iconologia.'},
+      {s:'laura', x:'Elke les één bron. En aan het eind wacht een zoekplaat vol verborgen boodschappen. Kom mee!'}]}]}];
+  PRE_LIST.push(...window.PB_FILMS2);
+  const _orQ=window.openRound; window.openRound=function(r,...a){ const t=st.t; if(t==='pb2'){ st.pre=st.pre||{}; if(!st.pre.pb2) st.pre.pb2='film'; if(r===0&&!(st.film||{}).pb2f_1&&!Object.keys(res(r,t)||{}).length){ st.film=st.film||{}; st.film.pb2f_1=1; save(); try{ storyEnsure(); }catch(e){} return storyPlay('pb2f_1',0); } } return _orQ.call(this,r,...a); };
+  const go3=()=>{ if(!/proef=?2|proef2/.test(location.hash+location.search)) return; st.proef=1; save(); try{ const G=ROUTE_GROUPS.find(g=>g.id==='symb'); if(G&&!G.tr.includes('pb2')) G.tr.unshift('pb2'); }catch(e){} setTimeout(()=>{ try{ chooseTrack('pb2'); }catch(e){} },400); };
+  addEventListener('hashchange',go3); addEventListener('load',()=>setTimeout(go3,1300));
+})(); }catch(e){ console.error('PB2',e); }
+/* PB2 end */
+
 
 
 
@@ -19130,7 +19214,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612142300';
+const BUILD='202612150010';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
