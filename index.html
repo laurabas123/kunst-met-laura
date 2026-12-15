@@ -484,6 +484,7 @@ body:has(.fm-tf:not(.done)) .context{padding-top:8px;padding-bottom:8px}
 .an-cteen .an-easel{position:absolute;left:3%;bottom:8%;width:17%;animation:anIn .6s ease-out both;animation-delay:calc(.2s + var(--el,0s))}.an-cteen .an-easel svg{width:100%;height:auto;display:block}
 .an-cteen .an-ctb{position:absolute;left:19%;bottom:8%;width:19%;animation:anIn .6s ease-out both;animation-delay:calc(.5s + var(--el,0s))}.an-cteen .an-ctb svg{width:100%;height:auto;display:block;transform:scaleX(-1)}
 @media (prefers-reduced-motion:reduce){.an-ckid .an-ckr{animation:none;left:43%}.an-ckid .an-ckb,.an-bfly{animation:none}}
+.wow-skipbtn{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:12px;z-index:50;background:rgba(0,0,0,.35);color:#f6ecd6;border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
 .an{position:absolute;inset:0;pointer-events:none;z-index:4}
 .an-rule i{position:absolute;left:50%;top:58%;width:10px;height:10px;margin:-5px;border-radius:50%;background:radial-gradient(#fff6cf,#d7b46a 60%,transparent 70%);animation:anRule 3.2s ease-in-out var(--d) infinite;opacity:0}
 @keyframes anRule{0%{opacity:0;transform:rotate(var(--a)) translateX(0) scale(.4)}40%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(110px) scale(1.2)}}
@@ -9739,7 +9740,8 @@ function wowSay(k,cb){ const done=ok=>{ try{ cb&&cb(ok); }catch(e){} }; try{ wow
   try{ auResume&&auResume(); }catch(e){} const bin=atob(WOWVOX[k]), arr=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
   AU.ctx.decodeAudioData(arr.buffer,buf=>{ const s=AU.ctx.createBufferSource(); s.buffer=buf; s.connect(AU.ctx.destination); s.onended=()=>{ if(WOW.src===s){ WOW.src=null; done(true); } }; WOW.src=s; s.start(); },()=>done(false)); }catch(e){ done(false); } }
 function wowStart(){ st.view='wow'; WOW.step=0; WOW.miss=0; wowLoad(); wowView(); try{ P('br9'); }catch(e){} let n=0; const w0=()=>{ if(WOW.step!==0) return; if(window.WOWVOX&&WOWVOX.w0) return wowSay('w0'); if(++n<30) setTimeout(w0,200); }; setTimeout(w0,900); }
-function wowShell(inner,dots){ $(`<div class="wow">${inner}<div class="wow-dots">${[0,1,2,3,4].map(i=>`<i class="${i<=dots?'on':''}"></i>`).join('')}</div></div>`); const n=document.getElementById('nav'); if(n) n.style.display='none'; }
+function wowSkip(){ try{ wowStop(); }catch(e){} wowEnd(false); setTimeout(()=>{ try{ if(st.view==='onb'){ ob.s=1; onbView(); setTimeout(()=>{ const i=document.getElementById('obname'); if(i) i.focus(); },200); } }catch(e){} },0); }
+function wowShell(inner,dots){ $(`<div class="wow"><button class="wow-skipbtn" onclick="wowSkip()">Intro overslaan ›</button>${inner}<div class="wow-dots">${[0,1,2,3,4].map(i=>`<i class="${i<=dots?'on':''}"></i>`).join('')}</div></div>`); const n=document.getElementById('nav'); if(n) n.style.display='none'; }
 function wowView(){ const S=WOW.step;
   if(S===0){ wowShell(`<div class="wo-scene" aria-hidden="true"><div class="wo-beam"></div>
       <figure class="wo-frame"><img src="${P('pB')}" alt=""><i class="wo-glint"></i><span class="wo-timer">⏱ <b id="wocnt">0</b> sec</span></figure>
@@ -19337,7 +19339,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612150900';
+const BUILD='202612150830';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
