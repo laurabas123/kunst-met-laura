@@ -1166,6 +1166,15 @@ body .lc2-img{align-self:start}body .lc2-img img{height:auto;max-height:76vh;obj
 .mu-pic i{position:absolute;top:8px;right:8px;background:rgba(17,24,39,.78);color:var(--gold2);border-radius:10px;padding:2px 8px;font-style:normal;font-size:.72rem;font-weight:700}
 .mu-pic i.mu-ok{background:var(--gold);color:#1a1d2a}
 .mu-tile b{font-size:.92rem;font-weight:700;margin-top:6px;line-height:1.2}.mu-tile small{color:var(--muted);font-size:.78rem;margin-top:1px}
+
+.oo{margin:4px 0 18px}.oo-h{display:flex;align-items:center;gap:8px;margin:0 2px 10px}.oo-h b{font-size:1.05rem}.oo-h span{background:var(--gold);color:#1a1d2a;border-radius:10px;padding:1px 8px;font-size:.75rem;font-weight:800}
+.oo-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;margin:0 -2px;scroll-snap-type:x mandatory}.oo-row::-webkit-scrollbar{display:none}
+.oo-card{flex:0 0 46%;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:16px 10px 14px;border-radius:18px;border:1px solid rgba(232,199,122,.45);background:linear-gradient(160deg,rgba(232,199,122,.2),rgba(33,45,79,.62));color:var(--ink);font:inherit;cursor:pointer}
+.oo-card b{font-size:.98rem;line-height:1.2}.oo-card small{font-size:.75rem;color:var(--muted);line-height:1.3}
+.oo-seal{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#e0574a,#a32a22);color:#f6e7c1;font-family:var(--serif);font-weight:700;font-size:1.4rem;box-shadow:0 0 0 3px rgba(232,199,122,.6);margin-bottom:6px}
+.oo-card.kg .oo-seal{background:radial-gradient(circle at 35% 30%,#f0d58c,#b8914a);font-size:1.5rem}
+.oo-seal.off{background:var(--panel);color:var(--muted);box-shadow:0 0 0 2px var(--line);width:44px;height:44px;margin:0;font-size:1.1rem}
+.oo-empty{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(33,45,79,.62)}.oo-empty b{display:block;font-size:.95rem}.oo-empty small{color:var(--muted);font-size:.8rem}
 </style>
 <style id="tf-stack">@media (min-width:900px) and (min-aspect-ratio:1/1){
 .wrap:has(.fade .fm-tf){max-width:860px!important}
@@ -9850,9 +9859,9 @@ function meView(){ st.view='me'; save(); const I=xpInfo(), alive=st.dqLast===dqD
     <div class="hx-top"><h1 class="hx-hello" style="margin:0">${st.name?esc(st.name):'Jij'}</h1><button class="chip" onclick="editName()">Naam wijzigen</button></div>
     ${xpBar()}
     <div class="hx-stats"><div><b>🔥 ${streak}</b><small>dagen op rij</small></div><div><b>${sc.ok}</b><small>punten</small></div><div><b>${museumPct()}%</b><small>museum vol</small></div></div>
-    ${rvCard()}${meterHTML(rvMeter())}
     ${streak>=2?`<div class="share-row" style="margin:-6px 0 14px">${shareBtn('streak',streakShareText(streak),null,'Deel je reeks van '+streak+' dagen','small')}</div>`:''}
     <div class="hx-list">
+      ${row('🧭','Wat ken ik al?',(()=>{ try{ const M=rvMeter(); return M.mast+' van '+M.tot+' vragen beheerst'; }catch(e){ return 'Wat je beheerst en wat je nog oefent'; } })(),'knowView()')}
       ${row('🏅','Hall of Fame','Je oorkondes, badges en vrienden','hofView()')}
       ${row('💛','Waarom Laura deze app maakte','Laura vertelt · 2 minuten','lsStart()')}
       ${row('🏛️','Mijn museum',`${museumPct()}% compleet · je zalen en favorieten`,"openFav('me')")}
@@ -9868,7 +9877,6 @@ function meView(){ st.view='me'; save(); const I=xpInfo(), alive=st.dqLast===dqD
       ${row('🔐','Voortgang bewaren','Je persoonlijke link en herstelcode','keepView()')}
       ${row('🧹','Alle voortgang wissen','Opnieuw beginnen bij 0','resetAsk()')}${resetOld()?row('↩️','Vorige voortgang terugzetten','Van vóór het wissen, '+resetOld().d,'resetUndoAsk()'):''}
       ${row('🎓','Startcursus','De 5 basisbegrippen',"introPrev='start';startIntro('paths')")}
-      ${row('🧭','Wat ken ik al?','Wat je beheerst en wat je nog oefent','knowView()')}
       ${row('📖','Begrippenlijst','Alle termen op een rij','glossary()')}
       ${row('ℹ️','Over deze app','Bronnen, muziek en makers','creditsView()')}${(()=>{try{return localStorage.getItem('kml-statskey')}catch(e){return null}})()?row('📊','Statistieken','Waar haken gebruikers af?','statsView()'):''}
       ${DEV?row('✨','Opening opnieuw bekijken','De eerste minuut voor nieuwe gebruikers','wowStart()'):''}
@@ -17642,7 +17650,10 @@ function partLockModal(t){ const h=(st.half||{})[t], G=GUIDES[guideOf(t)], m=doc
   W('openRound',o=>function(r,...a){ if(partLocked(st.t,r)) return partLockModal(st.t); return o.call(this,r,...a); });
   W('go',o=>function(r,step,t,...a){ if(partLocked(t||st.t,r)) return partLockModal(t||st.t); return o.call(this,r,step,t,...a); });
   W('home',o=>function(...a){ const res=o.apply(this,a); try{ queueMicrotask(kgFilmRow); }catch(e){} try{ if(splitTrack(st.t)){ const els=[...document.querySelectorAll('.round:not(.pre-round)')]; els.forEach((el,r)=>{ if(r===HALF) el.insertAdjacentHTML('beforebegin',`<div class="part-h"><b>Deel 2${(TRACKS[st.t].parts||[])[1]?' · '+TRACKS[st.t].parts[1]:''}</b><span>${partLocked(st.t,HALF)?((st.half||{})[st.t]?'gaat morgen om 8:00 open':'na je oorkonde van deel 1'):'open'}</span></div>`); if(r===0) el.insertAdjacentHTML('beforebegin',`<div class="part-h"><b>Deel 1${(TRACKS[st.t].parts||[])[0]?' · '+TRACKS[st.t].parts[0]:''}</b><span>na les 4: je oorkonde${(st.diplomas||{})[st.t+'1']?' ✓':''}</span></div>`); if(partLocked(st.t,r)){ el.classList.add('plocked'); const b=el.querySelector('.badge'); if(b) b.textContent='🔒'; } }); } }catch(e){} return res; });
-  W('meView',o=>function(...a){ const res=o.apply(this,a); try{ const D=Object.entries(st.diplomas||{}); if(D.length){ const box=document.querySelector('.hx-list'); box&&box.insertAdjacentHTML('beforebegin',`<h3 class="rgroup">🏛️ Mijn oorkondes</h3><div class="dip-list">${D.map(([k,d])=>`<button class="dip-mini" onclick="diplomaView('${k}')"><span class="dip-mini-s">${d.l===1?'I':'II'}</span><span><b>${dipTitle(d.t,d.l)}</b><small>${TRACKS[d.t].title} · ${new Date(d.at).toLocaleDateString('nl-NL',{day:'numeric',month:'short'})}</small></span></button>`).join('')}</div>`); } }catch(e){} return res; }); }
+  W('meView',o=>function(...a){ const res=o.apply(this,a); try{ const D=Object.entries(st.diplomas||{}).sort((x,y)=>(y[1].at||0)-(x[1].at||0)); const top=document.querySelector('.hx.me .hx-top'); if(top){
+      const kg=(st.mile||{}).kgFin?`<button class="oo-card kg" onclick="kgCert(false)"><span class="oo-seal">🎓</span><b>Kunstkenner</b><small>Kunstgeschiedenis</small></button>`:'';
+      const cards=kg+D.map(([k,d])=>`<button class="oo-card" onclick="diplomaView('${k}')"><span class="oo-seal">${d.l===1?'I':'II'}</span><b>${dipTitle(d.t,d.l)}</b><small>${TRACKS[d.t]?TRACKS[d.t].title:''} · ${new Date(d.at).toLocaleDateString('nl-NL',{day:'numeric',month:'short'})}</small></button>`).join('');
+      top.insertAdjacentHTML('afterend',`<div class="oo"><div class="oo-h"><b>Mijn oorkondes</b>${cards?`<span>${D.length+(kg?1:0)}</span>`:''}</div>${cards?`<div class="oo-row">${cards}</div>`:`<div class="oo-empty"><span class="oo-seal off">?</span><span><b>Nog geen oorkonde</b><small>Rond Deel 1 · De basis af en verdien je eerste.</small></span></div>`}</div>`); } }catch(e){ console.error(e); } return res; }); }
 
 /* ================= METEN: anonieme gebruiksdata (alleen op de echte website) ================= */
 const TRK=(()=>{ let did=null, isNew=false, on=false, Q=[], seen=new Set();
@@ -19486,7 +19497,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151105';
+const BUILD='202612151115';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
