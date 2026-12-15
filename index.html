@@ -1090,6 +1090,47 @@ body .lc2-img{align-self:start}body .lc2-img img{height:auto;max-height:76vh;obj
 .vs-hin{position:absolute;inset:0;padding:16px;display:flex;align-items:flex-end;gap:12px}
 .vs-pf{width:60px;height:60px;border-radius:50%;background:rgba(17,24,39,.7);border:2px solid var(--gold);overflow:hidden;flex:none}.vs-pf svg{width:100%;height:100%}
 .vs-hin small{color:var(--gold2);font-weight:700;font-size:.8rem;display:block}.vs-hin b{display:block;font-size:1.35rem;font-weight:800;color:#fff;line-height:1.1;margin:2px 0}.vs-hin span span{font-size:.82rem;color:#e6e1d6}
+
+.hd .hd-hero{height:236px;margin:0 0 22px;border-radius:24px}
+.hd .hd-in{padding:20px}.hd .hd-in b{font-size:1.75rem;margin:4px 0 4px}.hd .hd-in span{font-size:.9rem}.hd .hd-in small{font-size:.85rem}
+.hd .hd-cta{padding:12px 24px;font-size:1rem;margin-top:14px}
+.hd-h2{font-size:.95rem;font-weight:700;color:var(--muted);margin:0 2px 10px;letter-spacing:.01em;font-family:inherit}
+.hd .hd-list{gap:10px;margin:0 0 24px}
+.hd .hd-row{padding:10px 14px 10px 10px;border-radius:18px;gap:14px}
+.hd .hd-th{width:64px;height:64px;border-radius:13px}
+.hd .hd-n{font-size:1.2rem;width:28px}
+.hd .hd-tx b{font-size:1.08rem}.hd .hd-tx small{font-size:.86rem;margin-top:3px}
+.hd .hd-ck{width:30px;height:30px}
+.hd-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 24px}
+.hd-tiles button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;border:0;background:none;padding:0;color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.hd-ti{position:relative;display:block;width:100%;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:var(--panel);margin-bottom:6px}.hd-ti img{width:100%;height:100%;object-fit:cover;display:block}
+.hd-ti i{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1a1d2a;font-style:normal;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.hd-tiles b{font-size:1rem;font-weight:700}.hd-tiles small{font-size:.8rem;color:var(--muted)}
+.hd-tiles button.done .hd-ti img{filter:grayscale(.4) brightness(.7)}
+.hd .hd-comp{padding:16px 18px;border-radius:18px;font-size:1rem;padding-right:84px}
+.hd .hd-head{margin:6px 0 18px}
+.hd{padding-bottom:110px}
+
+.hd .hd-hero{height:auto;display:flex;flex-direction:column;background:rgba(33,45,79,.62)}
+.hd .hd-img{position:relative;inset:auto;height:200px;display:block;border-radius:0}
+.hd .hd-img img{filter:none}
+.hd .hd-in{position:relative;pointer-events:auto;padding:18px 20px 20px}
+.hd .hd-in b{color:var(--ink);font-size:1.55rem;line-height:1.15}.hd .hd-in span{color:var(--muted)}
+.hd .hd-cta{align-self:stretch;text-align:center;padding:14px;font-size:1.05rem;border-radius:26px;margin-top:16px}
+.hd .hd-hero.done .hd-img img{filter:grayscale(.3) brightness(.75)}
+.hx .hd-h2{font-family:"Hanken",system-ui,sans-serif!important;font-size:1rem;font-weight:700;color:var(--muted)}
+.hd-ti.kv img{transform:scale(1.4)}
+.hd .hd-comp{padding-right:18px;margin-bottom:12px}
+.hd .hd-ask{margin:0}
+
+.hd .hd-comp{display:block;padding:16px 18px 8px}
+.hd-ch{display:flex;align-items:center;gap:10px;margin-bottom:6px}.hd-ch b{font-size:1rem}.hd-ch em{margin-left:auto;font-style:normal;color:var(--gold2);font-size:.9rem;font-weight:600}
+.hd-cr{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.06)}
+.hd-cr i{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:.85rem;color:#1a1d2a;flex:none}
+.hd-cr i.m1{background:linear-gradient(180deg,#f0d58c,#c9a24e)}.hd-cr i.m2{background:linear-gradient(180deg,#e4e8ef,#a9b0bd)}.hd-cr i.m3{background:linear-gradient(180deg,#e2a77a,#a96a43)}
+.hd-cr b{font-size:.98rem;font-weight:600}.hd-cr small{margin-left:auto;color:var(--gold2);font-weight:600;font-size:.9rem}
+.hd-cr.me b{color:var(--gold2)}
+.hd .hd-comp{text-align:left;width:100%}.hd-ch,.hd-cr{width:100%}
 </style>
 <style id="tf-stack">@media (min-width:900px) and (min-aspect-ratio:1/1){
 .wrap:has(.fade .fm-tf){max-width:860px!important}
@@ -4896,6 +4937,9 @@ function charSVG(K,size,head,clap,pose){
   if(K.hairStyle==='wig') front=[[98,52,13],[120,46,14],[142,52,13],[90,70,10],[150,70,10]].map(a=>curl(...a)).join('');
   if(K.hood) front=`<path d="M96 74 C100 62 110 60 120 66 C130 60 140 62 144 74 C136 70 128 72 120 76 C112 72 104 70 96 74Z" fill="${hair}"/>
       <path d="M88 82 C92 52 110 46 120 60 C130 46 148 52 152 82" stroke="#f4efe4" stroke-width="4" fill="none"/>`;
+  if(K.nun){ const V=K.veil||'#141212', W='#f2ecdf', Wd='#d4cbb9';
+    back=`<path d="M76 100 C70 40 100 18 120 18 C140 18 170 40 164 100 C172 130 178 160 180 182 L60 182 C62 160 68 130 76 100Z" fill="${V}"/><path d="M83 86 C83 44 104 34 120 34 C136 34 157 44 157 86 L158 128 C149 152 135 160 120 160 C105 160 91 152 82 128Z" fill="${W}"/><path d="M94 140 C104 152 136 152 146 140" stroke="${Wd}" stroke-width="1.6" fill="none"/>`;
+    front=`<path d="M88 76 C94 46 146 46 152 76 C140 64 100 64 88 76Z" fill="${W}"/><path d="M89 74 C101 63 139 63 151 74" stroke="${Wd}" stroke-width="1.4" fill="none"/><path d="M83 74 L97 74 L96 106 C95 114 93 120 91 126 C82 114 80 94 83 74Z M157 74 L143 74 L144 106 C145 114 147 120 149 126 C158 114 160 94 157 74Z" fill="${W}"/>`; }
   let hat='';
   if(K.hat==='beret') hat=`<path d="M78 66 C78 36 152 28 166 54 C160 66 90 74 78 66Z" fill="${K.hatC}"/><ellipse cx="122" cy="62" rx="46" ry="9" fill="${K.hatC}" transform="rotate(-6 122 62)"/><path d="M84 64 q36 8 72 -4" stroke="#000" stroke-width="1.4" opacity=".4" fill="none"/>`;
   if(K.hat==='cap') hat=`<path d="M84 68 C80 34 160 34 156 68 C148 74 92 74 84 68Z" fill="${K.hatC}"/><path d="M86 66 q34 8 68 0" stroke="#000" stroke-width="1.4" opacity=".35" fill="none"/>`;
@@ -5449,9 +5493,10 @@ function top3HTML(){ if(Date.now()-TOP3T>60000) top3Load(); const me=st.comp&&st
   const rows=(TOP3||[]).slice(0,3);
   return `<button class="t3" onclick="boardView()"><div class="t3-h"><b>${ico('trophy','t3-tr')}Testerscompetitie</b><span>${me?'Je doet mee':'Doe mee'} ›</span></div>
    ${rows.length?rows.map((x,i)=>`<div class="t3-r ${x.id===st.uid?'me':''}"><span><i class="t3-md m${i+1}">${i+1}</i></span><b>${esc(x.name)}</b><small>${rankOk(x.xp)} punten</small></div>`).join(''):`<div class="t3-e">${TOP3===null?'Scorebord laden…':'Nog niemand op het scorebord. Word jij de eerste?'}</div>`}<div class="t3-u">1 punt per goed antwoord in de modules · bij gelijke stand wint wie de minste fouten maakte</div></button>`; }
-function t3Line(){ if(Date.now()-TOP3T>60000) top3Load(); const me=st.comp&&st.comp.ok===true, rows=(TOP3||[]), i=rows.findIndex(x=>x.id===st.uid);
-  const txt=i>=0?`Je staat ${i+1}e · ${rankOk(rows[i].xp)} punten`:me?'Testerscompetitie · bekijk de stand':'Testerscompetitie · doe mee';
-  return `<button class="hd-comp" onclick="boardView()">${ico('trophy','hd-tr')}<span>${txt}</span><i>›</i></button>`; }
+function t3Line(){ if(Date.now()-TOP3T>60000) top3Load(); const me=st.comp&&st.comp.ok===true, rows=(TOP3||[]).slice(0,3), i=rows.findIndex(x=>x.id===st.uid);
+  const right=i>=0?`Je staat ${i+1}e`:me?'Bekijk de stand':'Doe mee';
+  return `<button class="hd-comp" onclick="boardView()"><span class="hd-ch">${ico('trophy','hd-tr')}<b>Testerscompetitie</b><em>${right} ›</em></span>
+    ${rows.length?rows.map((x,k)=>`<span class="hd-cr ${x.id===st.uid?'me':''}"><i class="m${k+1}">${k+1}</i><b>${esc(x.name)}</b><small>${rankOk(x.xp)} punten</small></span>`).join(''):`<span class="hd-cr"><small>${TOP3===null?'Scorebord laden…':'Nog niemand op het scorebord. Word jij de eerste?'}</small></span>`}</button>`; }
 async function top3Load(){ if(!sbOn()) return; TOP3T=Date.now(); try{ const r=await sbFetch('scoreboard?select=id,name,xp&order=xp.desc&limit=3'); const j=await r.json(); TOP3=Array.isArray(j)?j:[]; }catch(e){ TOP3=TOP3||[]; } const el=document.getElementById('top3'); if(el&&st.view==='start') el.innerHTML=t3Line(); }
 /* ---------- scorebord ---------- */
 async function boardView(){ lauraTip('board'); st.view='board'; save(); const me=st.comp&&st.comp.ok===true;
@@ -8361,7 +8406,7 @@ const STORIES=[
 /* ---------- NIEUWE VERHALEN (dec 2026): Hildegard, Botticelli, Artemisia, Morisot, Christine de Pizan, Judith Leyster ---------- */
 window.IMGO=Object.assign(window.IMGO||{},{ns_hil1:'img/ns_hil1.jpg',ns_hil2:'img/ns_hil2.jpg',ns_bot1:'img/ns_bot1.jpg',ns_bot2:'img/ns_bot2.jpg',ns_mor1:'img/ns_mor1.jpg',ns_mor2:'img/ns_mor2.jpg',ns_mor3:'img/ns_mor3.jpg',ns_chr1:'img/ns_chr1.jpg',ns_chr2:'img/ns_chr2.jpg',ns_art1:'img/ns_art1.jpg',ns_ley1:'img/ns_ley1.jpg'});
 Object.assign(SC,{
-  hildegard:{name:'Hildegard van Bingen', hood:'#1a1a1a', hair:'#6a4a2e', hairDk:'#4a321e', coat:'#1e1c1c', coatSh:'#2e2a2a', trim:'#efe8dc', cuff:'#efe8dc', collar:'white'},
+  hildegard:{name:'Hildegard van Bingen', nun:1, veil:'#1a1818', hood:'#1a1a1a', hair:'#6a4a2e', hairDk:'#4a321e', coat:'#1e1c1c', coatSh:'#2e2a2a', trim:'#efe8dc', cuff:'#efe8dc', collar:'white'},
   hildegardkid:{name:'Hildegard (8 jaar)', hairStyle:'bun', hood:null, hair:'#8a5a32', hairDk:'#5a3a1e', coat:'#6a7a4a', coatSh:'#4e5c36', trim:'#d8cdb8', cuff:'#efe8dc', collar:'shirt'},
   jutta:{name:'Jutta van Sponheim', hood:'#3a3a3e', hair:'#3a2a1e', coat:'#3a3a3e', coatSh:'#4a4a50', trim:'#efe8dc', cuff:'#efe8dc', collar:'white'},
   volmar:{name:'Broeder Volmar', male:1, hairStyle:'bald', hair:'#8a7a66', hat:'hood', hatC:'#2a2420', coat:'#2a2420', coatSh:'#1a1612', cuff:'#d8cdb8', hose:'#1a1612'},
@@ -8927,6 +8972,9 @@ function charSVG2(K,size,head,clap,pose){
   if(hs==='bald') front=`<path d="M104 58 C103 52 104 48 106 46 M136 58 C137 52 136 48 134 46" stroke="${H}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
   if(hs==='wig') front=`<path d="M103 56 C100 34 140 34 137 56 C132 44 108 44 103 56Z" fill="${H}"/>`;
   if(K.hood) front=`<path d="M104 54 C108 44 132 44 136 54" stroke="#efe7d6" stroke-width="2.2" fill="none"/>`;
+  if(K.nun){ const V=K.veil||'#141212', W='#f2ecdf', Wd='#d9d0bf';
+    back=`<path d="M97 62 C92 30 108 22 120 22 C132 22 148 30 143 62 C151 82 157 100 160 114 L80 114 C83 100 89 82 97 62Z" fill="${V}"/><path d="M101 54 C101 33 112 29 120 29 C128 29 139 33 139 54 L140 77 C135 91 127 96 120 96 C113 96 105 91 100 77Z" fill="${W}"/><path d="M104 84 C110 92 130 92 136 84" stroke="${Wd}" stroke-width="1" fill="none"/>`;
+    front=`<path d="M103.5 48 C107 36 133 36 136.5 48 C130 43.5 110 43.5 103.5 48Z" fill="${W}"/><path d="M104 47.5 C110 43 130 43 136 47.5" stroke="${Wd}" stroke-width=".8" fill="none"/><path d="M101 49 C101.5 60 103 67 107 71 L103.5 73 C99.5 67 99 58 101 49Z M139 49 C138.5 60 137 67 133 71 L136.5 73 C140.5 67 141 58 139 49Z" fill="${W}"/>`; }
   /* gezicht */
   const brow = emo==='sad'||emo==='scared' ? `<path d="M109 51 q4 -3 8 -1 M123 50 q4 -2 8 1" stroke="${hairDk}" stroke-width="1.3" fill="none" stroke-linecap="round" transform="rotate(0)"/>` : emo==='angry'? `<path d="M109 49 l8 2 M131 49 l-8 2" stroke="${hairDk}" stroke-width="1.4" stroke-linecap="round"/>` : `<path d="M109 50.5 q4 -2 8 -.5 M123 50 q4 -1.5 8 .5" stroke="${hairDk}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
   const eyes = emo==='happy'||emo==='proud' ? `<path d="M110.5 56 q2.5 -2 5 0 M124.5 56 q2.5 -2 5 0" stroke="#2a1a10" stroke-width="1.3" fill="none" stroke-linecap="round"/>`
@@ -9742,21 +9790,23 @@ function hub(){ st.view='start'; pathMode=null; save(); setTimeout(()=>{ try{ co
     ${momentCard()}
     ${LATER.length?`<button class="hx-row hx-inbox" onclick="notiNext(this)"><span class="hx-ic">🔔</span><span class="hx-tx"><b>Nieuw voor jou</b><small>${LATER.length} ${LATER.length===1?'bericht':'berichten'} voor je klaar</small></span><span class="hx-r">›</span></button>`:''}
     <div class="hd-hero hk-hero ${lesDone?'done':''}"><button class="hd-img" onclick="${N.fn}" aria-label="Start de les">${N.img?`<img src="${P(N.img)}" data-pk="${N.img}" alt="">`:''}</button>
-      <div class="hd-in"><small>01 · ${lesDone?'Les van vandaag ✓':G[2]>1?`Les ${Math.min(ln+1,G[2])} van ${G[2]} vandaag`:'Les van vandaag'}</small><b>${N.t}${m?' · Les '+m[1]:''}</b><span>${m&&/ · /.test(N.s)?sub:(!m?N.s:'Ongeveer 5 minuten')}</span>
+      <div class="hd-in"><small>01 · ${lesDone?'Les van vandaag ✓':G[2]>1?`Les ${Math.min(ln+1,G[2])} van ${G[2]} vandaag`:'Les van vandaag'}</small>${(()=>{ const dm=/^(Deel \d+):\s*(.*)$/.exec(N.t||''); const big=dm?dm[1]+(m?' · Les '+m[1]:''):(N.t||'')+(m?' · Les '+m[1]:''); const sm=dm?dm[2].replace(/^\w/,c=>c.toUpperCase()):(m&&/ · /.test(N.s)?sub:(!m?N.s:'')); return `<b>${big}</b><span>${sm?sm+(/minut/.test(sm)?'':' · ± 5 minuten'):'± 5 minuten'}</span>`; })()}
       <button class="hd-cta" onclick="${N.fn}">${lesDone?'Nog een les':N.lbl==='Ga verder'?'Ga verder':'Start de les'}</button></div></div>
+    <h2 class="hd-h2">Jouw oefeningen</h2>
     <div class="hd-list">
       ${task('02','nB','Stijlspotter',SP.done?`Vandaag ${SP.score}/${SPOT_N} goed · morgen weer`:'10 schilderijen: welke stijl?',SP.done,'spotStart()')}
       ${task('03','q13a','Symboolspotter',SS.done?`Vandaag ${SS.score}/${SSP_N} goed · morgen weer`:'10 snelle vragen',SS.done,'sspStart()')}
       ${task('04','mB','Herhaalronde',rvd?'Klaar voor vandaag':rvn?`${rvn} kaarten · 3 minuten`:'Speel eerst een les',rvd,rvn||rvd?'rvStart()':'meterView()')}
     </div>
     ${dxCard()}
-    <div class="hd-chips hk-tiles">
-      <button class="${dqd?'done':''}" onclick="dqStart()">${dqd?'✓ ':''}Dagquiz</button>
-      <button class="${kd?'done':''}" onclick="kvdView()">${kd?'✓ ':''}Kunstwerk</button>
-      ${ch?`<button onclick="chestOpen()">${ch} ${ch===1?'kistje':'kistjes'}</button>`:`<button onclick="freePlay()">Oefenen</button>`}
+    <h2 class="hd-h2">Ook leuk vandaag</h2>
+    <div class="hd-tiles hk-tiles">
+      <button class="${dqd?'done':''}" onclick="dqStart()"><span class="hd-ti"><img src="${P('q1')}" alt="">${dqd?'<i>✓</i>':''}</span><b>Dagquiz</b><small>${dqd?`${st.dq[dqDay()].score}/5 goed`:'5 vragen'}</small></button>
+      <button class="${kd?'done':''}" onclick="kvdView()"><span class="hd-ti kv"><img src="${symImg(T.im[0])}" alt="">${kd?'<i>✓</i>':''}</span><b>Kunstwerk</b><small>${kd?'Bekeken':'van de dag'}</small></button>
+      ${ch?`<button onclick="chestOpen()"><span class="hd-ti"><img src="${P('g1')}" alt=""></span><b>${ch} ${ch===1?'kistje':'kistjes'}</b><small>Open ze</small></button>`:`<button onclick="freePlay()"><span class="hd-ti"><img src="${P('b3')}" alt=""></span><b>Oefenen</b><small>Symbolen raden</small></button>`}
     </div>
     <div id="top3">${t3Line()}</div>
-    <button class="hd-fab hx-ask" onclick="oracleView()" aria-label="Vraag het Laura">${lauraSVG(0,true)}</button>
+    <button class="hx-ask hd-ask" onclick="oracleView()"><span class="hx-av">${lauraSVG(0,true)}</span><span class="hx-tx"><b>Vraag het Laura</b><small>Waar stond dat symbool ook alweer voor?</small></span><span class="hx-go">${ORSEND}</span></button>
   </div>`); }
 /* ---------- Jij: alles over je voortgang op één plek ---------- */
 function meView(){ st.view='me'; save(); const I=xpInfo(), alive=st.dqLast===dqDay()||st.dqLast===dqPrevDay(dqDay()), streak=alive?(st.dqStreak||0):0, sc=compScore();
@@ -19401,7 +19451,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151015';
+const BUILD='202612151045';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
