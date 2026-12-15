@@ -1131,6 +1131,28 @@ body .lc2-img{align-self:start}body .lc2-img img{height:auto;max-height:76vh;obj
 .hd-cr b{font-size:.98rem;font-weight:600}.hd-cr small{margin-left:auto;color:var(--gold2);font-weight:600;font-size:.9rem}
 .hd-cr.me b{color:var(--gold2)}
 .hd .hd-comp{text-align:left;width:100%}.hd-ch,.hd-cr{width:100%}
+
+/* middenweg v3 */
+.hd .hd-hero{margin:0 0 18px;border-radius:20px}
+.hd .hd-img{height:150px}
+.hd .hd-in{padding:12px 16px 14px}
+.hd .hd-in small{font-size:.78rem}.hd .hd-in b{font-size:1.25rem;margin:2px 0}.hd .hd-in span{font-size:.82rem}
+.hd .hd-cta{padding:10px;font-size:.95rem;margin-top:10px;border-radius:22px}
+.hd .hd-list{gap:8px;margin:0 0 18px}
+.hd .hd-row{padding:8px 12px 8px 8px;border-radius:16px;gap:12px}
+.hd .hd-th{width:54px;height:54px;border-radius:12px}
+.hd .hd-n{font-size:1.02rem;width:24px}
+.hd .hd-tx b{font-size:.98rem}.hd .hd-tx small{font-size:.8rem;margin-top:2px}
+.hd .hd-ck{width:26px;height:26px}
+.hd .hd-tiles{gap:10px;margin:0 0 18px}.hd .hd-ti{aspect-ratio:4/3;border-radius:14px;margin-bottom:4px}
+.hd .hd-tiles b{font-size:.9rem}.hd .hd-tiles small{font-size:.75rem}
+.hd .hd-h2{font-size:.88rem;margin:0 2px 8px}
+.hd .hd-comp{padding:12px 14px 4px;border-radius:16px}
+.hd-ch b{font-size:.92rem}.hd-ch em{font-size:.82rem}
+.hd .hd-cr{display:grid!important;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;justify-items:start;gap:10px;padding:8px 0;text-align:left}
+.hd .hd-cr i{width:22px;height:22px;font-size:.75rem}.hd .hd-cr b{font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.hd .hd-cr small{margin:0;font-size:.82rem;justify-self:end}
+.hd .hd-ask{padding:10px 12px}.hd .hd-ask .hx-av{flex-basis:40px;height:40px}
+.hd .hd-head{margin:2px 0 12px}.hx .hd-big{font-size:1.8rem}.hd-ring{width:50px;height:50px}
 </style>
 <style id="tf-stack">@media (min-width:900px) and (min-aspect-ratio:1/1){
 .wrap:has(.fade .fm-tf){max-width:860px!important}
@@ -19451,7 +19473,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151045';
+const BUILD='202612151055';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
