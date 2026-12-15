@@ -1072,6 +1072,24 @@ body .lc2-img{align-self:start}body .lc2-img img{height:auto;max-height:76vh;obj
 .hd-fab.hx-ask{position:fixed;z-index:40;right:max(16px,calc(50vw - 330px));bottom:calc(86px + env(safe-area-inset-bottom));width:58px;height:58px;margin:0;padding:0;border-radius:50%;overflow:hidden;border:3px solid var(--gold);background:#e8d9c0;box-shadow:0 6px 18px rgba(0,0,0,.5);display:block}
 .hd-fab svg{width:100%;height:100%;display:block}
 .hd{padding-bottom:84px}
+
+.vs{padding-bottom:84px}.vs .hdr{min-height:40px}
+.vs-mark{text-align:center;margin-top:-34px}
+.vs .vs-big{font-family:"Hanken",system-ui,sans-serif!important;font-weight:800;font-size:2.15rem;letter-spacing:-.03em;line-height:1.04;text-align:center;margin:12px 0 6px}
+.vs-sub{text-align:center;color:var(--muted);font-size:.92rem;margin:0 0 16px}
+.vs-card{display:flex;align-items:center;gap:12px;width:100%;border:0;background:rgba(33,45,79,.62);border-radius:18px;padding:8px 12px 8px 8px;margin:0 0 8px;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.vs-av{width:66px;height:66px;border-radius:14px;overflow:hidden;flex:none;position:relative;background:var(--panel)}.vs-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}.vs-av svg{position:absolute;inset:6px;width:54px;height:54px}
+.vs-n{font-weight:600;font-size:1.1rem;color:var(--gold);width:28px;flex:none}
+.vs-tx{flex:1;min-width:0;display:flex;flex-direction:column}.vs-tx b{font-size:1rem;font-weight:700}.vs-tx small{font-size:.8rem;color:var(--muted);margin-top:2px}.vs-tx .vs-done{color:var(--gold2)}
+.vs-dash{display:flex;gap:3px;margin-top:7px}.vs-dash i{width:14px;height:4px;border-radius:2px;background:var(--line)}.vs-dash i.d{background:var(--gold)}
+.vs-card.lk .vs-av,.vs-card.lk .vs-n,.vs-card.lk b{opacity:.55}
+.vs-h2{font-weight:700;font-size:.85rem;color:var(--muted);margin:18px 2px 8px}
+.vs-ask{margin:-2px 0 10px 86px}
+.vs-hero{position:relative;display:block;width:100%;border:0;padding:0;border-radius:22px;overflow:hidden;height:180px;margin:0 0 12px;cursor:pointer;background:var(--panel);text-align:left;color:var(--ink)}
+.vs-hero img{width:100%;height:100%;object-fit:cover;filter:brightness(.5);display:block}
+.vs-hin{position:absolute;inset:0;padding:16px;display:flex;align-items:flex-end;gap:12px}
+.vs-pf{width:60px;height:60px;border-radius:50%;background:rgba(17,24,39,.7);border:2px solid var(--gold);overflow:hidden;flex:none}.vs-pf svg{width:100%;height:100%}
+.vs-hin small{color:var(--gold2);font-weight:700;font-size:.8rem;display:block}.vs-hin b{display:block;font-size:1.35rem;font-weight:800;color:#fff;line-height:1.1;margin:2px 0}.vs-hin span span{font-size:.82rem;color:#e6e1d6}
 </style>
 <style id="tf-stack">@media (min-width:900px) and (min-aspect-ratio:1/1){
 .wrap:has(.fade .fm-tf){max-width:860px!important}
@@ -7260,14 +7278,26 @@ function storyChoiceModal(){ if(storyCredits()<=0) return; const L=STORIES.filte
 function storiesGift(){ st.tips=st.tips||{}; if(st.tips.stories) return; st.tips.stories=1; save(); const nm=st.name?`, ${st.name}`:'';
   const m=document.createElement('div'); m.className='lb gl-modal kcel'; m.innerHTML=`${confHTML(24)}<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${lauraSVG(0,false)}</div><div class="ob-bubble">Wat leuk dat je bij de verhalen bent${nm}! Hier leer je kunst kennen, en hoe kunst de wereld beïnvloedde, aan de hand van de levens van beroemde figuren en schilders.<br><br>Van mij krijg je er <b>twee cadeau</b>: de schilder <b>Caravaggio</b> en de Zonnekoning <b>Lodewijk XIV</b>. De anderen moet je verdienen. Onderweg komen ze vanzelf bij je langs!</div><button class="btn primary big" onclick="this.closest('.lb').remove()">Dank je, Laura!</button></div>`; qModal(m); try{ sfx('magic'); }catch(e){} }
 function storiesView(){ st.view='stories'; save(); setTimeout(storiesGift,500); storyEnsure(); auLeave();
-  $(`<div><div class="hdr"><button class="chip" onclick="hub()">‹ Hoofdmenu</button><button class="chip snd-btn" onclick="soundPanel()">${auOn()?'🔊':'🔇'}</button></div>
-   <h1 style="margin:8px 0 2px">Levensverhalen</h1><p class="serif" style="margin:0 0 6px;color:var(--gold2);font-size:1.15rem;font-style:italic">Kunst aan de hand van bekende personen</p><p class="muted" style="margin:0 0 12px">Stap in het leven van schilders, vorsten en verzamelaars. Beleef hun avonturen in geanimeerde scènes, raad wat er gebeurde, en bewonder onderweg de kunst die ze maakten of lieten maken.</p>
+  if(!window.STIMG){ let k=0; const w=()=>{ if(st.view!=='stories') return; if(window.STIMG) return storiesView(); if(k++<40) setTimeout(w,250); }; setTimeout(w,250); }
+  const ART={cara:'P:oB',medici:'med1',leo:'leo1',louis:'lou1',rem:'P:k11a',rubens:'rub1',vincent:'P:hg1',zeus:'P:y4',hildegard:'P:ns_hil1',botticelli:'P:m2',artemisia:'P:j5',morisot:'P:ns_mor1',christine:'P:ns_chr1',leyster:'P:h3b'};
+  const FEM=['medici','hildegard','artemisia','morisot','christine','leyster'];
+  const mix=arr=>{ const f=arr.filter(S=>FEM.includes(S.id)), m=arr.filter(S=>!FEM.includes(S.id)), out=[]; let a=m, b=f; if(f.length>m.length){ a=f; b=m; } while(a.length||b.length){ if(a.length) out.push(a.shift()); if(b.length) out.push(b.shift()); } return out; };
+  const open=mix(STORIES.filter(S=>storyIsOpen(S.id))), lock=mix(STORIES.filter(S=>!storyIsOpen(S.id)));
+  const im=S=>ART[S.id]?storyImg(ART[S.id]):BLANK, num=n=>String(n).padStart(2,'0');
+  const W=['nul','Eén','Twee','Drie','Vier','Vijf','Zes','Zeven','Acht','Negen','Tien','Elf','Twaalf','Dertien','Veertien','Vijftien','Zestien','Zeventien','Achttien','Negentien','Twintig'][STORIES.length]||STORIES.length;
+  const cur=open.find(S=>{ const d=storyDone(S.id); return d>0&&d<S.chapters.length; });
+  const dash=S=>{ const d=storyDone(S.id); return `<span class="vs-dash">${S.chapters.map((_,i)=>`<i class="${i<d?'d':''}"></i>`).join('')}</span>`; };
+  const lockTxt=S=>(STORY_EARN[S.id]&&STORY_EARN[S.id].lab)?STORY_EARN[S.id].lab:S.id==='medici'?'Verdien je in een specialisatie':S.id==='rem'?'Verdien je met Hollandse glorie':S.id==='zeus'?'Verdien je met Mythologie':storyCredits()>0?'Kies dit verhaal met je cadeau':'Verdien je met een cursus';
+  const card=(S,n,lk)=>{ const d=storyDone(S.id), N=S.chapters.length, askChip=(!lk&&ASK[S.id]&&d>=N)?`<button class="chip ask-chip vs-ask" onclick="askOpen('${S.id}')">💬 Stel ${ASK[S.id].name} een vraag</button>`:'';
+    return `<button class="vs-card ${lk?'lk':''}" onclick="${lk?`storyLocked('${S.id}')`:`storyOpen('${S.id}')`}"><span class="vs-av"><img src="${im(S)}" alt="">${scSVG(S.who,0,true)}</span><span class="vs-n">${num(n)}</span><span class="vs-tx"><b>${S.t}</b><small>${lk?'🔒 '+lockTxt(S):S.sub}</small>${lk?'':d>=N?'<small class="vs-done">🏅 Uitgespeeld</small>':dash(S)}</span></button>${askChip}`; };
+  $(`<div class="vs">
+   <div class="hdr"><span></span><button class="chip snd-btn" onclick="soundPanel()">${auOn()?'🔊':'🔇'}</button></div>
+   <div class="hb-mark vs-mark">Kunst met <i>Laura</i></div>
+   <h1 class="vs-big">${W} levens.<br>Eén verhaal.</h1><p class="vs-sub">Van Hildegard tot Van Gogh</p>
    ${storyCredits()>0?`<button class="dq-card ready" onclick="storyChoiceModal()"><span class="dq-ic">🎁</span><span class="dq-tx"><b>Je hebt een nieuw verhaal verdiend</b><small>Tik om zelf te kiezen welk verhaal je vrijspeelt</small></span></button>`:''}
-   ${STORIES.slice().sort((a,b)=>storyIsOpen(b.id)-storyIsOpen(a.id)).map(S=>{ const d=storyDone(S.id), n=S.chapters.length, open=storyIsOpen(S.id);
-     if(!open) return `<button class="story-card locked" onclick="storyLocked('${S.id}')" style="--sc:${S.col}"><div class="stc-fig">${scSVG(S.who,0,true)}</div><div class="stc-tx"><div class="eyebrow">${S.yrs}</div><b>${S.t}</b><small>${S.sub}</small><small class="muted">🔒 ${(STORY_EARN[S.id]&&STORY_EARN[S.id].lab)?STORY_EARN[S.id].lab:S.id==='medici'?'Verdien je in een specialisatie':S.id==='rem'?'Verdien je met Hollandse glorie':S.id==='zeus'?'Verdien je met Mythologie':storyCredits()>0?'Klaar om vrij te spelen':basisDone()?'Binnenkort te verdienen':'Speel vrij via De basis'}</small></div></button>`;
-     const askChip=(ASK[S.id]&&d>=n)?`<button class="chip ask-chip" onclick="askOpen('${S.id}')">💬 Stel ${ASK[S.id].name} een vraag</button>`:'';
-     return askChip.replace(/^/,'')+`<button class="story-card" onclick="storyOpen('${S.id}')" style="--sc:${S.col}"><div class="stc-fig">${scSVG(S.who,0,true)}</div>
-      <div class="stc-tx"><div class="eyebrow">${S.yrs}</div><b>${S.t}</b><small>${S.sub}</small><div class="pbar"><i style="width:${Math.round(d/n*100)}%"></i></div><small class="muted">${d>=n?'🏅 uitgespeeld':`${d} van ${n} hoofdstukken`}</small></div></button>`; }).join('')}
+   ${cur?`<button class="vs-hero" onclick="storyOpen('${cur.id}')"><img src="${im(cur)}" alt=""><span class="vs-hin"><span class="vs-pf">${scSVG(cur.who,0,true)}</span><span><small>Ga verder · hoofdstuk ${storyDone(cur.id)+1}</small><b>${cur.t}</b><span>${cur.chapters[storyDone(cur.id)].t}</span></span></span></button>`:''}
+   ${open.map((S,i)=>card(S,i+1,false)).join('')}
+   ${lock.length?`<div class="vs-h2">Nog te verdienen</div>${lock.map((S,i)=>card(S,open.length+i+1,true)).join('')}`:''}
   </div>`); }
 function storyOpen(id){ { const P0=PRE_LIST.find(x=>x.id===id); if(P0){ auLeave(); setTrack(P0.pre); return home(); } } if(!storyIsOpen(id)) return storyLocked(id); voxLoad(id); const S=storyById(id); st.view='storyc'; st.storyId=id; save(); const d=storyDone(id); auLeave();
   $(`<div><div class="hdr"><button class="chip" onclick="storiesView()">‹ Alle verhalen</button><button class="chip snd-btn" onclick="soundPanel()">${auOn()?'🔊':'🔇'}</button></div>
@@ -19371,7 +19401,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151005';
+const BUILD='202612151015';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
