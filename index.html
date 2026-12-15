@@ -1153,6 +1153,19 @@ body .lc2-img{align-self:start}body .lc2-img img{height:auto;max-height:76vh;obj
 .hd .hd-cr i{width:22px;height:22px;font-size:.75rem}.hd .hd-cr b{font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.hd .hd-cr small{margin:0;font-size:.82rem;justify-self:end}
 .hd .hd-ask{padding:10px 12px}.hd .hd-ask .hx-av{flex-basis:40px;height:40px}
 .hd .hd-head{margin:2px 0 12px}.hx .hd-big{font-size:1.8rem}.hd-ring{width:50px;height:50px}
+
+.mu{padding-bottom:90px}
+.mu .mu-h1{font-family:"Hanken",system-ui,sans-serif!important;font-weight:800;font-size:1.9rem;letter-spacing:-.03em;margin:4px 0 4px}
+.mu-sub{color:var(--muted);font-size:.88rem;margin:0 0 14px;line-height:1.4}
+.mu-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 6px;padding:2px}.mu-chips::-webkit-scrollbar{display:none}
+.mu-chips button{flex:none;border:0;padding:8px 14px;border-radius:18px;background:rgba(33,45,79,.62);color:var(--ink);font:inherit;font-weight:600;font-size:.86rem;cursor:pointer}.mu-chips button.on{background:var(--gold);color:#1a1d2a}
+.mu .mu-h2{font-family:"Hanken",system-ui,sans-serif!important;font-size:.88rem;font-weight:700;color:var(--muted);margin:16px 2px 8px}
+.mu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mu-tile{border:0;background:none;padding:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column}
+.mu-pic{position:relative;display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--panel)}.mu-pic img{width:100%;height:100%;object-fit:cover;display:block}
+.mu-pic i{position:absolute;top:8px;right:8px;background:rgba(17,24,39,.78);color:var(--gold2);border-radius:10px;padding:2px 8px;font-style:normal;font-size:.72rem;font-weight:700}
+.mu-pic i.mu-ok{background:var(--gold);color:#1a1d2a}
+.mu-tile b{font-size:.92rem;font-weight:700;margin-top:6px;line-height:1.2}.mu-tile small{color:var(--muted);font-size:.78rem;margin-top:1px}
 </style>
 <style id="tf-stack">@media (min-width:900px) and (min-aspect-ratio:1/1){
 .wrap:has(.fade .fm-tf){max-width:860px!important}
@@ -19473,7 +19486,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151055';
+const BUILD='202612151105';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -19828,8 +19841,23 @@ function warmEnd(){ const W=SWQ; SWQ=null; if(!W) return; (st.warmDone||(st.warm
       <div class="lr-dlist">${rows}</div>
       ${c&&cnx>=0?`<button class="btn primary big lr-cta" onclick="lrGo('${c}',${cnx})">Ga verder met ${T.id==='kg'?TRACKS[c].title:lrName(c).replace(/ · .*/,'')} · ${lrLes(c,cnx)}</button>`:''}
     </div>`; }
-  paths=function(){ if(pathMode==='mus') return _oldPaths.apply(this,arguments);
-    if(!pathMode) pathMode=groupOf(st.t||'basis')==='mus'?'mus':'course'; if(pathMode==='mus') return _oldPaths.apply(this,arguments);
+  let musReg='Alle'; window.musRegSet=v=>{ musReg=v; paths(); };
+  function musView(){ st.view='paths';
+    const tr=(ROUTE_GROUPS.find(g=>g.id==='mus')||{tr:[]}).tr.filter(t=>TRACKS[t]);
+    const CT=Object.assign({vgm:'Amsterdam',fhm:'Haarlem',dor:'Dordrecht'},CITY);
+    const RG={Randstad:['rijks','vgm','fhm','maur','dor','cm'],Oosten:['km','hl','rt'],Noorden:['fm','gm','dm'],Zuiden:['bf','zm','kr']};
+    const known=Object.values(RG).flat(), rest=tr.filter(t=>!known.includes(t)); const R=Object.entries(RG).map(([r,L])=>[r,L.filter(t=>tr.includes(t))]); if(rest.length) R.push(['Overig',rest]);
+    const nm=t=>TRACKS[t].title.replace(/^Het /,''), im=t=>lrSafe(()=>P(TRACKS[t].rounds[0].big.img),'');
+    const tile=t=>{ const d=lrDone(t), n=lrRounds(t).length, dn=d>=n&&n>0; return `<button class="mu-tile" onclick="chooseTrack('${t}')"><span class="mu-pic"><img src="${im(t)}" alt="">${dn?'<i class="mu-ok">✓</i>':d?`<i>${d}/${n}</i>`:''}</span><b>${nm(t)}</b><small>${CT[t]||''}</small></button>`; };
+    const show=musReg==='Alle'?R:R.filter(([r])=>r===musReg);
+    $(`<div class="mu">
+      <div class="hdr" style="margin-top:4px"><span></span><button class="chip gold" onclick="openFav('paths')">♥ ${favCount()||''}</button></div>
+      <h1 class="mu-h1">Musea</h1><p class="mu-sub">Waar ga je naartoe? Per museum drie lessen over de topstukken.</p>
+      <div class="mu-chips">${['Alle',...R.map(x=>x[0])].map(r=>`<button class="${r===musReg?'on':''}" onclick="musRegSet('${r}')">${r}</button>`).join('')}</div>
+      ${show.map(([r,L])=>`<h2 class="mu-h2">${r}</h2><div class="mu-grid">${L.map(tile).join('')}</div>`).join('')}
+    </div>`); }
+  paths=function(){ if(pathMode==='mus') return musView();
+    if(!pathMode) pathMode=groupOf(st.t||'basis')==='mus'?'mus':'course'; if(pathMode==='mus') return musView();
     st.view='paths'; const T=leerTopic&&lrTopics().find(x=>x.id===leerTopic);
     try{ $(T?lrDetail(T):lrOverview()); }catch(e){ console.error('leren',e); leerTopic=null; return _oldPaths.apply(this,arguments); } };
   const _oc=openCourse; openCourse=function(){ leerTopic=null; return _oc.apply(this,arguments); };
