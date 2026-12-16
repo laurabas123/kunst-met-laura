@@ -1336,36 +1336,6 @@ html:not(.fs-k) .du-zoom{position:absolute;right:8px;bottom:8px;width:30px;heigh
 html:not(.fs-k) .pr-grid.du .pr-img{position:relative}
 html:not(.fs-k) .du-wn-q{text-align:center;font-weight:700;margin:12px 0 6px}
 
-/* DESKTOP: menu bovenin + Vandaag in museumstijl (optie 3) */
-@media(min-width:900px){
-body.has-nav #nav{top:0;bottom:auto;left:0;right:0;height:68px;justify-content:center;gap:8px;padding:0 24px!important;border-top:0;border-bottom:1px solid rgba(210,174,98,.14)}
-body.has-nav #nav::before{content:'Kunst met Laura';position:absolute;left:40px;top:50%;transform:translateY(-50%);font-family:var(--serif);font-size:1.4rem;color:#f1ebdd;pointer-events:none}
-body.has-nav #nav{align-items:center}body.has-nav #nav button{flex:0 0 auto;flex-direction:row;gap:8px;font-size:.95rem;padding:0 18px;height:42px;border-radius:21px}
-body.has-nav #nav button.on{background:rgba(210,174,98,.12)}
-body.has-nav .wrap{padding-top:96px!important;padding-bottom:48px!important}
-body.has-nav .wrap:has(.hd){max-width:1240px!important;padding-left:40px!important;padding-right:40px!important}
-.hd>.hx-top{grid-area:top;justify-self:end;align-self:start;margin:0;gap:10px}.hd .hx-top .hb-mark{display:none}
-.hd{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"head head top" "moment moment moment" "hero hero hero" "h2a h2a h2a" "list list list" "dx dx dx" "h2b h2b h2c" "tiles tiles comp" "tiles tiles ask";column-gap:28px;align-items:start;padding-bottom:48px}
-.hd>*{min-width:0;margin-top:0}
-.hd>.hd-head{grid-area:head;margin:0 0 20px!important;justify-content:flex-start!important;gap:24px!important;align-items:flex-end!important}.hd>.hd-hero{grid-area:hero}.hd>h2.hd-h2:nth-of-type(1){grid-area:h2a}.hd>.hd-list{grid-area:list}.hd>h2.hd-h2:nth-of-type(2){grid-area:h2b}.hd>.hd-tiles{grid-area:tiles}.hd>#top3{grid-area:comp;align-self:start}.hd>.hd-ask{grid-area:ask;align-self:start;margin:12px 0 0}
-.hd>.hx-inbox,.hd>.mom,.hd>[class*="moment"]{grid-column:1/-1}
-.hd>.dx-card,.hd>[class*="dx"]{grid-column:1/-1}
-.hd .hd-h2{margin:0 2px 12px!important;font-size:.95rem!important;letter-spacing:.02em}
-.hx .hd-big{font-size:2.6rem}
-.hd .hd-hero{display:grid!important;grid-template-columns:1.25fr 1fr;height:auto!important;margin:0 0 40px!important;border-radius:26px;background:rgba(33,45,79,.5)}
-.hd .hd-img{position:relative!important;inset:auto!important;height:470px!important;border-radius:0}.hd .hd-img img{object-fit:contain!important;background:#0d1322;filter:none!important}
-.hd .hd-in{position:relative!important;justify-content:center;padding:48px!important;text-align:left;align-items:flex-start}
-.hd .hd-in small{font-size:.9rem!important;letter-spacing:.04em}.hd .hd-in b{font-family:var(--serif)!important;font-weight:600!important;font-size:3rem!important;line-height:1.05;margin:10px 0!important;color:var(--ink)!important}
-.hd .hd-in span{font-size:1rem!important;color:var(--muted)!important}.hd .hd-cta{align-self:flex-start!important;padding:15px 40px!important;font-size:1.05rem!important;margin-top:24px!important}
-.hd .hd-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px!important;margin:0 0 40px!important}
-.hd .hd-row{flex-direction:column;align-items:flex-start;padding:0 0 18px!important;overflow:hidden;position:relative;border-radius:18px!important;transition:transform .15s}
-.hd .hd-row:hover{transform:translateY(-2px)}
-.hd .hd-th{width:100%!important;height:170px!important;border-radius:0!important}
-.hd .hd-th img{object-position:var(--op,50% 30%)}
-.hd .hd-n{position:absolute;top:12px;left:14px;background:rgba(12,18,34,.8);border-radius:10px;padding:2px 8px;width:auto!important}
-.hd .hd-tx{padding:0 18px}.hd .hd-tx b{font-size:1.1rem!important}.hd .hd-ck{position:absolute;top:12px;right:14px;background:rgba(12,18,34,.7)}
-.hd .hd-tiles{grid-template-columns:repeat(3,minmax(0,1fr));margin:0!important}.hd .hd-ti{aspect-ratio:4/3}
-}
 </style>
 </head>
 <body>
@@ -5662,7 +5632,7 @@ function t3Line(){ if(Date.now()-TOP3T>60000) top3Load(); const me=st.comp&&st.c
   const right=i>=0?`Je staat ${i+1}e`:me?'Bekijk de stand':'Doe mee';
   return `<button class="hd-comp" onclick="boardView()"><span class="hd-ch">${ico('trophy','hd-tr')}<b>Testerscompetitie</b><em>${right} ›</em></span>
     ${rows.length?rows.map((x,k)=>`<span class="hd-cr ${x.id===st.uid?'me':''}"><i class="m${k+1}">${k+1}</i><b>${esc(x.name)}</b><small>${rankOk(x.xp)} punten</small></span>`).join(''):`<span class="hd-cr"><small>${TOP3===null?'Scorebord laden…':'Nog niemand op het scorebord. Word jij de eerste?'}</small></span>`}</button>`; }
-async function top3Load(){ if(!sbOn()) return; TOP3T=Date.now(); try{ const r=await sbFetch('scoreboard?select=id,name,xp&order=xp.desc&limit=3'); const j=await r.json(); TOP3=Array.isArray(j)?j:[]; }catch(e){ TOP3=TOP3||[]; } const el=document.getElementById('top3'); if(el&&st.view==='start') el.innerHTML=t3Line(); }
+async function top3Load(){ if(!sbOn()) return; TOP3T=Date.now(); try{ const r=await sbFetch('scoreboard?select=id,name,xp&order=xp.desc&limit=3'); const j=await r.json(); TOP3=Array.isArray(j)?j:[]; }catch(e){ TOP3=TOP3||[]; } const el=document.getElementById('top3'); if(el&&st.view==='start') el.innerHTML=document.querySelector('.hd')?t3Line():top3HTML(); }
 /* ---------- scorebord ---------- */
 async function boardView(){ lauraTip('board'); st.view='board'; save(); const me=st.comp&&st.comp.ok===true;
   const head=fgHead('Het scorebord');
@@ -9941,7 +9911,42 @@ function addPairBron(){ try{ const R=TRACKS.basis.rounds[4]; if(!R||R.q.length!=
   R.q.push({icon:null, name:'Koppel: welke bron?', in:R.q[1].in, question:'Uit welk boek komt elk verhaal?', opts:['Alles goed gekoppeld','Niet goed gekoppeld'], c:0, pairIds:[1,3,5,7], pairR:{1:'De Bijbel',3:'Ovidius’ Metamorfosen',5:'De Gulden Legende',7:'Ripa’s Iconologia'},
     pairP:'Uit welk boek komt elk verhaal? Tik eerst op een schilderij en daarna op de bron.',
     exp:'<b>Mozes</b> komt uit de <b>Bijbel</b>, <b>Actaeon</b> uit de <b>Metamorfosen</b> van Ovidius, <b>Eustachius</b> uit de <b>Gulden Legende</b> en de <b>Roem</b> uit <b>Ripa’s Iconologia</b>. Weet je de bron, dan kun je het verhaal opzoeken.', also:[]}); }catch(e){} }
-function hub(){ st.view='start'; pathMode=null; save(); setTimeout(()=>{ try{ const im=document.querySelector('.hk-frame img[data-pk]'); if(false&&im&&innerWidth>=700) hiFind(im.dataset.pk,1400).then(u=>{ if(!u) return; const x=new Image(); x.onload=()=>{ if(document.body.contains(im)) im.src=u; }; x.src=u; }); }catch(e){} },300); try{ if(!st.goal) st.goal={g:'een'}; }catch(e){} try{ lsPopCheck(); }catch(e){} if(NOTI){ if(!NOTI.flushed) notiFlush(); NOTI.until=0; } setTimeout(notiLater,1400);
+window.addEventListener('resize',()=>{ try{ const d=matchMedia('(min-width:900px)').matches; if(st.view==='start'&&d!==window._hubD){ window._hubD=d; hub(); } window._hubD=d; }catch(e){} });
+function hubDesk(){ st.view='start'; pathMode=null; save(); setTimeout(()=>{ try{ const im=document.querySelector('.hk-frame img[data-pk]'); if(false&&im&&innerWidth>=700) hiFind(im.dataset.pk,1400).then(u=>{ if(!u) return; const x=new Image(); x.onload=()=>{ if(document.body.contains(im)) im.src=u; }; x.src=u; }); }catch(e){} },300); try{ if(!st.goal) st.goal={g:'een'}; }catch(e){} try{ lsPopCheck(); }catch(e){} if(NOTI){ if(!NOTI.flushed) notiFlush(); NOTI.until=0; } setTimeout(notiLater,1400);
+  const h=new Date().getHours(), gr=h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond';
+  const N=nextStep(), I=xpInfo(), alive=st.dqLast===dqDay()||st.dqLast===dqPrevDay(dqDay()), streak=alive?(st.dqStreak||0):0;
+  const dqd=dqDone(), T=kvdToday(); try{ symLoadChunk(T.chunk); }catch(e){} const kd=T.K.ans!==undefined; const ch=st.chests||0;
+  const row=(icon,t,sub,right,fn,done)=>`<button class="hx-row ${done?'done':''}" onclick="${fn}"><span class="hx-ic">${icon}</span><span class="hx-tx"><b>${t}</b><small>${sub}</small></span><span class="hx-r">${right}</span></button>`;
+  $(`<div class="hx">
+    <div class="hx-top"><div class="hb-mark">Kunst met <i>Laura</i></div><button class="hx-aa" onclick="soundPanel()" aria-label="Geluid en leesgemak">Aa</button><button class="hx-me" onclick="meView()" aria-label="Jouw profiel">${lauraSVG(0,true)}</button></div>
+    <h1 class="hx-hello hk-hello">${gr}${st.name?', '+esc(st.name):''}</h1>
+    <div class="hk-stats"><button onclick="meView()"><b>${streak}</b> ${streak===1?'dag':'dagen'} op rij</button><span aria-hidden="true">·</span><button onclick="meView()">${I.name}</button><span aria-hidden="true">·</span><button onclick="${ch?'chestOpen()':'meView()'}"><b>${ch}</b> ${ch===1?'kistje':'kistjes'}</button></div>
+    ${(()=>{ const m=/^Les (\d+)/.exec(N.s||''), cta=m?(N.lbl==='Ga verder'?'Verder met les '+m[1]:'Start les '+m[1]):N.lbl, sub=(N.s||'').replace(/^Les \d+ · /,'');
+      return `<div class="hk-hero"><button class="hk-frame" onclick="${N.fn}" aria-label="${esc(cta)}"><span class="hk-gilt"><span class="hk-mat">${N.img?`<img src="${P(N.img)}" data-pk="${N.img}" alt="">`:''}</span></span></button>
+      <div class="hk-side"><span class="hk-eb">Hier ga je verder</span><div class="hk-plaque"><b>${N.t}${m?', les '+m[1]:''}</b>${m&&/ · /.test(N.s)?`<small>${sub}</small>`:(!m?`<small>${N.s}</small>`:'')}</div>
+      <button class="hk-cta" onclick="${N.fn}">${cta}</button></div></div>`; })()}
+    ${LATER.length?`<button class="hx-row hx-inbox" onclick="notiNext(this)"><span class="hx-ic">🔔</span><span class="hx-tx"><b>Nieuw voor jou</b><small>${LATER.length} ${LATER.length===1?'bericht':'berichten'} voor je klaar</small></span><span class="hx-r">›</span></button>`:''}
+    <h2 class="hx-h hk-h" style="margin-top:14px">Vandaag</h2>
+    <div class="hk-tiles">
+      <button class="hk-tile ${dqd?'done':''}" onclick="dqStart()"><span class="hk-gilt sm"><span class="hk-mat"><img src="${P('q1')}" alt=""></span></span><b>Dagquiz</b><small>${dqd?`${st.dq[dqDay()].score}/5 goed`:'5 vragen'}</small></button>
+      <button class="hk-tile ${kd?'done':''}" onclick="kvdView()"><span class="hk-gilt sm"><span class="hk-mat hk-kvd"><img src="${symImg(T.im[0])}" alt=""></span></span><b>Kunstwerk</b><small>${kd?'Bekeken':'van de dag'}</small></button>
+      ${ch?`<button class="hk-tile" onclick="chestOpen()"><span class="hk-gilt sm"><span class="hk-mat hk-ico"><img src="${P('g1')}" alt=""><svg width="46" height="46" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 17h24v14H8z"/><path d="M8 17c0-5 5-8 12-8s12 3 12 8"/><path d="M17 21h6v4h-6z"/><path d="M8 24h9M23 24h9"/></svg></span></span><b>${ch} ${ch===1?'kistje':'kistjes'}</b><small>Open ze</small></button>`
+        :`<button class="hk-tile" onclick="freePlay()"><span class="hk-gilt sm"><span class="hk-mat hk-ico"><img src="${P('b3')}" alt="">${ic('practice')}</span></span><b>Oefenen</b><small>Symbolen raden</small></button>`}
+    </div>
+    ${momentCard()}${goalBar()}
+    ${routeCard2()}${spotCard()}${window.oefCard?oefCard():''}${window.kgvCard?kgvCard():''}${sspCard()}${dxCard()}${rvCard()}
+    <div id="top3" style="margin-top:14px">${top3HTML()}</div>
+    <button class="hx-ask" onclick="oracleView()"><span class="hx-av">${lauraSVG(0,true)}</span><span class="hx-tx"><b>Vraag het Laura</b><small>Waar stond dat symbool ook alweer voor?</small></span><span class="hx-go">${ORSEND}</span></button>
+    <h2 class="hx-h">Ontdek</h2>
+    <div class="hx-grid">
+      <button onclick="openCourse()">${ic('learn')}<b>Cursussen</b><small>Leer stap voor stap</small></button>
+      <button onclick="freePlay()">${ic('practice')}<b>Oefenen</b><small>Symbolen raden</small></button>
+      <button onclick="storiesView()">${ic('stories')}<b>Verhalen</b><small>Geschiedenis via beroemde levens</small></button>
+      <button onclick="openMuseums()">${ic('museum')}<b>Musea</b><small>Bereid je bezoek voor</small></button>
+    </div>
+  </div>`); }
+
+function hub(){ if(window.matchMedia&&matchMedia('(min-width:900px)').matches) return hubDesk(); st.view='start'; pathMode=null; save(); setTimeout(()=>{ try{ const im=document.querySelector('.hk-frame img[data-pk]'); if(false&&im&&innerWidth>=700) hiFind(im.dataset.pk,1400).then(u=>{ if(!u) return; const x=new Image(); x.onload=()=>{ if(document.body.contains(im)) im.src=u; }; x.src=u; }); }catch(e){} },300); try{ if(!st.goal) st.goal={g:'een'}; }catch(e){} try{ lsPopCheck(); }catch(e){} if(NOTI){ if(!NOTI.flushed) notiFlush(); NOTI.until=0; } setTimeout(notiLater,1400);
   const h=new Date().getHours(), gr=h<12?'Goedemorgen':h<18?'Goedemiddag':'Goedenavond';
   const N=nextStep(), I=xpInfo(), alive=st.dqLast===dqDay()||st.dqLast===dqPrevDay(dqDay()), streak=alive?(st.dqStreak||0):0;
   const dqd=dqDone(), T=kvdToday(); try{ symLoadChunk(T.chunk); }catch(e){} const kd=T.K.ans!==undefined; const ch=st.chests||0;
@@ -19636,7 +19641,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151190';
+const BUILD='202612151195';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
