@@ -9938,7 +9938,7 @@ function hub(){ st.view='start'; pathMode=null; save(); setTimeout(()=>{ try{ co
     <h2 class="hd-h2">Ook leuk vandaag</h2>
     <div class="hd-tiles hk-tiles">
       <button class="${dqd?'done':''}" onclick="dqStart()"><span class="hd-ti"><img src="${P('q1')}" alt="">${dqd?'<i>✓</i>':''}</span><b>Dagquiz</b><small>${dqd?`${st.dq[dqDay()].score}/5 goed`:'5 vragen'}</small></button>
-      <button class="${kd?'done':''}" onclick="kvdView()"><span class="hd-ti kv"><img src="${symImg(T.im[0])}" alt="">${kd?'<i>✓</i>':''}</span><b>Kunstwerk</b><small>${kd?'Bekeken':'van de dag'}</small></button>
+      <button class="${kd?'done':''}" onclick="kvdView()"><span class="hd-ti kv"><img src="${(()=>{ try{ symLoadChunk(T.chunk); const k=T.im[0]; let n=0; const f=()=>{ const el=document.querySelector('.hd-ti.kv img'); if(!el) return; const u=symImg(k); if(!isBlank(u)){ el.src=u; return; } if(n++<30) setTimeout(f,300); }; setTimeout(f,300); }catch(e){} return symImg(T.im[0]); })()}" alt="">${kd?'<i>✓</i>':''}</span><b>Kunstwerk</b><small>${kd?'Bekeken':'van de dag'}</small></button>
       ${ch?`<button onclick="chestOpen()"><span class="hd-ti"><img src="${P('g1')}" alt=""></span><b>${ch} ${ch===1?'kistje':'kistjes'}</b><small>Open ze</small></button>`:`<button onclick="freePlay()"><span class="hd-ti"><img src="${P('b3')}" alt=""></span><b>Oefenen</b><small>Symbolen raden</small></button>`}
     </div>
     <div id="top3">${t3Line()}</div>
@@ -19605,7 +19605,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151175';
+const BUILD='202612151180';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
