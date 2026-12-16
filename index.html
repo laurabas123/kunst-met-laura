@@ -1417,7 +1417,14 @@ html:not(.fs-k) .fm-tf:not(.done) .fm-stmt{padding:8px 12px!important}
 html:not(.fs-k) .fm-tf:not(.done) .fm-q{font-size:16.5px!important;line-height:1.35!important}
 html:not(.fs-k) .fm-tf:not(.done) .fm-ask{margin:4px 0!important}
 html:not(.fs-k) .fm-tf:not(.done) .fm-tfb .fm-btn{padding:12px!important}
-html:not(.fs-k) body .fade:has(.fm-tf:not(.done))>.photo img,html:not(.fs-k) body .fade:has(.fm-tf:not(.done))>.mini .photo img,html:not(.fs-k) body:has(.fm-tf:not(.done)) .fade>.photo img{max-height:max(230px,calc(100svh - 410px))!important;min-height:0!important}}</style>
+html:not(.fs-k) body .fade:has(.fm-tf:not(.done))>.photo img,html:not(.fs-k) body .fade:has(.fm-tf:not(.done))>.mini .photo img,html:not(.fs-k) body:has(.fm-tf:not(.done)) .fade>.photo img{max-height:max(230px,calc(100svh - 410px))!important;min-height:0!important}}@media(max-width:899px){html:not(.fs-k) .fm-duo:not(.done) .fm-btn.duo{padding:9px 10px!important;font-size:1rem!important;border-radius:12px!important;min-height:0!important}
+html:not(.fs-k) .fm-duo.d3:not(.done){gap:6px!important}html:not(.fs-k) .fm-duo:not(.d3):not(.done){gap:8px!important}
+html:not(.fs-k) .fade:has(.fm-duo:not(.done))>h2{display:inline-block;margin:0 10px 6px 0!important;vertical-align:middle}
+html:not(.fs-k) .fade:has(.fm-duo:not(.done))>.fm-tag{display:inline-block;vertical-align:middle;margin:0 0 6px!important}
+html:not(.fs-k) .fade:has(.fm-duo:not(.done)) .context{padding:6px 10px!important;margin:6px 0!important;font-size:13px!important}
+html:not(.fs-k) .fade:has(.fm-duo:not(.done)) .context b{font-size:13px!important}
+html:not(.fs-k) .fade:has(.fm-duo:not(.done))>p,html:not(.fs-k) .fade:has(.fm-duo:not(.done)) .fm-p{font-size:15px!important;margin:6px 0!important}
+html:not(.fs-k) body .fade:has(.fm-duo:not(.done)) .photo img{max-height:max(260px,calc(100svh - 360px))!important;min-height:0!important}}</style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -19779,7 +19786,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151275';
+const BUILD='202612151280';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
