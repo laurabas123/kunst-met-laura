@@ -1327,6 +1327,14 @@ html:not(.fs-k) body:has(.opts.open) .spv .photo img{max-height:min(42svh,440px)
 .du-pick{width:100%;margin-top:8px;text-align:center;justify-content:center;padding:10px 8px!important;font-size:.92rem!important;line-height:1.2;white-space:normal}
 .pr-grid.du .pr-c{display:flex;flex-direction:column;min-width:0}
 .pr-grid.du .pr-s b{color:var(--gold2)}
+
+html:not(.fs-k) .pr-grid.du.dwn{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+html:not(.fs-k) .du-tap{cursor:pointer}
+html:not(.fs-k) .du-tap img{transition:box-shadow .15s,transform .15s}
+html:not(.fs-k) .du-tap:active img{transform:scale(.98);box-shadow:0 0 0 3px #e6c681!important}
+html:not(.fs-k) .du-zoom{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:rgba(17,24,39,.78);color:#ecd296;display:flex;align-items:center;justify-content:center;font-size:.9rem;z-index:3}
+html:not(.fs-k) .pr-grid.du .pr-img{position:relative}
+html:not(.fs-k) .du-wn-q{text-align:center;font-weight:700;margin:12px 0 6px}
 </style>
 </head>
 <body>
@@ -19453,8 +19461,22 @@ function drillRender(){ st.view='drill'; const D=DRL, it=D.items[D.i]; if(it.due
 
 function noteOf(t,k){ const N=window.KGC_NOTE||{}; return (N[t]&&N[t][k])||(N['*']&&N['*'][k])||(()=>{ for(const x in N) if(N[x]&&N[x][k]) return N[x][k]; return ''; })()||(KGC_DNOTE[k]?'Het is '+KGC_DNOTE[k].replace(/\.+$/,'')+'.':''); }
 
-function duStack(im){ try{ if(im.naturalWidth>im.naturalHeight*1.05){ const g=im.closest('.pr-grid.du'); g&&g.classList.add('stack'); } }catch(e){} }
-function duelRender(D,it){ const done=D.a!==null, okk=it.duel.findIndex(x=>x.sty===it.target), right=done&&D.a===okk;
+function duStack(im){ try{ if(im.naturalWidth>im.naturalHeight*1.05){ const g=im.closest('.pr-grid.du.dtap'); g&&g.classList.add('stack'); } }catch(e){} }
+function duelRender(D,it){ if(document.documentElement.classList.contains('fs-k')) return duelRenderK(D,it);
+  const done=D.a!==null, okk=it.duel.findIndex(x=>x.sty===it.target), right=done&&D.a===okk, tg=kgLow(it.target);
+  const tap=D.i%2===0, side=kgcHash(it.duel[0].img+it.duel[1].img)&1;
+  const meta=k=>kgcMeta(it.duel[k].img);
+  const cell=(x,k,lab)=>`<div class="pr-c ${done?(k===okk?'du-ok':(k===D.a?'du-bad':'')):''}">${tap?'':`<div class="pr-l">${lab}</div>`}<div class="pr-img ${tap&&!done?'du-tap':''}" onclick="${tap&&!done?`drillAns(${k})`:`lb('${x.img}','')`}"><img src="${P(x.img)}" data-pk="${x.img}" alt="" ${tap?'onload="duStack(this)"':''}>${tap&&!done?`<span class="du-zoom" onclick="event.stopPropagation();lb('${x.img}','')">⤢</span>`:''}</div>${done?(()=>{const m=kgcMeta(x.img);return `<div class="pr-s"><b>${x.sty}</b><span class="muted small">${m.a}, <i>${m.t}</i></span><span>${noteOf(D.t,x.img)||STYLE_TELL[x.sty]||''}</span></div>`;})():''}</div>`;
+  const q=tap?`Tik op het werk dat ${tg} is`:`Het ${side?'rechter':'linker'} werk is ${tg}.`;
+  const wn=!tap?`<p class="du-wn-q">Waar of niet waar?</p><div class="dr-opts">${['Waar','Niet waar'].map((p,j)=>{ const pick=j===0?side:1-side; return `<button class="btn ${done?(pick===okk?'ok':pick===D.a?'bad':''):'primary'}" ${done?'disabled':''} onclick="drillAns(${pick})">${p}</button>`; }).join('')}</div>`:'';
+  const fb=done?(tap?`Het werk van ${meta(okk).a} is ${tg}.`:`${okk===side?'Waar':'Niet waar'}: het ${okk?'rechter':'linker'} werk is ${tg}.`):'';
+  $(`<div><div class="dr"><div class="lcs-lab">⚔️ Duel · ${D.i+1} van ${D.items.length}</div><h2 class="serif" style="margin:4px 0 8px">${q}</h2>
+   ${D.i===0&&!done&&D.intro?`<p class="muted" style="margin:0 0 10px">${D.intro}</p>`:''}
+   <div class="pr-grid du ${tap?'dtap':'dwn'}">${cell(it.duel[0],0,'Links')}${cell(it.duel[1],1,'Rechts')}</div>
+   ${wn}
+   ${done?`<div class="dr-fb ${right?'ok':'bad'}"><b>${right?'Goed gezien!':'Bijna.'}</b> ${fb} Lees hierboven per werk waarom.</div>`:''}</div>
+   ${done?nextBar(D.i<D.items.length-1?'Volgende →':'Afronden →','drillNext()',right):''}</div>`); scrollTo(0,0); }
+function duelRenderK(D,it){ const done=D.a!==null, okk=it.duel.findIndex(x=>x.sty===it.target), right=done&&D.a===okk;
   const cell=(x,k,lab)=>`<div class="pr-c ${done?(k===okk?'du-ok':(k===D.a?'du-bad':'')):''}"><div class="pr-l">${lab}</div><div class="pr-img" onclick="lb('${x.img}','')"><img src="${P(x.img)}" data-pk="${x.img}" alt=""></div>${done?(()=>{const m=kgcMeta(x.img);return `<div class="pr-s"><b>${x.sty}</b><span class="muted small">${m.a}, <i>${m.t}</i></span><span>${noteOf(D.t,x.img)||STYLE_TELL[x.sty]||''}</span></div>`;})():''}</div>`;
   $(`<div><div class="dr"><div class="lcs-lab">⚔️ Duel · ${D.i+1} van ${D.items.length}</div><h2 class="serif" style="margin:4px 0 8px">Welk werk is ${kgLow(it.target)}?</h2>
    ${D.i===0&&!done&&D.intro?`<p class="muted" style="margin:0 0 10px">${D.intro}</p>`:''}
@@ -19583,7 +19605,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151160';
+const BUILD='202612151165';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
