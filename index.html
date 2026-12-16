@@ -1366,6 +1366,50 @@ body.has-nav .wrap:has(.hd){max-width:1240px!important;padding-left:40px!importa
 .hd .hd-tx{padding:0 18px}.hd .hd-tx b{font-size:1.1rem!important}.hd .hd-ck{position:absolute;top:12px;right:14px;background:rgba(12,18,34,.7)}
 .hd .hd-tiles{grid-template-columns:repeat(3,minmax(0,1fr));margin:0!important}.hd .hd-ti{aspect-ratio:4/3}
 }
+
+/* DESKTOP: Leren ruimer, onderwerpen als kaarten */
+@media(min-width:900px){
+.wrap:has(.lr){max-width:1180px!important;padding-left:40px!important;padding-right:40px!important}
+.lr .lr-h1{font-size:2.8rem}
+.lr .lr-hero{height:300px;border-radius:24px;margin:10px 0 8px}
+.lr .lr-hin{padding:32px 36px}.lr .lr-hin b{font-size:2.4rem}.lr .lr-hin span{font-size:1rem}
+.lr .lr-h2{font-size:1.8rem;margin:30px 0 14px}
+.lr .lr-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lr .lr-li{border:0;border-radius:20px;background:rgba(33,45,79,.62);padding:16px 20px 16px 16px;gap:18px;transition:transform .15s,background .15s}
+.lr .lr-li:hover{transform:translateY(-2px);background:rgba(40,54,94,.75)}
+.lr .lr-ic{width:88px;height:88px;border-radius:16px}
+.lr .lr-tx b{font-size:1.2rem}.lr .lr-tx>span{font-size:.92rem;margin-top:4px}
+.lr .lr-ring{width:64px;height:64px}.lr .lr-ring b{font-size:.9rem}
+.lr .lr-lock{width:64px;font-size:1.3rem}.lr .lr-tag{font-size:.78rem;padding:5px 11px}
+.lr .lr-dlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.lr .lr-dl{padding:16px 4px}.lr .lr-dot{width:40px;height:40px;font-size:1rem}.lr .lr-dl .lr-tx b{font-size:1.08rem}
+.lr .lr-intro{font-size:1.02rem;max-width:760px}
+.lr .lr-bar{height:8px;max-width:760px}
+.lr .lr-cta{max-width:420px;display:block;margin:24px 0 8px}
+}
+
+/* DESKTOP: Musea en Verhalen ruimer */
+@media(min-width:900px){
+.wrap:has(.mu),.wrap:has(.vs){max-width:1180px!important;padding-left:40px!important;padding-right:40px!important}
+.mu .mu-h1{font-size:2.8rem}.mu-sub{font-size:1rem}
+.mu-chips button{padding:10px 18px;font-size:.95rem}
+.mu .mu-h2{font-size:1.15rem;margin:28px 2px 12px}
+.mu-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.mu-tile{transition:transform .15s}.mu-tile:hover{transform:translateY(-3px)}
+.mu-tile b{font-size:1.02rem;margin-top:10px}.mu-tile small{font-size:.86rem}
+.mu-pic{border-radius:18px}.mu-pic i{font-size:.8rem;padding:3px 10px}
+.vs .vs-big{font-size:3rem;margin-top:4px}.vs-sub{font-size:1.05rem;margin-bottom:28px}
+.vs-hero{height:300px;border-radius:24px;margin-bottom:24px}.vs-hin{padding:32px}.vs-pf{width:84px;height:84px}.vs-hin b{font-size:2rem}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-content:start}
+.vs>*{grid-column:1/-1}
+.vs>.vs-card{grid-column:auto;margin:0 0 16px;padding:12px 18px 12px 12px;gap:16px;transition:transform .15s,background .15s}
+.vs>.vs-card:hover{transform:translateY(-2px);background:rgba(40,54,94,.75)}
+.vs>.vs-ask{grid-column:auto}
+.vs-av{width:88px;height:88px;border-radius:16px}.vs-av svg{inset:8px;width:72px;height:72px}
+.vs-n{font-size:1.3rem;width:34px}.vs-tx b{font-size:1.15rem}.vs-tx small{font-size:.9rem}
+.vs-dash i{width:20px;height:5px}
+.vs-h2{font-size:1rem;margin:20px 2px 12px}
+}
 </style>
 </head>
 <body>
@@ -19636,7 +19680,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151200';
+const BUILD='202612151210';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -20016,7 +20060,7 @@ function warmEnd(){ const W=SWQ; SWQ=null; if(!W) return; (st.warmDone||(st.warm
   .lr-h1{font-family:var(--serif);font-weight:600;font-size:2.1rem;margin:10px 0 6px;color:var(--ink)}
   .lr-h2{font-family:var(--serif);font-weight:600;font-size:1.5rem;margin:18px 0 4px;color:var(--ink)}
   .lr-hero{display:block;width:100%;border:0;padding:0;border-radius:18px;overflow:hidden;position:relative;height:170px;margin:8px 0 4px;cursor:pointer;background:var(--panel);text-align:left;color:var(--ink)}
-  .lr-hero img{width:100%;height:100%;object-fit:cover;filter:brightness(.55);display:block}
+  .lr-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:brightness(.55);display:block}
   .lr-hin{position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;justify-content:flex-end}
   .lr-hin small{color:var(--gold2);font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
   .lr-hin b{font-family:var(--serif);font-size:1.6rem;font-weight:600;line-height:1.15;margin:2px 0}
