@@ -2504,7 +2504,7 @@ const $ = h => { const a=document.getElementById('app'); a.innerHTML=h; a.firstE
 const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='; const isBlank=u=>typeof u==='string'&&u.startsWith(BLANK);
 /* afbeeldingen die nog op een bundel wachten, bijwerken zodra die binnen is */
 function fixPending(){ try{ document.querySelectorAll('img').forEach(im=>{ const s=im.getAttribute('src')||''; if(s.startsWith(BLANK+'#')){ const u=P(s.slice(BLANK.length+1)); if(u&&!isBlank(u)) im.src=u; } }); document.querySelectorAll('image').forEach(im=>{ const s=im.getAttribute('href')||''; if(s.startsWith(BLANK+'#')){ const u=P(s.slice(BLANK.length+1)); if(u&&!isBlank(u)) im.setAttribute('href',u); } }); }catch(e){} }
-const P = k => { if(window.IMGO&&IMGO[k]) return IMGO[k]; if(window.IMG&&window.IMG[k]) return window.IMG[k]; if(/^n3_/.test(k)&&BUNDLES['n3']!=='ok'){ ensureBundle('n3'); return BLANK+'#'+k; } if(/^s4[a-f]\d/.test(k)&&BUNDLES['n4']!=='ok'){ ensureBundle('n4'); return BLANK+'#'+k; } if(/^j[jklm](\d|B)$/.test(k)){ ensureBundle('bj2'); return BLANK+'#'+k; } if(/^hl[2479C]$/.test(k)&&BUNDLES['heil']!=='ok'){ ensureBundle('heil'); return BLANK+'#'+k; } if(/^yy[0-9]/.test(k)&&BUNDLES['yy']!=='ok'){ ensureBundle('yy'); return BLANK+'#'+k; } if((/^br[0-9]$/.test(k)||/^d[zy][0-9B-C]+$/.test(k))&&BUNDLES['bron']!=='ok'){ ensureBundle('bron'); return BLANK+'#'+k; } const m=EXTRA_MUSEUMS.find(m=>m.bre.test(k)); if(!m) return 'img/'+k+'.jpg?v='+(/^kh/.test(k)?'4':'3');
+const P = k => { if(window.IMGO&&IMGO[k]) return IMGO[k]; if(window.IMG&&window.IMG[k]) return window.IMG[k]; if(/^s\d/.test(k)&&window.SYMIMG&&window.SYMIMG[k]){ try{ if(typeof SYMHI!=='undefined'&&SYMHI[k]&&SYMHI[k]!==k) return P(SYMHI[k]); }catch(e){} return window.SYMIMG[k]; } if(/^n3_/.test(k)&&BUNDLES['n3']!=='ok'){ ensureBundle('n3'); return BLANK+'#'+k; } if(/^s4[a-f]\d/.test(k)&&BUNDLES['n4']!=='ok'){ ensureBundle('n4'); return BLANK+'#'+k; } if(/^j[jklm](\d|B)$/.test(k)){ ensureBundle('bj2'); return BLANK+'#'+k; } if(/^hl[2479C]$/.test(k)&&BUNDLES['heil']!=='ok'){ ensureBundle('heil'); return BLANK+'#'+k; } if(/^yy[0-9]/.test(k)&&BUNDLES['yy']!=='ok'){ ensureBundle('yy'); return BLANK+'#'+k; } if((/^br[0-9]$/.test(k)||/^d[zy][0-9B-C]+$/.test(k))&&BUNDLES['bron']!=='ok'){ ensureBundle('bron'); return BLANK+'#'+k; } const m=EXTRA_MUSEUMS.find(m=>m.bre.test(k)); if(!m) return 'img/'+k+'.jpg?v='+(/^kh/.test(k)?'4':'3');
   const cur=TRACKS[st.t]&&TRACKS[st.t].bundle; if(cur && cur!==m.bundle && BUNDLES[cur]!=='ok') return BLANK+'#'+k; ensureBundle(m.bundle); return BLANK+'#'+k; };
 const BUNDLES={};
 function ensureBundle(id,tries=0){ if(BUNDLES[id]&&!tries) return; BUNDLES[id]='loading'; const s=document.createElement('script'); s.src='img/mus_'+id+'.js?v=8'+(tries?'&r='+tries:''); s.async=true; s.onerror=()=>{ s.remove(); if(tries<4) setTimeout(()=>ensureBundle(id,tries+1),1500*(tries+1)); else BUNDLES[id]=null; }; document.head.appendChild(s); }
@@ -16535,7 +16535,7 @@ for(const m of EXTRA_MUSEUMS){ TRACKS[m.id]=m; if(m.theme) THEMES[m.id]=m.theme;
 const TRACK_ORDER = ['basis','kenner','mix','n3','deugden','bijbel','myth','ge','hg','kg','stijl','rijks','maur',...EXTRA_MUSEUMS.map(m=>m.id)];
 let ROUNDS = BASIS_ROUNDS, BADGES = BASIS_BADGES;
 function setTrack(id){ if(!TRACKS[id]) id='basis'; st.t=id; ROUNDS=TRACKS[id].rounds; BADGES=TRACKS[id].badges; if(TRACKS[id].bundle) ensureBundle(TRACKS[id].bundle); }
-const trackDone = t => (t==='pb'&&TRACKS.basis.rounds.slice(0,4).every((_,r)=>roundComplete(r,'basis')))||(t==='pb2'&&TRACKS.mix&&TRACKS.mix.rounds.every((_,r)=>roundComplete(r,'mix')))||(t==='pb3'&&TRACKS.d3&&TRACKS.d3.rounds.every((_,r)=>roundComplete(r,'d3')))||(t==='pb4'&&TRACKS.n3&&TRACKS.n3.rounds.every((_,r)=>roundComplete(r,'n3')))||TRACKS[t].rounds.every((_,r)=>roundComplete(r,t));
+const trackDone = t => (t==='pb'&&TRACKS.basis.rounds.slice(0,4).every((_,r)=>roundComplete(r,'basis')))||(t==='pb2'&&TRACKS.mix&&TRACKS.mix.rounds.every((_,r)=>roundComplete(r,'mix')))||(t==='pb3'&&TRACKS.d3&&TRACKS.d3.rounds.every((_,r)=>roundComplete(r,'d3')))||(t==='pb4'&&TRACKS.n3&&TRACKS.n3.rounds.every((_,r)=>roundComplete(r,'n3')))||(t==='pb5'&&TRACKS.e1&&TRACKS.e1.rounds.every((_,r)=>roundComplete(r,'e1')))||(t==='pb6'&&TRACKS.e2&&TRACKS.e2.rounds.every((_,r)=>roundComplete(r,'e2')))||TRACKS[t].rounds.every((_,r)=>roundComplete(r,t));
 const trackPct = t => { const rs=TRACKS[t].rounds.filter(R=>!R.soon); return rs.reduce((s,_,r)=>s+roundPct(r,t),0)/rs.length; };
 const trackTier = t => { const p=trackPct(t); return p>=0.9?'goud':p>=0.6?'zilver':'brons'; };
 const trackProgress = t => { const rs=TRACKS[t].rounds; return rs.filter((_,r)=>roundComplete(r,t)).length; };
@@ -17455,6 +17455,155 @@ window.buildPB2=function(){ try{ (function(){
 })(); }catch(e){ console.error('PB2',e); } };
 /* PB2 end */
 /* PB3 start: proefversie deel 3 — de taal van het beeld */
+/* PB56 start: Deel 5 en 6 in de nieuwe opzet */
+window.buildPB56=function(){ try{ (function(){
+  if(TRACKS.pb5||!TRACKS.e1||!TRACKS.e2) return;
+  const CL=o=>JSON.parse(JSON.stringify(o));
+  const fq=(t,r)=>((FMT_T[t]||{})[r])||{q:[],b:[],qtap:{},btap:{}};
+  const RV='<span class="pbtag rv">Opwarmen</span>';
+  const NEW={e5lor1:{t:'Allegorie van het goede bestuur (detail)',a:'Ambrogio Lorenzetti',y:'1338–1339',where:'Palazzo Pubblico, Siena'},
+    e5lor2:{t:'De gevolgen van het goede bestuur in de stad',a:'Ambrogio Lorenzetti',y:'1338–1339',where:'Palazzo Pubblico, Siena'},
+    e5gio:{t:'De Afgunst (Invidia)',a:'Giotto di Bondone',y:'ca. 1305',where:'Cappella degli Scrovegni, Padua'},
+    e5duc:{t:'Maestà',a:'Duccio di Buoninsegna',y:'1308–1311',where:'Museo dell’Opera del Duomo, Siena'},
+    e5bay:{t:'Het tapijt van Bayeux (de komeet)',a:'Onbekende Engelse borduursters',y:'ca. 1070',where:'Musée de la Tapisserie, Bayeux'},
+    e5mer:{t:'Mérode-triptiek (rechterluik: Jozef)',a:'Robert Campin (werkplaats)',y:'ca. 1427–1432',where:'The Met Cloisters, New York'},
+    e5por:{t:'Portinari-altaar (middenpaneel)',a:'Hugo van der Goes',y:'ca. 1475',where:'Galleria degli Uffizi, Florence'},
+    e5raf:{t:'De droom van de ridder',a:'Rafaël',y:'ca. 1504',where:'National Gallery, Londen'},
+    e5rub:{t:'De gevolgen van de oorlog (detail)',a:'Peter Paul Rubens',y:'1637–1638',where:'Palazzo Pitti, Florence'},
+    e5lat:{t:'Magdalena met de rokende vlam',a:'Georges de La Tour',y:'ca. 1640',where:'LACMA, Los Angeles'},
+    e5car:{t:'De bekering van Paulus',a:'Caravaggio',y:'1601',where:'Santa Maria del Popolo, Rome'},
+    e6pom:{t:'Madame de Pompadour',a:'François Boucher',y:'1756',where:'Alte Pinakothek, München'},
+    e6tur:{t:'Regen, stoom en snelheid',a:'William Turner',y:'1844',where:'National Gallery, Londen'},
+    e6med:{t:'Het vlot van de Medusa',a:'Théodore Géricault',y:'1818–1819',where:'Musée du Louvre, Parijs'},
+    e5zp:{t:'De strijd tussen Carnaval en Vasten',a:'Pieter Bruegel de Oude',y:'1559',where:'Kunsthistorisches Museum, Wenen'},
+    e6zp:{t:'Gin Lane',a:'William Hogarth',y:'1751',where:'prent'}};
+  try{ const o={}; Object.keys(NEW).forEach(k=>o[k]='img/'+k+'.jpg?v=1'); IMGO=Object.assign(window.IMGO||{},o); }catch(e){}
+  const META=k=>{ if(NEW[k]) return Object.assign({img:k},NEW[k]); for(const t in TRACKS){ for(const R of (TRACKS[t].rounds||[])){ for(const q of (R.q||[])) if(q&&q.in&&q.in.img===k) return CL(q.in); if(R&&R.big&&R.big.img===k) return {img:k,t:R.big.t,a:R.big.a,y:R.big.y,where:R.big.where}; } } return CL(imgMeta(k)||{img:k}); };
+  const hs=s=>{ let h=7; for(const c of String(s)) h=(h*31+c.charCodeAt(0))>>>0; return h; };
+  const MIX=(opts,seed)=>{ const good=opts[0], p=hs(seed)%opts.length, o=opts.slice(1); o.splice(p,0,good); return {opts:o,c:p}; };
+  const WM=(img,question,opts,exp)=>Object.assign({icon:null,name:'Opwarmen',in:META(img),question,exp:RV+exp,warmUp:1,also:[]},MIX(opts,img+question));
+  const NQ=(img,name,question,opts,exp)=>Object.assign({icon:null,name,in:META(img),question,exp,also:[]},MIX(opts,img+name));
+  const OQ=(t,r,i)=>{ const q=CL(TRACKS[t].rounds[r].q[i]); q.also=q.also||[]; q.icon=null; delete q.learn; delete q.duo; delete q.pairX; return q; };
+  const STIJL=(q,opts,e)=>Object.assign({d:'<b>Afsluiter:</b> uit welke stijl komt dit meesterwerk?',q,e},MIX(opts,q+e));
+  function build(id,src,DEF){ const rounds=[], fmt={};
+    DEF.forEach((L,r)=>{ const q=[...L.warm], types=['abc','abc'], qtap={};
+      L.items.forEach((it,k)=>{ let Q; if(it.o){ Q=OQ(src,it.o[0],it.o[1]); const tk=TFS[src+'|q|'+it.o[0]+'|'+it.o[1]]; if(tk) TFS[id+'|q|'+r+'|'+(k+2)]=tk; } else Q=it.q;
+        Q.exp=L.tag+(Q.exp||''); let ty=it.ty||'abc';
+        if(ty==='tf'&&!TFS[id+'|q|'+r+'|'+(k+2)]&&!it.o) ty='abc';
+        if(ty==='cmp'){ Q.cmpOther=it.oth; Q.cmpP=it.cp+' <span class="muted">Dubbeltik om te vergroten.</span>'; }
+        if(ty==='tap') qtap[k+2]=it.tap;
+        q.push(Q); types.push(ty); });
+      const ids=[2,3,4,5], pl={}, pr={}; ids.forEach(x=>{ pl[x]=q[x].name; pr[x]=shortAns(q[x]); });
+      q.push({icon:null,name:'Koppel',in:CL(q[2].in),question:'Koppel elk detail aan wat het vertelt.',opts:['Alles goed gekoppeld','Nog niet'],c:0,pairIds:ids,pairL:pl,pairR:pr,pairP:'Koppel elk detail aan wat het vertelt. Tik eerst links en daarna rechts.',exp:L.tag+'Goed gekoppeld!',also:[]}); types.push('pair');
+      let B, bf;
+      if(L.big){ B=L.big; bf={b:B.details.map(()=> 'abc'),btap:L.btap||{}}; Object.keys(bf.btap).forEach(k=>bf.b[k]='tap'); }
+      else { B=CL(TRACKS[src].rounds[L.bigFrom].big); B.details.push(L.stl); const F=fq(src,L.bigFrom); bf={b:(F.b||[]).slice(0,B.details.length-1).concat(['abc']),btap:CL(F.btap||{})}; (F.b||[]).forEach((x,k)=>{ const tk=TFS[src+'|b|'+L.bigFrom+'|'+k]; if(tk) TFS[id+'|b|'+r+'|'+k]=tk; }); }
+      rounds.push({title:L.t[0],sub:L.t[1],q,big:B}); fmt[r]=Object.assign({q:types,qtap},bf); });
+    return {rounds,fmt}; }
+  const T5=['<span class="pbtag">① Middeleeuwen</span>','<span class="pbtag">② Het noorden</span>','<span class="pbtag">③ Renaissance</span>','<span class="pbtag">④ Barok</span>'];
+  const D5=[
+   {t:['Les 1 — Middeleeuwen','De wereld als een boek vol tekens'],tag:T5[0],
+    warm:[WM('o5','Opwarmen: een reus waadt door het water met een kindje op zijn schouders. Wie is hij?',['Sint-Christoffel','Sint-Joris','Sint-Jozef'],'De reus die het kind draagt: <b>Christoffel</b>, de ‘Christusdrager’.'),
+          WM('q12','Opwarmen: boven Jezus zweeft een witte duif. Wat stelt die voor?',['De Heilige Geest','De vrede','Een engel'],'Bij de doop daalt de <b>Heilige Geest</b> neer als een duif.')],
+    items:[{q:NQ('e5lor1','Deugden op een bank','Naast de oude heerser zitten vrouwen met namen als <i>Temperantia</i> en <i>Iustitia</i>. Wie zijn zij?',['Deugden die de stad goed laten besturen','Heiligen van Siena','De vrouwen van de raadsheren'],'<b>Letterlijk:</b> zes vrouwen met hun naam erbij. <b>Betekenis:</b> deugden als Gematigdheid en Rechtvaardigheid. Zonder hen geen goed bestuur. <b>Bron:</b> de namen staan er zelf bij.')},
+      {q:NQ('e5gio','Een slang uit de mond','Een vrouw met een geldbuidel staat in de vlammen. Uit haar mond komt een slang die terugbijt in haar eigen ogen. Wie is zij?',['De Afgunst','De Hebzucht','De Wanhoop'],'Giotto schreef het er zelf boven: <b>INVIDIA</b>, de Afgunst (op deze uitsnede net weggelaten). Wie jaloers is, vergiftigt vooral zichzelf: de slang bijt in haar eigen ogen.')},
+      {q:NQ('e5duc','Een hemel van goud','Maria troont tussen engelen en heiligen. Waarom is de achtergrond helemaal van goud?',['Goud staat voor de hemel: dit speelt buiten tijd en plaats','Er was geen blauwe verf te krijgen','De opdrachtgever wilde pronken met zijn rijkdom'],'Een gouden achtergrond is geen lucht maar <b>hemels licht</b>. Pas in de renaissance komt er een echte blauwe lucht achter de figuren.')},
+      {q:NQ('e5bay','Een ster met een staart','Boven de mensen verschijnt een vreemde ster met een staart. Wat betekende die in 1066?',['Een slecht voorteken: er komt een ramp','De geboorte van een koning','De ster van Bethlehem'],'Het is de <b>komeet van Halley</b>. Kort daarna verloor koning Harold de slag bij Hastings. Een komeet gold als <b>onheilsteken</b>.'),ty:'tap',tap:{x:86,y:10,r:7,boxes:[[72,2,100,20]],p:'Boven de mensen verschijnt iets vreemds aan de hemel. <b>Tik erop.</b>'}},
+      {o:[0,3],ty:'cmp',oth:['e5gio','e5duc','e5bay'],cp:'Op welk schilderij zie je <b>koningen van drie leeftijden</b>?'}],
+    big:Object.assign(META('e5lor2'),{intro:'In de raadszaal van Siena schilderde Lorenzetti wat er gebeurt als een stad goed bestuurd wordt. De raadsheren keken er elke dag naar.',
+      details:[{d:'Midden op straat dansen mensen hand in hand.',q:'Waarom dansen ze?',...MIX(['Vrede en voorspoed door goed bestuur','Het is carnaval','Er is een bruiloft'],'dans'),e:'De dansers zijn het beeld van een stad in <b>vrede</b>. Goed bestuur maakt mensen blij.'},
+        {d:'Op de daken zie je bouwvakkers aan het werk.',q:'Wat zegt dat over de stad?',...MIX(['De stad groeit en bloeit','Er was net een brand','Er wordt een kerk gebouwd'],'bouw'),e:'Er wordt <b>gebouwd</b>: een teken van groei. In de tegenhanger, het slechte bestuur, vallen de huizen juist in puin.'},
+        {d:'Er wordt gehandeld, en ergens geeft een leraar les.',q:'Waarom laat Lorenzetti dat zien?',...MIX(['Goed bestuur maakt handel en kennis mogelijk','Om de gilden reclame te geven','Omdat het marktdag was'],'handel'),e:'Handel, ambacht en <b>onderwijs</b>: dat is wat vrede oplevert.'},
+        {d:'Dit fresco hangt in de Zaal van de Negen, waar de stad bestuurd werd.',q:'Wie moesten ernaar kijken?',...MIX(['De bestuurders van Siena zelf','Pelgrims op weg naar Rome','De bisschop'],'zaal'),e:'Het was een <b>spiegel voor de bestuurders</b>: zo moet het, en zo niet.'},
+        {d:'Op de muur ertegenover staat het slechte bestuur.',q:'Wat zie je daar?',...MIX(['Een verwoeste stad vol geweld','Dezelfde stad bij nacht','Een groot feest van de adel'],'slecht'),e:'Daar heerst de <b>Tirannie</b>, met de Afgunst en de Hebzucht naast zich. De stad valt uiteen.'},
+        STIJL('Uit welke stijl komt dit fresco?',['Gotiek','Romaans','Barok'],'Siena, 1338: verhalend, vol details, nog zonder echte perspectief. <b>Gotiek.</b>')]}),
+    btap:{0:{x:44,y:72,r:8,boxes:[[32,55,57,91]],p:'Ergens in de stad <b>wordt gedanst</b>. Tik erop.'}}},
+   {t:['Les 2 — Verborgen symbolen in het noorden','Alledaagse dingen met een dubbele bodem'],tag:T5[1],
+    warm:[WM('o4','Opwarmen uit deel 1: achter deze heilige wordt een hoge toren gebouwd. Wie is zij?',['Barbara','Catharina','Margaretha'],'De <b>toren</b> is het attribuut van <b>Barbara</b>: haar vader sloot haar erin op.'),
+          WM('n1','Opwarmen: het kind Jezus houdt een papegaai bij zich. Waarom een papegaai?',['Hij staat voor Maria als nieuwe Eva','Hij laat zien hoe rijk de schenker was','Hij is een teken van ijdelheid'],'Een papegaai kon ‘Ave’ zeggen: het omgekeerde van ‘Eva’. Maria als <b>nieuwe Eva</b>.')],
+    items:[{o:[1,0],ty:'tf'},
+      {q:NQ('e5mer','De muizenval','Op het rechterluik werkt Jozef in zijn werkplaats. Wat maakt hij?',['Een muizenval','Een stoel','Een wieg'],'<b>Letterlijk:</b> een muizenval op de werkbank. <b>Betekenis:</b> volgens Augustinus was het kruis een muizenval voor de duivel. <b>Bron:</b> een preek van Augustinus.'),ty:'tap',tap:{x:31,y:44,r:7,boxes:[[20,35,43,55]],p:'Jozef heeft iets gemaakt om <b>de duivel te vangen</b>. Tik erop.'}},
+      {q:NQ('e5por','Iris en akelei','Voor het kindje staan vazen met een iris en een akelei. Waar verwijzen die naar?',['Het verdriet van Maria en de Heilige Geest','De lente','De rijkdom van de schenker'],'De <b>iris</b> heeft bladeren als zwaarden: het zwaard van smart dat Maria’s hart doorboort. De <b>akelei</b> lijkt op duiven: de Heilige Geest.')},
+      {o:[1,4]},
+      {o:[1,2],ty:'cmp',oth:['x5','d4a','e5por'],cp:'Op welk schilderij wordt <b>een rechter levend gevild</b>?'}],
+    bigFrom:1,stl:STIJL('Uit welke stijl komt De kruisafneming?',['Vlaamse Primitieven','Barok','Romaans'],'Rogier van der Weyden, ca. 1435: tranen die je bijna kunt voelen, in olieverf. <b>Vlaamse Primitieven.</b>')},
+   {t:['Les 3 — Renaissance','Mythologie als filosofie'],tag:T5[2],
+    warm:[WM('m2','Opwarmen: om Venus heen dwarrelen rozen. Waar staan die voor?',['Liefde en schoonheid','Martelaarschap','Vergankelijkheid'],'Rozen horen bij <b>Venus</b>: liefde en schoonheid.'),
+          WM('z2','Opwarmen uit deel 2: een jager betrapt een godin in bad. Wat gebeurt er met hem?',['Hij verandert in een hert','Hij wordt koning','Hij wordt blind'],'Diana verandert <b>Actaeon</b> in een hert, en zijn eigen honden verscheuren hem.')],
+    items:[{o:[2,0],ty:'tf'},{o:[2,1]},{o:[2,2],ty:'tf'},
+      {q:NQ('e5raf','Een keuze in een droom','Een jonge ridder slaapt tussen twee vrouwen. De een heeft een boek en een zwaard, de ander een bloem. Waar moet hij uit kiezen?',['Plicht en deugd, of genot','Oorlog of vrede','Twee bruiden'],'Het boek en het zwaard staan voor <b>studie en plicht</b>, de bloem voor <b>genot</b>. Een klassieke keuze, bekend van Hercules op de tweesprong.')},
+      {o:[2,3],ty:'cmp',oth:['t2','yy72','r2'],cp:'Op welk werk zit een gevleugelde figuur <b>somber tussen meetinstrumenten</b>?'}],
+    bigFrom:2,stl:STIJL('Uit welke stijl komt dit werk van Mantegna?',['Italiaanse renaissance','Barok','Gotiek'],'Mantegna, 1502, voor de studeerkamer van Isabella d’Este: klassieke goden als les in deugd. <b>Italiaanse renaissance.</b>')},
+   {t:['Les 4 — Barok','Geloof dat je raakt'],tag:T5[3],
+    warm:[WM('m4','Opwarmen: een jonge vrouw onthoofdt een generaal in zijn tent. Wie is zij?',['Judith','Salomé','Delila'],'<b>Judith</b> redt haar volk door Holofernes te doden. Caravaggio laat het moment zelf zien.'),
+          WM('w5','Opwarmen: een apostel steekt zijn vinger in de wond van Christus. Wie is hij?',['Thomas','Petrus','Johannes'],'De ongelovige <b>Thomas</b> wil eerst voelen voor hij gelooft.')],
+    items:[{q:NQ('e5rub','Oorlog rukt zich los','Venus klampt zich vast aan een man in harnas die wegstormt. Wie is hij?',['Mars, de god van de oorlog','Perseus','Achilles'],'Rubens schreef het zelf in een brief: <b>Mars</b> rukt zich los van Venus, de liefde. Oorlog wint en alles gaat kapot.')},
+      {q:NQ('e5lat','Een rokende vlam','Magdalena legt haar hand op een schedel en staart in een kaarsvlam. Wat overdenkt ze?',['De vergankelijkheid van het leven','Haar verloren liefde','Het licht van de kunst'],'Schedel en kaars: <b>vanitas</b>. De vlam brandt op, zoals het leven. Ze kiest voor inkeer.')},
+      {o:[3,2],ty:'tf'},
+      {q:NQ('e5car','Licht dat roept','Een man ligt op de grond met gespreide armen, in een felle lichtbundel. Wat gebeurt er?',['Saulus wordt door God geroepen en bekeert zich','Hij is gewond geraakt in een veldslag','Hij slaapt na een lange reis'],'Op weg naar Damascus valt <b>Saulus</b> van zijn paard. Het licht ís de roeping: daarna heet hij Paulus.')},
+      {o:[3,4],ty:'cmp',oth:['q14a','e5lat','e5car'],cp:'Op welk schilderij ligt er <b>een munt in een open hand</b>?'}],
+    bigFrom:3,stl:STIJL('Uit welke stijl komt De extase van Teresa?',['Barok','Rococo','Renaissance'],'Bernini, 1647–1652: marmer dat lijkt te bewegen, licht van boven, theater in een kapel. <b>Barok.</b>')}];
+  const T6=['<span class="pbtag">① Rococo en Verlichting</span>','<span class="pbtag">② De negentiende eeuw</span>','<span class="pbtag">③ Moderne kunst</span>','<span class="pbtag">④ Eén symbool, vijf eeuwen</span>'];
+  const D6=[
+   {t:['Les 1 — Rococo en Verlichting','Spel, verstand en deugd'],tag:T6[0],
+    warm:[WM('dy12','Opwarmen: een oude man loopt overdag met een brandende lantaarn over de markt. Wat zoekt hij?',['Een eerlijk mens','Zijn huis','Zijn hond'],'<b>Diogenes</b> zocht een eerlijk mens, en vond er geen.'),
+          WM('r3','Opwarmen uit deel 2: een gevleugelde vrouw blaast op een bazuin. Wie is zij?',['De Roem','De Overwinning','De Waarheid'],'Vleugels en bazuin: <b>Fama</b>, de Roem, zoals Ripa haar beschrijft.')],
+    items:[{o:[0,0],ty:'tf'},{o:[0,2],ty:'tf'},{o:[0,3],ty:'tf'},{o:[0,4]},
+      {q:NQ('e6pom','Boeken en een roos','Madame de Pompadour zit tussen boeken, bladmuziek en tekengerei, met een roos op haar jurk. Wat wil ze laten zien?',['Dat ze slim en ontwikkeld is, niet alleen mooi','Dat ze graag reist','Dat ze lerares is'],'De boeken en de muziek tonen haar <b>verstand</b> en smaak, de roos haar schoonheid. Echte Verlichting in een rococojurk.')},
+      {o:[0,1],ty:'cmp',oth:['v1','nkg02','s4d3'],cp:'Op welk schilderij bouwt iemand <b>een kaartenhuis</b>?'}],
+    bigFrom:0,stl:STIJL('Uit welke stijl komt De dood van Marat?',['Neoclassicisme','Rococo','Romantiek'],'David, 1793: strak, sober en heldhaftig, als een antiek reliëf. <b>Neoclassicisme.</b>')},
+   {t:['Les 2 — De negentiende eeuw','Een eigen beeldtaal'],tag:T6[1],
+    warm:[WM('q19','Opwarmen: een man slaapt, om hem heen fladderen uilen en vleermuizen. Waar staan die uilen hier voor?',['Onwetendheid en dwaasheid','Wijsheid','De nacht als rustpunt'],'Bij Goya is de uil niet wijs: als de rede slaapt, komen <b>dwaasheid en onwetendheid</b>.'),
+          WM('dy9','Opwarmen: een jonge man staat voor een monster met een vrouwenhoofd en een leeuwenlijf. Wie is hij?',['Oedipus','Perseus','Odysseus'],'<b>Oedipus</b> lost het raadsel van de sfinx op.')],
+    items:[{o:[1,0],ty:'tf'},{o:[1,2]},{o:[1,3],ty:'tf'},
+      {q:NQ('e6tur','Een haas voor de trein','Een stoomtrein raast over een brug door de regen. Voor de trein rent een klein dier over de rails. Welk dier?',['Een haas','Een hond','Een vos'],'De <b>haas</b>, het snelste dier van het land, verliest het van de machine. Natuur tegenover techniek. <b>Hoe goed zie je hem?</b> Vrijwel niet: Turner verstopte hem in de verf.')},
+      {o:[1,1],ty:'cmp',oth:['s4e1','godpros','s583'],cp:'Op welk schilderij zit <b>een uil op een kruis</b>?'}],
+    big:Object.assign(META('e6med'),{intro:'In 1816 liep het fregat La Méduse vast voor de kust van Afrika. Meer dan honderd mensen dreven dagenlang op een vlot. Géricault schilderde het moment van hoop.',
+      details:[{d:'Rechtsboven zwaait een man met een doek.',q:'Waar zwaait hij naar?',...MIX(['Een schip aan de horizon','De kust','Een vogel'],'med1'),e:'Heel klein aan de horizon vaart de <b>Argus</b>, het schip dat hen uiteindelijk redde.'},
+        {d:'Van de ongeveer 150 mensen op het vlot werden er 15 gered.',q:'Hoe kwam het zo ver?',...MIX(['De kapitein, een vriend van de koning, was onbekwaam','Een storm uit het niets','Een aanval door piraten'],'med2'),e:'De kapitein had al twintig jaar niet gevaren, maar kreeg de baan door zijn <b>connecties</b>. Daarom werd het een politiek schandaal.'},
+        {d:'Links zit een oude man met een dode jongen op schoot.',q:'Aan welk soort beeld doet dat denken?',...MIX(['Een piëta: Maria met de dode Christus','Een vader die zijn zoon zegent','De verloren zoon'],'med3'),e:'Géricault leent de vorm van de <b>piëta</b>: rouw die iedereen herkent.'},
+        {d:'De lichamen lopen op in een driehoek naar rechtsboven.',q:'Wat doet die opbouw?',...MIX(['Je oog gaat van wanhoop naar hoop','Hij laat de golven zien','Het vlot was echt driehoekig'],'med4'),e:'Van de doden links onder naar de zwaaiende man: van <b>wanhoop naar hoop</b>.'},
+        STIJL('Uit welke stijl komt dit werk?',['Romantiek','Neoclassicisme','Impressionisme'],'Géricault, 1819: groot drama, echte gebeurtenis, emotie voorop. <b>Romantiek.</b>')]}),
+    btap:{0:{x:73,y:16,r:8,boxes:[[63,3,83,31]],p:'Iemand ziet <b>redding</b> aan de horizon. Tik op hem.'}}},
+   {t:['Les 3 — Moderne kunst','Kleur en vorm als symbool'],tag:T6[2],
+    warm:[WM('zB','Opwarmen uit deel 2: een nimf verandert in een boom terwijl Apollo haar grijpt. Welke boom?',['Een laurier','Een olijfboom','Een eik'],'<b>Daphne</b> wordt een laurier. Sindsdien draagt Apollo een lauwerkrans.'),
+          WM('dz4','Opwarmen: de koningin draagt een pelikaan op haar borst. Waar staat die voor?',['Offer: hij voedt zijn jongen met zijn eigen bloed','Rijkdom uit verre landen','Waakzaamheid'],'De <b>pelikaan</b> geeft zijn eigen bloed: zo zag Elizabeth zichzelf, als moeder van haar volk.')],
+    items:[{o:[2,0]},{o:[2,2],ty:'tf'},{o:[2,3],ty:'tf'},{o:[2,4]},
+      {o:[2,1],ty:'cmp',oth:['va1','kc2','hh1'],cp:'Op welk schilderij staat <b>een lege stoel met een kaars</b>?'}],
+    bigFrom:2,stl:STIJL('Uit welke stijl komt dit werk?',['De Stijl','Impressionisme','Kubisme'],'Mondriaan, 1930: alleen rechte lijnen en drie primaire kleuren. <b>De Stijl.</b>')},
+   {t:['Les 4 — Eén symbool, vijf eeuwen','Oude tekens in nieuwe handen'],tag:T6[3],
+    warm:[WM('dz8','Opwarmen: de Franse koning Frans I koos een dier dat in het vuur leeft. Welk dier?',['De salamander','De feniks','De draak'],'De <b>salamander</b> zou in het vuur leven zonder te verbranden.'),
+          WM('br4','Opwarmen uit deel 2: uit welk boek komt deze figuur, een idee als mens getekend?',['Ripa’s Iconologia','De Bijbel','De Gulden Legende'],'Ripa’s <b>Iconologia</b> (1593): het beeldwoordenboek van de allegorie.')],
+    items:[{o:[3,0],ty:'tf'},{o:[3,2],ty:'tf'},{o:[3,3],ty:'tf'},{o:[3,4]},
+      {o:[3,1],ty:'cmp',oth:['va2','s248','nkg05'],cp:'Op welk schilderij draaien <b>bloemen naar de zon</b>?'}],
+    bigFrom:3,stl:STIJL('Uit welke stijl komt dit trompe-l’oeil?',['Barok','Rococo','Neoclassicisme'],'Gysbrechts, ca. 1670: bedrieglijk echt, vol vanitas. <b>Barok.</b>')}];
+  const A=build('pb5','e1',D5), B=build('pb6','e2',D6);
+  /* zoekplaten */
+  const ZP=(img,intro,p0,p1,bx,det)=>({title:'',sub:'Lees een heel schilderij',q:[],big:Object.assign(META(img),{intro,details:[{d:p0,q:'Eerste vondst',opts:['Gevonden','Iets anders'],c:0,e:'Gevonden. Er is nog meer.'},{d:p1,q:'Tweede vondst',opts:['Gevonden','Iets anders'],c:0,e:'Goed gezien.'},...det]})});
+  const Z5=ZP('e5zp','Een dorpsplein vlak voor de vasten. Links feest, rechts de kerk. Bruegel laat de twee kampen tegen elkaar vechten.','Zoek <b>Prins Carnaval</b>: een dikke man op een ton.','Zoek nu <b>Vrouw Vasten</b>: een magere figuur op een kar.',null,[
+    {d:'Prins Carnaval steekt zijn spit vooruit.',q:'Wat zit er op zijn spit?',...MIX(['Een varkenskop en worsten','Vissen','Brood'],'z51'),e:'Vlees en vet: het <b>feest</b> voor de vasten.'},
+    {d:'Vrouw Vasten steekt hem een bakkersschep toe.',q:'Wat ligt erop?',...MIX(['Twee haringen','Een kruis','Pannenkoeken'],'z52'),e:'<b>Vis</b> mocht wel in de vastentijd, vlees niet.'},
+    {d:'Links staat een herberg, rechts een kerk.',q:'Wat betekent die tweedeling?',...MIX(['Feest tegenover boete en geloof','Arm tegenover rijk','Zomer tegenover winter'],'z53'),e:'Het hele plein is een <b>weegschaal</b>: genot links, inkeer rechts.'},
+    {d:'De strijd vindt plaats op één dag.',q:'Wanneer begon de vasten?',...MIX(['Op Aswoensdag','Met Pasen','Op Kerstmis'],'z54'),e:'Na Vastenavond begint op <b>Aswoensdag</b> de veertigdagentijd.'},
+    STIJL('Uit welke stijl komt dit werk?',['Noordelijke renaissance','Barok','Gotiek'],'Bruegel, Antwerpen, 1559: honderden figuren, volks en vol humor. <b>Noordelijke renaissance.</b>')]);
+  Z5.title='Zoekplaat — Carnaval en Vasten';
+  const Z6=ZP('e6zp','Londen, 1751. Goedkope jenever verwoest een hele wijk. Hogarth maakte er een prent van die iedereen kon kopen.','Zoek de <b>moeder</b> die haar baby laat vallen.','Zoek de enige zaak die <b>goed draait</b>: de pandjesbaas.',null,[
+    {d:'Op een bord bij de kelder staat: dronken voor een penny, stomdronken voor twee.',q:'Wat zegt dat?',...MIX(['Jenever was spotgoedkoop','Drinken was alleen voor rijken','Op zondag was het gratis'],'z61'),e:'Jenever was <b>goedkoper dan brood</b>: daar wilde Hogarth tegen waarschuwen.'},
+    {d:'Rechtsboven storten huizen in.',q:'Waarom laat Hogarth dat zien?',...MIX(['De hele stad gaat ten onder aan de drank','Er was een aardbeving','Er wordt verbouwd'],'z62'),e:'Instortende huizen zijn een <b>beeld van verval</b>, net als bij Lorenzetti’s slechte bestuur.'},
+    {d:'Hogarth maakte er een tegenhanger bij, met gezonde, vrolijke mensen.',q:'Hoe heet die?',...MIX(['Beer Street','Wine Lane','Tea Road'],'z63'),e:'In <b>Beer Street</b> drinkt men bier en bloeit alles. Bier was ‘gezond’, jenever niet.'},
+    STIJL('Uit welke tijd komt deze prent?',['Achttiende-eeuwse satire','Barok','Romantiek'],'Hogarth, 1751: een moraliserende prent voor een groot publiek. <b>Achttiende-eeuwse satire</b>, uit de tijd van de Verlichting.')]);
+  Z6.title='Zoekplaat — Gin Lane';
+  A.rounds.push(Z5); A.fmt[4]={q:[],qtap:{},b:['tap','tap'].concat(Z5.big.details.slice(2).map(()=>'abc')),btap:{0:{x:43,y:75,r:8,boxes:[[33,63,52,88]],p:'Zoek <b>Prins Carnaval</b>: een dikke man op een ton. Tik erop.'},1:{x:66,y:79,r:8,boxes:[[57,66,75,91]],p:'Zoek nu <b>Vrouw Vasten</b>: een magere figuur op een kar. Tik erop.'}}};
+  B.rounds.push(Z6); B.fmt[4]={q:[],qtap:{},b:['tap','tap'].concat(Z6.big.details.slice(2).map(()=>'abc')),btap:{0:{x:49,y:68,r:8,boxes:[[31,52,67,83]],p:'Zoek de <b>moeder</b> die haar baby laat vallen. Tik erop.'},1:{x:12,y:38,r:8,boxes:[[0,24,25,53]],p:'Zoek de enige zaak die <b>goed draait</b>: de pandjesbaas. Tik erop.'}}};
+  FMT_T.pb5=A.fmt; FMT_T.pb6=B.fmt;
+  const mk=(id,src,name,desc,rounds,last)=>{ const N=TRACKS[src]; const T={id,name,eyebrow:name.replace(' — ',' · '),title:name.replace(' — ',': '),rank:N.rank||'Kenner',grand:N.grand||'Iconoloog',icon:N.icon||'eye',desc,rounds,badges:CL(N.badges||[]).slice(0,4).concat([last])}; while(T.badges.length<5) T.badges.push({name:'Kenner',icon:'eye',txt:'Les afgerond.'}); TRACKS[id]=T; };
+  mk('pb5','e1','Deel 5 — Symbolen door de eeuwen I','Van de middeleeuwen tot de barok: hoe symbolen per tijd veranderen. Elke les: twee opwarmers, tikken, koppelen, welke van de vier en een meesterwerk. Aan het eind: de zoekplaat van Bruegels Carnaval en Vasten.',A.rounds,{name:'Vastenmeester',icon:'eye',txt:'Je las Carnaval en Vasten van hoek tot hoek.'});
+  mk('pb6','e2','Deel 6 — Symbolen door de eeuwen II','Van rococo tot moderne kunst: oude symbolen in nieuwe handen. Elke les: twee opwarmers, tikken, koppelen, welke van de vier en een meesterwerk. Aan het eind: de zoekplaat Gin Lane van Hogarth.',B.rounds,{name:'Straatkenner',icon:'eye',txt:'Je las Gin Lane van hoek tot hoek.'});
+  try{ SHORT.pb5='Deel 5: Door de eeuwen I'; SHORT.pb6='Deel 6: Door de eeuwen II'; THEMES.pb5=THEMES.e1||THEMES.basis; THEMES.pb6=THEMES.e2||THEMES.basis; }catch(e){}
+  try{ [['e1','pb5'],['e2','pb6']].forEach(([o,n])=>{ const i=DEEL_CHAIN.indexOf(o); if(i>=0) DEEL_CHAIN[i]=n; const G=ROUTE_GROUPS.find(g=>g.id==='symb'); if(G){ const j=G.tr.indexOf(o); if(j>=0) G.tr[j]=n; } if(!TRACK_ORDER.includes(n)) TRACK_ORDER.splice(TRACK_ORDER.indexOf(o)+1,0,n); }); }catch(e){}
+  try{ if(!st.migPb56){ const m={e1:'pb5',e2:'pb6'}; if(m[st.t]){ st.t=m[st.t]; st.r=0; } if(m[st.lastT]) st.lastT=m[st.lastT]; st.migPb56=1; save(); } }catch(e){}
+})(); }catch(e){ console.error('PB56',e); } };
+/* PB56 end */
 /* PB4 start: Deel 4 Meesterlijk kijken in de nieuwe opzet */
 window.buildPB4=function(){ try{ (function(){
   if(TRACKS.pb4||!TRACKS.n3) return;
@@ -17475,10 +17624,17 @@ window.buildPB4=function(){ try{ (function(){
    {t:['Les 2 — Licht in het donker','Kaarslicht, maanlicht en het licht van God'],
     warm:[WM('n3_8b','Opwarmen uit deel 1: een oude vrouw houdt een brandende kaars vast. Waar staat die kaars voor?',['Het leven is kort','Kennis','Geloof'],'Een vlam brandt op: zo kort is het leven. Een klassiek <b>vanitas</b>-teken.'),
           WM('n3_6c','Opwarmen uit deel 2: een vrouw zit ineengedoken, haar juwelen liggen op de vloer. Wie is zij?',['Maria Magdalena','Maria','Catharina'],'Afgeworpen sieraden: <b>Maria Magdalena</b> neemt afscheid van haar oude leven.')],
-    src:[[1,1,'tap',{x:62,y:72,r:8,boxes:[[53,65,71,80]],p:'Op de tafel staat iets op het punt om te vallen. <b>Tik erop.</b>'}],[1,0,'tf'],[1,2,'abc'],[1,3,'abc'],[1,4,'abc'],[1,5,'cmp',null,['n3_6','n3_9','n3_10'],'Op welk schilderij zetten Maria en het kind samen hun voet <b>op een slang</b>?']],
-    stl:STIJL('Uit welke stijl komt De valsspeler?',['Barok','Rococo','Maniërisme'],0,'Georges de La Tour, rond 1635: harde lichtval en spanning, in het spoor van Caravaggio. <b>Barok.</b>')},
+    src:[[1,1,'tap',{x:62,y:72,r:8,boxes:[[53,65,71,80]],p:'Op de tafel staat iets op het punt om te vallen. <b>Tik erop.</b>'}],[1,0,'tf'],[1,3,'abc'],[1,4,'abc'],[1,5,'cmp',null,['n3_6','n3_9','n3_10'],'Op welk schilderij zetten Maria en het kind samen hun voet <b>op een slang</b>?']],
+    big:{img:'n4wr',t:'Een experiment met een vogel in een luchtpomp',a:'Joseph Wright of Derby',y:'1768',where:'National Gallery, Londen',
+      intro:'Een rondreizende geleerde toont een proef bij kaarslicht. Wright of Derby maakt van wetenschap een drama, met licht als bij Caravaggio.',
+      details:[{d:'In de glazen bol zit een witte kaketoe.',q:'Wat gebeurt er met hem?',opts:['De lucht wordt weggepompt: als de geleerde doorgaat, stikt hij','Hij wordt gewogen','Hij krijgt eten'],c:0,e:'De geleerde pompt de <b>lucht</b> uit de bol. Zijn hand ligt op het kraantje: leven of dood ligt in zijn hand.',pin:{x:48,y:27}},
+        {d:'Bij de kaars staat een glazen kom met water.',q:'Wat ligt erin?',opts:['Een vis','Een schedel','Een appel'],c:1,e:'In de kom ligt een <b>schedel</b>, en de kaars erachter brandt op: een vanitas midden in een wetenschappelijke proef.',pin:{x:49,y:70}},
+        {d:'Twee meisjes kunnen niet kijken.',q:'Wat laat Wright met hen zien?',opts:['Dat ze moe zijn','Dat ze de proef saai vinden','Medelijden: gevoel tegenover koele wetenschap'],c:2,e:'Hun vader wijst en legt uit, zij voelen <b>medelijden</b>. Elk gezicht toont een andere reactie op de wetenschap.',pin:{x:60,y:57}},
+        {d:'Door het raam schijnt de volle maan.',q:'Waarom juist volle maan?',opts:['Geleerden vergaderden bij volle maan, zodat ze veilig naar huis konden','Het is een teken van waanzin','Omdat het precies middernacht is'],c:0,e:'De <b>Lunar Society</b> van Birmingham, bevriend met Wright, kwam bijeen op avonden met volle maan.',pin:{x:91,y:25}},
+        STIJL('Uit welke tijd komt dit schilderij?',['Verlichting','Barok','Rococo'],0,'Wright of Derby, 1768: wetenschap als het nieuwe wonder, geschilderd met barok kaarslicht. Kunst van de <b>Verlichting</b>.')]},
+    btap:{0:{x:49,y:28,r:6,boxes:[[42,22,56,34]],p:'In de glazen bol zit een <b>levend dier</b>. Tik erop.'}}},
    {t:['Les 3 — Liefde en verlangen','Muiltjes, grendels en een eiland van Venus'],
-    warm:[WM('n3_15a','Opwarmen uit deel 1: een meisje strooit zout op een oester en kijkt je aan. Wat betekent de oester?',['Een verleidelijke uitnodiging','Rijkdom','Gezondheid'],'Oesters golden als lustopwekker. Jan Steen laat het meisje ons <b>uitnodigen</b>.'),
+    warm:[WM('n3_12a','Opwarmen uit deel 2: in deze tuin staat een beeld van een godin, met verliefde paartjes eromheen. Welke godin?',['Venus','Diana','Minerva'],'Een tuin vol paartjes en een beeld van <b>Venus</b>: het rijk van de liefde.'),
           WM('n3_13b','Opwarmen: aan het voeteneind van Venus slaapt een hondje. Waar staat het voor?',['Trouw','Waakzaamheid','Luiheid'],'Het hondje is een teken van <b>trouw</b>: Titiaan schilderde dit als huwelijksbeeld.')],
     src:[[2,0,'tap',{x:22,y:54,r:6,boxes:[[17,48,27,58]],p:'Er vliegt iets door de lucht dat veel zegt over dit liefdesspel. <b>Tik erop.</b>'}],[2,1,'abc'],[2,2,'abc'],[2,3,'tf'],[2,4,'abc'],[2,5,'cmp',null,['n3_12','n3_13','n3_15'],'Op welk schilderij schuift een man <b>de grendel</b> op de deur?']],
     stl:STIJL('Uit welke stijl komt De tuin der lusten?',['Noordelijke renaissance','Barok','Romaans'],0,'Jheronimus Bosch, rond 1500: een fantasie vol middeleeuwse gedachten, maar met de nieuwe precisie van het noorden. <b>Noordelijke renaissance.</b>')},
@@ -17494,12 +17650,12 @@ window.buildPB4=function(){ try{ (function(){
       const tk=TFS['n3|q|'+r0+'|'+i0]; if(tk) TFS['pb4|q|'+r+'|'+(k+2)]=tk; });
     const ids=[2,3,4,5], pl={}, pr={}; ids.forEach(x=>{ pl[x]=q[x].name; pr[x]=shortAns(q[x]); });
     q.push({icon:null,name:'Koppel',in:CL(q[2].in),question:'Koppel elk detail aan wat het vertelt.',opts:['Alles goed gekoppeld','Nog niet'],c:0,pairIds:ids,pairL:pl,pairR:pr,pairP:'Koppel elk detail aan wat het vertelt. Tik eerst links en daarna rechts.',exp:TG[r]+'Goed gekoppeld!',also:[]}); types.push('pair');
-    const B=CL(TRACKS.n3.rounds[r].big); B.details.push(L.stl);
+    const B=L.big||CL(TRACKS.n3.rounds[r].big); if(!L.big) B.details.push(L.stl);
     (fq('n3',r).b||[]).forEach((x,k)=>{ const tk=TFS['n3|b|'+r+'|'+k]; if(tk) TFS['pb4|b|'+r+'|'+k]=tk; });
     rounds.push({title:L.t[0],sub:L.t[1],q,big:B});
-    fmt[r]={q:types,b:(fq('n3',r).b||[]).slice(0,B.details.length-1).concat(['abc']),qtap,btap:CL(fq('n3',r).btap||{})}; });
+    fmt[r]=L.big?{q:types,b:B.details.map((_,k)=>L.btap&&L.btap[k]?'tap':'abc'),qtap,btap:L.btap||{}}:{q:types,b:(fq('n3',r).b||[]).slice(0,B.details.length-1).concat(['abc']),qtap,btap:CL(fq('n3',r).btap||{})}; });
   /* zoekplaat: Het Arnolfini-portret */
-  try{ IMGO=Object.assign(window.IMGO||{},{arn:'img/arn.jpg?v=1'}); }catch(e){}
+  try{ IMGO=Object.assign(window.IMGO||{},{arn:'img/arn.jpg?v=1',n4wr:'img/n4wr.jpg?v=1'}); }catch(e){}
   let AD=[]; try{ AD=CL((TRACKS.basis.rounds[0]||{}).big||{details:[]}).details.map(d=>{ delete d.pin; delete d.bonus; return d; }); }catch(e){}
   const BX=[[36,81,58,100],[38,5,45,14],[40,24,58,37],[0,84,17,100]];
   rounds.push({title:'Zoekplaat — Het Arnolfini-portret',sub:'Lees een heel schilderij',q:[],big:{img:'arn',t:'Het Arnolfini-portret',a:'Jan van Eyck',y:'1434',where:'National Gallery, Londen',s:'Van Eyck Arnolfini',
@@ -19904,7 +20060,7 @@ function splitDeel3(){ if(TRACKS.d3) return; const B=TRACKS.basis, M=TRACKS.mix;
       mv.forEach(([t,r,n])=>{ const a=K(r,t), b=K(n,'d3'); if(st.results&&st.results[a]){ st.results[b]=st.results[a]; delete st.results[a]; } if(st.bigRes&&st.bigRes[a]){ st.bigRes[b]=st.bigRes[a]; delete st.bigRes[a]; } });
       if(st.t==='basis'||st.t==='mix'){ if(Number.isInteger(st.r)&&st.r>=4){ st.r=(st.t==='mix'?st.r-4:st.r-2); st.t='d3'; } }
       st.migD3=1; save(); } }catch(e){ console.error(e); }
-  try{ if(window.buildPB2&&!TRACKS.pb2) buildPB2(); if(window.buildPB3&&!TRACKS.pb3) buildPB3(); if(window.buildPB4&&!TRACKS.pb4) buildPB4(); }catch(e){ console.error(e); }
+  try{ if(window.buildPB2&&!TRACKS.pb2) buildPB2(); if(window.buildPB3&&!TRACKS.pb3) buildPB3(); if(window.buildPB4&&!TRACKS.pb4) buildPB4(); if(window.buildPB56&&!TRACKS.pb5) buildPB56(); }catch(e){ console.error(e); }
   try{ if(!st.migPb){ if(st.t==='basis') st.t='pb'; if(st.lastT==='basis') st.lastT='pb'; st.migPb=1; save(); } }catch(e){}
   try{ ['pb2','pb3'].forEach(x=>{ if(TRACKS[x]&&!TRACK_ORDER.includes(x)) TRACK_ORDER.splice(TRACK_ORDER.indexOf('pb')+1+(x==='pb3'?1:0),0,x); }); }catch(e){}
   try{ if(!st.migPb23){ const m={mix:'pb2',d3:'pb3'}; if(m[st.t]){ st.t=m[st.t]; st.r=0; } if(m[st.lastT]) st.lastT=m[st.lastT]; st.migPb23=1; save(); } }catch(e){}
@@ -19943,7 +20099,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151380';
+const BUILD='202612151400';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
