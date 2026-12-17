@@ -1512,6 +1512,16 @@ painting:S(`<rect x="34" y="44" width="132" height="112" rx="2" fill="${G}" fill
 /* ---------- Links naar de echte schilderijen ---------- */
 const img = q => 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q);
 const wiki = q => 'https://nl.wikipedia.org/w/index.php?go=Ga&search=' + encodeURIComponent(q);
+window.museumLink=function(B){ try{ const w=String(B.where||''), q=encodeURIComponent((B.t||'').replace(/\s*\(.*?\)\s*/g,' ').trim()), qa=encodeURIComponent(((B.t||'')+' '+(B.a||'')).replace(/\s*\(.*?\)\s*/g,' ').trim()), qx=encodeURIComponent(String(B.a||B.t||'').replace(/\s*\(.*?\)\s*/g,' ').trim());
+  const M=[[/Rijksmuseum/i,'Rijksmuseum','https://www.rijksmuseum.nl/nl/collectie/zoeken?query='+q],[/Mauritshuis/i,'Mauritshuis','https://www.mauritshuis.nl/ontdek/zoeken?query='+q],[/National Gallery, Londen|National Gallery, London/i,'National Gallery','https://www.nationalgallery.org.uk/search?q='+qx],
+   [/Louvre/i,'Louvre','https://collections.louvre.fr/recherche?q='+qx],[/Prado/i,'Prado','https://www.museodelprado.es/en/the-collection/art-works?search='+qx],[/Uffizi|Pitti/i,'Uffizi','https://www.uffizi.it/en/search?q='+qx],
+   [/Metropolitan|The Met\b|Met Cloisters/i,'The Met','https://www.metmuseum.org/art/collection/search?q='+qx],[/Kunsthistorisches/i,'Kunsthistorisches Museum','https://www.khm.at/en/search/?q='+qx],[/Alte Pinakothek|München/i,'Pinakotheken','https://www.sammlung.pinakothek.de/en/search?q='+qx],
+   [/Van Gogh Museum/i,'Van Gogh Museum','https://www.vangoghmuseum.nl/nl/zoeken?q='+q],[/Kröller-Müller/i,'Kröller-Müller','https://krollermuller.nl/nl/zoeken?q='+q],[/Frans Hals Museum/i,'Frans Hals Museum','https://www.franshalsmuseum.nl/nl/zoeken/?q='+q],
+   [/Gemäldegalerie|Berlijn|Berlin/i,'Gemäldegalerie','https://recherche.smb.museum/?language=nl&query='+qx],[/Hermitage/i,'Hermitage','https://www.hermitagemuseum.org/wps/portal/hermitage/search?q='+qx],[/Vaticaan|Vatican/i,'Vaticaanse Musea','https://www.museivaticani.va/content/museivaticani/en/search.html?q='+qx],
+   [/Tate/i,'Tate','https://www.tate.org.uk/search?q='+qx],[/Orsay/i,'Musée d’Orsay','https://www.musee-orsay.fr/en/search?search_api_fulltext='+qx],[/Museo Nacional|Thyssen/i,'Thyssen','https://www.museothyssen.org/en/search?search='+qx],[/LACMA/i,'LACMA','https://collections.lacma.org/search/site/'+qx]];
+  for(const [re,n,u] of M) if(re.test(w)) return {n,u};
+  return {n:'Wikipedia',u:'https://nl.wikipedia.org/w/index.php?go=Ga&search='+qa}; }catch(e){ return {n:'Wikipedia',u:'https://nl.wikipedia.org'}; } };
+
 
 /* ---------- De vragen ---------- */
 const BASIS_ROUNDS = [
@@ -18091,7 +18101,7 @@ function big(){
     h += `<div class="mw-intro"><div class="mw-pic" onclick="lb('${B.img}','${artLbCap(B)}')"><img src="${P(B.img)}" data-pk="${B.img}" alt="${esc(B.t)}"><span class="mw-zoom">⤢ Inzoomen</span></div>
       <div class="mw-txt"><div class="mw-cap"><b>${B.a||''}</b><div class="meta"><i>${B.t||''}</i>${B.y?' ('+B.y+')':''}${artWhere(B)?` · ${artWhere(B)}`:''}</div></div>
       <p class="mw-lead">${B.intro}</p>
-      <div class="mw-meta"><span>🔍 ${n} details om te ontdekken</span><a href="${wiki(B.s)}" target="_blank" rel="noopener">Meer op Wikipedia ↗</a></div></div></div>
+      <div class="mw-meta"><span>🔍 ${n} details om te ontdekken</span>${(()=>{ const L=museumLink(B); return L.n==='Wikipedia'?`<a href="${wiki(B.s||(B.t+' '+(B.a||'')))}" target="_blank" rel="noopener">Meer op Wikipedia ↗</a>`:`<a href="${L.u}" target="_blank" rel="noopener">Bekijk bij ${L.n} ↗</a> · <a href="${wiki(B.s||(B.t+' '+(B.a||'')))}" target="_blank" rel="noopener">Wikipedia</a>`; })()}</div></div></div>
       ${nextBar('Start de speurtocht →','nav(1)',null)}`;
   } else if(st.bigStep<n){
     const D=B.details[st.bigStep], a=(st.bigStep in bres(st.r))?bres(st.r)[st.bigStep]:null;
@@ -20111,7 +20121,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151420';
+const BUILD='202612151430';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
