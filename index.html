@@ -1424,7 +1424,7 @@ html:not(.fs-k) .fade:has(.fm-duo:not(.done))>.fm-tag{display:inline-block;verti
 html:not(.fs-k) .fade:has(.fm-duo:not(.done)) .context{padding:6px 10px!important;margin:6px 0!important;font-size:13px!important}
 html:not(.fs-k) .fade:has(.fm-duo:not(.done)) .context b{font-size:13px!important}
 html:not(.fs-k) .fade:has(.fm-duo:not(.done))>p,html:not(.fs-k) .fade:has(.fm-duo:not(.done)) .fm-p{font-size:15px!important;margin:6px 0!important}
-html:not(.fs-k) body .fade:has(.fm-duo:not(.done)) .photo img{max-height:max(260px,calc(100svh - 360px))!important;min-height:0!important}}@media(min-width:900px){.fm-tapimg:not(.done) img{max-height:min(72vh,760px)!important}.fm-tapimg.done img{max-height:min(56vh,600px)!important}}</style>
+html:not(.fs-k) body .fade:has(.fm-duo:not(.done)) .photo img{max-height:max(260px,calc(100svh - 360px))!important;min-height:0!important}}@media(min-width:900px){.fm-tapimg:not(.done) img{max-height:min(72vh,760px)!important}.fm-tapimg.done img{max-height:min(56vh,600px)!important}}.zlb{height:100dvh!important;bottom:auto!important}.zl-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:5;width:44px;height:44px;border-radius:50%;border:0;background:var(--gold);color:#1a1408;font-size:1.25rem;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5)}.zl-bar{padding-bottom:calc(10px + env(safe-area-inset-bottom))!important}@media(min-width:900px){html:not(.fs-k) .mini>.photo img{max-height:calc(100svh - 70px)!important;width:auto;max-width:100%;margin:0 auto;display:block}html:not(.fs-k) .mini{top:16px}}@media(min-width:900px){html:not(.fs-k) .wrap:has(.fm-tapimg){max-width:1120px}}</style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -2497,7 +2497,7 @@ function hiFind2(k,width,ar){ return new Promise(res=>{ const m=workMeta(k); if(
   new MutationObserver(()=>{ clearTimeout(tm); tm=setTimeout(run,400); }).observe(document.documentElement,{childList:true,subtree:true});
   addEventListener('load',()=>setTimeout(run,800)); })();
 function lb(k,cap){ const d=document.createElement('div'); d.className='lb zlb';
-  d.innerHTML=`<div class="zl-stage"><img class="zl-img" src="${P(k)}" alt="" draggable="false"></div>
+  d.innerHTML=`<button class="zl-close" aria-label="Sluiten">✕</button><div class="zl-stage"><img class="zl-img" src="${P(k)}" alt="" draggable="false"></div>
    <div class="zl-bar"><div class="cap">${cap||''}</div><div class="zl-tools"><span class="zl-st"></span><button class="zl-b" data-z="-1" aria-label="Uitzoomen">−</button><button class="zl-b" data-z="1" aria-label="Inzoomen">+</button><button class="zl-b zl-x" aria-label="Sluiten">✕</button></div></div>
    <div class="zl-hint">Knijp of dubbeltik om in te zoomen</div>`;
   document.body.appendChild(d); const img=d.querySelector('.zl-img'), stage=d.querySelector('.zl-stage'), stl=d.querySelector('.zl-st');
@@ -2514,7 +2514,7 @@ function lb(k,cap){ const d=document.createElement('div'); d.className='lb zlb';
   stage.addEventListener('pointerup',up); stage.addEventListener('pointercancel',up);
   stage.addEventListener('wheel',e=>{ e.preventDefault(); zoomAt(sc*(e.deltaY<0?1.15:1/1.15),e.clientX,e.clientY); },{passive:false});
   d.querySelectorAll('.zl-b[data-z]').forEach(b=>b.onclick=ev=>{ ev.stopPropagation(); const r=stage.getBoundingClientRect(); zoomAt(sc*(+b.dataset.z>0?1.6:1/1.6),r.left+r.width/2,r.top+r.height/2); });
-  d.querySelector('.zl-x').onclick=()=>d.remove(); d.addEventListener('keydown',e=>{ if(e.key==='Escape') d.remove(); });
+  d.querySelector('.zl-x').onclick=()=>d.remove(); d.querySelector('.zl-close').onclick=()=>d.remove(); d.addEventListener('keydown',e=>{ if(e.key==='Escape') d.remove(); });
   setTimeout(()=>{ const h=d.querySelector('.zl-hint'); if(h) h.classList.add('gone'); },2600);
   stl.textContent='Scherpe versie zoeken…';
   hiFind(k,3000).then(u=>{ if(!u||!document.body.contains(d)){ stl.textContent=''; return; } const hi=new Image(); hi.onload=()=>{ if(!document.body.contains(d)) return; img.src=u; stl.textContent='Scherp'; setTimeout(()=>stl.textContent='',1500); }; hi.onerror=()=>{ stl.textContent=''; }; hi.src=u; }); }
@@ -17440,15 +17440,16 @@ window.buildPB3=function(){ try{ (function(){
     (fq(bt,br).b||[]).forEach((x,k)=>{ const tk=TFS[bt+'|b|'+br+'|'+k]; if(tk) TFS['pb3|b|'+r+'|'+k]=tk; });
     rounds.push({title:L.t[0], sub:L.t[1], q, big:B});
     fmt[r]={q:types, b:(fq(bt,br).b||[]).slice(0,nb).concat(L.add?['abc','abc']:['abc']), qtap, btap:CL(fq(bt,br).btap||{})}; });
-  /* zoekplaat: Bosch, de zeven hoofdzonden */
-  const DB=CL(TRACKS.d3.rounds[2].big), DD=DB.details;
-  rounds.push({title:'Zoekplaat — De zeven hoofdzonden', sub:'Lees een heel schilderij', q:[], big:{img:DB.img,t:DB.t,a:DB.a,y:DB.y,where:DB.where,s:DB.s||'',
-    intro:'Een tafelblad vol gewone mensen die het verkeerd doen. In het midden kijkt een oog je aan. Zoek wat Bosch je wil laten zien.',
-    details:[{d:'Iemand bewondert zichzelf in een spiegel. Een duiveltje houdt hem vast. Zoek de <b>hoogmoed</b>.', q:'Zoek de hoogmoed', opts:['Gevonden','Iets anders'], c:0, e:'Rechtsonder: een vrouw met een mooie hoofdtooi kijkt in de spiegel die een duivel ophoudt. <b>Superbia</b>, de hoogmoed. De spiegel ken je al uit deel 1: ijdelheid.'},
-      {d:'Zoek nu de <b>gulzigheid</b>: iemand die eet en drinkt alsof er geen morgen is.', q:'Zoek de gulzigheid', opts:['Gevonden','Iets anders'], c:0, e:'Bovenaan: een dikke man schranst aan tafel, een ander drinkt uit een kan, een kind trekt aan zijn mouw. <b>Gula</b>, de gulzigheid.'},
-      Object.assign(CL(DD[0]),{}), Object.assign(CL(DD[3]),{}),
-      STIJL('Uit welke stijl komt dit werk?',['Noordelijke renaissance','Barok','Romaans'],0,'Werkplaats van Jheronimus Bosch, rond 1505–1510, in ’s-Hertogenbosch. <b>Noordelijke renaissance</b>, nog met veel middeleeuwse gedachten.')]}});
-  fmt[4]={q:[], b:['tap','tap','abc','abc','abc'], qtap:{}, btap:{0:{x:66,y:66,r:8,boxes:[[56,54,77,77]],p:'Iemand bewondert zichzelf in een spiegel. Zoek de <b>hoogmoed</b>. Tik erop.'},1:{x:48,y:25,r:8,boxes:[[38,13,57,37]],p:'Zoek de <b>gulzigheid</b>: iemand die eet en drinkt alsof er geen morgen is. Tik erop.'}}};
+  /* zoekplaat: Bruegel, De Nederlandse Spreekwoorden (scherp, rechtop) */
+  try{ IMGO=Object.assign(window.IMGO||{},{spw:'img/spw.jpg?v=1'}); }catch(e){}
+  const SP=CL(TRACKS.basis.rounds[3].big), SD=SP.details;
+  rounds.push({title:'Zoekplaat — De Nederlandse Spreekwoorden', sub:'Lees een heel schilderij', q:[], big:{img:'spw',t:SP.t,a:SP.a,y:SP.y,where:SP.where,s:SP.s||'',
+    intro:'Een dorp vol mensen die gekke dingen doen. Bruegel verstopte er meer dan honderd spreekwoorden in, en veel ervan gebruiken we nog steeds. Ga op zoek.',
+    details:[{d:'Ergens in het dorp <b>bedriegt een vrouw haar man</b>: ze hangt hem een blauwe mantel om. Zoek haar.', q:'Zoek de blauwe huik', opts:['Gevonden','Iets anders'], c:0, e:'In het midden: een vrouw in het rood hangt haar man een <b>blauwe huik</b> om. Het schilderij heette vroeger zelfs <i>De blauwe huik</i>.'},
+      {d:'Zoek nu iemand die <b>met zijn hoofd tegen de muur</b> loopt.', q:'Zoek de koppige man', opts:['Gevonden','Iets anders'], c:0, e:'Linksonder rent een man in een half harnas met zijn hoofd tegen een muur. Dat zeggen we nog steeds.'},
+      ...SD.map(x=>CL(x)),
+      STIJL('Uit welke stijl komt dit werk?',['Noordelijke renaissance','Barok','Romaans'],0,'Pieter Bruegel de Oude, Antwerpen, 1559. Volkse taferelen vol details: <b>Noordelijke renaissance</b>.')]}});
+  fmt[4]={q:[], b:['tap','tap'].concat(SD.map(()=>'abc'),['abc']), qtap:{}, btap:{0:{x:47,y:76,r:7,boxes:[[41,64,53,89]],p:'Ergens <b>bedriegt een vrouw haar man</b>: ze hangt hem een blauwe mantel om. Tik op haar.'},1:{x:17,y:83,r:6,boxes:[[11,73,23,93]],p:'Zoek iemand die <b>met zijn hoofd tegen de muur</b> loopt. Tik erop.'}}};
   FMT_T.pb3=fmt;
   TRACKS.pb3={id:'pb3', name:'Proef deel 3', eyebrow:'Proef · Deel 3', title:'Proef: Deel 3 — De taal van het beeld', rank:'Kenner', grand:'Iconoloog', icon:'eye',
     desc:'Testversie. Niet alleen voorwerpen vertellen iets: ook <b>kleur, gebaar, plaats en licht</b>. Elke les begint met twee opwarmers, daarna 5 opdrachten en een meesterwerk dat afsluit met een stijlvraag. Aan het eind: een zoekplaat van Bosch.',
@@ -19808,7 +19809,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151335';
+const BUILD='202612151345';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
