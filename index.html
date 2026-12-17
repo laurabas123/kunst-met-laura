@@ -20191,7 +20191,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151480';
+const BUILD='202612151485';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -20990,6 +20990,71 @@ try{ (function(){
   try{ T.desc=(T.desc||'').replace('Van antieke goden tot Bernini en Rodin','Van antieke goden via Bernini en Canova tot Rodin'); }catch(e){}
 })(); }catch(e){ console.error('BD4',e); }
 /* BD4 end */
+/* OPTFIX start: moeilijkere afleiders (nachtronde 18-12) */
+try{ (function(){
+  window.OPTFIX=window.OPTFIX||{};
+  function fixOne(o,M){ if(!o||!Array.isArray(o.opts)||o.pairIds||typeof o.c!=='number') return; const ok=o.opts[o.c]; const F=M[ok]; if(!F||F.length!==o.opts.length-1) return; let k=0; o.opts=o.opts.map((x,i)=>i===o.c?x:F[k++]); }
+  window.optFixAll=function(){ try{ Object.keys(OPTFIX).forEach(t=>{ const T=TRACKS[t], M=OPTFIX[t]; if(!T) return; T.rounds.forEach(R=>{ (R.q||[]).forEach(o=>fixOne(o,M)); ((R.big||{}).details||[]).forEach(o=>fixOne(o,M)); }); }); }catch(e){ console.error('optfix',e); } };
+  const _st=setTrack; setTrack=function(id){ try{ optFixAll(); }catch(e){} return _st.apply(this,arguments); };
+  addEventListener('load',()=>setTimeout(optFixAll,50));
+})(); }catch(e){ console.error('OPTFIX',e); }
+/* OPTFIX end */
+/* OPTFIX data start */
+OPTFIX.handel={
+'Het leven is kort en breekbaar':['Onschuld: een kind ziet de wereld nog zuiver','IJdelheid: de jongen pronkt met zijn kunstje'],
+'Liefde en verleiding':['Vruchtbaarheid binnen het huwelijk','Overvloed en goede tijden'],
+'Uit de Perzische Golf en de zee bij India en Ceylon':['Uit Venetië, waar glasblazers ze namaakten','Uit de Caribische Zee, met schepen van de WIC'],
+'Een oosters tapijt':['Een Indiase sits van bedrukt katoen','Een Vlaams wandtapijt'],
+'Uit Amerika: Europeanen leerden het roken van de inheemse bevolking':['Uit West-Afrika: Portugezen leerden het kauwen aan de Guinese kust','Uit Perzië, via de Levanthandel met Smyrna'],
+'Een duur, exotisch dier uit verre landen: een teken van rijkdom':['Een papegaai praat na: hij staat voor kletspraat en roddel','Een vogel in huis stond voor de zuiverheid van de bruid'],
+'Kinderen nemen het slechte voorbeeld van hun ouders over':['Kinderen leerden vroeg roken, want tabak zou beschermen tegen de pest','Ouders horen hun kinderen te leren genieten van het leven'],
+'Ook gewone burgers konden nu luxe uit verre landen kopen':['Zulke kleden lagen eigenlijk voor het altaar in de kerk','De familie handelde zelf in Perzische tapijten'],
+'Hollandse Gouden Eeuw':['Vlaamse barok','Hollands classicisme'],
+'Uit Amerika':['Uit Turkije','Uit West-Afrika'],
+'Als exotisch pronkstuk uit verre landen':['Als teken van Maria’s zuiverheid','Om gasten te vermaken met nagepraat'],
+'Uit Japan: de VOC bracht zulke ‘Japonse rocken’ mee':['Uit Turkije: het waren kaftans van Ottomaanse kooplieden','Uit Perzië, via de zijdehandel op Isfahan'],
+'Over één bewaakte brug':['Alleen per sloep, op vaste handelsdagen','Te voet, mits ze Japanse kleding droegen'],
+'Ze zochten een noordelijke route naar China en Indië':['Ze jaagden op walrussen voor het ivoor van hun slagtanden','Ze zochten nieuwe walvisgronden bij Spitsbergen'],
+'Hij regelde handel en vrije doorgang voor Hollandse schepen':['Hij was lijfarts van de sultan en diens hof','Hij leidde de bouw van Ottomaanse oorlogsschepen'],
+'Een Chinese koopman':['Een Javaanse vorst op bezoek','Een Japanse handelaar uit Nagasaki'],
+'Een kaketoe van de Molukken':['Een ara uit Brazilië','Een paradijsvogel uit Nieuw-Guinea'],
+'Uit Zuid-Amerika, via Portugese zeelieden':['Van Java zelf: hij groeide er al eeuwen','Uit Zuid-China, met de jonkhandel'],
+'Het was een stad van veel volken':['Javanen mochten er niet in; alleen Chinezen en Europeanen','Het was een Hollandse stad, met Aziaten alleen als bediende'],
+'Uit Japan, met de VOC':['Uit Turkije, met de Levanthandel','Uit Perzië, via Isfahan'],
+'Uit China, met de schepen van de VOC':['Uit Delft, waar men het al vroeg maakte','Uit Korea, via Japanse handelaren'],
+'Er gingen munten uit veel landen rond; wegen liet zien of er niets was afgeknipt':['Munten werden naar gewicht geteld, niet per stuk','Belasting werd geheven naar het gewicht van je geld'],
+'Vrouwen dreven vaak zelf een kraam, winkel of handel':['Ja, maar alleen omdat de mannen op zee waren','Nee: de vrouwen zijn een allegorie van de Overvloed'],
+'Uit de tuinen rond de stad, per schuit aangevoerd':['Uit de Zuidelijke Nederlanden, met de trekschuit','Uit Westfalen, over de Rijn'],
+'Het was de Waag: daar werden goederen gewogen en belast':['Het was het oude stadhuis','Het was de Korenbeurs van de graanhandel'],
+'Handel: kopen, verkopen en vervoeren':['De intocht van een buitenlandse gezant','De jaarlijkse kermis in september'],
+'Er werden aandelen verhandeld, zoals die van de VOC':['Er werd voor het eerst met papiergeld betaald','Alleen leden van het kooplieden­gilde mochten er handelen'],
+'Om te zien of de munten echt en compleet waren':['Om de belasting op goud te berekenen','Omdat munten naar gewicht werden geteld, niet per stuk'],
+'In Nederlands-Brazilië':['In Suriname','Op Curaçao'],
+'Zijn naam is niet bekend; hij staat er als teken van de rijkdom van de familie':['Hij was tot slaaf gemaakt; slavernij was in Haarlem gewoon toegestaan','Hij was een pleegzoon, geportretteerd als lid van de familie'],
+'Een tot slaaf gemaakte bediende':['Een Javaanse bediende in loondienst','Een Chinese koopman die hen vergezelde'],
+'Tot slaaf gemaakte Afrikanen; in Suriname werd de slavernij pas in 1863 afgeschaft':['Vrije Afrikanen: de slavernij was in 1814 al verboden','Contractarbeiders uit Java en India'],
+'Het is een van de vroegste portretten van een Afrikaanse man als persoon in de Europese kunst':['Het is een studie voor koning Balthasar in een Aanbidding der Koningen','Het is een portret van een Afrikaanse gezant bij de paus'],
+'De drie koningen stonden voor de drie bekende werelddelen, ook Afrika':['Volgens de Bijbel kwam een van de koningen uit Ethiopië','Om te laten zien dat hij uit een ver, onbekend land kwam'],
+'De macht en status van Pranger, met de bediende als bezit':['Dat Pranger de bediende had vrijgekocht','Een eerbetoon aan de Afrikaanse handelspartners van de WIC'],
+'Opperkoopman van de VOC in Batavia':['Gouverneur-generaal van Nederlands-Indië','Bewindhebber van de VOC in Amsterdam'],
+'Ze was half Japans: haar moeder was een Japanse vrouw':['Ze was de dochter van gouverneur-generaal Maetsuycker','Ze kwam uit Amsterdam en werkte als tolk in het Maleis'],
+'Tot slaaf gemaakte bedienden van de familie':['Betaalde bedienden uit Bengalen','Kinderen uit het weeshuis van Batavia'],
+'De rijkdom en status van een koloniale familie':['Dat de familie vroom en deugdzaam leefde','Dat Cnoll binnenkort naar Holland zou terugkeren'],
+'Leven en liefde zijn kort en breekbaar':['Lichtzinnige liefde die niets kost','Kinderlijk plezier zonder zorgen'],
+'Ze waren zeldzaam en onvoorspelbaar: de strepen kwamen van een virus':['Ze kwamen alleen uit Turkije en waren daardoor schaars','Ze lieten zich alleen kweken in zware kleigrond'],
+'De tulpenmanie: mensen betaalden fortuinen voor één bol':['De handel in VOC-aandelen op de Beurs','De bloemenschilders, die te veel vroegen'],
+'Het Laatste Oordeel':['Een vanitas met een schedel','De bekering van Saulus'],
+'Alle aardse kennis en bezit is vergankelijk':['De eigenaar was cartograaf of zeevaarder','Het gezin had een zoon in dienst van de VOC'],
+'Als waarschuwing: wie geld aanbidt, vergeet God':['Mozes was een voorbeeld voor de leiders van de Opstand','Goudsmeden lieten het schilderen voor hun gildehuis'],
+'Mercurius, de god van de handel':['Perseus, met de gevleugelde helm van Hermes','Apollo, de god van de kunsten'],
+'De stedenmaagd van Amsterdam':['Europa, die de werelddelen ontvangt','Fortuna, de godin van het geluk'],
+'De rijkdom van Azië: specerijen, zijde en porselein':['Graan en hout uit de Oostzee','Zout en wijn uit Frankrijk'],
+'Het geweld en de slavernij waarmee de VOC winst maakte':['De bewindhebbers die het schilderij bestelden','De handelswaar zelf'],
+'Hollands classicisme':['Hollandse Gouden Eeuw','Rococo'],
+'Hij heette Thomas, net als zijn meester; verder weten we bijna niets':['Hij was een Ottomaanse gezant die Hees vergezelde','Hij was Hees’ eigen zoon, in oosterse kleding'],
+'Takken rood koraal uit de Middellandse Zee':['Gedroogde zeewaaiers uit de Caribische Zee','Wortels van een alruin, als rariteit']
+};
+/* OPTFIX data end */
 </script>
 </body>
 </html>
