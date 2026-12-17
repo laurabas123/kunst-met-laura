@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>Cursusoverzicht — voorstellen</title>
+<style>
+@font-face{font-family:Corm;src:url(fonts/corm.woff2)}@font-face{font-family:Hanken;src:url(fonts/hanken.woff2)}
+:root{--bg:#161b2b;--card:#212a45;--line:#2f3a5c;--gold:#d8b36a;--gold2:#e9cf8f;--txt:#f3ecdc;--mut:#a9b0c6;--ok:#7fae7a}
+*{box-sizing:border-box}body{margin:0;background:#0d111c;font-family:Hanken,system-ui;color:var(--txt)}
+.opt{display:none;padding:28px 34px 34px}.opt.on{display:block}
+.oh{display:flex;align-items:baseline;gap:14px;margin:0 0 18px}.oh b{font-family:Corm;font-size:34px;color:var(--gold2)}.oh span{color:var(--mut);font-size:16px}
+.row{display:flex;gap:30px;align-items:flex-start}
+.ph{width:390px;height:844px;border-radius:44px;background:var(--bg);border:10px solid #05070c;overflow:hidden;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.cap{color:var(--mut);font-size:14px;margin:10px 0 0;text-align:center;width:390px}
+.sb{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:15px;font-weight:600}
+.scr{padding:4px 18px 90px;height:calc(100% - 44px);overflow:hidden}
+.nav{position:absolute;bottom:0;left:0;right:0;height:78px;background:#121626;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;font-size:12px;color:var(--mut)}
+.nav i{display:block;font-style:normal;font-size:20px;text-align:center;margin-bottom:3px}.nav .on{color:var(--gold)}
+h1{font-family:Corm;font-weight:600;font-size:34px;margin:6px 0 4px}h2{font-family:Corm;font-weight:600;font-size:24px;margin:16px 0 8px}
+.mut{color:var(--mut)}.sm{font-size:13px}
+.bar{height:6px;border-radius:4px;background:#2b3350;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#b8914a,var(--gold2))}
+.btn{display:block;text-align:center;background:linear-gradient(180deg,#e6c681,#c9a24e);color:#1a1d2a;font-weight:700;border-radius:24px;padding:12px;font-size:15px}
+.back{color:var(--gold);font-size:15px;margin:6px 0}
+/* A */
+.hero{border-radius:18px;overflow:hidden;position:relative;height:170px;margin:12px 0 6px}
+.hero img{width:100%;height:100%;object-fit:cover;filter:brightness(.55)}.hero .in{position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero small{color:var(--gold2);font-size:12px;letter-spacing:.04em}.hero b{font-family:Corm;font-size:24px}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.li .ic{width:46px;height:46px;border-radius:12px;overflow:hidden;flex:none}.li .ic img{width:100%;height:100%;object-fit:cover}
+.li .tx{flex:1;min-width:0}.li .tx b{display:block;font-size:16px}.li .tx span{font-size:13px;color:var(--mut)}
+.ring{width:42px;height:42px;flex:none;position:relative}.ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.chev{color:var(--mut);font-size:20px}
+.dl{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}
+.dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none;border:2px solid var(--line);color:var(--mut)}
+.dot.done{background:var(--gold);border-color:var(--gold);color:#1a1d2a}.dot.cur{border-color:var(--gold);color:var(--gold2)}
+.dl .tx{flex:1}.dl .tx b{display:block;font-size:15px}.dl .tx span{font-size:12px;color:var(--mut)}
+.tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:10px;background:rgba(216,179,106,.18);color:var(--gold2)}
+/* B */
+.seg{display:flex;background:#1c2338;border-radius:14px;padding:4px;gap:4px;margin:10px 0 14px}.seg span{flex:1;text-align:center;padding:8px 2px;border-radius:10px;font-size:13px;color:var(--mut)}.seg .on{background:var(--card);color:var(--txt);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border-radius:16px;overflow:hidden;background:var(--card);position:relative}
+.tile img{width:100%;height:112px;object-fit:cover;display:block}.tile .in{padding:10px 12px 12px}.tile b{font-size:15px;display:block;line-height:1.2}.tile span{font-size:12px;color:var(--mut);display:block;margin:3px 0 8px}
+.tile .chk{position:absolute;top:8px;right:8px;background:var(--gold);color:#1a1d2a;border-radius:10px;font-size:11px;font-weight:700;padding:2px 7px}
+.tile.cur{outline:2px solid var(--gold)}
+.dh{border-radius:18px;overflow:hidden;position:relative;height:150px;margin:6px 0 12px}.dh img{width:100%;height:100%;object-fit:cover;filter:brightness(.5)}.dh .in{position:absolute;inset:0;padding:14px;display:flex;flex-direction:column;justify-content:flex-end}.dh b{font-family:Corm;font-size:26px}
+.steps{display:flex;gap:6px;margin:8px 0 14px}.steps i{flex:1;height:8px;border-radius:4px;background:#2b3350}.steps i.d{background:var(--gold)}.steps i.c{background:linear-gradient(90deg,var(--gold) 30%,#2b3350 30%)}
+.lesc{background:var(--card);border-radius:14px;padding:12px 14px;margin:0 0 8px;display:flex;gap:12px;align-items:center}.lesc .tx{flex:1}.lesc b{font-size:15px;display:block}.lesc span{font-size:12px;color:var(--mut)}
+/* C */
+.pick{display:grid;gap:10px;margin-top:12px}
+.pk{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:12px}
+.pk .em{width:54px;height:54px;border-radius:14px;overflow:hidden;flex:none}.pk .em img{width:100%;height:100%;object-fit:cover}
+.pk .tx{flex:1}.pk b{font-family:Corm;font-size:22px;display:block;line-height:1.1}.pk span{font-size:12px;color:var(--mut)}
+.pk .mini{display:flex;gap:3px;margin-top:6px}.pk .mini i{width:16px;height:5px;border-radius:3px;background:#2b3350}.pk .mini i.d{background:var(--gold)}
+.path{position:relative;margin:10px 0 0 6px;padding-left:28px}.path:before{content:'';position:absolute;left:14px;top:10px;bottom:10px;width:3px;background:#2b3350}
+.st{position:relative;margin:0 0 14px}.st .m{position:absolute;left:-28px;top:4px;width:31px;height:31px;border-radius:50%;background:#2b3350;border:3px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--mut)}
+.st.d .m{background:var(--gold);color:#1a1d2a}.st.c .m{background:var(--bg);border-color:var(--gold);color:var(--gold2)}
+.st .cd{background:var(--card);border-radius:14px;padding:11px 13px;margin-left:12px}.st.c .cd{outline:2px solid var(--gold)}.st .cd b{font-size:15px;display:block}.st .cd span{font-size:12px;color:var(--mut)}
+.st.l .cd{opacity:.55}
+</style></head><body>
+
+<!-- ========== A ========== -->
+<div class="opt" id="A"><div class="oh"><b>A · Rustige lijst</b><span>Eén lijst met onderwerpen, ring met voortgang, bovenaan "ga verder"</span></div>
+<div class="row"><div><div class="ph"><div class="sb"><span>8:35</span><span>●●● ▮</span></div><div class="scr">
+<h1>Leren</h1>
+<div class="hero"><img src="img/kg1b.jpg"><div class="in"><small>GA VERDER</small><b>Middeleeuwen · Les 6</b><span class="sm mut" style="color:#ddd">Kunstgeschiedenis · nog 1 les</span></div></div>
+<h2>Onderwerpen</h2>
+<div class="li"><div class="ic"><img src="img/b1.jpg"></div><div class="tx"><b>Symboliek in de kunst</b><span>Deel 5 van 7 · 4 delen af</span></div><svg class="ring" viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" fill="none" stroke="#2b3350" stroke-width="5"/><circle cx="21" cy="21" r="17" fill="none" stroke="#d8b36a" stroke-width="5" stroke-dasharray="64 107" transform="rotate(-90 21 21)"/><text x="21" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#f3ecdc">60%</text></svg><span class="chev">›</span></div>
+<div class="li"><div class="ic"><img src="img/kg1b.jpg"></div><div class="tx"><b>Kunstgeschiedenis</b><span>Middeleeuwen · 1 van 10 af</span></div><svg class="ring" viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" fill="none" stroke="#2b3350" stroke-width="5"/><circle cx="21" cy="21" r="17" fill="none" stroke="#d8b36a" stroke-width="5" stroke-dasharray="18 107" transform="rotate(-90 21 21)"/><text x="21" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#f3ecdc">17%</text></svg><span class="chev">›</span></div>
+<div class="li"><div class="ic"><img src="img/yB.jpg"></div><div class="tx"><b>Specialisaties</b><span>7 onderwerpen · Mythologie 4/8</span></div><svg class="ring" viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" fill="none" stroke="#2b3350" stroke-width="5"/><circle cx="21" cy="21" r="17" fill="none" stroke="#d8b36a" stroke-width="5" stroke-dasharray="14 107" transform="rotate(-90 21 21)"/><text x="21" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#f3ecdc">13%</text></svg><span class="chev">›</span></div>
+<div class="li"><div class="ic"><img src="img/k11a.jpg"></div><div class="tx"><b>Hollandse glorie</b><span>8 lessen · met Rembrandt</span></div><svg class="ring" viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" fill="none" stroke="#2b3350" stroke-width="5"/></svg><span class="chev">›</span></div>
+<div class="li"><div class="ic"><img src="img/av_notredame.jpg"></div><div class="tx"><b>Gevorderden</b><span>Romaans en gotiek · nieuw</span></div><span class="tag">NIEUW</span><span class="chev">›</span></div>
+</div><div class="nav"><span><i>▢</i>Vandaag</span><span class="on"><i>📖</i>Leren</span><span><i>▣</i>Verhalen</span><span><i>🏛</i>Musea</span><span><i>◯</i>Jij</span></div></div><p class="cap">Overzicht: vijf onderwerpen, geen raster van 30 kaarten</p></div>
+<div><div class="ph"><div class="sb"><span>8:35</span><span>●●● ▮</span></div><div class="scr">
+<div class="back">‹ Leren</div><h1>Symboliek in de kunst</h1><p class="mut sm" style="margin:0 0 10px">Eén doorlopende cursus in zeven delen. Je bent bij deel 5.</p>
+<div class="bar" style="margin-bottom:12px"><i style="width:60%"></i></div>
+<div class="dl"><div class="dot done">✓</div><div class="tx"><b>Deel 1 · De basis</b><span>Voltooid · oorkonde Iconoloog</span></div></div>
+<div class="dl"><div class="dot done">✓</div><div class="tx"><b>Deel 2 · Verdieping</b><span>Voltooid</span></div></div>
+<div class="dl"><div class="dot done">✓</div><div class="tx"><b>Deel 3 · Verhalen en kijken</b><span>Voltooid</span></div></div>
+<div class="dl"><div class="dot done">✓</div><div class="tx"><b>Deel 4 · Meesterlijk kijken</b><span>Voltooid</span></div></div>
+<div class="dl"><div class="dot cur">5</div><div class="tx"><b>Deel 5 · Door de eeuwen I</b><span>1 van 4 lessen · volgende: Les 2</span></div><span class="tag">NU</span></div>
+<div class="dl"><div class="dot">6</div><div class="tx"><b>Deel 6 · Door de eeuwen II</b><span>Opent na de meesterproef van deel 5</span></div></div>
+<div class="dl"><div class="dot">7</div><div class="tx"><b>Deel 7 · Kennersblik</b><span>Opent na deel 6</span></div></div>
+<div style="margin-top:16px" class="btn">Ga verder met Deel 5 · Les 2</div>
+</div><div class="nav"><span><i>▢</i>Vandaag</span><span class="on"><i>📖</i>Leren</span><span><i>▣</i>Verhalen</span><span><i>🏛</i>Musea</span><span><i>◯</i>Jij</span></div></div><p class="cap">Na tikken: de delen onder elkaar, met één knop om verder te gaan</p></div></div></div>
+
+<!-- ========== B ========== -->
+<div class="opt" id="B"><div class="oh"><b>B · Tabbladen met tegels</b><span>Bovenaan kiezen tussen cursussen, daaronder grote tegels met een schilderij</span></div>
+<div class="row"><div><div class="ph"><div class="sb"><span>8:35</span><span>●●● ▮</span></div><div class="scr">
+<h1>Leren</h1>
+<div class="seg"><span class="on">Symboliek</span><span>Kunst&shy;geschiedenis</span><span>Specialisaties</span><span>Meer</span></div>
+<div class="grid">
+<div class="tile"><img src="img/b1.jpg"><div class="chk">✓</div><div class="in"><b>De basis</b><span>Voltooid</span><div class="bar"><i style="width:100%"></i></div></div></div>
+<div class="tile"><img src="img/mB.jpg"><div class="chk">✓</div><div class="in"><b>Verdieping</b><span>Voltooid</span><div class="bar"><i style="width:100%"></i></div></div></div>
+<div class="tile"><img src="img/b3.jpg"><div class="chk">✓</div><div class="in"><b>Verhalen en kijken</b><span>Voltooid</span><div class="bar"><i style="width:100%"></i></div></div></div>
+<div class="tile"><img src="img/pB.jpg"><div class="chk">✓</div><div class="in"><b>Meesterlijk kijken</b><span>Voltooid</span><div class="bar"><i style="width:100%"></i></div></div></div>
+<div class="tile cur"><img src="img/nB.jpg"><div class="in"><b>Door de eeuwen I</b><span>1/4 lessen · nu bezig</span><div class="bar"><i style="width:25%"></i></div></div></div>
+<div class="tile" style="opacity:.6"><img src="img/hh2.jpg"><div class="in"><b>Door de eeuwen II</b><span>🔒 na deel 5</span><div class="bar"><i style="width:0"></i></div></div></div>
+</div></div><div class="nav"><span><i>▢</i>Vandaag</span><span class="on"><i>📖</i>Leren</span><span><i>▣</i>Verhalen</span><span><i>🏛</i>Musea</span><span><i>◯</i>Jij</span></div></div><p class="cap">Overzicht: tik bovenaan een onderwerp, zie alleen die delen</p></div>
+<div><div class="ph"><div class="sb"><span>8:35</span><span>●●● ▮</span></div><div class="scr">
+<div class="back">‹ Symboliek</div>
+<div class="dh"><img src="img/nB.jpg"><div class="in"><span class="sm" style="color:var(--gold2)">DEEL 5 VAN 7</span><b>Symbolen door de eeuwen I</b></div></div>
+<div class="steps"><i class="d"></i><i class="c"></i><i></i><i></i><i></i></div>
+<div class="lesc"><div class="dot done">✓</div><div class="tx"><b>Les 1 · Middeleeuwen</b><span>7/7 goed</span></div></div>
+<div class="lesc" style="outline:2px solid var(--gold)"><div class="dot cur">2</div><div class="tx"><b>Les 2 · Verborgen symbolen in het noorden</b><span>Ongeveer 5 minuten</span></div></div>
+<div class="lesc"><div class="dot">3</div><div class="tx"><b>Les 3 · Renaissance</b><span>Daarna</span></div></div>
+<div class="lesc"><div class="dot">4</div><div class="tx"><b>Les 4 · Barok</b><span>Daarna</span></div></div>
+<div class="lesc"><div class="dot">★</div><div class="tx"><b>Meesterproef</b><span>8 van 10 goed om deel 6 te openen</span></div></div>
+<div class="btn" style="margin-top:12px">Start Les 2</div>
+</div><div class="nav"><span><i>▢</i>Vandaag</span><span class="on"><i>📖</i>Leren</span><span><i>▣</i>Verhalen</span><span><i>🏛</i>Musea</span><span><i>◯</i>Jij</span></div></div><p class="cap">Na tikken: het deel met een groot schilderij en de lessen eronder</p></div></div></div>
+
+<!-- ========== C ========== -->
+<div class="opt" id="C"><div class="oh"><b>C · Leerpad</b><span>Kies een onderwerp, dan zie je je route als pad met medailles</span></div>
+<div class="row"><div><div class="ph"><div class="sb"><span>8:35</span><span>●●● ▮</span></div><div class="scr">
+<h1>Waar wil je mee verder?</h1>
+<div class="pick">
+<div class="pk"><div class="em"><img src="img/b1.jpg"></div><div class="tx"><b>Symboliek</b><span>Deel 5 van 7</span><div class="mini"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i></div></div><span class="chev">›</span></div>
+<div class="pk"><div class="em"><img src="img/kg1b.jpg"></div><div class="tx"><b>Kunstgeschiedenis</b><span>Middeleeuwen · nog 1 les</span><div class="mini"><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><span class="chev">›</span></div>
+<div class="pk"><div class="em"><img src="img/yB.jpg"></div><div class="tx"><b>Specialisaties</b><span>Mythologie 4/8 · Heiligen 1/6</span></div><span class="chev">›</span></div>
+<div class="pk"><div class="em"><img src="img/k11a.jpg"></div><div class="tx"><b>Hollandse glorie</b><span>Nog niet begonnen</span></div><span class="chev">›</span></div>
+<div class="pk"><div class="em"><img src="img/av_notredame.jpg"></div><div class="tx"><b>Gevorderden</b><span>Nieuw: gebouwen leren lezen</span></div><span class="tag">NIEUW</span></div>
+<div class="pk"><div class="em"><img src="img/q13a.jpg"></div><div class="tx"><b>Musea</b><span>Bereid je museumbezoek voor</span></div><span class="chev">›</span></div>
+</div></div><div class="nav"><span><i>▢</i>Vandaag</span><span class="on"><i>📖</i>Leren</span><span><i>▣</i>Verhalen</span><span><i>🏛</i>Musea</span><span><i>◯</i>Jij</span></div></div><p class="cap">Overzicht: zes grote keuzes, elk met een mini-voortgang</p></div>
+<div><div class="ph"><div class="sb"><span>8:35</span><span>●●● ▮</span></div><div class="scr">
+<div class="back">‹ Alle onderwerpen</div><h1>Kunstgeschiedenis</h1><p class="mut sm" style="margin:0 0 6px">Van de middeleeuwen tot de moderne kunst · elke dag één les</p>
+<div class="path">
+<div class="st c"><div class="m">1</div><div class="cd"><b>Middeleeuwen</b><span>5/6 lessen · nog: Les 6</span><div class="bar" style="margin-top:6px"><i style="width:83%"></i></div></div></div>
+<div class="st d"><div class="m">✓</div><div class="cd"><b>Vroege renaissance</b><span>Voltooid</span></div></div>
+<div class="st"><div class="m">3</div><div class="cd"><b>Noordelijke renaissance</b><span>0/5 lessen</span></div></div>
+<div class="st"><div class="m">4</div><div class="cd"><b>Hoogrenaissance</b><span>0/5 lessen</span></div></div>
+<div class="st l"><div class="m">5</div><div class="cd"><b>Maniërisme</b><span>🔒 na Hoogrenaissance</span></div></div>
+<div class="st l"><div class="m">6</div><div class="cd"><b>Barok</b><span>🔒</span></div></div>
+</div>
+<div class="btn" style="margin-top:6px">Ga verder: Middeleeuwen · Les 6</div>
+</div><div class="nav"><span><i>▢</i>Vandaag</span><span class="on"><i>📖</i>Leren</span><span><i>▣</i>Verhalen</span><span><i>🏛</i>Musea</span><span><i>◯</i>Jij</span></div></div><p class="cap">Na tikken: je route als pad, waar je bent licht op</p></div></div></div>
+<script>const o=(location.hash||'#A').slice(1);document.getElementById(o).classList.add('on');</script>
+</body></html>
