@@ -16535,7 +16535,7 @@ for(const m of EXTRA_MUSEUMS){ TRACKS[m.id]=m; if(m.theme) THEMES[m.id]=m.theme;
 const TRACK_ORDER = ['basis','kenner','mix','n3','deugden','bijbel','myth','ge','hg','kg','stijl','rijks','maur',...EXTRA_MUSEUMS.map(m=>m.id)];
 let ROUNDS = BASIS_ROUNDS, BADGES = BASIS_BADGES;
 function setTrack(id){ if(!TRACKS[id]) id='basis'; st.t=id; ROUNDS=TRACKS[id].rounds; BADGES=TRACKS[id].badges; if(TRACKS[id].bundle) ensureBundle(TRACKS[id].bundle); }
-const trackDone = t => (t==='pb'&&TRACKS.basis.rounds.slice(0,4).every((_,r)=>roundComplete(r,'basis')))||(t==='pb2'&&TRACKS.mix&&TRACKS.mix.rounds.every((_,r)=>roundComplete(r,'mix')))||(t==='pb3'&&TRACKS.d3&&TRACKS.d3.rounds.every((_,r)=>roundComplete(r,'d3')))||TRACKS[t].rounds.every((_,r)=>roundComplete(r,t));
+const trackDone = t => (t==='pb'&&TRACKS.basis.rounds.slice(0,4).every((_,r)=>roundComplete(r,'basis')))||(t==='pb2'&&TRACKS.mix&&TRACKS.mix.rounds.every((_,r)=>roundComplete(r,'mix')))||(t==='pb3'&&TRACKS.d3&&TRACKS.d3.rounds.every((_,r)=>roundComplete(r,'d3')))||(t==='pb4'&&TRACKS.n3&&TRACKS.n3.rounds.every((_,r)=>roundComplete(r,'n3')))||TRACKS[t].rounds.every((_,r)=>roundComplete(r,t));
 const trackPct = t => { const rs=TRACKS[t].rounds.filter(R=>!R.soon); return rs.reduce((s,_,r)=>s+roundPct(r,t),0)/rs.length; };
 const trackTier = t => { const p=trackPct(t); return p>=0.9?'goud':p>=0.6?'zilver':'brons'; };
 const trackProgress = t => { const rs=TRACKS[t].rounds; return rs.filter((_,r)=>roundComplete(r,t)).length; };
@@ -17455,6 +17455,71 @@ window.buildPB2=function(){ try{ (function(){
 })(); }catch(e){ console.error('PB2',e); } };
 /* PB2 end */
 /* PB3 start: proefversie deel 3 — de taal van het beeld */
+/* PB4 start: Deel 4 Meesterlijk kijken in de nieuwe opzet */
+window.buildPB4=function(){ try{ (function(){
+  if(TRACKS.pb4||!TRACKS.n3) return;
+  const CL=o=>JSON.parse(JSON.stringify(o));
+  const fq=(t,r)=>((FMT_T[t]||{})[r])||{q:[],b:[],qtap:{},btap:{}};
+  const RV='<span class="pbtag rv">Opwarmen</span>';
+  const TG=['<span class="pbtag">① Spiegels en blikken</span>','<span class="pbtag">② Licht in het donker</span>','<span class="pbtag">③ Liefde en verlangen</span>','<span class="pbtag">④ Macht in beeld</span>'];
+  const Q=(r,i)=>{ const q=CL(TRACKS.n3.rounds[r].q[i]); q.also=q.also||[]; q.icon=null; delete q.learn; return q; };
+  const AL=k=>{ for(const R of TRACKS.n3.rounds) for(const q of R.q) for(const x of (q.also||[])) if(x.img===k) return CL(x); return null; };
+  const WM=(img,question,opts,exp)=>({icon:null,name:'Opwarmen',in:AL(img)||CL(imgMeta(img)||{img}),question,opts,c:0,exp:RV+exp,warmUp:1,also:[]});
+  const STIJL=(q,opts,c,e)=>({d:'<b>Afsluiter:</b> uit welke stijl komt dit meesterwerk?',q,opts,c,e});
+  const LES=[
+   {t:['Les 1 — Spiegels en blikken','Wat een spiegel laat zien, en wat hij verzwijgt'],
+    warm:[WM('n3_2b','Opwarmen uit deel 1: een naakte vrouw houdt een spiegel vast. Wat betekent die spiegel hier?',['IJdelheid','Waarheid','Zelfkennis'],'Memling zet de spiegel in als waarschuwing: wie zichzelf bewondert, vergeet dat schoonheid voorbijgaat. <b>IJdelheid.</b>'),
+          WM('n3_13a','Opwarmen: in de spiegel van deze jonge vrouw glinsteren juwelen en munten. Waar waarschuwt Titiaan voor?',['Aardse rijkdom is vergankelijk','Hebzucht leidt tot armoede','Trouw is kostbaarder dan goud'],'Spiegel en schatten samen: een <b>vanitas</b>. Mooi en rijk zijn duurt niet eeuwig.')],
+    src:[[0,2,'tap',{x:89,y:72,r:8,boxes:[[82,60,97,85]],p:'In deze winkel hangt iets dat de straat buiten laat zien. <b>Tik erop.</b>'}],[0,0,'abc'],[0,1,'abc'],[0,3,'abc'],[0,4,'tf'],[0,5,'cmp',null,['n3_1','n3_2','n3_5'],'Op welk schilderij houdt iemand <b>twee spiegels</b> op?']],
+    stl:STIJL('Uit welke stijl komt Las Meninas?',['Barok','Renaissance','Rococo'],0,'Velázquez, Madrid, 1656: diep donker, scherp licht en een spel met de kijker. <b>Barok.</b>')},
+   {t:['Les 2 — Licht in het donker','Kaarslicht, maanlicht en het licht van God'],
+    warm:[WM('n3_8b','Opwarmen uit deel 1: een oude vrouw houdt een brandende kaars vast. Waar staat die kaars voor?',['Het leven is kort','Kennis','Geloof'],'Een vlam brandt op: zo kort is het leven. Een klassiek <b>vanitas</b>-teken.'),
+          WM('n3_6c','Opwarmen uit deel 2: een vrouw zit ineengedoken, haar juwelen liggen op de vloer. Wie is zij?',['Maria Magdalena','Maria','Catharina'],'Afgeworpen sieraden: <b>Maria Magdalena</b> neemt afscheid van haar oude leven.')],
+    src:[[1,1,'tap',{x:62,y:72,r:8,boxes:[[53,65,71,80]],p:'Op de tafel staat iets op het punt om te vallen. <b>Tik erop.</b>'}],[1,0,'tf'],[1,2,'abc'],[1,3,'abc'],[1,4,'abc'],[1,5,'cmp',null,['n3_6','n3_9','n3_10'],'Op welk schilderij zetten Maria en het kind samen hun voet <b>op een slang</b>?']],
+    stl:STIJL('Uit welke stijl komt De valsspeler?',['Barok','Rococo','Maniërisme'],0,'Georges de La Tour, rond 1635: harde lichtval en spanning, in het spoor van Caravaggio. <b>Barok.</b>')},
+   {t:['Les 3 — Liefde en verlangen','Muiltjes, grendels en een eiland van Venus'],
+    warm:[WM('n3_15a','Opwarmen uit deel 1: een meisje strooit zout op een oester en kijkt je aan. Wat betekent de oester?',['Een verleidelijke uitnodiging','Rijkdom','Gezondheid'],'Oesters golden als lustopwekker. Jan Steen laat het meisje ons <b>uitnodigen</b>.'),
+          WM('n3_13b','Opwarmen: aan het voeteneind van Venus slaapt een hondje. Waar staat het voor?',['Trouw','Waakzaamheid','Luiheid'],'Het hondje is een teken van <b>trouw</b>: Titiaan schilderde dit als huwelijksbeeld.')],
+    src:[[2,0,'tap',{x:22,y:54,r:6,boxes:[[17,48,27,58]],p:'Er vliegt iets door de lucht dat veel zegt over dit liefdesspel. <b>Tik erop.</b>'}],[2,1,'abc'],[2,2,'abc'],[2,3,'tf'],[2,4,'abc'],[2,5,'cmp',null,['n3_12','n3_13','n3_15'],'Op welk schilderij schuift een man <b>de grendel</b> op de deur?']],
+    stl:STIJL('Uit welke stijl komt De tuin der lusten?',['Noordelijke renaissance','Barok','Romaans'],0,'Jheronimus Bosch, rond 1500: een fantasie vol middeleeuwse gedachten, maar met de nieuwe precisie van het noorden. <b>Noordelijke renaissance.</b>')},
+   {t:['Les 4 — Macht in beeld','Hoe vorsten zich lieten zien'],
+    warm:[WM('n3_16b','Opwarmen: keizer Karel V staat naast een grote hond. Wat zegt die hond over hem?',['Trouw aan de vorst','Jachtlust','Woede'],'De hond is trouw aan zijn meester, zoals onderdanen dat aan de keizer moeten zijn.'),
+          WM('n3_19b','Opwarmen uit deel 1: een keizerin houdt een gebedenboek vast. Wat laat ze daarmee zien?',['Vroomheid','Geleerdheid','Rijkdom'],'Een gebedenboek in de hand: <b>vroomheid</b>, de deugd die bij een christelijke vorstin hoort.')],
+    src:[[3,3,'tap',{x:20,y:19,r:10,boxes:[[6,6,34,32],[73,2,100,31]],p:'Dit portret viert één grote overwinning. Waar zie je die? <b>Tik erop.</b>'}],[3,0,'tf'],[3,1,'abc'],[3,2,'abc'],[3,5,'cmp',null,['n3_16','n3_17','n3_18'],'Op welk schilderij staan <b>namen in de rotsen</b> gegraveerd?']],
+    stl:STIJL('Uit welke stijl komt dit schilderij van Napoleon?',['Negentiende-eeuwse academische kunst','Barok','Rococo'],0,'Paul Delaroche, 1850: realistisch, verhalend en precies, zoals de kunstacademies het wilden. <b>Academische kunst van de negentiende eeuw.</b>')}];
+  const rounds=[], fmt={};
+  LES.forEach((L,r)=>{ const q=[...L.warm], types=['abc','abc'], qtap={};
+    L.src.forEach(([r0,i0,ty,tap,oth,cp],k)=>{ const it=Q(r0,i0); it.exp=TG[r]+(it.exp||''); if(ty==='cmp'){ delete it.duo; delete it.pairX; delete it.sym4; it.cmpOther=oth; it.cmpP=cp+' <span class="muted">Dubbeltik om te vergroten.</span>'; } q.push(it); types.push(ty);
+      if(ty==='tap') qtap[k+2]=tap;
+      const tk=TFS['n3|q|'+r0+'|'+i0]; if(tk) TFS['pb4|q|'+r+'|'+(k+2)]=tk; });
+    const ids=[2,3,4,5], pl={}, pr={}; ids.forEach(x=>{ pl[x]=q[x].name; pr[x]=shortAns(q[x]); });
+    q.push({icon:null,name:'Koppel',in:CL(q[2].in),question:'Koppel elk detail aan wat het vertelt.',opts:['Alles goed gekoppeld','Nog niet'],c:0,pairIds:ids,pairL:pl,pairR:pr,pairP:'Koppel elk detail aan wat het vertelt. Tik eerst links en daarna rechts.',exp:TG[r]+'Goed gekoppeld!',also:[]}); types.push('pair');
+    const B=CL(TRACKS.n3.rounds[r].big); B.details.push(L.stl);
+    (fq('n3',r).b||[]).forEach((x,k)=>{ const tk=TFS['n3|b|'+r+'|'+k]; if(tk) TFS['pb4|b|'+r+'|'+k]=tk; });
+    rounds.push({title:L.t[0],sub:L.t[1],q,big:B});
+    fmt[r]={q:types,b:(fq('n3',r).b||[]).slice(0,B.details.length-1).concat(['abc']),qtap,btap:CL(fq('n3',r).btap||{})}; });
+  /* zoekplaat: Het Arnolfini-portret */
+  try{ IMGO=Object.assign(window.IMGO||{},{arn:'img/arn.jpg?v=1'}); }catch(e){}
+  let AD=[]; try{ AD=CL((TRACKS.basis.rounds[0]||{}).big||{details:[]}).details.map(d=>{ delete d.pin; delete d.bonus; return d; }); }catch(e){}
+  const BX=[[36,81,58,100],[38,5,45,14],[40,24,58,37],[0,84,17,100]];
+  rounds.push({title:'Zoekplaat — Het Arnolfini-portret',sub:'Lees een heel schilderij',q:[],big:{img:'arn',t:'Het Arnolfini-portret',a:'Jan van Eyck',y:'1434',where:'National Gallery, Londen',s:'Van Eyck Arnolfini',
+    intro:'Een rijke koopman en zijn vrouw in hun kamer in Brugge. Bijna alles in deze kamer betekent iets. Zoek het.',
+    details:[{d:'Zoek een detail dat over <b>trouw of Gods aanwezigheid</b> gaat.',q:'Eerste vondst',opts:['Gevonden','Iets anders'],c:0,e:'Het gouden kader laat er één zien. Maar er is meer.'},
+      {d:'Er is meer! Zoek een <b>ander</b> detail met zo’n boodschap.',q:'Tweede vondst',opts:['Gevonden','Iets anders'],c:0,e:'Alle gouden kaders: het <b>hondje</b> (trouw), de ene <b>brandende kaars</b> (Gods oog), de <b>bolle spiegel</b> met tien scènes uit het lijden van Christus, en de uitgetrokken <b>sloffen</b> (heilige grond). Nu bekijken we ze één voor één.'},
+      ...AD,
+      STIJL('Uit welke stijl komt dit portret?',['Noordelijke renaissance','Laatgotiek','Barok'],0,'Jan van Eyck, Brugge, 1434: olieverf zo fijn dat je elke haar van het hondje ziet. <b>Noordelijke renaissance.</b>')]}});
+  fmt[4]={q:[],b:['tap','tap'].concat(AD.map(()=>'abc'),['abc']),qtap:{},btap:{0:{img:'arn',prog:1,x:47,y:90,r:8,boxes:BX,p:'Zoek een detail dat over <b>trouw of Gods aanwezigheid</b> gaat. Tik erop.'},1:{img:'arn',prog:1,final:1,x:47,y:90,r:8,boxes:BX,p:'<b>Er is meer!</b> Zoek een <b>ander</b> detail met zo’n boodschap. Tik erop.'}}};
+  FMT_T.pb4=fmt;
+  const N=TRACKS.n3;
+  TRACKS.pb4={id:'pb4',name:'Deel 4 — Meesterlijk kijken',eyebrow:'Deel 4 · Meesterlijk kijken',title:'Deel 4: Meesterlijk kijken',rank:N.rank||'Kenner',grand:N.grand||'Iconoloog',icon:N.icon||'eye',
+    desc:'Spiegels, licht, liefde en macht: hoe de grote meesters met symbolen spelen. Elke les begint met twee opwarmers, daarna tikken, koppelen, welke van de vier en een meesterwerk. Aan het eind: de zoekplaat van het Arnolfini-portret.',
+    rounds,badges:CL(N.badges||[]).slice(0,4).concat([{name:'Spiegelmeester',icon:'eye',txt:'Je las het Arnolfini-portret van hoek tot hoek.'}])};
+  while(TRACKS.pb4.badges.length<5) TRACKS.pb4.badges.push({name:'Meesterkijker',icon:'eye',txt:'Les afgerond.'});
+  try{ SHORT.pb4='Deel 4: Meesterlijk kijken'; THEMES.pb4=THEMES.n3||THEMES.mix||THEMES.basis; }catch(e){}
+  try{ const i=DEEL_CHAIN.indexOf('n3'); if(i>=0) DEEL_CHAIN[i]='pb4'; const G=ROUTE_GROUPS.find(g=>g.id==='symb'); if(G){ const j=G.tr.indexOf('n3'); if(j>=0) G.tr[j]='pb4'; } if(!TRACK_ORDER.includes('pb4')) TRACK_ORDER.splice(TRACK_ORDER.indexOf('n3')+1,0,'pb4'); }catch(e){}
+  try{ if(!st.migPb4){ if(st.t==='n3'){ st.t='pb4'; st.r=0; } if(st.lastT==='n3') st.lastT='pb4'; st.migPb4=1; save(); } }catch(e){}
+})(); }catch(e){ console.error('PB4',e); } };
+/* PB4 end */
 window.buildPB3=function(){ try{ (function(){
   const CL=o=>JSON.parse(JSON.stringify(o));
   const fq=(t,r)=>(t==='basis'?FMT_PILOT[r]:(FMT_T[t]||{})[r])||{q:[],b:[],qtap:{},btap:{}};
@@ -19839,7 +19904,7 @@ function splitDeel3(){ if(TRACKS.d3) return; const B=TRACKS.basis, M=TRACKS.mix;
       mv.forEach(([t,r,n])=>{ const a=K(r,t), b=K(n,'d3'); if(st.results&&st.results[a]){ st.results[b]=st.results[a]; delete st.results[a]; } if(st.bigRes&&st.bigRes[a]){ st.bigRes[b]=st.bigRes[a]; delete st.bigRes[a]; } });
       if(st.t==='basis'||st.t==='mix'){ if(Number.isInteger(st.r)&&st.r>=4){ st.r=(st.t==='mix'?st.r-4:st.r-2); st.t='d3'; } }
       st.migD3=1; save(); } }catch(e){ console.error(e); }
-  try{ if(window.buildPB2&&!TRACKS.pb2) buildPB2(); if(window.buildPB3&&!TRACKS.pb3) buildPB3(); }catch(e){ console.error(e); }
+  try{ if(window.buildPB2&&!TRACKS.pb2) buildPB2(); if(window.buildPB3&&!TRACKS.pb3) buildPB3(); if(window.buildPB4&&!TRACKS.pb4) buildPB4(); }catch(e){ console.error(e); }
   try{ if(!st.migPb){ if(st.t==='basis') st.t='pb'; if(st.lastT==='basis') st.lastT='pb'; st.migPb=1; save(); } }catch(e){}
   try{ ['pb2','pb3'].forEach(x=>{ if(TRACKS[x]&&!TRACK_ORDER.includes(x)) TRACK_ORDER.splice(TRACK_ORDER.indexOf('pb')+1+(x==='pb3'?1:0),0,x); }); }catch(e){}
   try{ if(!st.migPb23){ const m={mix:'pb2',d3:'pb3'}; if(m[st.t]){ st.t=m[st.t]; st.r=0; } if(m[st.lastT]) st.lastT=m[st.lastT]; st.migPb23=1; save(); } }catch(e){}
@@ -19878,7 +19943,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151370';
+const BUILD='202612151380';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
