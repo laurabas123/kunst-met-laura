@@ -20121,7 +20121,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151440';
+const BUILD='202612151445';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -20850,6 +20850,33 @@ try{ (function(){
   try{ const nf=10; for(let c=nf;c<=Math.floor((SYMB.length-1)/25);c++) SYMCH[c]='ok'; }catch(e){}
 })(); }catch(e){ console.error('SYMX',e); }
 /* SYMX end */
+/* EMB4 start: Emblemen les 4 — de Sinnepoppen van Roemer Visscher */
+try{ (function(){
+  const T=TRACKS.emblemen; if(!T||T.rounds.some(R=>/Sinnepoppen/.test(R.title))) return;
+  const ks=['em10','em20','em30','em40','em55','em110','em90','em20full']; ks.forEach(k=>IMGO[k]='img/'+k+'.jpg?v=1');
+  const W={img:'',t:'',a:'Roemer Visscher, prent Claes Jansz. Visscher',y:'1614',where:'Rijksmuseum, Amsterdam',s:'Sinnepoppen Roemer Visscher'};
+  const M=(k,t)=>Object.assign({},W,{img:k,t:'Sinnepoppen: '+t});
+  const hs=s=>{ let h=7; for(const c of String(s)) h=(h*31+c.charCodeAt(0))>>>0; return h; };
+  const Q=(k,t,name,question,opts,exp)=>{ const p=hs(name)%3, o=opts.slice(1); o.splice(p,0,opts[0]); return {icon:null,name,in:M(k,t),question,opts:o,c:p,exp,also:[]}; };
+  const q=[
+    Q('em10','‘Tis misselijck waer een geck zijn gelt aen leyt','Dure schelpen','Een hoop kostbare schelpen. Boven staat: ‘Tis misselijck waer een geck zijn gelt aen leyt’. Wat vindt Visscher?',['Het is dwaas om een fortuin uit te geven aan rariteiten','Schelpen zijn een slimme belegging','Schelpen brengen geluk op zee'],'Verzamelaars betaalden fortuinen voor zeldzame schelpen, net als later voor tulpen. Visscher spot ermee: <b>een gek en zijn geld</b>.'),
+    Q('em20','Sit oneri, erit usui','Een sloep op sleeptouw','Een groot schip sleept een bootje mee. Het motto: ‘Sit oneri, erit usui’ (het is een last, maar komt van pas). Wat is de les?',['Wat nu lastig is, komt later goed van pas','Grote schepen zijn traag','Neem nooit te veel bagage mee'],'Op zee is de sloep alleen maar lastig, maar in de haven heb je hem nodig. Visscher sluit af met: <b>Die wat spaert, die wat heeft</b>.'),
+    Q('em30','Evanescet','Rook van buskruit','Een spoor buskruit gaat in één flits in rook op. Het motto: ‘Evanescet’, het zal verdwijnen. Waar gaat het over?',['Wereldse roem verdwijnt even snel','Oorlog is gevaarlijk','Wie met vuur speelt, brandt zich'],'Onder de prent staat: <b>zo verdwijnt de wereldse glorie</b>. Een vanitas, maar dan met buskruit.'),
+    Q('em40','Rectum per dura carpit iter','Een zaag in een balk','Een raamzaag gaat recht door een dikke balk. Waar staat dat voor?',['Een oprecht mens gaat zijn rechte weg, ook als het zwaar is','Hard werken loont altijd','Bomen moeten gekapt worden'],'Zoals de zaag recht door het harde hout gaat, gaat een <b>sterkmoedig, oprecht</b> mens zijn weg, wat hem ook tegenzit.'),
+    Q('em55','Principiis obsta','Een gat in de dijk','Water stroomt door een gat in de dijk. Het motto: ‘Principiis obsta’, verzet je tegen het begin. Wat is de les?',['Grijp in bij het begin, voordat het te laat is','Water is sterker dan land','Dijken moet je niet vertrouwen'],'Een klein gat wordt een dijkdoorbraak als je niets doet. Zo is het ook met <b>slechte gewoontes</b>: stop ze meteen.'),
+    Q('em110','Nerghens beter','Kikkers in de sloot','Kikkers zitten tevreden in de natte sloot. Het motto: ‘Nerghens beter’. Op wie slaat dat?',['Op drinkers, die altijd met hun snavel in het natte zitten','Op vissers','Op boeren in de polder'],'De kikkers kwaken ‘kwek, kwek’ en zitten altijd in het nat: net als de <b>drinkers</b> in de kroeg, die het nergens beter vinden.')];
+  const ids=[1,2,3,4], pl={}, pr={}; ids.forEach(x=>{ pl[x]=q[x].name; pr[x]=q[x].opts[q[x].c].replace(/<[^>]+>/g,''); });
+  q.push({icon:null,name:'Koppel',in:M('em20','Sit oneri, erit usui'),question:'Koppel elk zinnebeeld aan zijn les.',opts:['Alles goed gekoppeld','Nog niet'],c:0,pairIds:ids,pairL:pl,pairR:pr,pairP:'Koppel elk zinnebeeld aan zijn les. Tik eerst links en daarna rechts.',exp:'Een embleem lees je altijd in drieën: motto, beeld en uitleg.',also:[]});
+  const big=Object.assign({},W,{img:'em20full',t:'Sinnepoppen (1614), embleem XIV',intro:'Een opengeslagen embleemboek: Roemer Visscher, de Sinnepoppen, 1614. Zo las een Hollander in de Gouden Eeuw een zinnebeeld.',details:[
+    {d:'Boven de prent staat een korte spreuk in het Latijn: ‘Sit oneri, erit usui’.',q:'Hoe heet dat deel van een embleem?',opts:['Het motto','De pictura','De subscriptio'],c:0,e:'Het <b>motto</b>: een korte, raadselachtige spreuk.'},
+    {d:'Rechts staat de prent van het schip met de sloep.',q:'Hoe heet dat deel?',opts:['Het motto','De pictura','Het colofon'],c:1,e:'De <b>pictura</b>: het beeld dat je moet ontraadselen.'},
+    {d:'Links legt een tekst uit wat je ziet, en eindigt met een Nederlandse spreuk.',q:'Wat zegt ‘Die wat spaert, die wat heeft’?',opts:['Wie nu spaart, heeft later iets','Wie zeilt, komt altijd thuis','Een schip heeft altijd een sloep nodig'],c:0,e:'De uitleg (<b>subscriptio</b>) maakt de les duidelijk: zuinigheid loont.'},
+    {d:'Schilders als Jan Steen kenden zulke boeken goed.',q:'Waarom is dat belangrijk voor ons?',opts:['Wie de emblemen kent, ziet de dubbele bodem in Hollandse schilderijen','Schilders kopieerden alleen de letters','De boeken waren verboden'],c:2-2,e:'Embleemboeken waren bestsellers. Een kooi, een zeepbel of een kikker op een schilderij kon de lezer meteen <b>herkennen als les</b>.'}]});
+  T.rounds.push({title:'Emblemen · Les 4 — De Sinnepoppen van Roemer Visscher',sub:'Motto, beeld en uitleg',q,big});
+  T.badges=T.badges||[]; if(T.badges.length<T.rounds.length) T.badges.push({name:'Zinnebeeldlezer',icon:'loupe',txt:'Je leest een embleem in drieën.'});
+  try{ FMT_T.emblemen=FMT_T.emblemen||{}; FMT_T.emblemen[T.rounds.length-1]={q:['abc','abc','tf','abc','abc','abc','pair'],b:['abc','abc','abc','abc'],qtap:{},btap:{}}; TFS['emblemen|q|'+(T.rounds.length-1)+'|2']='{}.'; }catch(e){}
+})(); }catch(e){ console.error('EMB4',e); }
+/* EMB4 end */
 </script>
 </body>
 </html>
