@@ -1424,7 +1424,7 @@ html:not(.fs-k) .fade:has(.fm-duo:not(.done))>.fm-tag{display:inline-block;verti
 html:not(.fs-k) .fade:has(.fm-duo:not(.done)) .context{padding:6px 10px!important;margin:6px 0!important;font-size:13px!important}
 html:not(.fs-k) .fade:has(.fm-duo:not(.done)) .context b{font-size:13px!important}
 html:not(.fs-k) .fade:has(.fm-duo:not(.done))>p,html:not(.fs-k) .fade:has(.fm-duo:not(.done)) .fm-p{font-size:15px!important;margin:6px 0!important}
-html:not(.fs-k) body .fade:has(.fm-duo:not(.done)) .photo img{max-height:max(260px,calc(100svh - 360px))!important;min-height:0!important}}@media(min-width:900px){.fm-tapimg:not(.done) img{max-height:min(72vh,760px)!important}.fm-tapimg.done img{max-height:min(56vh,600px)!important}}.zlb{height:100dvh!important;bottom:auto!important}.zl-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:5;width:44px;height:44px;border-radius:50%;border:0;background:var(--gold);color:#1a1408;font-size:1.25rem;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5)}.zl-bar{padding-bottom:calc(10px + env(safe-area-inset-bottom))!important}@media(min-width:900px){html:not(.fs-k) .mini>.photo img{max-height:calc(100svh - 70px)!important;width:auto;max-width:100%;margin:0 auto;display:block}html:not(.fs-k) .mini{top:16px}}@media(min-width:900px){html:not(.fs-k) .wrap:has(.fm-tapimg){max-width:1120px}}</style>
+html:not(.fs-k) body .fade:has(.fm-duo:not(.done)) .photo img{max-height:max(260px,calc(100svh - 360px))!important;min-height:0!important}}@media(min-width:900px){.fm-tapimg:not(.done) img{max-height:min(72vh,760px)!important}.fm-tapimg.done img{max-height:min(56vh,600px)!important}}.zlb{height:100dvh!important;bottom:auto!important}.zl-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:5;width:44px;height:44px;border-radius:50%;border:0;background:var(--gold);color:#1a1408;font-size:1.25rem;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5)}.zl-bar{padding-bottom:calc(10px + env(safe-area-inset-bottom))!important}@media(min-width:900px){html:not(.fs-k) .mini>.photo img{max-height:calc(100svh - 70px)!important;width:auto;max-width:100%;margin:0 auto;display:block}html:not(.fs-k) .mini{top:16px}}@media(min-width:900px){html:not(.fs-k) .wrap:has(.fm-tapimg){max-width:1120px}}.fqz-ph{cursor:zoom-in;text-align:center}.fqz-ph img{max-height:min(48vh,520px);width:auto;max-width:100%;border-radius:10px}.fm-pic.bad{outline:3px solid var(--bad,#c0564a)}</style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -16793,7 +16793,7 @@ function timeline(mode){
         <div class="txt"><b>${p.t}</b><div class="meta">${p.a} · <b style="color:var(--gold2)">${p.y}</b></div><div class="note">${periodOf(p.yr)}</div></div>
         <div class="tlmark">${mine===i?'✓':'jij: '+(mine+1)}</div></div>`;}).join('')}</div>
       ${(res.now??res.score)<items.length?`<div class="row"><button class="btn primary" onclick="tlFix()">✏️ Verbeter mijn tijdlijn</button></div>`:''}
-      <div class="row">${st.tlMode==='mp'?`<button class="btn primary" onclick="window.__mpAfterTl='${t}!';mpStart('${t}')">Door naar de vragen →</button>`:''}${st.tlMode==='end'&&finalState().m&&finalState().stage===2?`<button class="btn primary" onclick="st.final[st.t].stage=3;finalView()">Naar de uitslag van de eindtoets →</button>`:''}${st.tlMode==='start'?`<button class="btn ${(res.now??res.score)<items.length?'':'primary'}" onclick="tlStartRound()">Begin aan les 1 →</button>`:(finalState().m&&finalState().stage===2?'':`<button class="btn primary" onclick="paths()">Kies je vervolg →</button>`)}<button class="btn small" onclick="tlRedo()">↺ opnieuw</button></div></div>`;
+      <div class="row">${st.tlMode==='mp'?`<button class="btn primary" onclick="window.__mpAfterTl='${t}!';mpStart('${t}')">Door naar de vragen →</button>`:''}${st.tlMode==='end'&&finalState().m&&finalState().stage===2?`<button class="btn primary" onclick="st.final[st.t].stage=3;finalView()">${finalState().qz?'Door naar de vragen →':'Naar de uitslag van de eindtoets →'}</button>`:''}${st.tlMode==='start'?`<button class="btn ${(res.now??res.score)<items.length?'':'primary'}" onclick="tlStartRound()">Begin aan les 1 →</button>`:(finalState().m&&finalState().stage===2?'':`<button class="btn primary" onclick="paths()">Kies je vervolg →</button>`)}<button class="btn small" onclick="tlRedo()">↺ opnieuw</button></div></div>`;
   }
   $(h+'</div>');
 }
@@ -16848,15 +16848,15 @@ function finalNew(){ const t=st.t, pool=[];
   const m=[], used=new Set(); for(const x of pool){ if(m.length>=6) break; const S=stems(x); if([...S].some(w=>used.has(w))) continue; S.forEach(w=>used.add(w)); m.push(x); }
   for(const x of pool){ if(m.length>=6) break; if(!m.includes(x)) m.push(x); }
   const order=m.map((_,k)=>k); for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
-  st.final[t]={v:2, m, order, pairs:{}, miss:0, w:ws.slice(0,2).map(r=>({r,shown:1,wrong:[]})), stage:ws.length?0:1, wc:0}; delete tlState(t).end; tlWork=null; }
+  st.final[t]={v:4, m, order, pairs:{}, miss:0, w:ws.slice(0,2).map(r=>({r,shown:1,wrong:[]})), stage:ws.length?0:1, wc:0, qz:finQzBuild(t)}; delete tlState(t).end; tlWork=null; }
 let finSel=null;
 function finalView(){
   st.view='final';
-  const t=st.t; finalState(); if(!st.final[t].m||st.final[t].v!==(t==='kg'?3:2)) finalNew();
+  const t=st.t; finalState(); if(!st.final[t].m||st.final[t].v!==(t==='kg'?3:4)) finalNew();
   const F=st.final[t], Q=({r,i})=>ROUNDS[r].q[i];
   let h=`<div><div class="top"><button class="btn small" onclick="quitToStart()">✕ Sluiten</button><button class="btn small" onclick="home()">☰ Overzicht</button></div>
     <div class="eyebrow">${TRACKS[t].name}</div><h2>🏁 Eindtoets</h2>
-    <div class="fsteps">${['Wie ben ik?','Koppelen','Tijdlijn','Uitslag'].map((x,k)=>`<span class="${F.stage===k?'cur':F.stage>k?'done':''}">${k+1}. ${x}</span>`).join('')}</div>`;
+    <div class="fsteps">${(F.qz?['Wie ben ik?','Koppelen','Tijdlijn','Vragen','Uitslag']:['Wie ben ik?','Koppelen','Tijdlijn','Uitslag']).map((x,k)=>{ const S=F.qz&&F.stage===3&&F.qz.i>=F.qz.items.length?4:F.stage; return (k===0&&!F.w.length)?'':`<span class="${S===k?'cur':S>k?'done':''}">${x}</span>`; }).join('')}</div>`;
   if(F.stage===1){
     const done=Object.keys(F.pairs).length===F.m.length;
     h+=`<p class="muted">${t==='kg'?'Zes schilderijen uit de cursus. Tik links een schilderij aan en dan rechts de stijl waar het bij hoort. Tik op ⤢ om een schilderij te vergroten.':'Zes willekeurige symbolen uit de lessen. Tik links een symbool aan en dan rechts de juiste betekenis.'}</p>
@@ -16873,13 +16873,14 @@ function finalView(){
       ${done?`<div class="card" id="fb"><div class="verdict ${S.pts>0?'ok':'bad'}">${S.pts} ${S.pts===1?'punt':'punten'}</div><p>${linkTerms(W.e)}</p>
         <button class="btn primary" onclick="${cur<F.w.length-1?'st.final[st.t].wc='+(cur+1)+';finalView()':'st.final[st.t].stage=1;finalView()'}">${cur<F.w.length-1?'Volgend raadsel →':'Door naar koppelen →'}</button></div>`:''}`;
   } else if(F.stage===2){ return finToTl();
+  } else if(F.qz&&F.qz.i<F.qz.items.length){ h+=finQzHTML(F);
   } else {
-    const ms=Math.max(0,F.m.length-F.miss), wp=F.w.reduce((s,w)=>s+(w.pts||0),0), wmax=F.w.length*4, TL=tlState().end, tn=tlItems().length, ts=TL&&!TL.skipped?TL.score:0, tot=ms+wp+ts, max=F.m.length+wmax+tn, pct=Math.round(tot/max*100);
+    const ms=Math.max(0,F.m.length-F.miss), wp=F.w.reduce((s,w)=>s+(w.pts||0),0), wmax=F.w.length*4, TL=tlState().end, tn=tlItems().length, ts0=TL&&!TL.skipped?TL.score:0, ts=F.qz?Math.round(ts0/Math.max(1,tn)*2):ts0, tsm=F.qz?2:tn, qs=F.qz?F.qz.sc:0, qn=F.qz?F.qz.items.length:0, tot=ms+wp+ts+qs, max=F.m.length+wmax+tsm+qn, pct=Math.round(tot/max*100);
     const firstScore=!F.score; F.score={tot,max,pct}; if(!F.best||pct>F.best) F.best=pct; save(); if(firstScore&&trackDone(t)) setTimeout(()=>{ try{ finBadgeModal(t); }catch(e){} },700); if(t==='basis'&&trackDone('basis')) setTimeout(kennerUnlockModal,900);
     try{ voxLoad('guides'); }catch(e){}
     if(trackDone(t)&&!(st.mile||{})[t+'|d']) setTimeout(()=>{ try{ courseDone(t,0); }catch(e){} },2600);
     h+=`<div class="card center award">${finScene(t,pct)}<div class="eyebrow">Uitslag eindtoets</div><div class="score">${tot} / ${max}</div>
-      <p>${F.w.length?`Wie ben ik?: <b>${wp}/${wmax}</b> · `:''}Koppelen: <b>${ms}/${F.m.length}</b> · Tijdlijn: <b>${ts}/${tn}</b></p>
+      <p>${F.w.length?`Wie ben ik?: <b>${wp}/${wmax}</b> · `:''}Koppelen: <b>${ms}/${F.m.length}</b> · Tijdlijn: <b>${ts0}/${tn}</b>${F.qz?` (telt voor ${ts}/2 punten) · Vragen: <b>${qs}/${qn}</b>`:''}</p>
       <div class="tier ${pct>=90?'goud':pct>=60?'zilver':'brons'}">${pct}%${F.best>pct?` · beste: ${F.best}%`:''}</div>
       <p style="margin-top:10px">${pct>=90?'Uitstekend! Je beheerst deze cursus.':pct>=60?'Mooi resultaat. Een paar symbolen kun je nog eens opfrissen.':'Kijk de lessen nog eens door en probeer het opnieuw: elke poging krijg je andere vragen.'}</p>
       <div class="row" style="justify-content:center">${st.t==='basis'?`<button class="btn primary" onclick="chooseTrack('mix')">Door naar level 2: Deel 2 →</button><button class="btn" onclick="paths()">Of kies een specialisatie</button>`:`<button class="btn primary" onclick="paths()">Kies je volgende cursus →</button>`}<button class="btn small" onclick="hub()">Terug naar het hoofdmenu</button></div></div>`;
@@ -16887,13 +16888,38 @@ function finalView(){
   $(h+'</div>');
   if((F.stage===0&&Object.keys(F.pairs).length===F.m.length)||(F.stage===1&&document.getElementById('fb'))) setTimeout(()=>{const c=document.getElementById('fb'); c&&c.scrollIntoView({behavior:'smooth',block:'center'});},60);
 }
+/* FINQZ start: eindtoets met 10 vragen over nieuwe schilderijen (niet voor kg) */
+function finQzBuild(t){ try{
+  const main=new Set(); ROUNDS.forEach(R=>{ if(!R||R.soon) return; (R.q||[]).forEach(q=>q.in&&main.add(q.in.img)); if(R.big) main.add(R.big.img); });
+  const pool=[]; ROUNDS.forEach((R,r)=>{ if(!R||R.soon) return; (R.q||[]).forEach((q,i)=>{ if(q.type||q.learn||q.pairIds||q.warmUp||!q.name||/^(Toepassen|Bron\b|Stap\b|Koppel|Waarom|De bedenker|Opwarmen)/.test(q.name)) return; const al=(q.also||[]).filter(a=>a&&a.img&&!main.has(a.img)&&!/^BLANK/.test(P(a.img)||'')); if(al.length){ const ans=shortAns(q); pool.push({q,al,ans,id:/^(Sint|De heilige|Heilige|Maria|Christus|Petrus|Judith|Johannes|Bacchus|Venus|Diana|Jupiter|Apollo|Mars|Minerva|Cupido|Fortuna|Mercurius|David|Mozes|Abraham)\b/.test(ans)||(ans.split(/\s+/).length<=3&&/^[A-ZÀ-Ý]/.test(ans)&&!/^(De|Het|Een|Voor|Naar|Als|Dat)\b/.test(ans))}); } }); });
+  const sh=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+  sh(pool); const stem=s=>new Set(String(s).toLowerCase().replace(/[^a-zà-ÿ ]/g,' ').split(/\s+/).filter(w=>w.length>=6).map(w=>w.slice(0,6)));
+  const clash=(a,b)=>{ const A=stem(a); return [...stem(b)].some(w=>A.has(w)); };
+  const dis=(x,n)=>{ const o=[]; for(const y of sh(pool.slice())){ if(o.length>=n) break; if(y===x||y.id!==x.id||y.ans===x.ans||clash(y.ans,x.ans)||o.some(z=>z.ans===y.ans||clash(z.ans,y.ans))) continue; o.push(y); } return o; };
+  const items=[], used=new Set(); const kinds=['abc','cmp','abc','tf','abc','cmp','abc','tf','abc','cmp'];
+  for(const k of kinds){ const x=pool.find(p=>!used.has(p)); if(!x) break; used.add(x); const a=x.al[Math.floor(Math.random()*x.al.length)], nm=String(x.q.name).replace(/^./,c=>c.toLowerCase()), art=/^(de|het|een|twee|drie|vier|vijf)\b/.test(nm)||/\b(en)\b/.test(nm), D=dis(x,3); if(D.length<3) continue;
+    if(k==='abc'){ const o=sh([x.ans,...D.map(d=>d.ans)]); items.push({k,img:a.img,meta:a,p:!art?`Op dit schilderij: <b>${nm}</b>. ${x.id?'Wie of wat herken je hier?':'Wat betekent dat?'}`:x.id?`Op dit schilderij zie je <b>${nm}</b>. Wie of wat herken je daaraan?`:`Op dit schilderij zie je <b>${nm}</b>. Wat betekent dat?`,o,c:o.indexOf(x.ans),e:`${x.id?'Je herkent':'Het betekent'}: <b>${mythOpt(x.ans)}</b>. ${a.n||''}`}); }
+    else if(k==='cmp'){ const imgs=sh([{m:a,ok:1},...D.map(d=>({m:d.al[0]}))]); items.push({k,imgs,p:art?`Op welk van deze vier schilderijen zie je <b>${nm}</b>?`:`Welk van deze vier schilderijen hoort bij <b>${mythOpt(x.ans)}</b>?`,c:imgs.findIndex(z=>z.ok),e:`Het is <b>${a.t}</b> van ${a.a}: ${nm}. ${a.n||''}`}); }
+    else { const tr=Math.random()<.5, said=tr?x.ans:D[0].ans; items.push({k,img:a.img,meta:a,p:x.id?`Stelling: aan ${nm} herken je hier <b>${mythOpt(said)}</b>.`:`Stelling: op dit schilderij staat ${nm} voor: <b>${mythOpt(said).replace(/^./,c=>c.toLowerCase())}</b>.`,o:['Waar','Niet waar'],c:tr?0:1,e:`${tr?'Klopt':'Niet waar'}: ${x.id?'je herkent':nm+' staat voor'} <b>${mythOpt(x.ans)}</b>. ${a.n||''}`}); } }
+  return {items,i:0,a:null,sc:0};
+}catch(e){ console.error('finQz',e); return {items:[],i:0,a:null,sc:0}; } }
+function finQzHTML(F){ const Z=F.qz, X=Z.items[Z.i], a=Z.a, n=Z.items.length;
+  let h=`<p class="muted">Vraag ${Z.i+1} van ${n}. Nieuwe schilderijen, maar dezelfde symbolen als in de lessen.</p>`;
+  if(X.k==='cmp'){ h+=`<div class="fm-cmp"><p class="fm-p">${X.p} <span class="muted">Tik op ⤢ om te vergroten.</span></p><div class="fm-four">${X.imgs.map((w,k)=>{ const cls=a===null?'':w.ok?'ok':(k===a?'bad dim':'dim'); return `<button class="fm-pic ${cls}" ${a!==null?'disabled':''} onclick="finQzA(${k})"><span class="fm-zm" onclick="event.stopPropagation();lb('${w.m.img}','${artLbCap(w.m)}')">⤢</span><img src="${P(w.m.img)}" alt="">${a!==null?`<small>${w.m.t}</small>`:''}</button>`; }).join('')}</div></div>`; }
+  else { h+=`<div class="photo fqz-ph" onclick="lb('${X.img}','${artLbCap(X.meta)}')"><img src="${P(X.img)}" alt=""></div><p class="fm-p" style="margin-top:12px">${X.p}</p>
+    <div class="opts">${X.o.map((o,k)=>{ let cls=''; if(a!==null&&k===X.c) cls='ok'; else if(a===k) cls='bad'; return `<button class="opt ${cls}" ${a!==null?'disabled':''} onclick="finQzA(${k})"><span class="l">${X.k==='tf'?(k?'✗':'✓'):L[k]}</span><span>${X.k==='tf'?o:mythOpt(o)}</span></button>`; }).join('')}</div>`; }
+  if(a!==null){ const ok=a===X.c; h+=`<div class="card" id="fb"><div class="verdict ${ok?'ok':'bad'}">${ok?'Goed!':'Helaas.'}</div>${X.k!=='cmp'&&X.meta?`<p class="muted" style="margin:4px 0">${X.meta.a}, <i>${X.meta.t}</i>${X.meta.y?` (${X.meta.y})`:''}</p>`:''}<p>${linkTerms(X.e)}</p><button class="btn primary" onclick="finQzNext()">${Z.i<n-1?'Volgende vraag →':'Naar de uitslag →'}</button></div>`; }
+  return h; }
+function finQzA(k){ const F=finalState(), Z=F.qz; if(Z.a!==null) return; Z.a=k; if(k===Z.items[Z.i].c) Z.sc++; save(); finalView(); setTimeout(()=>{ const c=document.getElementById('fb'); c&&c.scrollIntoView({behavior:'smooth',block:'center'}); },60); }
+function finQzNext(){ const Z=finalState().qz; Z.i++; Z.a=null; save(); finalView(); window.scrollTo(0,0); }
+/* FINQZ end */
 function finToTl(){ const F=finalState(); F.stage=2; st.tlInFinal=true; if(!tlWork||tlWork.mode!=='end') tlWork=null; timeline('end'); }
 function finTry(k){ const F=finalState(); if(finSel===null) return; if(finSel===k){ F.pairs[k]=k; finSel=null; finalView(); } else { F.miss++; save(); const el=document.getElementById('fr'+k); el&&el.classList.add('wrong'); setTimeout(()=>el&&el.classList.remove('wrong'),650); } }
 function finGuess(cur,k){ const F=finalState(), S=F.w[cur], W=WHO_SETS[st.t][S.r]; if(k===W.a) S.pts=5-S.shown; else { S.wrong.push(k); if(S.shown<4) S.shown++; else S.pts=0; } finalView(); }
 function finalCard(){ if(typeof mpOn==='function'&&mpOn(st.t)) return ''; const F=finalState(), ok=(trackDone(st.t)||st.beta)&&!TRACKS[st.t].noGames;
   if(TRACKS[st.t].noGames) return '';
-  if(!ok) return `<div class="round soon tlcard"><div class="num">🏁</div><div><div class="t">Eindtoets</div><div class="s">Wie ben ik?, koppelen en de tijdlijn, met willekeurige vragen uit alle lessen. Beschikbaar als je alle vier de lessen hebt afgerond.</div></div></div>`;
-  return `<button class="round resume tlcard" onclick="finSel=null;${F.score&&F.stage===3?'finalNew();':''}finalView()"><div class="num">🏁</div><div><div class="t">🏁 Eindtoets</div><div class="s">${F.best?`Beste score: ${F.best}% · tik voor een nieuwe eindtoets`:'Wie ben ik?, koppelen en de tijdlijn: dan door naar het volgende level'}</div></div>${F.best?`<span class="badge">${F.best}%</span>`:''}</button>`; }
+  if(!ok) return `<div class="round soon tlcard"><div class="num">🏁</div><div><div class="t">Eindtoets</div><div class="s">Koppelen, de tijdlijn en tien vragen over nieuwe schilderijen. Beschikbaar als je alle vier de lessen hebt afgerond.</div></div></div>`;
+  return `<button class="round resume tlcard" onclick="finSel=null;${F.score&&F.stage===3?'finalNew();':''}finalView()"><div class="num">🏁</div><div><div class="t">🏁 Eindtoets</div><div class="s">${F.best?`Beste score: ${F.best}% · tik voor een nieuwe eindtoets`:'Koppelen, de tijdlijn en tien vragen: dan door naar het volgende level'}</div></div>${F.best?`<span class="badge">${F.best}%</span>`:''}</button>`; }
 
 /* ---------- Navigatie: elke les = 4-5 vragen, intro, details, verhaal ---------- */
 function steps(r){ const n=ROUNDS[r].big.details.length; const s=[]; for(let i=0;i<ROUNDS[r].q.length;i++) s.push({view:'q',i}); for(let b=-1;b<=n;b++) s.push({view:'big',bigStep:b}); if(st.t==='basis'&&KENNER_ROUNDS[r]&&!KENNER_ROUNDS[r].soon){ KENNER_ROUNDS[r].q.forEach((_,i)=>s.push({view:'kq',i})); } return s; }
@@ -19809,7 +19835,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151345';
+const BUILD='202612151355';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
