@@ -16559,7 +16559,7 @@ function grandModal(t){ const ok=trackDone(t); const d=document.createElement('d
    </div><button class="btn primary lbclose">Sluiten</button>`;
   d.onclick=()=>d.remove(); document.body.appendChild(d); }
 const kennerStarted = () => (typeof KENNER_ROUNDS!=='undefined')&&KENNER_ROUNDS.some((K,r)=>K&&!K.soon&&Object.keys(res(r,'kenner')).length);
-const isOpen = t => t==='pb'?true:(t==='pb2'||t==='pb3')?(!!st.proef||deelOpen(t)):t==='hmeest'?(!!st.beta||!!(st.unl&&st.unl.hmeest)||trackDone('handel')):t==='kgv1'?!!(window.oefOpen&&oefOpen()):t==='kgv2'?(!!(window.oefOpen&&oefOpen())&&(trackDone('kgv1')||!!st.beta)):(TRACKS[t]&&TRACKS[t].kgc)?kgcOpen(t):(typeof DEEL_CHAIN!=='undefined'&&DEEL_CHAIN.includes(t)&&t!=='basis')?deelOpen(t):t==='basis'||t==='tech'||(t==='kenner'&&(kennerStarted()||(st.mile&&st.mile['kenner|unl'])))||t==='hg'||t==='stijl'||(TRACKS[t]&&TRACKS[t].museum)||basisDone()||st.beta||!!(st.unl&&st.unl[t]);
+const isOpen = t => t==='pb'?true:(t==='pb2'||t==='pb3')?(!!st.proef||deelOpen(t)):t==='hmeest'?(!!st.beta||!!(st.unl&&st.unl.hmeest)||trackDone('handel')):t==='kgv1'?!!(window.oefOpen&&oefOpen()):t==='kgv2'?(!!(window.oefOpen&&oefOpen())&&(trackDone('kgv1')||!!st.beta)):t==='kgv3'?(!!(window.oefOpen&&oefOpen())&&(trackDone('kgv2')||!!st.beta)):(TRACKS[t]&&TRACKS[t].kgc)?kgcOpen(t):(typeof DEEL_CHAIN!=='undefined'&&DEEL_CHAIN.includes(t)&&t!=='basis')?deelOpen(t):t==='basis'||t==='tech'||(t==='kenner'&&(kennerStarted()||(st.mile&&st.mile['kenner|unl'])))||t==='hg'||t==='stijl'||(TRACKS[t]&&TRACKS[t].museum)||basisDone()||st.beta||!!(st.unl&&st.unl[t]);
 function chooseTrack(t){ if(!isOpen(t)){ if(TRACKS[t]&&TRACKS[t].kgc) kgcLockModal(t); else if(typeof DEEL_CHAIN!=='undefined'&&DEEL_CHAIN.includes(t)) deelLockModal(t); return; } setTrack(t); home(); }
 const ROUTE_GROUPS = [
   {id:'symb', ic:'🎨', t:'Symboliek in de kunst', s:'Eén doorlopende cursus in vijf delen: van de basis tot de kennersblik.', tr:['basis','mix','n3','n4','n5']},
@@ -17969,6 +17969,104 @@ try{ (function(){
     if(ok) h+=`<button class="rv-card" onclick="try{const G=ROUTE_GROUPS.find(g=>g.id==='kg')||ROUTE_GROUPS[0]; if(G&&!G.tr.includes('kgv2')) G.tr.push('kgv2');}catch(e){} chooseTrack('kgv2')"><span class="rv-ic">${ico('spot')}</span><span class="rv-tx"><b>Gevorderden · H2 Renaissance</b><small>Van Brunelleschi tot Palladio</small></span></button>`; return h; };
 })(); }catch(e){ console.error('KGV2',e); }
 /* KGV2 end */
+/* KGV3 start: Gevorderden H3 — Barok en classicisme */
+try{ (function(){
+  if(typeof TRACKS==='undefined'||!TRACKS.kgv1) return;
+  const AV=['gesu','ivo','carlino','versailles','galerie','maurits','damp','wies','cornaro','trevi'];
+  window.IMGO=Object.assign(window.IMGO||{},Object.fromEntries(AV.map(k=>['bq_'+k,'img/bq_'+k+'.jpg?v=1'])));
+  const B=(k,t,a,y,where)=>({img:'bq_'+k,t,a,y,where,s:''});
+  const X=(img,t,a,y,where)=>({img,t,a,y,where,s:''});
+  const G={gesu:B('gesu','Il Gesù, gevel','Giacomo della Porta (naar Vignola)','1568–1584','Rome'),
+    ivo:B('ivo','Sant’Ivo alla Sapienza, lantaarn','Francesco Borromini','1642–1660','Rome'),
+    carlino:B('carlino','San Carlo alle Quattro Fontane, gevel','Francesco Borromini','1665–1667','Rome'),
+    versailles:B('versailles','Paleis van Versailles, tuingevel','Louis Le Vau en Jules Hardouin-Mansart','1668–1684','Versailles'),
+    galerie:B('galerie','De Spiegelzaal (Galerie des Glaces)','Jules Hardouin-Mansart en Charles Le Brun','1678–1684','Versailles'),
+    maurits:B('maurits','Het Mauritshuis','Jacob van Campen en Pieter Post','1633–1644','Den Haag'),
+    damp:B('damp','Stadhuis van Amsterdam, nu Koninklijk Paleis','Jacob van Campen','1648–1665','Amsterdam'),
+    wies:B('wies','Wieskirche, interieur','Dominikus en Johann Baptist Zimmermann','1745–1754','Steingaden, Beieren'),
+    cornaro:B('cornaro','Cornarokapel, Santa Maria della Vittoria','Gian Lorenzo Bernini','1647–1652','Rome'),
+    trevi:B('trevi','Fontana di Trevi','Nicola Salvi','1732–1762','Rome'),
+    temp:X('av_temp','Tempietto van San Pietro in Montorio','Donato Bramante','ca. 1502–1510','Rome'),
+    piet:X('av_piet','Sint-Pietersbasiliek met colonnade','Bramante, Michelangelo, Maderno, Bernini','1506–1667','Vaticaanstad'),
+    rotonda:X('av_rotonda','Villa La Rotonda, de koepel van binnen','Andrea Palladio','vanaf 1567','Vicenza'),
+    amiens:X('av_amiens','Kathedraal van Amiens','','1220–1270','Amiens'),
+    k9a:X('k9a','De roeping van Mattheüs','Caravaggio','1599–1600','San Luigi dei Francesi, Rome'),
+    lou2:X('lou2','Lodewijk XIV in kroningsgewaad','Hyacinthe Rigaud','1701','Louvre, Parijs'),
+    yy73:X('yy73','De herders van Arcadië (Et in Arcadia ego)','Nicolas Poussin','1637–1638','Louvre, Parijs'),
+    st_l5:X('st_l5','Buste van Lodewijk XIV','Gian Lorenzo Bernini','1665','Versailles'),
+    voc:X('hk_voc','Allegorie op de VOC','Nicolaas Verkolje','begin 18e eeuw','Rijksmuseum, Amsterdam'),
+    teresa:X('md_teresa','De extase van de heilige Teresa','Gian Lorenzo Bernini','1647–1652','Santa Maria della Vittoria, Rome'),
+    kg7a:X('kg7a','De school van Athene','Rafaël','1509–1511','Vaticaan')};
+  const TB='<span class="pbtag">Barok</span>', TC='<span class="pbtag">Classicisme</span>', TH='<span class="pbtag">Hollands classicisme</span>', RV='<span class="pbtag rv">Opwarmen</span>';
+  const q=(img,name,question,opts,exp,extra)=>Object.assign({icon:null,name,in:img,question,opts,c:0,exp,also:[]},extra||{});
+  const pair=(img,ids,L,R,P,exp)=>({icon:null,name:'Koppel',in:img,question:P,opts:['Alles goed gekoppeld','Nog niet'],c:0,pairIds:ids,pairL:L,pairR:R,pairP:P+' Tik eerst links en daarna rechts.',exp,also:[]});
+  const ST=(q,opts,e)=>({d:'<b>Afsluiter:</b> welke stijl?',q,opts,c:0,e});
+  const L1=[
+    q(G.temp,'Opwarmen','Opwarmen uit H2: een ronde tempel met zuilen, rust en evenwicht. Welke stijl?',['Hoogrenaissance','Vroege renaissance','Maniërisme'],RV+'Bramante, Rome: <b>hoogrenaissance</b>. Nu zie je wat de 17e eeuw ervan maakte.',{warmUp:1}),
+    q(G.piet,'Opwarmen','Opwarmen: de colonnade van de Sint-Pieter kwam pas in 1656–1667. Van wie is ze?',['Bernini','Michelangelo','Borromini'],RV+'<b>Bernini</b>: de armen van de kerk die de gelovigen omarmen. Al barok.',{warmUp:1}),
+    q(G.gesu,'De moederkerk','Boven de ingang hangt een cartouche met de letters IHS, omringd door stralen. Voor welke orde werd deze kerk gebouwd?',['De jezuïeten, de voorhoede van de Contrareformatie','De franciscanen, de orde van de armoede','De dominicanen, de orde van de predikers'],TB+'<b>IHS</b> is het monogram van Jezus en het teken van de <b>jezuïeten</b>. Il Gesù werd hun moederkerk, en het model voor honderden kerken in heel Europa.'),
+    q(G.gesu,'Zoek het teken','Waar zie je wie deze kerk liet bouwen? Tik erop.',['Gevonden','Iets anders'],TB+'Het monogram <b>IHS</b> boven de deur: Iesus Hominum Salvator, Jezus Redder van de mensen.'),
+    q(G.carlino,'Een gevel die golft','Borromini’s kerkje is zo klein dat het in één pijler van de Sint-Pieter zou passen. Wat doet zijn gevel?',['Hij golft: hol en bol wisselen elkaar af, alsof de steen beweegt','Hij is helemaal plat en streng, als een Romeinse tempel','Hij helt bewust achterover, zodat hij hoger lijkt'],TB+'Hol, bol, hol: de gevel <b>beweegt</b>. Waar de renaissance rust zocht, zocht de barok <b>beweging en verrassing</b>.'),
+    q(G.ivo,'Een kurkentrekker','Bovenop Borromini’s kerk draait de bekroning als een spiraal omhoog. Waar dacht hij volgens de geleerden aan?',['Aan de toren van Babel, of de weg van de kennis naar God','Aan de schelp van een slak, het teken van Maria','Aan een vuurtoren voor de pelgrims naar Rome'],TB+'Sant’Ivo was de kerk van de <b>universiteit</b> van Rome. De spiraal leidt naar boven, naar de wijsheid van God: zo lezen de meeste kenners hem.'),
+    q(G.k9a,'Ook in verf','Caravaggio laat een felle lichtbundel op Mattheüs vallen. Wat heeft dat gemeen met de barokke kerken?',['Ze willen je overrompelen: drama, licht en het moment zelf','Ze zoeken allebei de rust van de oudheid','Ze zijn allebei sober, om de protestanten te overtuigen'],TB+'Barok wil je <b>raken</b>: in steen door beweging, in verf door licht en donker. Je moet erbij zijn, nu.'),
+    q(G.cornaro,'Toeschouwers','Aan de zijwanden van Berninis Cornarokapel zitten marmeren mannen in loges, als in een schouwburg. Wie zijn zij?',['De familie Cornaro, die de kapel betaalde','Kardinalen van het concilie van Trente','Heiligen van de karmelieten'],TB+'De <b>familie Cornaro</b> kijkt eeuwig mee naar het wonder van Teresa. Ook jij bent toeschouwer: de kerk als <b>theater</b>.'),
+    pair(G.gesu,[2,4,5,6],{2:'Il Gesù',4:'San Carlo',5:'Sant’Ivo',6:'De roeping van Mattheüs'},{2:'Moederkerk van de jezuïeten',4:'Een gevel die golft',5:'Een spiraal naar de wijsheid',6:'Licht als goddelijk ingrijpen'},'Koppel elk werk aan wat het bijzonder maakt.',TB+'Rome rond 1600–1670: de <b>barok</b> wil overtuigen, ontroeren en verbazen.')];
+  const B1={...G.teresa, intro:'Bernini maakte van een zijkapel in Rome een theater. In het midden: de extase van Teresa.', details:[
+    {d:'In het midden zweeft Teresa op een wolk, met een engel die een pijl vasthoudt.', q:'Waar komt het licht op de beelden vandaan?', opts:['Uit een verborgen raam boven de nis','Uit kaarsen op het altaar','Uit de koepel van de kerk'], c:0, e:'Bernini verstopte een <b>raam</b> achter de gevel van de nis. Het licht valt over de vergulde stralen precies op Teresa.'},
+    {d:'Teresa’s gewaad is één onrustige golf van plooien; haar ogen zijn half gesloten.', q:'Wat drukken die plooien uit?', opts:['De beroering in haar ziel tijdens het visioen','De wind die door de kerk waait','Haar zware karmelietenpij, zonder meer'], c:0, e:'In de barok spreekt de <b>stof</b> mee: het marmer laat de ziel bewegen.'},
+    {d:'Gekleurd marmer, verguld brons, beelden, schildering en echt licht werken samen.', q:'Hoe noemen we dat?', opts:['Een totaalkunstwerk: Bernini’s bel composto','Een trompe-l’oeil op een plat vlak','Een tableau vivant'], c:0, e:'De <b>bel composto</b>: alle kunsten samen in één ervaring. Typisch barok.'},
+    ST('Welke stijl?',['Barok','Maniërisme','Rococo'],'Theater, licht en beweging om de gelovige te raken: <b>barok</b>, rond 1650.')]};
+  const L2=[
+    q(G.carlino,'Opwarmen','Opwarmen: een gevel die golft, hol en bol. Van wie?',['Borromini','Bernini','Palladio'],RV+'<b>Borromini</b>, Berninis grote rivaal.',{warmUp:1}),
+    q(G.k9a,'Opwarmen','Opwarmen: een lichtbundel valt op een tafel vol tollenaars. Wie schilderde dit?',['Caravaggio','Rubens','Annibale Carracci'],RV+'<b>Caravaggio</b>: de roeping van Mattheüs.',{warmUp:1}),
+    q(G.versailles,'Recht en lang','De tuingevel van Versailles is meer dan vierhonderd meter lang. Wat is het grote verschil met Borromini?',['Recht, horizontaal en streng geordend, zonder golvende gevels','Hij is gotisch: spits en hoog','Hij heeft een grote koepel in het midden'],TC+'Lange rechte lijnen, een plat dak met balustrade, zuilen in strenge rijen. Frankrijk koos de <b>klassieke orde</b> boven Romeinse beweging: het Franse <b>classicisme</b>.'),
+    q(G.galerie,'De Spiegelzaal','Tegenover zeventien ramen hangen zeventien bogen vol spiegels. Waarom was dat zo indrukwekkend?',['Grote spiegels waren peperduur, en Frankrijk maakte ze nu zelf, zonder Venetië','Spiegels maakten de zaal warmer in de winter','Spiegels stonden voor de ijdelheid van de koning, als waarschuwing'],TC+'Venetië had lang het geheim van spiegelglas. Lodewijk XIV liet Venetiaanse glasblazers naar Parijs halen. 357 spiegels: pure <b>propaganda</b> voor de Franse industrie.'),
+    q(G.galerie,'Zoek de spiegels','Waar hangen de spiegels? Tik erop.',['Gevonden','Iets anders'],TC+'Links, in de bogen tegenover de ramen. Ze weerkaatsen het licht van de tuin en de kroonluchters.'),
+    q(G.lou2,'De Zonnekoning','Rigaud schilderde Lodewijk XIV op 63-jarige leeftijd, met een hermelijnen mantel vol lelies. Waarom laat de koning zijn benen zo zien?',['Hij was trots op zijn benen van danser: hij danste zelf in hofballetten','Zijden kousen waren een nieuw Frans product','Zo kon men zien dat hij geen jicht had'],TC+'Lodewijk danste als jongeman in hofballetten, soms als de zonnegod <b>Apollo</b>. Een portret als dit hing in de troonzaal als de koning er niet was.'),
+    q(G.yy73,'Ook in verf','Poussin werd de grote voorbeeldschilder van het Franse classicisme. Wat zocht hij?',['Rust, heldere lijnen en een les voor de geest, naar het voorbeeld van de oudheid','Felle lichtcontrasten en het moment van de actie','Losse streken en zichtbare verf'],TC+'Poussin werkte in Rome, maar koos voor Rafaël en de oudheid, niet voor Caravaggio. De Franse Académie maakte hem tot <b>norm</b>.'),
+    q(G.st_l5,'Bernini in Parijs','Bernini kwam in 1665 naar Parijs om het Louvre te ontwerpen. Hij maakte deze buste van de koning. Wat gebeurde er met zijn ontwerp voor het Louvre?',['Het werd afgewezen: Frankrijk koos een strenge, klassieke gevel','Het werd gebouwd en staat er nog','Het werd naar Versailles verplaatst'],TC+'Berninis gebogen, barokke ontwerp werd nooit gebouwd. De oostgevel van het Louvre kreeg een strakke rij gekoppelde zuilen: <b>classicisme</b> werd de Franse huisstijl.'),
+    pair(G.versailles,[2,3,5,7],{2:'Versailles',3:'De Spiegelzaal',5:'Lodewijk XIV',7:'Berninis Louvre'},{2:'Recht, lang en streng',3:'Luxe als propaganda',5:'De koning als danser en zonnegod',7:'Barok afgewezen'},'Koppel elk werk aan wat het vertelt.',TC+'Frankrijk rond 1660–1715: grootsheid, maar met <b>orde en maat</b>.')];
+  const B2={...G.versailles, intro:'Het paleis van de Zonnekoning, gezien vanuit de tuin.', details:[
+    {d:'De gevel heeft drie verdiepingen: een zware onderste, een hoge middelste met grote ramen, en een lage bovenste.', q:'Waar woonde en ontving de koning?', opts:['Op de hoge middelste verdieping, de bel-étage','Op de begane grond, dicht bij de tuin','Onder het dak, voor het uitzicht'], c:0, e:'De <b>bel-étage</b>: de belangrijkste verdieping, met de hoogste ramen. Daar liggen ook de Spiegelzaal en de koninklijke vertrekken.'},
+    {d:'Op de dakrand staan beelden en vazen, het dak zelf is plat en onzichtbaar.', q:'Waarom geen hoog Frans leiendak?', opts:['Een plat dak achter een balustrade leek op een Italiaans paleis','Hoge daken waren verboden door brandgevaar','Er was te weinig lei'], c:0, e:'Aan de tuinkant koos men een <b>Italiaanse</b> daklijn: klassiek, horizontaal, rustig.'},
+    {d:'Overal in paleis en tuin duikt dezelfde god op: met lier, zonnewagen en stralen.', q:'Welke god?', opts:['Apollo, de zonnegod','Jupiter, de oppergod','Mars, de god van de oorlog'], c:0, e:'<b>Apollo</b> en de zon: het embleem van Lodewijk XIV, de <b>Zonnekoning</b>.'},
+    ST('Welke stijl?',['Frans classicisme','Barok uit Rome','Rococo'],'Streng, symmetrisch en horizontaal: <b>Frans classicisme</b>, de koninklijke variant van de barok.')]};
+  const L3=[
+    q(G.versailles,'Opwarmen','Opwarmen: rechte lijnen, een plat dak met balustrade, strenge orde. Welke stijl?',['Frans classicisme','Barok uit Rome','Gotiek'],RV+'Versailles: <b>Frans classicisme</b>.',{warmUp:1}),
+    q(G.lou2,'Opwarmen','Opwarmen: welk embleem koos Lodewijk XIV?',['De zon en Apollo','De leeuw en Hercules','De adelaar en Jupiter'],RV+'De <b>Zonnekoning</b>, met Apollo als zijn god.',{warmUp:1}),
+    q(G.maurits,'Een paleisje aan de Hofvijver','Het Mauritshuis werd gebouwd voor Johan Maurits van Nassau. Wat is typisch Hollands classicisme?',['Pilasters over twee verdiepingen en een fronton, in baksteen met zandsteen: sober en klassiek','Golvende gevels en vergulde beelden','Spitse torens en maaswerk'],TH+'Van Campen en Post vertaalden Palladio naar Holland: <b>baksteen</b>, zandsteen, grote pilasters en een driehoekig <b>fronton</b>. Groots, maar ingetogen.'),
+    q(G.maurits,'Zoek het fronton','Waar zie je het driehoekige fronton? Tik erop.',['Gevonden','Iets anders'],TH+'Midden op het dak, als bij een Romeinse tempel.'),
+    q(G.damp,'Het achtste wereldwonder','Van Campen bouwde dit stadhuis voor de rijkste stad van Europa. Waarop leek het?',['Een Romeins paleis of tempel: klassieke orden en een fronton vol beelden','Een gotisch stadhuis zoals in Brussel','Het paleis van Versailles'],TH+'Een fronton met beelden, twee rijen pilasters en een koepel: het oude <b>Rome</b> in Amsterdam. Versailles kwam pas later.'),
+    q(G.damp,'Klein en groot','Het stadhuis heeft geen grote, plechtige hoofdingang, maar zeven kleine bogen. Wat zegt dat?',['De stad wilde geen koning of vorst: geen triomfpoort voor één man','Er was te weinig ruimte op de Dam','Het waren eigenlijk winkels'],TH+'Een <b>republiek</b> van burgers: groots in marmer, maar zonder de ene grote poort van een vorstenpaleis. Vaak wordt gezegd dat de zeven bogen voor de zeven provinciën staan, maar dat is niet zeker.'),
+    q(G.voc,'Ook in verf','Een allegorie met goden, zuilen en heldere kleuren, rond 1700 in Amsterdam. Hoe heet die stijl in de schilderkunst?',['Hollands classicisme','Utrechts caravaggisme','Vlaamse barok'],TH+'Na 1670 werd de Hollandse schilderkunst <b>gladder en klassieker</b>, onder Franse invloed. Ook dit heet <b>Hollands classicisme</b>.'),
+    pair(G.maurits,[2,4,5,6],{2:'Mauritshuis',4:'Stadhuis van Amsterdam',5:'Zeven kleine bogen',6:'Allegorie op de VOC'},{2:'Palladio in baksteen',4:'Rome aan de Dam',5:'Een republiek, geen vorst',6:'Classicisme in verf'},'Koppel elk werk aan wat het vertelt.',TH+'De Republiek koos <b>maat en waardigheid</b>: klassiek, maar niet uitbundig.')];
+  const B3={...G.damp, intro:'Het stadhuis op de Dam, nu het Koninklijk Paleis.', details:[
+    {d:'Bovenop staat een koepel met een windvaan in de vorm van een schip, de kogge.', q:'Waarom een schip?', opts:['Het schip stond voor de handel waaraan Amsterdam zijn rijkdom dankte','Het was het wapen van de koning','Het herinnert aan een schipbreuk'], c:0, e:'De <b>kogge</b>: Amsterdam leefde van de zee.'},
+    {d:'In het fronton zie je zeegoden en de stedenmaagd van Amsterdam die de hulde van de werelddelen ontvangt.', q:'Wat wil die voorstelling zeggen?', opts:['Amsterdam als middelpunt van de wereldhandel','Amsterdam onder bescherming van de paus','De stichting van de stad door Romeinen'], c:0, e:'De hele wereld brengt Amsterdam zijn schatten: <b>trots</b> in marmer.'},
+    {d:'Binnen ligt in de vloer van de Burgerzaal de wereld in marmer: twee halfronden en een hemelkaart.', q:'Wat betekent dat voor wie er binnenloopt?', opts:['De burger loopt over de wereld: Amsterdam beheerst haar','Het is een spelbord voor kinderen','Een zeekaart voor de kapiteins van de VOC'], c:0, e:'Een <b>kosmos</b> met de stad in het midden: classicisme vol zelfbewustzijn.'},
+    ST('Welke stijl?',['Hollands classicisme','Barok uit Rome','Renaissance'],'Klassieke orden, symmetrie en ingetogen grootsheid: <b>Hollands classicisme</b>, 1648–1665.')]};
+  const opts4=['Renaissance','Barok','Classicisme','Rococo'];
+  const T=(img,c,e)=>({icon:null,name:'Welke stijl?',in:img,question:'Schilderij of gebouw: welke stijl zie je?',opts:opts4.slice(),c,exp:e,also:[]});
+  const L4=[T(G.carlino,1,'Een golvende gevel vol beweging: <b>barok</b> (Borromini).'),T(G.temp,0,'Rust, evenwicht en een ronde tempel: <b>renaissance</b> (Bramante).'),T(G.maurits,2,'Pilasters, fronton en baksteen: <b>Hollands classicisme</b>.'),T(G.wies,3,'Wit, goud, pastel en krullen overal: <b>rococo</b> (Wieskirche).'),T(G.k9a,1,'Licht en donker, het dramatische moment: <b>barok</b> (Caravaggio).'),T(G.yy73,2,'Helder, rustig en naar de oudheid: <b>classicisme</b> (Poussin).'),T(G.kg7a,0,'Volmaakt in balans: <b>renaissance</b> (Rafaël).'),T(G.galerie,2,'Streng geordend, met luxe als propaganda: Frans <b>classicisme</b>.')];
+  const B4={...G.wies, intro:'Nog één: een bedevaartskerk in een Beierse wei.', details:[
+    {d:'Wit, goud en zachte pasteltinten; overal krullen in de vorm van schelpen.', q:'Hoe heet zo’n schelpvormige krul?', opts:['Een rocaille','Een volute','Een cartouche'], c:0, e:'De <b>rocaille</b>, de schelpkrul die de stijl zijn naam gaf: <b>rococo</b>.'},
+    {d:'Het plafond lijkt open te gaan naar een geschilderde hemel.', q:'Wat is het verschil met de barok in Rome?', opts:['Lichter en speelser: minder drama, meer sierlijkheid','Zwaarder en donkerder','Er is geen verschil'], c:0, e:'Rococo is barok die <b>lichter</b> wordt: minder overweldigend, meer verfijnd.'},
+    ST('Welke stijl?',['Rococo','Barok','Classicisme'],'Wit, goud, pastel en rocailles: <b>rococo</b>, 1745–1754.')]};
+  const rounds=[{title:'Les 1 — Rome: de barok wil overtuigen',sub:'ca. 1580–1680',q:L1,big:B1},{title:'Les 2 — Frankrijk: orde voor de Zonnekoning',sub:'ca. 1660–1715',q:L2,big:B2},{title:'Les 3 — Holland: klassiek en ingetogen',sub:'ca. 1630–1700',q:L3,big:B3},{title:'Hoofdstuktoets — Renaissance, barok, classicisme of rococo?',sub:'Schilderijen en gebouwen door elkaar',q:L4,big:B4}];
+  FMT_T.kgv3={0:{q:['abc','abc','abc','tap','abc','abc','abc','abc','pair'],b:['abc','abc','abc','abc'],qtap:{3:{x:50,y:42,r:8,boxes:[[41,25,59,58]],p:'Waar zie je wie deze kerk liet bouwen? Tik erop.'}},btap:{}},
+    1:{q:['abc','abc','abc','abc','tap','abc','abc','abc','pair'],b:['abc','abc','abc','abc'],qtap:{4:{x:20,y:40,r:10,boxes:[[0,8,30,70]],p:'Waar hangen de <b>spiegels</b>? Tik erop.'}},btap:{}},
+    2:{q:['abc','abc','abc','tap','abc','abc','abc','pair'],b:['abc','abc','abc','abc'],qtap:{3:{x:52,y:45,r:6,boxes:[[43,40,61,50]],p:'Waar zie je het driehoekige <b>fronton</b>? Tik erop.'}},btap:{}},
+    3:{q:['abc','abc','abc','abc','abc','abc','abc','abc'],b:['abc','abc','abc'],qtap:{},btap:{}}};
+  TRACKS.kgv3={id:'kgv3',name:'Gevorderden H3',eyebrow:'Kunstgeschiedenis voor gevorderden',title:'Gevorderden · H3 — Barok en classicisme',rank:'Kenner',grand:'Barokkenner',icon:'spot',
+    desc:'Van Borromini’s golvende gevels in Rome tot de strenge orde van Versailles en het stadhuis op de Dam. Je leert barok, classicisme en rococo uit elkaar houden, in steen en in verf. <b>3 lessen en een hoofdstuktoets.</b>',
+    rounds,badges:[{name:'Romeinse barok',icon:'keys',txt:'Je ziet beweging en drama.'},{name:'Zonnekoning',icon:'eye',txt:'Je herkent het Franse classicisme.'},{name:'Burgemeester',icon:'loupe',txt:'Je ziet het Hollandse classicisme.'},{name:'Barokkenner',icon:'owl',txt:'Barok, classicisme of rococo: je ziet het.'}]};
+  try{ SHORT.kgv3='Gevorderden H3'; THEMES.kgv3=THEMES.kgv1||THEMES.basis; }catch(e){}
+  try{ if(!TRACK_ORDER.includes('kgv3')) TRACK_ORDER.push('kgv3'); }catch(e){}
+  const oldCard=window.kgvCard;
+  window.kgvCard=function(){ let h=oldCard?oldCard():''; if(!h) return ''; const ok=(typeof trackDone==='function'&&trackDone('kgv2'))||st.beta;
+    if(ok) h+=`<button class="rv-card" onclick="try{const G=ROUTE_GROUPS.find(g=>g.id==='kg')||ROUTE_GROUPS[0]; if(G&&!G.tr.includes('kgv3')) G.tr.push('kgv3');}catch(e){} chooseTrack('kgv3')"><span class="rv-ic">${ico('spot')}</span><span class="rv-tx"><b>Gevorderden · H3 Barok en classicisme</b><small>Van Borromini tot Versailles en de Dam</small></span></button>`; return h; };
+})(); }catch(e){ console.error('KGV3',e); }
+/* KGV3 end */
 /* KGV end */
 
 
@@ -20192,7 +20290,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151500';
+const BUILD='202612151505';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -20476,28 +20574,28 @@ function warmEnd(){ const W=SWQ; SWQ=null; if(!W) return; (st.warmDone||(st.warm
   const lrName=t=>String(SHORT[t]||TRACKS[t].title||'').replace(/^(Deel \d+):\s*/,'$1 · ').replace(/^\w/,c=>c.toUpperCase()).replace(/ · (\w)/,(m,c)=>' · '+c.toUpperCase());
   const lrLes=(t,r)=>{ const R=TRACKS[t].rounds[r]; return R&&R.proefRound?'Meesterproef':'Les '+(r+1); };
   const lrImg=(t,r)=>{ const R=TRACKS[t].rounds[r>=0?r:0]; return lrSafe(()=>P(R.big.img),''); };
-  const lrLock=t=>{ if(t==='kgv1') return 'Gaat open als je Kunstgeschiedenis hebt afgerond'; if(t==='kgv2') return 'Opent na Gevorderden H1';
+  const lrLock=t=>{ if(t==='kgv1') return 'Gaat open als je Kunstgeschiedenis hebt afgerond'; if(t==='kgv2') return 'Opent na Gevorderden H1'; if(t==='kgv3') return 'Opent na Gevorderden H2';
     if(DEEL_CHAIN.includes(t)) return lrSafe(()=>'Opent na: '+deelLockShort(t).replace(/^Eerst /,''),'Nog op slot');
     if(TRACKS[t].kgc){ const p=lrSafe(()=>kgcPrev(t),null); return p?'Opent na de meesterproef van '+TRACKS[p].title:'Nog op slot'; }
     return 'Opent na Deel 1 · De basis'; };
   function lrTopics(){ const G=id=>(ROUTE_GROUPS.find(g=>g.id===id)||{tr:[]}).tr.filter(t=>TRACKS[t]);
     let symb=G('symb'); if(st.proef){ const ex=['pb2','pb3'].filter(x=>TRACKS[x]&&!symb.includes(x)); if(ex.length) symb=[...symb.slice(0,symb.indexOf('pb')+1),...ex,...symb.slice(symb.indexOf('pb')+1)]; }
     const kgc=(typeof KGC_IDS!=='undefined'?KGC_IDS:[]).filter(t=>TRACKS[t]);
-    const kijk=G('kijk').filter(t=>!kgc.includes(t)&&t!=='kgv1'&&t!=='kgv2');
+    const kijk=G('kijk').filter(t=>!kgc.includes(t)&&t!=='kgv1'&&t!=='kgv2'&&t!=='kgv3');
     return [
       {id:'symb', t:'Symboliek in de kunst', img:'b1', s:'Eén doorlopende cursus in zeven delen, van de basis tot de kennersblik.', tr:symb, unit:'delen'},
       {id:'kg', t:'Kunstgeschiedenis', img:'kg1b', s:'Tien hoofdstukken, van de middeleeuwen tot de moderne kunst. Elke dag één les; met de meesterproef ga je door naar het volgende hoofdstuk.', tr:kgc, unit:'hoofdstukken'},
       {id:'spec', t:'Specialisaties', img:'yB', s:'Duik dieper in één onderwerp: de Bijbel, mythologie, heiligen, deugden en meer.', tr:G('spec'), unit:'onderwerpen'},
       {id:'hg', t:'Hollandse glorie', img:'k11a', s:'Kunst- en vaderlandse geschiedenis in acht lessen. Rembrandt is je gids.', tr:G('hg'), unit:'lessen', single:true},
       {id:'kijk', t:'Kunst herkennen', img:'nB', s:'Stijlen uit elkaar houden, goede kunst herkennen en zien hoe een kunstwerk gemaakt is.', tr:kijk, unit:'onderwerpen'},
-      {id:'adv', t:'Gevorderden', img:'av_notredame', s:'Kunstgeschiedenis voor gevorderden, nu met gebouwen erbij. Hoofdstuk voor hoofdstuk.', tr:['kgv1','kgv2'].filter(t=>TRACKS[t]), unit:'hoofdstukken', adv:true}
+      {id:'adv', t:'Gevorderden', img:'av_notredame', s:'Kunstgeschiedenis voor gevorderden, nu met gebouwen erbij. Hoofdstuk voor hoofdstuk.', tr:['kgv1','kgv2','kgv3'].filter(t=>TRACKS[t]), unit:'hoofdstukken', adv:true}
     ].filter(x=>x.tr.length); }
   const tImg=k=>lrSafe(()=>P(k),'img/'+k+'.jpg');
   function lrPct(T){ let d=0,n=0; T.tr.forEach(t=>{ d+=lrDone(t); n+=lrRounds(t).length; }); return n?Math.round(d/n*100):0; }
   function lrCur(T){ const open=T.tr.filter(t=>lrSafe(()=>isOpen(t),false)&&!lrTDone(t));
     return open.find(t=>t===st.t)||open.find(t=>lrStarted(t))||open[0]||null; }
   function lrSub(T){ const dn=T.tr.filter(lrTDone).length, c=lrCur(T);
-    if(T.adv){ if(!lrSafe(()=>isOpen('kgv1'),false)) return 'Opent na Kunstgeschiedenis'; const a=(TRACKS.kgv2&&lrTDone('kgv1'))?'kgv2':'kgv1'; return TRACKS[a].title.replace(/^.*—\s*/,'')+(lrStarted(a)?' · '+lrDone(a)+' van '+lrRounds(a).length+' lessen':''); }
+    if(T.adv){ if(!lrSafe(()=>isOpen('kgv1'),false)) return 'Opent na Kunstgeschiedenis'; const a=['kgv1','kgv2','kgv3'].find(t=>TRACKS[t]&&!lrTDone(t))||'kgv3'; return TRACKS[a].title.replace(/^.*—\s*/,'')+(lrStarted(a)?' · '+lrDone(a)+' van '+lrRounds(a).length+' lessen':''); }
     if(T.single){ const t=T.tr[0], d=lrDone(t), n=lrRounds(t).length; return lrTDone(t)?'Voltooid':d?d+' van '+n+' lessen klaar':n+' lessen · met Rembrandt'; }
     if(dn===T.tr.length) return 'Alles voltooid';
     if(T.id==='symb'&&c){ const i=DEEL_CHAIN.indexOf(c); return (i>=0?'Deel '+(i+1)+' van '+DEEL_CHAIN.length:lrName(c))+' · '+dn+' '+T.unit+' af'; }
