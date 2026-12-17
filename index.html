@@ -1989,7 +1989,23 @@ function spotStart(){ const S=spotDay(); if(S.done) return spotDone(true); const
     qs.push({k,it,opts:[k,...others.slice(0,3)].sort(()=>Math.random()-.5),a:null}); });
   SQ={qs,i:0,ok:0,t0:Date.now()}; qs.forEach(q=>{ try{ P(q.it.img); }catch(e){} });
   let n=0; const wait=()=>{ const ready=qs.slice(0,2).every(q=>{ try{ return !isBlank(P(q.it.img)); }catch(e){ return true; } }); if(ready||n++>25){ SQ.t0=Date.now(); spotView(); } else setTimeout(wait,120); }; wait(); }
+/* uitleiding Stijl- en Symboolspotter in dezelfde stijl als de lessen */
+function spFb(o){ const g=o.good, vd=o.vd||(g?'Goed gezien!':'Bijna!');
+  return `<div><div class="hdr"><button class="chip" onclick="${o.stop}">✕ Stoppen</button><span class="muted" style="font-size:.85rem">${o.cnt}</span></div>
+    <div class="progress"><i style="width:${o.pct}%"></i></div>
+    <div class="fv fv-scroll fv-roomy"><div class="fv-h ${g?'ok':'bad'} short"><span class="fv-ic">${g?'✓':'✗'}</span>${vd}</div>
+    <div class="fv-pic" onclick="${o.lb||''}"><span class="fv-vd ${g?'ok':'bad'}">${g?'✓ Goed':'✗ Fout'}</span>${o.pic}</div>
+    <div class="fv-cap">${o.cap}</div>
+    ${g?'':`<div class="fv-wr">✗ Jij koos: ${o.mine}</div>`}<div class="fv-ans">${o.ans}</div>
+    <div class="fv-exp">${o.exp}</div></div>
+    ${nextBar(o.next,o.nextFn,g)}</div>`; }
 function spotView(){ if(!SQ) return hub(); st.view='spot'; const Q=SQ.qs[SQ.i], a=Q.a, it=Q.it; if(isBlank(P(it.img))&&!Q.w){ Q.w=1; setTimeout(spotView,400); }
+  if(a!==null){ const g=Q.opts[a]===Q.k, W=String(it.where||'').split(',')[0];
+    $(spFb({good:g, vd:g?'Goed gespot!':'Bijna!', stop:'SQ=null;hub()', cnt:`${SQ.i+1} van ${SQ.qs.length}`, pct:(SQ.i+1)/SQ.qs.length*100,
+      pic:`<img src="${P(it.img)}" data-pk="${it.img}" alt="">`, lb:`lb('${it.img}','${artLbCap(it)}')`,
+      cap:`<b>${it.a}</b> · <i>${it.t}</i>${it.y?' ('+it.y+')':''}${W?' · '+W:''}`, mine:Q.opts[a], ans:Q.k,
+      exp:`${ezelLine(Q.k)}<p style="margin:0">${spotNote(it.img)||Q.k+': '+spotTip(Q.k)+'.'}${g?'':`<br><small>${Q.opts[a]} herken je aan: ${spotTip(Q.opts[a])}.</small>`}</p>${workWhy(it.a,it.t)}`,
+      next:SQ.i<SQ.qs.length-1?'Volgende →':'Bekijk je score →', nextFn:'spotNext()'})); scrollTo(0,0); return; }
   const o={img:it.img, t:a===null?'Titel volgt na je antwoord':it.t, a:a===null?'':it.a, where:it.where};
   $(`<div class="spv">
     <div class="hdr"><button class="chip" onclick="SQ=null;hub()">✕ Stoppen</button><span class="muted" style="font-size:.85rem">${SQ.i+1} van ${SQ.qs.length}</span></div>
@@ -2233,6 +2249,11 @@ function sspView(){ if(!SSQ) return hub(); st.view='ssp'; const Q=SSQ.qs[SSQ.i],
     : Q.f==='which' ? `Welk symbool zie je hier? ${/^(Sint|Heilige|De apostel|De evangelist)/i.test(Sy.m)?'Het hoort bij':'Het betekent'}: <b>${lc(Sy.m)}</b>.`
     : `Waar of niet waar? Het symbool <b>${lc(Sy.n)}</b> staat hier voor: <b>${lc(Q.claim)}</b>.`;
   const right=a!==null&&a===Q.c;
+  if(a!==null){ const pn=SYMPIN[Q.img[0]];
+    $(spFb({good:right, stop:'SSQ=null;hub()', cnt:`${SSQ.i+1} van ${SSQ.qs.length}`, pct:(SSQ.i+1)/SSQ.qs.length*100,
+      pic:pn?`<span class="ph-pinw"><img src="${src}" alt="">${[].concat(pn).map(q=>`<span class="sa-pin" style="left:${q.x}%;top:${q.y}%"><i></i><b></b></span>`).join('')}</span>`:`<img src="${src}" alt="">`,
+      cap:`<b>${Q.img[2]||''}</b>${Q.img[3]?' · '+Q.img[3]:''}`, mine:Q.opts[a], ans:`${Sy.n}: ${lc(Sy.m)}`,
+      exp:`<p style="margin:0">${Sy.e}</p>`, next:SSQ.i<SSQ.qs.length-1?'Volgende →':'Bekijk je score →', nextFn:'sspNext()'})); scrollTo(0,0); return; }
   $(`<div>
     <div class="hdr"><button class="chip" onclick="SSQ=null;hub()">✕ Stoppen</button><span class="muted" style="font-size:.85rem">${SSQ.i+1} van ${SSQ.qs.length}</span></div>
     <div class="progress"><i style="width:${(SSQ.i+(a===null?0:1))/SSQ.qs.length*100}%"></i></div>
@@ -19786,7 +19807,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151280';
+const BUILD='202612151285';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
