@@ -20121,7 +20121,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151445';
+const BUILD='202612151450';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -20877,6 +20877,22 @@ try{ (function(){
   try{ FMT_T.emblemen=FMT_T.emblemen||{}; FMT_T.emblemen[T.rounds.length-1]={q:['abc','abc','tf','abc','abc','abc','pair'],b:['abc','abc','abc','abc'],qtap:{},btap:{}}; TFS['emblemen|q|'+(T.rounds.length-1)+'|2']='{}.'; }catch(e){}
 })(); }catch(e){ console.error('EMB4',e); }
 /* EMB4 end */
+/* HA4 start: handel les 4 uitgebreid met zwarte figuren in portretten */
+try{ (function(){
+  const R=TRACKS.handel&&TRACKS.handel.rounds[3]; if(!R||R.q.some(q=>q.in&&q.in.img==='ha_pran')) return;
+  IMGO.ha_balt='img/ha_balt.jpg?v=1'; IMGO.ha_pran='img/ha_pran.jpg?v=1';
+  const A={icon:null,name:'Een zwarte koning',in:{img:'ha_balt',t:'Balthasar, een van de drie koningen, met een bediende',a:'Anoniem (Zuidelijke Nederlanden)',y:'ca. 1480–1490',where:'Rijksmuseum, Amsterdam',s:''},
+    question:'Een van de drie koningen is hier zwart, in prachtige kleren, met een bediende. Waarom schilderde men koning Balthasar vanaf de late middeleeuwen vaak zwart?',
+    opts:['Om te laten zien dat hij uit een ver, onbekend land kwam','De drie koningen stonden voor de drie bekende werelddelen, ook Afrika','Om hem als schurk neer te zetten'],c:1,
+    exp:'De drie koningen kwamen samen voor de drie bekende <b>werelddelen</b>: Europa, Azië en Afrika. De hele wereld eert het kind. Een van de weinige plekken waar een zwarte man met <b>rijkdom en waardigheid</b> werd geschilderd.',also:[]};
+  const B={icon:null,name:'Achter de directeur',in:{img:'ha_pran',t:'Portret van Jan Pranger en een tot slaaf gemaakte bediende',a:'Gerard Sanders',y:'1742',where:'Rijksmuseum, Amsterdam',s:''},
+    question:'Jan Pranger was directeur-generaal van de WIC aan de Goudkust. Achter hem staat een tot slaaf gemaakte bediende. Wat wil dit portret vooral laten zien?',
+    opts:['Een vriendschap tussen twee gelijken','Dat Pranger tegen de slavernij was','De macht en status van Pranger, met de bediende als bezit'],c:2,
+    exp:'De bediende staat <b>achter</b> Pranger, kleiner en in de schaduw: hij hoort bij de pracht van zijn meester. Zijn naam is niet bekend. Het Rijksmuseum noemt hem nu bewust <b>tot slaaf gemaakt</b>, niet ‘slaaf’: zo blijft zichtbaar dat dit hem werd aangedaan.',also:[]};
+  const pi=R.q.findIndex(q=>q.pairIds); const at=pi<0?R.q.length:pi; R.q.splice(at,0,A,B);
+  try{ const F=FMT_T.handel[3]; F.q.splice(at,0,'abc','abc'); }catch(e){}
+})(); }catch(e){ console.error('HA4',e); }
+/* HA4 end */
 </script>
 </body>
 </html>
