@@ -17248,7 +17248,7 @@ try{ (function(){
       {img:'p5',t:'Melancholie',a:'Lucas Cranach de Oudere',o:['Natuur','Allegorie','Heiligenlegende'],c:1,e:'Een gevleugelde vrouw die een idee uitbeeldt: het melancholische temperament. Een <b>allegorie</b>. Uit les 4.'}],
     o1:['','',''],
     p2:[{img:'q11b',L:'Twee sleutels',R:'Petrus'},{img:'m4',L:'Een zwaard en een afgehakt hoofd',R:'Judith'},{img:'o5',L:'Een kindje op de schouders',R:'Sint-Christoffel'},{img:'o1',L:'Lang haar als enige kleding',R:'Maria Magdalena'}],
-    p3:[{img:'n1',L:'Een papegaai bij Maria',R:'Maria als nieuwe Eva'},{img:'m3',L:'Twee geketende apen',R:'De mens gebonden door zonde'},{img:'dz6',L:'Een feniks in de vlammen',R:'De opstanding'},{img:'dz1',L:'Een eenhoorn op schoot',R:'Zuiverheid'}],
+    p3:[{img:'n2',L:'Een kat die wegschiet',R:'Het kwaad dat vlucht'},{img:'n5',L:'Een vlinder',R:'De jeugd is kort en vluchtig'},{img:'dy6',L:'Een ekster op de galg',R:'Roddel en kletspraat'},{img:'dz6',L:'Een feniks in de vlammen',R:'De opstanding'}],
     p4:[{img:'p1',s:'Een naakte vrouw zweeft op een wereldbol en strooit munten. Welk idee beeldt ze uit?',o:['Fortuna, het wisselvallige lot','De rijkdom','De vrijgevigheid'],c:0,e:'De wereldbol rolt: het geluk is wispelturig. <b>Fortuna</b>, uit les 4.'},
         {img:'p2',s:'Een gevleugelde oude man helpt een naakte vrouw omhoog. Welk idee?',o:['De ouderdom zorgt voor de jeugd','De Tijd brengt de Waarheid aan het licht','De dood haalt de ziel op'],c:1,e:'De gevleugelde man is de <b>Tijd</b>, de naakte vrouw de <b>Waarheid</b>. Uit les 4.'},
         {img:'dy12',s:'Een oude man loopt overdag met een brandende lantaarn over de markt. Wat zoekt hij?',o:['Zijn verloren geld','De weg naar huis','Een eerlijk mens'],c:2,e:'<b>Diogenes</b> zocht met zijn lantaarn een eerlijk mens, en vond er geen. Uit les 4.'},
@@ -17338,14 +17338,14 @@ window.buildPB2=function(){ try{ (function(){
     pairP:'Koppel elk attribuut aan de figuur uit de Bijbel of de legende.'},
    {warm:[WM('yy74','Opwarmen: een halfnaakte jongen met een krans van wijnranken zit lachend tussen boeren. Wie is hij?',['Bacchus','Apollo','Mercurius'],'Wijnranken en drank: <b>Bacchus</b>. Velázquez zette de god tussen gewone Spaanse boeren.'),
           WM('o3a','Opwarmen: een ridder te paard steekt een draak; een prinses houdt het beest aan een lijntje. Wie is de ridder?',['Sint-Joris','De aartsengel Michaël','Perseus'],'Ridder, paard, draak en prinses: <b>Sint-Joris</b>. Michaël heeft vleugels, Perseus redt Andromeda van een zeemonster.')],
-    src:[['mix',1,0,'tf'],['mix',0,2,'tap'],['d3',0,1,'abc'],['d3',0,2,'abc']], big:['d3',0],
+    src:[['mix',1,1,'tap'],['mix',1,4,'abc'],['mix',1,5,'abc'],['mix',0,2,'tap'],['d3',0,1,'abc'],['d3',0,2,'abc']], big:['d3',0],
     pairP:'Koppel elk dier aan wat het betekent.'},
    {warm:[WM('o1a','Opwarmen: een jonge vrouw zit met gebogen hoofd; haar parels en sieraden liggen op de grond. Wie is zij?',['Maria Magdalena','Maria','Barbara'],'Afgedankte sieraden, lang haar, een zalfpot: <b>Maria Magdalena</b>, die haar oude leven opgeeft.'),
           WM('dz1','Opwarmen: een jonge vrouw houdt een klein eenhoorntje op schoot. Waarom juist een eenhoorn?',['Alleen een zuiver meisje kan hem temmen','Hij brengt geluk in de liefde','Hij beschermt tegen gif in het eten'],'Volgens de oude dierenboeken liet de <b>eenhoorn</b> zich alleen temmen door een <b>maagd</b>: een teken van zuiverheid.')],
     src:[['mix',3,0,'tap'],['mix',3,1,'abc'],['mix',3,4,'abc'],['mix',3,5,'abc']], big:['mix',3],
     pairP:'Koppel elke figuur aan het idee dat ze uitbeeldt.'}];
   const BIGSTL=[STL[0],STL[2],STIJL('Uit welke tijd komt dit wandtapijt?',['Laatgotiek','Romaans','Barok'],0,'Geweven rond 1500 in de Zuidelijke Nederlanden, naar een ontwerp uit Parijs: sierlijke figuren op een rode millefleurs-achtergrond. <b>Laatgotiek.</b>'),STL[3]];
-  const TITLES=[['Les 1 — Mythologie','Goden en helden uit Ovidius'],['Les 2 — Bijbel en heiligen','Wie het verhaal kent, herkent de figuur'],['Les 3 — Natuur en fabeldieren','Van papegaai tot feniks'],['Les 4 — Allegorie en emblemen','Een idee wordt een mens: van Fortuna tot Cats']];
+  const TITLES=[['Les 1 — Mythologie','Goden en helden uit Ovidius'],['Les 2 — Bijbel en heiligen','Wie het verhaal kent, herkent de figuur'],['Les 3 — Natuur en fabeldieren','Van kat en vlinder tot feniks'],['Les 4 — Allegorie en emblemen','Een idee wordt een mens: van Fortuna tot Cats']];
   const rounds=[], fmt={};
   LES.forEach((L,r)=>{ const q=[...L.warm], types=['abc','abc'], qtap={};
     L.src.forEach(([t0,r0,i0,ty],k)=>{ const it=Q(t0,r0,i0); it.exp=TG4[r]+(it.exp||''); delete it.learn; q.push(it); types.push(ty);
@@ -19808,7 +19808,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151320';
+const BUILD='202612151325';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
