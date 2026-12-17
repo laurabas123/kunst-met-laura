@@ -20192,7 +20192,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151490';
+const BUILD='202612151495';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -20993,15 +20993,15 @@ try{ (function(){
 /* BD4 end */
 /* OPTFIX start: moeilijkere afleiders (nachtronde 18-12) */
 try{ (function(){
-  window.OPTFIX=window.OPTFIX||{};
+  window.OPTFIX3=window.OPTFIX3||{};
   function fixOne(o,M){ if(!o||!Array.isArray(o.opts)||o.pairIds||typeof o.c!=='number') return; const ok=o.opts[o.c]; const F=M[ok]; if(!F) return; if(F.length===o.opts.length-1){ let k=0; o.opts=o.opts.map((x,i)=>i===o.c?x:F[k++]); } else if(F.length===o.opts.length&&o.opts.length===3&&!o._fx4){ const a=F.slice(); a.splice(o.c,0,ok); o.opts=a; o._fx4=1; } else if(o._fx4&&F.length===o.opts.length-1){ } }
-  window.optFixAll=function(){ try{ Object.keys(OPTFIX).forEach(t=>{ const T=TRACKS[t], M=OPTFIX[t]; if(!T) return; T.rounds.forEach(R=>{ (R.q||[]).forEach(o=>fixOne(o,M)); ((R.big||{}).details||[]).forEach(o=>fixOne(o,M)); }); }); }catch(e){ console.error('optfix',e); } };
+  window.optFixAll=function(){ try{ Object.keys(OPTFIX3).forEach(t=>{ const T=TRACKS[t], M=OPTFIX3[t]; if(!T) return; T.rounds.forEach(R=>{ (R.q||[]).forEach(o=>fixOne(o,M)); ((R.big||{}).details||[]).forEach(o=>fixOne(o,M)); }); }); }catch(e){ console.error('optfix',e); } };
   const _st=setTrack; setTrack=function(id){ try{ optFixAll(); }catch(e){} return _st.apply(this,arguments); };
   addEventListener('load',()=>setTimeout(optFixAll,50));
 })(); }catch(e){ console.error('OPTFIX',e); }
 /* OPTFIX end */
 /* OPTFIX data start */
-OPTFIX.handel={
+OPTFIX3.handel={
 'Het leven is kort en breekbaar':['Onschuld: een kind ziet de wereld nog zuiver','IJdelheid: de jongen pronkt met zijn kunstje'],
 'Liefde en verleiding':['Vruchtbaarheid binnen het huwelijk','Overvloed en goede tijden'],
 'Uit de Perzische Golf en de zee bij India en Ceylon':['Uit Venetië, waar glasblazers ze namaakten','Uit de Caribische Zee, met schepen van de WIC'],
@@ -21055,7 +21055,7 @@ OPTFIX.handel={
 'Hij heette Thomas, net als zijn meester; verder weten we bijna niets':['Hij was een Ottomaanse gezant die Hees vergezelde','Hij was Hees’ eigen zoon, in oosterse kleding'],
 'Takken rood koraal uit de Middellandse Zee':['Gedroogde zeewaaiers uit de Caribische Zee','Wortels van een alruin, als rariteit']
 };
-OPTFIX.hmeest={
+OPTFIX3.hmeest={
 'Een oosters tapijt':['Een kleed van Utrechts fluweel','Een Vlaams wandtapijt'],
 'Het is gemaakt door iemand uit zijn kring, niet door hem':['Het is een 19e-eeuwse kopie naar een verloren Rembrandt','Het is van zijn leraar Pieter Lastman'],
 'Hij verbeeldt zich als de apostel Paulus: het zwaard is diens attribuut':['Hij verbeeldt zich als de apostel Petrus, met het zwaard uit Getsemane','Hij verbeeldt zich als Mattheüs, die zijn evangelie schrijft'],
@@ -21115,7 +21115,7 @@ OPTFIX.hmeest={
 'De Kleine IJstijd':['De Grote Winter van 1608','Het Maunder-minimum'],
 'Een hoge horizon met honderden kleine figuren en verhaaltjes':['Een lage horizon met een enorme lucht','Gouden zuidelijk licht'],
 };
-OPTFIX.genres={
+OPTFIX3.genres={
 'Rembrandt maakt er een verhaal van, bijna een historiestuk':['Het is het eerste schuttersstuk waarop de schutters in de open lucht staan','Rembrandt schilderde iedereen naar het leven, in één sessie'],
 'Niet iedereen was goed te zien, dus werden de namen later toegevoegd':['Het is de lijst van schutters die het stuk samen betaalden, in volgorde van bijdrage','Het is de erelijst van de schutterskoning van dat jaar'],
 'Vergeelde vernis maakte het in de loop der eeuwen donker':['Rembrandt koos bewust schemer, het uur waarop de wacht begon','Een brand in het stadhuis zwartte het doek met roet'],
@@ -21145,7 +21145,7 @@ OPTFIX.genres={
 'Licht dat door donkere wolken breekt':['De molenwieken die de lucht in vieren delen','Het spiegelende water van de Lek'],
 'In het Rijksmuseum':['In het Mauritshuis','In de National Gallery in Londen']
 };
-OPTFIX.emblemen={
+OPTFIX3.emblemen={
 'Een spiegel van de dwaze, omgekeerde wereld':['Een feestelijke catalogus van Vlaamse spreekwoorden, zonder les','Een aanklacht tegen de Spaanse bezetting, in spreekwoorden verpakt'],
 'Om iets onbenulligs je vrijheid verspelen':['Wie te veel wil, krijgt niets','Lege dop, leeg hoofd: domheid blijft gevangen'],
 'Kletspraat: wie roddelt, brengt anderen aan de galg':['De dood loert overal, ook op het mooiste feest','Diefstal: de ekster steelt en verdient de galg'],
@@ -21183,7 +21183,7 @@ OPTFIX.emblemen={
 'Wie nu spaart, heeft later iets':['Wie wat heeft, moet wat delen','Een spaarzaam mens heeft altijd reserve bij de hand'],
 'Wie de emblemen kent, ziet de dubbele bodem in Hollandse schilderijen':['Schilders mochten alleen onderwerpen uit erkende embleemboeken kiezen','Embleemboeken waren de enige bron van Bijbelse onderwerpen']
 };
-OPTFIX.kgv1={
+OPTFIX3.kgv1={
 'Rond: een halve cirkel':['Spits: twee bogen die in een punt samenkomen','Hoefijzervormig, zoals in de Moorse bouwkunst','Gedrukt: een afgeplatte korfboog'],
 'Grote gaten zouden de dikke, dragende muren verzwakken':['Glas was zo duur dat alleen kathedralen grote ramen konden betalen','Kleine ramen hielden de kou buiten in de winter','Kleine ramen maakten de kerk makkelijker te verdedigen'],
 'Een burcht: de kerk als vesting van God':['Een stadspoort: de toegang tot het hemels Jeruzalem','Een paleis: de kerk als troonzaal van de keizer','Een vuurtoren voor de schippers op de Maas'],
@@ -21213,7 +21213,7 @@ OPTFIX.kgv1={
 'Een gebouw kan in een oude stijl worden afgebouwd: kijk ook naar de datum':['De middeleeuwse torens waren in 1880 ingestort','De torens zijn 19e-eeuws, dus neogotisch en niet gotisch van vorm','De bouw lag stil door de Reformatie'],
 'Toch is hij romaans: kijk naar de rondbogen in elke galerij':['Hij is gotisch: daarom is hij zo licht']
 };
-OPTFIX.kgv2={
+OPTFIX3.kgv2={
 'Laatgotiek':['Romaans','Vroege renaissance','Hooggotiek'],
 'Spitsboog':['Rondboog','Hoefijzerboog','Korfboog'],
 'Twee schalen in elkaar, met stenen in visgraatverband die elkaar vasthouden':['Een ijzeren ring rond de voet hield de stenen bijeen','Hij goot de koepel van Romeins beton, zoals het Pantheon','Hij bouwde eerst een berg aarde met munten erin, die het volk wegroof'],
@@ -21236,7 +21236,7 @@ OPTFIX.kgv2={
 'Uit Italië, via prentenboeken met de klassieke bouworden':['Uit de Brabantse gotiek','Uit Frankrijk, van de kastelen aan de Loire','Uit Spanje, met de Habsburgse landvoogden'],
 'Het blijft een Vlaamse topgevel, nu in renaissancekleren':['Het is een gotische kerktoren','Het is later door Bernini toegevoegd','Het is een Italiaanse triomfboog']
 };
-OPTFIX.beeld={
+OPTFIX3.beeld={
 'Contrapposto':['Chiaroscuro','Serpentinata'],
 'We zien ze beschadigd en verbleekt: ooit waren ze compleet en vaak beschilderd':['Antieke beeldhouwers maakten bewust fragmenten','De armen werden er in de 19e eeuw expres afgehaald'],
 'Een overwinning op zee':['De stichting van een nieuwe kolonie','Een goede oogst op het eiland'],
@@ -21266,6 +21266,159 @@ OPTFIX.beeld={
 'Zo staan ze tussen de mensen, als gewone helden':['Er was geen geld voor een sokkel','Zo leken ze kleiner en vernederd'],
 'Dat ieder zijn eigen angst en twijfel voelt':['Dat ze elk naar een eigen poort van de stad kijken','Dat ze ruziën over wie moet gaan'],
 'Een levendig oppervlak met de sporen van Rodins handen, en meerdere afgietsels':['Een gladder oppervlak dan marmer','Kleur zonder verf']
+};
+OPTFIX3.pb4={
+'Dat een schilderij alle kanten kan tonen, net als een beeld':['Dat schoonheid altijd twee gezichten heeft','Dat de vrouw zichzelf niet ziet zoals anderen haar zien'],
+'Trouw en geduld':['Waakzaamheid: hij bewaakt de prinses tegen indringers','Luiheid aan het hof: niemand doet hier iets'],
+'Hij overdenkt de dood om zich op God te richten':['Hij rouwt om een broeder die net gestorven is','Hij houdt de schedel van Adam vast, gevonden op Golgotha'],
+'Als een beeld van het denken of de ziel':['Als een nauwkeurig portret van een Leidse geleerde in zijn huis','Als een vanitas: de trap leidt alleen omlaag'],
+'Samen overwinnen ze het kwaad en de zonde':['Maria alleen vertrapt de slang; het kind kijkt toe','Het kind redt Maria van de zondeval van Eva'],
+'De lucht wordt weggepompt: als de geleerde doorgaat, stikt hij':['De lucht wordt verwarmd: hij moet laten zien dat warmte leven is','Hij wordt gewogen, om te bewijzen dat lucht gewicht heeft'],
+'Een schedel':['Een embryo op sterk water','Een gloeiende kool'],
+'Medelijden: gevoel tegenover koele wetenschap':['Angst voor de geleerde, die als tovenaar wordt gezien','Ze zijn te jong om de proef te mogen zien'],
+'Geleerden vergaderden bij volle maan, zodat ze veilig naar huis konden':['De maan stond voor de waanzin van de geleerde','De maan was het volgende object van onderzoek'],
+'Venus':['Flora','Juno'],
+'Trouw':['Waakzaamheid','Huiselijkheid'],
+'Een knipoog naar verloren onschuld':['Een teken van haast: ze wil weg van de oude man','Een geschenk: ze werpt het muiltje naar haar minnaar als belofte'],
+'Het eiland van Venus, waar zij aan land kwam':['Het eiland Naxos, waar Bacchus de verlaten Ariadne vond','Het eiland Kythnos, waar Apollo zijn tempel had'],
+'Niets zekers: Giorgione liet geen sleutel na':['Het is de vlucht naar Egypte, met Jozef als soldaat','Het is Adam en Eva na de verdrijving uit het paradijs'],
+'Een erotische knipoog: uien en vogelkooi':['Een les in huiselijke deugd: een vlijtig keukenmeisje','Een vanitas: de dode haan staat voor de dood'],
+'Op verleiding: een liefdesscène met een knipoog':['Op een verkrachting, die de schilder veroordeelt','Op de bruidsnacht van een pasgetrouwd paar'],
+'Dat het kwaad al in het paradijs sluimert':['Dat God ook heerst over alle dieren op aarde','Dat het paradijs al verloren is voordat Eva er is'],
+'Zacht, zoet fruit dat snel bederft: vluchtig, zinnelijk genot':['Overvloed: in het paradijs groeit alles in reuzenformaat','Vruchtbaarheid: de mensen herbevolken de aarde na de zondvloed'],
+'Dwaasheid, het duister of zelfs het kwaad':['Wijsheid, net als bij de Griekse godin Athena','Waakzaamheid: de uil ziet alles, ook in het donker'],
+'Zinnelijk vermaak wordt hier de straf':['Muziek moest de verdoemde zielen troosten in de hel','Bosch spot met de kerkmuziek van zijn tijd'],
+'Je opent letterlijk de wereld':['Ze tonen de wereld na het Laatste Oordeel','Ze tonen de zondvloed, die de zondaars wegspoelt'],
+'Noordelijke renaissance':['Laatgotiek','Barok'],
+'Trouw aan de vorst':['Jachtlust','Waakzaamheid over het rijk'],
+'Vroomheid':['Geleerdheid','Rouw om haar man'],
+'De zege op de Spaanse Armada in 1588':['Haar kroning in de Westminster Abbey in 1559','De stichting van de kolonie Virginia in 1585'],
+'Kracht: een koning als een rots':['Rijkdom: zijn kleren waren de duurste van heel Engeland','Zijn breuk met Rome: hij staat alleen'],
+'Las Meninas van Velázquez':['Het Arnolfini-portret van Van Eyck, met de spiegel','De familie van Filips V van Van Loo'],
+'Nee: ze is Marianne, de Vrijheid':['Ja, een wasvrouw die op de barricaden sneuvelde','Nee: ze is Jeanne d’Arc, als beschermster van Frankrijk'],
+'Hij zet zichzelf in het rijtje van de grootste veroveraars':['Het zijn de veldheren die de pas eerder in kaart brachten','Hij eert de keizers die zijn leger als voorbeeld nam'],
+'Ze staken allemaal de Alpen over':['Ze werden allemaal tot keizer gekroond','Ze vochten allemaal tegen Rome'],
+'Een leider die woeste krachten moeiteloos beheerst':['Gevaar: hij riskeert alles voor de overwinning','De natuur zelf verzet zich tegen zijn tocht'],
+'Op een muilezel, met een gids':['Op hetzelfde witte paard, maar rustig stappend','In een draagstoel, gedragen door soldaten'],
+'Een heldenbeeld moest je verspreiden':['David kon het niet in één keer goed krijgen','Elke versie hoorde bij een ander paleis van de familie Bonaparte, zonder politieke bedoeling'],
+'Een teken van goddelijke aanwezigheid':['Een huwelijkskaars, die bij de bruiloft brandde','Een kaars voor de patroonheilige van het huis']
+};
+OPTFIX3.pb5={
+'Sint-Christoffel':['Sint-Julianus de Gastvrije','Sint-Jozef'],
+'De Heilige Geest':['De vrede na de zondvloed','De ziel van Christus die opstijgt'],
+'Deugden die de stad goed laten besturen':['Heiligen van Siena','De zeven vrije kunsten'],
+'De Afgunst':['De Hebzucht','De Toorn'],
+'Goud staat voor de hemel: dit speelt buiten tijd en plaats':['Goud weerkaatste het kaarslicht, zodat het paneel in de donkere kerk zichtbaar was','Goud stond voor de rijkdom van Siena, die het paneel betaalde'],
+'Een slecht voorteken: er komt een ramp':['De geboorte van een koning','Een teken van Gods zegen op de Normandische invasie'],
+'Samen staan ze voor alle leeftijden van de mens: iedereen moet komen':['Samen staan ze voor de drie werelddelen: Europa, Azië en Afrika','Ze staan voor de drie zonen van Noach'],
+'Vrede en voorspoed door goed bestuur':['Het is carnaval, net voor de vasten','Een bruiloft van een raadsheer'],
+'De stad groeit en bloeit':['Er wordt een kerk gebouwd voor de stadsheilige','Na de pest werd de stad herbouwd'],
+'Goed bestuur maakt handel en kennis mogelijk':['Om de gilden die het fresco betaalden te eren','Omdat het Siena op marktdag laat zien, zoals het echt was'],
+'De bestuurders van Siena zelf':['De burgers die bij de rechters kwamen','De bisschop en het kapittel'],
+'Een verwoeste stad vol geweld':['Dezelfde stad, maar in de winter','Een stad onder bestuur van de paus'],
+'Gotiek':['Romaans','Byzantijns'],
+'Barbara':['Catharina','Clara'],
+'Hij staat voor Maria als nieuwe Eva':['Hij laat zien hoe rijk de schenker was','Hij staat voor de welsprekendheid van het Woord'],
+'De evangelist Lucas':['De opdrachtgever van het schilderij','De evangelist Johannes'],
+'Een muizenval':['Een wieg','Een kruis'],
+'Het verdriet van Maria en de Heilige Geest':['De lente en de nieuwe schepping','De zuiverheid van Maria en het koningschap'],
+'IJdelheid en aardse lust leiden naar dood en hel':['Een allegorie van de Waarheid, die naakt is','De zondeval: Eva vlak voor ze de appel pakt'],
+'Als waarschuwing: een omkoopbare rechter wordt zwaar gestraft':['Als herinnering aan een echte Brugse terechtstelling','Als lofzang op de strenge rechtspraak van de hertog'],
+'Ze liggen in bijna dezelfde houding: zij lijdt met hem mee':['Maria is groter geschilderd dan haar zoon','Maria’s handen wijzen naar de schedel van Adam'],
+'Van Adam, de eerste mens':['Van een van de twee misdadigers','Van Johannes de Doper'],
+'Dat de kijker meehuilt en het lijden voelt':['Laten zien hoe goed hij glas en water kon schilderen','Een teken dat Maria het lijden al voorzag'],
+'Wie het schilderij bestelde: het kruisboogschuttersgilde van Leuven':['Dat Christus de beschermheilige van de schutters was','Dat het kruis van Christus een boog werd voor de zonde'],
+'Het lijkt een beschilderd houten altaarstuk: beeld en schilderij tegelijk':['Het moest passen in een kast uit een oudere kerk','Zo leek het een relikwieënkast met heilige botten'],
+'Vlaamse Primitieven':['Italiaanse renaissance','Laatgotiek'],
+'Liefde en schoonheid':['Martelaarschap','Zuiverheid'],
+'Hij verandert in een hert':['Hij wordt blind','Hij verandert in een zwijn'],
+'Liefde ontwapent de oorlog':['Venus waakt over de slaap van haar man','Wellust maakt een held zwak en belachelijk'],
+'De rede bedwingt de dierlijke driften':['Kuisheid verslaat de wellust','Een godin straft een dief'],
+'Verleden, heden en toekomst':['Drie generaties van één familie','De drie leeftijden van de mens: jeugd, volwassenheid en ouderdom'],
+'Plicht en deugd, of genot':['Oorlog of vrede','Kennis of geloof'],
+'Melancholie: het genie dat vastloopt':['Luiheid: de zonde van wie niets doet','Geometria, de wiskunde, aan het werk'],
+'De ondeugden uit de tuin van de deugd':['Dieven uit de paleistuin van Mantua','De nimfen van Diana uit haar heilig bos'],
+'Venus, als ondeugd van de wellust':['Diana, de godin van de jacht','Circe, die mannen in dieren verandert'],
+'Onwetendheid, gedragen door Ondank en Gierigheid':['Gulzigheid, gedragen door Luiheid en Hoogmoed','Bacchus, gedragen door saters'],
+'Drie deugden die terugkeren, zoals Rechtvaardigheid':['De drie gratiën uit de mythologie','De drie schikgodinnen'],
+'De geest: zonder deugd verwildert hij':['Isabella d’Este’s echte paleistuin','Het paradijs na de zondvloed'],
+'Italiaanse renaissance':['Maniërisme','Barok'],
+'Judith':['Salomé','Jaël'],
+'Thomas':['Petrus','Bartolomeüs'],
+'Mars, de god van de oorlog':['Adonis, die op jacht gaat','Aeneas, die Dido verlaat'],
+'De vergankelijkheid van het leven':['Haar verloren liefde','De goddelijke vonk in de mens'],
+'Christus als offerlam, klaar om geofferd te worden':['Het lam van Abraham, in plaats van Isaak','Een stilleven van de markt in Sevilla'],
+'Saulus wordt door God geroepen en bekeert zich':['Een soldaat sterft bij de kruisiging','Bileam valt van zijn ezel voor de engel'],
+'Liefde te koop: dit is een bordeelscène':['Een vader geeft zijn dochter haar bruidsschat','De verloren zoon verkwist zijn erfdeel'],
+'Een visioen waarin goddelijke liefde haar hart doorboorde':['Haar marteldood door een soldaat','Cupido’s pijl, als heidense liefde'],
+'Goddelijk licht dat uit de hemel neerdaalt':['De zon van Spanje, haar geboorteland','De regen van genade na een droogte'],
+'Ze is even niet meer op aarde, maar in extase':['Ze is gestorven en stijgt op naar de hemel','Ze rust op een wolk als teken van haar hemelvaart'],
+'De beroering in haar ziel':['Haar zware karmelietenpij','De wind die het visioen bracht'],
+'De familie Cornaro, die de kapel liet bouwen':['Pausen die Teresa heilig verklaarden','Kardinalen van het concilie van Trente'],
+'Barok':['Rococo','Maniërisme'],
+'Een varkenskop en worsten':['Een gans en wafels','Een haan en een ham'],
+'Twee haringen':['Een vis en een brood','Pannenkoeken en eieren'],
+'Feest tegenover boete en geloof':['Katholiek tegenover protestant','Rijk tegenover arm'],
+'Op Aswoensdag':['Op Palmzondag','Op Driekoningen'],
+'Noordelijke renaissance':['Laatgotiek','Vlaamse barok']
+};
+OPTFIX3.pb6={
+'Een eerlijk mens':['De weg naar Athene','Een wijze die hem kan onderwijzen'],
+'De Roem':['De Overwinning','De Geschiedenis'],
+'Het is een gedwongen verbintenis zonder liefde':['De bruid brengt een rijke bruidsschat mee','Trouw: de honden staan voor een trouw huwelijk'],
+'Venus, de godin van de liefde':['Diana, de godin van de jacht','Psyche, voor haar huwelijk met Amor'],
+'Dat ze voor Rome zullen vechten, desnoods tot de dood':['Dat ze hun vader zullen wreken','Dat ze de Sabijnse vrouwen zullen beschermen'],
+'Wetenschap als nieuw ideaal, met een vrouw die meedenkt':['Een rijk echtpaar dat met zijn bezit pronkt','Een vanitas: alle kennis vergaat'],
+'Dat ze slim en ontwikkeld is, niet alleen mooi':['Dat ze de koning vermaakt met muziek en verhalen','Dat ze de beschermvrouwe is van de Académie'],
+'Het staat voor plannen die zomaar kunnen instorten':['Kaartspelen was een nieuwe mode in Parijs','Het liet zien hoe geduldig een goed opgevoed kind was'],
+'Aan de dode Christus, zoals bij een kruisafneming':['Aan een gesneuvelde Romeinse held','Aan Socrates die de gifbeker heeft gedronken'],
+'Van Charlotte Corday, zijn moordenares':['Van een weduwe die om steun vraagt','Van Robespierre, met een lijst verdachten'],
+'Dat hij tot het laatst voor het volk werkte':['Dat hij nog een testament wilde schrijven','Dat hij de naam van zijn moordenares wilde opschrijven'],
+'Aan een grafsteen met een opdracht':['Aan een offerkist in een kerk','Aan een Romeins altaar'],
+'Ze geeft stilte en gewicht, als in een kerk of graf':['Ze laat zien hoe arm Marat leefde','David liet ruimte voor een tekst die nooit kwam'],
+'Neoclassicisme':['Romantiek','Realisme'],
+'Onwetendheid en dwaasheid':['Wijsheid','De nacht als tijd van inspiratie'],
+'Oedipus':['Perseus','Theseus'],
+'Zo kunnen wij ons in hem verplaatsen en meekijken':['Het was een portret van iemand die onbekend wilde blijven','Zo lijkt hij een heilige die God zoekt in de natuur'],
+'Wie ervan eet, blijft gebonden aan de onderwereld':['De verrijzenis en het eeuwige leven','Vruchtbaarheid: zij wordt de moeder van de lente'],
+'De verleiding van het raadselachtige en gevaarlijke':['Oedipus en de sfinx, als illustratie bij Sophocles','De kracht van de kunst die de natuur temt'],
+'Een haas':['Een hond','Een kat'],
+'De nacht en de dood':['Wijsheid en studie','De ziel die het lichaam verlaat'],
+'Een schip aan de horizon':['De kust van Afrika','Een reddingssloep vlakbij'],
+'De kapitein, een vriend van de koning, was onbekwaam':['Een storm uit het niets','Muiterij van de bemanning'],
+'Een piëta: Maria met de dode Christus':['De verloren zoon','Ugolino met zijn zonen, uit Dante'],
+'Je oog gaat van wanhoop naar hoop':['Hij laat zien hoe het vlot kapseisde','Hij volgt de richting van de wind'],
+'Romantiek':['Neoclassicisme','Realisme'],
+'Een laurier':['Een olijfboom','Een mirte'],
+'Offer: hij voedt zijn jongen met zijn eigen bloed':['Rijkdom uit verre landen','Wederopstanding'],
+'Het oude geloof van zijn vader tegenover het moderne leven':['Dat hij zelf dominee wilde worden','Een vanitas: lezen helpt niet tegen de dood'],
+'Verlangen en een droomwereld, niet de werkelijkheid':['De Odyssee: de cycloop Polyphemus en Odysseus','Een schrikbeeld uit de Franse oorlog van 1870'],
+'De onzichtbare orde achter de natuur':['De beweging van de wind door de takken','Een herinnering aan zijn ouderlijk huis'],
+'Strijd en vrede, verstopt in kleur en lijn':['Een kaart van Moskou','Een Russisch sprookje over een ridder'],
+'Een portret zonder persoon: Gauguins fantasie en afwezigheid':['Een vanitas: de kaars brandt op, de vriend vertrekt','Een eerbetoon aan Gauguins schrijverschap'],
+'Het zijn de primaire kleuren: zuiver, niet gemengd':['Het zijn de kleuren van de regenboog, vereenvoudigd','Het waren de kleuren van de Bauhaus-school'],
+'Tegenpolen in evenwicht, zoals geest en stof':['Het Hollandse land en de horizon','Het kruis, als christelijk teken'],
+'Groen deed hem te veel aan de natuur denken':['Groen was niet zuiver: het is een mengkleur','Groen stond voor jaloezie'],
+'Over de diagonaal, met Theo van Doesburg':['Over de kleur zwart, met Bart van der Leck','Over het gebruik van grijs, met Rietveld'],
+'Asymmetrisch evenwicht: ongelijke delen die elkaar opheffen':['Spiegelsymmetrie','De gulden snede'],
+'De Stijl':['Kubisme','Constructivisme'],
+'De salamander':['De feniks','De eenhoorn'],
+'Ripa’s Iconologia':['Alciato’s Emblemata','De Metamorfosen van Ovidius'],
+'Hij maakt er een grap van, met een knipoog naar de traditie':['Hij waarschuwt serieus tegen roken','Hij rouwt om zijn eigen gezondheid'],
+'De boodschap fluistert nog, maar het draait vooral om het schilderen':['Het betekent nu juist het eeuwige leven','Het is een portret van Manets zoon, zonder enige verwijzing'],
+'Een modieus huisdier, met nog een knipoog naar trouw':['Een teken dat ze weduwe is','Een teken van kuisheid, zoals de hermelijn'],
+'Van de jongeman die verliefd werd op zijn spiegelbeeld':['Van Flora, uit wier adem de bloemen ontstonden','Van de heilige Agnes en haar lam'],
+'Dankbaarheid en vriendschap, in het geel van het zuiderlicht':['Rouw om een overleden broer','Trouw aan God, zoals in de 17e eeuw'],
+'Alle vlees is als gras: het verdort':['Stro stond voor armoede en nederigheid','Het is het bed van de kribbe: geboorte en dood'],
+'Het levenslicht is uitgegaan':['Dat de schilder overdag werkte','Het licht van de kennis is gedoofd'],
+'Ook de kunst en de roem van de schilder vergaan':['Dat de schilder net klaar was met werken','Een zelfportret zonder gezicht'],
+'Een spel met schijn: zelfs het loslatende doek is geschilderd':['Het doek is in de loop der tijd echt beschadigd','Een teken dat het schilderij onaf is'],
+'Muziek klinkt even en is dan weg, net als het leven':['Harmonie: een goed leven is als een gestemd instrument','Muziek stond voor de liefde, die ook vergaat'],
+'Barok':['Rococo','Neoclassicisme'],
+'Jenever was spotgoedkoop':['De kroeg rekende per uur','Drinken was een recht van de armen'],
+'De hele stad gaat ten onder aan de drank':['Er wordt verbouwd voor het nieuwe Londen','Na de grote brand stond alles nog in puin'],
+'Beer Street':['Wine Lane','Ale House'],
+'Achttiende-eeuwse satire':['Barok','Romantiek']
 };
 /* OPTFIX data end */
 </script>
