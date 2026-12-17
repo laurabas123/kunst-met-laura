@@ -16559,7 +16559,7 @@ function grandModal(t){ const ok=trackDone(t); const d=document.createElement('d
    </div><button class="btn primary lbclose">Sluiten</button>`;
   d.onclick=()=>d.remove(); document.body.appendChild(d); }
 const kennerStarted = () => (typeof KENNER_ROUNDS!=='undefined')&&KENNER_ROUNDS.some((K,r)=>K&&!K.soon&&Object.keys(res(r,'kenner')).length);
-const isOpen = t => t==='pb'?true:(t==='pb2'||t==='pb3')?(!!st.proef||deelOpen(t)):t==='hmeest'?(!!st.beta||!!(st.unl&&st.unl.hmeest)||trackDone('handel')):t==='kgv1'?!!(window.oefOpen&&oefOpen()):t==='kgv2'?(!!(window.oefOpen&&oefOpen())&&(trackDone('kgv1')||!!st.beta)):t==='kgv3'?(!!(window.oefOpen&&oefOpen())&&(trackDone('kgv2')||!!st.beta)):(TRACKS[t]&&TRACKS[t].kgc)?kgcOpen(t):(typeof DEEL_CHAIN!=='undefined'&&DEEL_CHAIN.includes(t)&&t!=='basis')?deelOpen(t):t==='basis'||t==='tech'||(t==='kenner'&&(kennerStarted()||(st.mile&&st.mile['kenner|unl'])))||t==='hg'||t==='stijl'||(TRACKS[t]&&TRACKS[t].museum)||basisDone()||st.beta||!!(st.unl&&st.unl[t]);
+const isOpen = t => t==='pb'?true:(t==='pb2'||t==='pb3')?(!!st.proef||deelOpen(t)):t==='hmeest'?(!!st.beta||!!(st.unl&&st.unl.hmeest)||trackDone('handel')):t==='kgv1'?!!(window.oefOpen&&oefOpen()):t==='kgv2'?(!!(window.oefOpen&&oefOpen())&&(trackDone('kgv1')||!!st.beta)):t==='kgv3'?(!!(window.oefOpen&&oefOpen())&&(trackDone('kgv2')||!!st.beta)):t==='kgv4'?(!!(window.oefOpen&&oefOpen())&&(trackDone('kgv3')||!!st.beta)):(TRACKS[t]&&TRACKS[t].kgc)?kgcOpen(t):(typeof DEEL_CHAIN!=='undefined'&&DEEL_CHAIN.includes(t)&&t!=='basis')?deelOpen(t):t==='basis'||t==='tech'||(t==='kenner'&&(kennerStarted()||(st.mile&&st.mile['kenner|unl'])))||t==='hg'||t==='stijl'||(TRACKS[t]&&TRACKS[t].museum)||basisDone()||st.beta||!!(st.unl&&st.unl[t]);
 function chooseTrack(t){ if(!isOpen(t)){ if(TRACKS[t]&&TRACKS[t].kgc) kgcLockModal(t); else if(typeof DEEL_CHAIN!=='undefined'&&DEEL_CHAIN.includes(t)) deelLockModal(t); return; } setTrack(t); home(); }
 const ROUTE_GROUPS = [
   {id:'symb', ic:'🎨', t:'Symboliek in de kunst', s:'Eén doorlopende cursus in vijf delen: van de basis tot de kennersblik.', tr:['basis','mix','n3','n4','n5']},
@@ -18067,6 +18067,100 @@ try{ (function(){
     if(ok) h+=`<button class="rv-card" onclick="try{const G=ROUTE_GROUPS.find(g=>g.id==='kg')||ROUTE_GROUPS[0]; if(G&&!G.tr.includes('kgv3')) G.tr.push('kgv3');}catch(e){} chooseTrack('kgv3')"><span class="rv-ic">${ico('spot')}</span><span class="rv-tx"><b>Gevorderden · H3 Barok en classicisme</b><small>Van Borromini tot Versailles en de Dam</small></span></button>`; return h; };
 })(); }catch(e){ console.error('KGV3',e); }
 /* KGV3 end */
+/* KGV4 start: Gevorderden H4 — De negentiende eeuw */
+try{ (function(){
+  if(typeof TRACKS==='undefined'||!TRACKS.kgv1) return;
+  const AV=['panth','brand','parl','rijks','cs','eiffel','opera','crys2','pvv'];
+  window.IMGO=Object.assign(window.IMGO||{},Object.fromEntries(AV.map(k=>['nq_'+k,'img/nq_'+k+'.jpg?v=1'])));
+  const B=(k,t,a,y,where)=>({img:'nq_'+k,t,a,y,where,s:''});
+  const X=(img,t,a,y,where)=>({img,t,a,y,where,s:''});
+  const G={panth:B('panth','Het Panthéon','Jacques-Germain Soufflot','1758–1790','Parijs'),
+    brand:B('brand','Brandenburger Tor','Carl Gotthard Langhans','1788–1791','Berlijn'),
+    parl:B('parl','Palace of Westminster (Houses of Parliament)','Charles Barry en Augustus Pugin','1840–1870','Londen'),
+    rijks:B('rijks','Rijksmuseum','Pierre Cuypers','1876–1885','Amsterdam'),
+    cs:B('cs','Centraal Station','Pierre Cuypers en A.L. van Gendt','1881–1889','Amsterdam'),
+    eiffel:B('eiffel','De Eiffeltoren in aanbouw (foto Louis-Émile Durandelle)','Gustave Eiffel','1887–1889','Parijs'),
+    opera:B('opera','Opéra Garnier','Charles Garnier','1861–1875','Parijs'),
+    crys2:B('crys2','De opening van de Wereldtentoonstelling in het Crystal Palace, 1 mei 1851','Anoniem (prent)','1851','Rijksmuseum, Amsterdam'),
+    pvv:B('pvv','Het Paleis voor Volksvlijt','Cornelis Outshoorn','1858–1864','Amsterdam (afgebrand in 1929)'),
+    wies:X('bq_wies','Wieskirche, interieur','Dominikus en Johann Baptist Zimmermann','1745–1754','Beieren'),
+    versailles:X('bq_versailles','Paleis van Versailles, tuingevel','Le Vau en Hardouin-Mansart','1668–1684','Versailles'),
+    horatii:X('s4d3','De eed der Horatii','Jacques-Louis David','1784','Louvre, Parijs'),
+    friedrich:X('s4e1','De wandelaar boven de nevelzee','Caspar David Friedrich','ca. 1818','Kunsthalle, Hamburg'),
+    alma:X('oc4','Venantius Fortunatus leest zijn gedichten voor aan Radegonde','Lourens Alma-Tadema','1862','Dordrechts Museum'),
+    toorop:X('hg3a','Delftsche Slaolie (affiche)','Jan Toorop','1894','Rijksmuseum, Amsterdam'),
+    breitner:X('oc5','Sleperspaarden in de sneeuw','George Hendrik Breitner','ca. 1890','Rijksmuseum, Amsterdam'),
+    damp:X('bq_damp','Stadhuis van Amsterdam','Jacob van Campen','1648–1665','Amsterdam'),
+    amiens:X('av_amiens','Kathedraal van Amiens','','1220–1270','Amiens')};
+  const TN='<span class="pbtag">Neoclassicisme</span>', TS='<span class="pbtag">Neostijlen</span>', TI='<span class="pbtag">IJzer en glas</span>', RV='<span class="pbtag rv">Opwarmen</span>';
+  const q=(img,name,question,opts,exp,extra)=>Object.assign({icon:null,name,in:img,question,opts,c:0,exp,also:[]},extra||{});
+  const pair=(img,ids,L,R,P,exp)=>({icon:null,name:'Koppel',in:img,question:P,opts:['Alles goed gekoppeld','Nog niet'],c:0,pairIds:ids,pairL:L,pairR:R,pairP:P+' Tik eerst links en daarna rechts.',exp,also:[]});
+  const ST=(q,opts,e)=>({d:'<b>Afsluiter:</b> welke stijl?',q,opts,c:0,e});
+  const L1=[
+    q(G.wies,'Opwarmen','Opwarmen uit H3: wit, goud, pastel en schelpkrullen. Welke stijl?',['Rococo','Barok','Classicisme'],RV+'<b>Rococo</b>. Tegen deze speelse stijl kwam rond 1760 verzet.',{warmUp:1}),
+    q(G.versailles,'Opwarmen','Opwarmen: recht, lang en streng, voor de Zonnekoning. Welke stijl?',['Frans classicisme','Rococo','Barok uit Rome'],RV+'Versailles: <b>Frans classicisme</b>.',{warmUp:1}),
+    q(G.wies,'Genoeg krullen','Rond 1760 keerden kunstenaars en critici zich af van de rococo. Wat gaf de doorslag?',['De opgravingen van Pompeji en Herculaneum toonden hoe de oudheid er echt uitzag','De kerk verbood alle versiering in nieuwe kerken','Goud en spiegels waren onbetaalbaar geworden door de oorlogen'],TN+'Pompeji en Herculaneum, de Griekse tempels in Zuid-Italië, de geschriften van Winckelmann: men wilde de <b>echte, edele eenvoud</b> van de oudheid. Rococo gold nu als frivool.'),
+    q(G.panth,'Een tempel in Parijs','Het Panthéon werd gebouwd als kerk en werd in 1791 het eregraf van de grote Fransen. Waar doet de voorkant aan denken?',['Een Romeinse tempel: zuilen met een driehoekig fronton','Een gotische kathedraal met drie portalen','De golvende gevel van een barokkerk'],TN+'Korinthische zuilen, een fronton en een koepel: de vorm van het <b>Pantheon in Rome</b>. Op het fronton staat: <i>Aux grands hommes, la patrie reconnaissante</i>.'),
+    q(G.brand,'Griekse soberheid','De Brandenburger Tor kreeg zuilen naar het voorbeeld van de poort naar de Akropolis in Athene. Welke orde?',['Dorisch: de soberste Griekse orde','Ionisch: met krullen aan het kapiteel','Korinthisch: met acanthusbladeren'],TN+'Het <b>Dorische</b> was het strengste en oudste. Het neoclassicisme zocht nu ook het <b>Griekse</b> voorbeeld, niet alleen het Romeinse.'),
+    q(G.brand,'Een reis naar Parijs','Bovenop staat een wagen met vier paarden. Tik erop.',['Gevonden','Iets anders'],TN+'De <b>quadriga</b> met de godin van de Overwinning. Napoleon nam haar in 1806 mee naar Parijs; in 1814 kwam ze terug, nu met een IJzeren Kruis.'),
+    q(G.horatii,'Ook in verf','Drie broers zweren met gestrekte armen trouw aan Rome. Wat heeft dit schilderij gemeen met het Panthéon?',['Strakke lijnen, een toneel als een Romeins reliëf en een les in deugd en plicht','Zachte pasteltinten en speelse liefdesscènes','Een dramatische lichtbundel en golvende beweging'],TN+'David bouwt zijn schilderij op als een <b>fries</b>: drie bogen, heldere vormen, harde schaduw. De kunst moest weer <b>opvoeden</b>, niet behagen.'),
+    pair(G.panth,[2,3,4,6],{2:'Pompeji',3:'Panthéon',4:'Brandenburger Tor',6:'De eed der Horatii'},{2:'De oudheid opnieuw ontdekt',3:'Een eregraf als tempel',4:'De Griekse orde',6:'Plicht in strakke lijnen'},'Koppel elk werk aan wat het vertelt.',TN+'Rond 1760–1830: het <b>neoclassicisme</b>. Streng, helder en vol idealen, ook die van de Revolutie.')];
+  const B1={...G.panth, intro:'Het Panthéon in Parijs, van dichtbij.', details:[
+    {d:'Zware zuilen met bladeren aan het kapiteel dragen het fronton.', q:'Welke orde is dat?', opts:['Korinthisch','Dorisch','Toscaans'], c:0, e:'De <b>Korinthische</b> orde, met acanthusbladeren: de rijkste van de drie.'},
+    {d:'Achter de zuilen rijst een koepel op een trommel van zuilen.', q:'Op welk ander beroemd gebouw lijkt die koepel?', opts:['De Sint-Paulskathedraal in Londen','De Dom van Florence','De Hagia Sophia'], c:0, e:'Soufflot keek naar <b>Wren</b> in Londen en naar Bramante. Neoclassicisme leert van alle klassieke voorbeelden.'},
+    {d:'In 1791 werden de ramen dichtgemetseld; Voltaire en Rousseau kregen er een graf.', q:'Waarom maakte de Revolutie er een eregraf van?', opts:['Om grote burgers te eren in plaats van heiligen','Omdat de kerk te klein was','Om de koning te begraven'], c:0, e:'Een tempel voor de <b>natie</b>: de oudheid als voorbeeld van burgerdeugd.'},
+    ST('Welke stijl?',['Neoclassicisme','Barok','Renaissance'],'Een strenge tempelgevel en een koepel, rond 1760–1790: <b>neoclassicisme</b>.')]};
+  const L2=[
+    q(G.brand,'Opwarmen','Opwarmen: Dorische zuilen naar de Akropolis in Athene. Welke stijl?',['Neoclassicisme','Renaissance','Classicisme'],RV+'Berlijn, 1791: <b>neoclassicisme</b>.',{warmUp:1}),
+    q(G.horatii,'Opwarmen','Opwarmen: wie schilderde de eed der Horatii?',['Jacques-Louis David','Ingres','Delacroix'],RV+'<b>David</b>, de schilder van de Revolutie.',{warmUp:1}),
+    q(G.parl,'Gotiek voor het parlement','Na een brand in 1834 werd het Engelse parlement herbouwd in gotische vormen. Waarom juist gotiek?',['Gotiek gold als de echte, nationale Engelse stijl, christelijk en eerlijk','Gotiek was goedkoper dan klassieke zuilen','De oude abdij ernaast moest precies gekopieerd worden'],TS+'Pugin vond de gotiek de enige <b>christelijke</b> en <b>eerlijke</b> stijl; klassieke zuilen waren heidens. Zo begint de <b>neogotiek</b>.'),
+    q(G.friedrich,'Ook in verf','De romantiek zocht het gevoel, de natuur en het verre verleden. Wat heeft Friedrichs wandelaar te maken met de neogotiek?',['Allebei verlangen ze naar iets groots en verlorens: de natuur, de middeleeuwen','Allebei volgen ze strikte klassieke regels','Allebei zijn ze gemaakt voor de kerk'],TS+'De <b>romantiek</b> keerde zich af van de rede van de Verlichting en zocht het gevoel, het sublieme en het eigen, middeleeuwse verleden.'),
+    q(G.rijks,'Een kathedraal voor de kunst','Pierre Cuypers zette gotische torens op een gebouw met renaissance-gevels in rode baksteen. Wat vond koning Willem III ervan?',['Te katholiek: hij noemde het een klooster en wilde er niet in','Te klein voor de Nachtwacht','Te Frans, als een paleis in Parijs'],TS+'Cuypers was katholiek en dol op de middeleeuwen. Protestants Nederland vond het museum te veel een <b>kerk</b>. De stijl: een mengsel van neogotiek en <b>neorenaissance</b>.'),
+    q(G.rijks,'Zoek de toren','Waar zie je de gotische inspiratie het duidelijkst? Tik erop.',['Gevonden','Iets anders'],TS+'De twee spitse <b>torens</b> met hoge daken: gotiek uit de Nederlanden, op een gebouw uit 1885.'),
+    q(G.cs,'Een poort van de stad','Het Centraal Station (1889) staat aan het water, tegenover het Rijksmuseum aan de andere kant van de stad. Wat hebben ze gemeen?',['Dezelfde architect en dezelfde rode neorenaissance, als twee poorten van de stad','Ze zijn allebei van gietijzer en glas','Ze werden allebei door Berlage ontworpen'],TS+'<b>Cuypers</b> ontwierp beide. Achter de stenen gevel van het station zit wel een moderne kap van <b>ijzer en glas</b>.'),
+    q(G.alma,'Ook in verf','Alma-Tadema schilderde de vroege middeleeuwen en het oude Rome tot in elke steen. Waarom was dat zo geliefd?',['De 19e eeuw verlangde naar het verleden en wilde het historisch juist zien','Zo hoefde hij geen modellen te betalen','Het was verplicht op de Academie'],TS+'Musea, archeologie en historische romans: de 19e eeuw was gek op <b>geschiedenis</b>. Gebouwen én schilderijen kleedden zich in het verleden.'),
+    pair(G.parl,[2,3,4,6],{2:'Parlement in Londen',3:'De wandelaar',4:'Rijksmuseum',6:'Centraal Station'},{2:'Gotiek als nationale stijl',3:'Romantisch verlangen',4:'Te katholiek voor de koning',6:'Een stenen poort, een ijzeren kap'},'Koppel elk werk aan wat het vertelt.',TS+'De 19e eeuw bouwde in <b>neostijlen</b>: gotiek, renaissance, barok, telkens gekozen om wat ze betekenden.')];
+  const B2={...G.rijks, intro:'Het Rijksmuseum, Cuypers’ kathedraal voor de kunst.', details:[
+    {d:'Onder het gebouw loopt een tunnel, dwars door het midden.', q:'Waarom?', opts:['De stad eiste een doorgang naar de nieuwe wijk erachter','Voor de koetsen van de koning','Om de kunst snel naar buiten te kunnen brengen bij brand'], c:0, e:'Amsterdam wilde de <b>poort</b> naar het nieuwe Museumkwartier. Tot vandaag fietsen mensen dwars door het museum.'},
+    {d:'Op de gevels staan tegeltableaus en beelden van Hollandse kunstenaars en vaderlandse geschiedenis.', q:'Wat wilde Cuypers daarmee?', opts:['Het gebouw zelf vertelt de geschiedenis van de Nederlandse kunst','Reclame voor de tegelfabrieken','Alleen versiering, zonder verhaal'], c:0, e:'Een gebouw als <b>boek</b>: net als een middeleeuwse kathedraal, maar nu voor de natie.'},
+    {d:'Rode baksteen, natuursteen, hoge daken en twee torens.', q:'Uit welke tijd haalde Cuypers zijn voorbeelden?', opts:['De Nederlandse gotiek en renaissance','Het oude Griekenland','De Italiaanse barok'], c:0, e:'De bloeitijd van de Nederlanden, rond 1500–1600: <b>neogotiek</b> en <b>neorenaissance</b> samen.'},
+    ST('Welke stijl?',['Neostijl (neogotiek en neorenaissance)','Gotiek','Renaissance'],'Gebouwd in 1876–1885, maar in vormen van eeuwen eerder: een <b>neostijl</b>. Kijk altijd ook naar de datum.')]};
+  const L3=[
+    q(G.parl,'Opwarmen','Opwarmen: waarom koos Londen gotiek voor het nieuwe parlement?',['Gotiek gold als de nationale, christelijke stijl','Het was goedkoper','Het moest de oude abdij kopiëren'],RV+'De <b>neogotiek</b> als stijl met een boodschap.',{warmUp:1}),
+    q(G.rijks,'Opwarmen','Opwarmen: wie bouwde het Rijksmuseum én het Centraal Station?',['Pierre Cuypers','H.P. Berlage','Jacob van Campen'],RV+'<b>Cuypers</b>, de grote bouwer van het katholieke Nederland.',{warmUp:1}),
+    q(G.crys2,'Een paleis van glas','Het Crystal Palace in Londen werd in 1851 in nog geen jaar gebouwd. Hoe kon dat zo snel?',['Uit fabrieksmatige onderdelen van gietijzer en glas, in elkaar gezet als een bouwdoos','Met tienduizend arbeiders die dag en nacht metselden','Het was een oud paleis dat alleen nieuwe ramen kreeg'],TI+'Joseph Paxton, een tuinarchitect, ontwierp het als een enorme <b>kas</b>: duizenden gelijke onderdelen uit de fabriek. Het begin van de moderne bouw.'),
+    q(G.crys2,'Binnen of buiten?','Er staat iets in de hal dat je in een gebouw niet verwacht. Tik erop.',['Gevonden','Iets anders'],TI+'Grote <b>iepen</b>: Paxton bouwde de glazen hal er gewoon overheen.'),
+    q(G.pvv,'Amsterdams Crystal Palace','Het Paleis voor Volksvlijt (1864) volgde het voorbeeld van Londen. Wat zie je aan de buitenkant?',['Glas en ijzer, maar verstopt achter een stenen gevel met een renaissance-koepel','Alleen kaal ijzer, zonder enige versiering','Een gotische kerk met spitse torens'],TI+'Nieuw <b>materiaal</b>, oude <b>kleren</b>: zo deden veel 19e-eeuwse gebouwen het. Het paleis brandde in 1929 af.'),
+    q(G.eiffel,'Een kaal skelet','In 1887 protesteerden kunstenaars als Maupassant en Garnier tegen de Eiffeltoren. Waarom?',['Ze vonden een kale ijzeren constructie lelijk: techniek, geen kunst','Ze vreesden dat hij zou omvallen op de huizen','Ze wilden een stenen toren, zoals in de middeleeuwen'],TI+'Een ‘nutteloze en monsterlijke’ toren, schreven ze. Eiffel liet het <b>ijzer</b> juist zien. Bedoeld voor twintig jaar, werd hij het symbool van Parijs.'),
+    q(G.eiffel,'Nog niet af','Deze foto is uit 1888. Waar zie je dat de toren nog in aanbouw is? Tik erop.',['Gevonden','Iets anders'],TI+'De <b>top</b> mist nog: de toren groeide van onder naar boven, klinknagel voor klinknagel.'),
+    q(G.toorop,'Ook in verf','Toorop maakte deze affiche in 1894: lange golvende haren, sierlijke lijnen. Hoe heet die stijl?',['Art nouveau, in Nederland Nieuwe Kunst','Neoclassicisme','Impressionisme'],TI+'De <b>art nouveau</b> wilde af van de neostijlen: geen kopie van het verleden, maar lijnen uit de <b>natuur</b>. Daarom heet Toorops stijl ook wel de ‘slaolie-stijl’.'),
+    pair(G.crys2,[2,4,5,7],{2:'Crystal Palace',4:'Paleis voor Volksvlijt',5:'Eiffeltoren',7:'Delftsche Slaolie'},{2:'Een kas als bouwdoos',4:'Nieuw materiaal, oude kleren',5:'IJzer dat zich laat zien',7:'Lijnen uit de natuur'},'Koppel elk werk aan wat het vertelt.',TI+'IJzer, glas en nieuwe vormen: de weg naar de <b>moderne architectuur</b>.')];
+  const B3={...G.opera, intro:'De Opéra Garnier in Parijs: het grootste theater van zijn tijd.', details:[
+    {d:'Zuilen, beelden, medaillons en vergulde bronzen: de gevel is overladen.', q:'Welke stijl koos Garnier?', opts:['Neobarok: een uitbundige versie van de barok','Art nouveau','Neogotiek'], c:0, e:'De <b>neobarok</b> van het Tweede Keizerrijk: rijkdom, theater en pracht.'},
+    {d:'Achter al dat steen zit een geraamte van ijzer.', q:'Wat zegt dat over de 19e-eeuwse bouw?', opts:['Moderne techniek binnen, historische stijl buiten','IJzer was alleen voor fabrieken','Garnier kende geen ijzer'], c:0, e:'Net als het Centraal Station: het <b>skelet</b> is modern, de <b>huid</b> historisch.'},
+    {d:'Keizerin Eugénie vroeg Garnier welke stijl dit was. Hij zou hebben gezegd: ‘Napoleon III’.', q:'Wat bedoelde hij?', opts:['Een eigen stijl van zijn tijd, uit allerlei voorbeelden samengesteld','Dat de keizer hem had ontworpen','Dat het een kopie was van een oud paleis'], c:0, e:'Het <b>eclecticisme</b>: kiezen en mengen uit alle stijlen.'},
+    ST('Welke stijl?',['Neobarok','Barok','Rococo'],'Barokke pracht, maar gebouwd in 1861–1875: <b>neobarok</b>.')]};
+  const opts4=['Neoclassicisme','Neogotiek','Neorenaissance of neobarok','Art nouveau'];
+  const T=(img,c,e)=>({icon:null,name:'Welke stijl?',in:img,question:'Schilderij, prent of gebouw: welke stijl zie je?',opts:opts4.slice(),c,exp:e,also:[]});
+  const L4=[T(G.parl,1,'Spitsbogen, pinakels en torens, maar uit 1840–1870: <b>neogotiek</b>.'),T(G.panth,0,'Een tempelgevel met fronton: <b>neoclassicisme</b>.'),T(G.toorop,3,'Golvende lijnen uit de natuur: <b>art nouveau</b>.'),T(G.cs,2,'Rode baksteen, natuursteen en gevels uit de 16e eeuw, maar uit 1889: <b>neorenaissance</b>.'),T(G.brand,0,'Dorische zuilen naar Athene: <b>neoclassicisme</b>.'),T(G.opera,2,'Uitbundige pracht uit 1875: <b>neobarok</b>.'),T(G.horatii,0,'Strak, helder en vol plicht: <b>neoclassicisme</b> (David).'),T(G.pvv,2,'Een glazen paleis achter een renaissance-koepel: <b>neorenaissance</b>.')];
+  const B4={...G.eiffel, intro:'Nog één: de Eiffeltoren in 1888.', details:[
+    {d:'Geen stenen gevel, geen zuilen: alleen het ijzeren skelet.', q:'Wat is hier nieuw?', opts:['De constructie is zelf de vorm: niets wordt verstopt','Het is het eerste gebouw van ijzer ooit','Het is een kopie van een oude toren'], c:0, e:'De Eiffeltoren laat zijn <b>constructie</b> zien. Een voorproefje van de 20e eeuw.'},
+    {d:'De toren werd gebouwd voor de Wereldtentoonstelling van 1889, honderd jaar na de Revolutie.', q:'Wat vierde Frankrijk ermee?', opts:['De vooruitgang van techniek en industrie','De terugkeer van de koning','De overwinning op Engeland'], c:0, e:'Een monument voor de <b>vooruitgang</b>: de 19e eeuw keek terug én vooruit.'}]};
+  const rounds=[{title:'Les 1 — Neoclassicisme: terug naar de oudheid',sub:'ca. 1760–1830',q:L1,big:B1},{title:'Les 2 — Neostijlen: het verleden als kostuum',sub:'ca. 1830–1900',q:L2,big:B2},{title:'Les 3 — IJzer, glas en art nouveau',sub:'ca. 1850–1910',q:L3,big:B3},{title:'Hoofdstuktoets — Welke stijl van de 19e eeuw?',sub:'Schilderijen, prenten en gebouwen door elkaar',q:L4,big:B4}];
+  FMT_T.kgv4={0:{q:['abc','abc','abc','abc','abc','tap','abc','pair'],b:['abc','abc','abc','abc'],qtap:{5:{x:52,y:12,r:8,boxes:[[40,3,63,24]],p:'Bovenop staat een wagen met <b>vier paarden</b>. Tik erop.'}},btap:{}},
+    1:{q:['abc','abc','abc','abc','abc','tap','abc','abc','pair'],b:['abc','abc','abc','abc'],qtap:{5:{x:35,y:30,r:8,boxes:[[28,12,41,52],[58,12,71,52]],p:'Waar zie je de <b>gotische</b> inspiratie het duidelijkst? Tik erop.'}},btap:{}},
+    2:{q:['abc','abc','abc','tap','abc','abc','tap','abc','pair'],b:['abc','abc','abc','abc'],qtap:{3:{x:25,y:22,r:10,boxes:[[8,5,45,45]],p:'Er staat iets in de hal dat je in een gebouw niet verwacht. Tik erop.'},6:{x:50,y:15,r:8,boxes:[[38,4,62,28]],p:'Waar zie je dat de toren nog <b>in aanbouw</b> is? Tik erop.'}},btap:{}},
+    3:{q:['abc','abc','abc','abc','abc','abc','abc','abc'],b:['abc','abc'],qtap:{},btap:{}}};
+  TRACKS.kgv4={id:'kgv4',name:'Gevorderden H4',eyebrow:'Kunstgeschiedenis voor gevorderden',title:'Gevorderden · H4 — De negentiende eeuw',rank:'Kenner',grand:'Stijlspeurder',icon:'spot',
+    desc:'Van het Panthéon en de Brandenburger Tor tot het Rijksmuseum, het Crystal Palace en de Eiffeltoren. Je leert neoclassicisme, neostijlen en art nouveau herkennen, en zien hoe ijzer en glas de bouw veranderden. <b>3 lessen en een hoofdstuktoets.</b>',
+    rounds,badges:[{name:'Neoclassicus',icon:'keys',txt:'Je ziet de oudheid terugkeren.'},{name:'Neogoticus',icon:'eye',txt:'Je ziet het verleden als kostuum.'},{name:'Ingenieur',icon:'loupe',txt:'Je ziet ijzer en glas.'},{name:'Stijlspeurder',icon:'owl',txt:'Je herkent de stijlen van de 19e eeuw.'}]};
+  try{ SHORT.kgv4='Gevorderden H4'; THEMES.kgv4=THEMES.kgv1||THEMES.basis; }catch(e){}
+  try{ if(!TRACK_ORDER.includes('kgv4')) TRACK_ORDER.push('kgv4'); }catch(e){}
+  const oldCard=window.kgvCard;
+  window.kgvCard=function(){ let h=oldCard?oldCard():''; if(!h) return ''; const ok=(typeof trackDone==='function'&&trackDone('kgv3'))||st.beta;
+    if(ok) h+=`<button class="rv-card" onclick="try{const G=ROUTE_GROUPS.find(g=>g.id==='kg')||ROUTE_GROUPS[0]; if(G&&!G.tr.includes('kgv4')) G.tr.push('kgv4');}catch(e){} chooseTrack('kgv4')"><span class="rv-ic">${ico('spot')}</span><span class="rv-tx"><b>Gevorderden · H4 De negentiende eeuw</b><small>Van het Panthéon tot de Eiffeltoren</small></span></button>`; return h; };
+})(); }catch(e){ console.error('KGV4',e); }
+/* KGV4 end */
 /* KGV end */
 
 
@@ -20290,7 +20384,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151510';
+const BUILD='202612151515';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -20574,28 +20668,28 @@ function warmEnd(){ const W=SWQ; SWQ=null; if(!W) return; (st.warmDone||(st.warm
   const lrName=t=>String(SHORT[t]||TRACKS[t].title||'').replace(/^(Deel \d+):\s*/,'$1 · ').replace(/^\w/,c=>c.toUpperCase()).replace(/ · (\w)/,(m,c)=>' · '+c.toUpperCase());
   const lrLes=(t,r)=>{ const R=TRACKS[t].rounds[r]; return R&&R.proefRound?'Meesterproef':'Les '+(r+1); };
   const lrImg=(t,r)=>{ const R=TRACKS[t].rounds[r>=0?r:0]; return lrSafe(()=>P(R.big.img),''); };
-  const lrLock=t=>{ if(t==='kgv1') return 'Gaat open als je Kunstgeschiedenis hebt afgerond'; if(t==='kgv2') return 'Opent na Gevorderden H1'; if(t==='kgv3') return 'Opent na Gevorderden H2';
+  const lrLock=t=>{ if(t==='kgv1') return 'Gaat open als je Kunstgeschiedenis hebt afgerond'; if(t==='kgv2') return 'Opent na Gevorderden H1'; if(t==='kgv3') return 'Opent na Gevorderden H2'; if(t==='kgv4') return 'Opent na Gevorderden H3';
     if(DEEL_CHAIN.includes(t)) return lrSafe(()=>'Opent na: '+deelLockShort(t).replace(/^Eerst /,''),'Nog op slot');
     if(TRACKS[t].kgc){ const p=lrSafe(()=>kgcPrev(t),null); return p?'Opent na de meesterproef van '+TRACKS[p].title:'Nog op slot'; }
     return 'Opent na Deel 1 · De basis'; };
   function lrTopics(){ const G=id=>(ROUTE_GROUPS.find(g=>g.id===id)||{tr:[]}).tr.filter(t=>TRACKS[t]);
     let symb=G('symb'); if(st.proef){ const ex=['pb2','pb3'].filter(x=>TRACKS[x]&&!symb.includes(x)); if(ex.length) symb=[...symb.slice(0,symb.indexOf('pb')+1),...ex,...symb.slice(symb.indexOf('pb')+1)]; }
     const kgc=(typeof KGC_IDS!=='undefined'?KGC_IDS:[]).filter(t=>TRACKS[t]);
-    const kijk=G('kijk').filter(t=>!kgc.includes(t)&&t!=='kgv1'&&t!=='kgv2'&&t!=='kgv3');
+    const kijk=G('kijk').filter(t=>!kgc.includes(t)&&t!=='kgv1'&&t!=='kgv2'&&t!=='kgv3'&&t!=='kgv4');
     return [
       {id:'symb', t:'Symboliek in de kunst', img:'b1', s:'Eén doorlopende cursus in zeven delen, van de basis tot de kennersblik.', tr:symb, unit:'delen'},
       {id:'kg', t:'Kunstgeschiedenis', img:'kg1b', s:'Tien hoofdstukken, van de middeleeuwen tot de moderne kunst. Elke dag één les; met de meesterproef ga je door naar het volgende hoofdstuk.', tr:kgc, unit:'hoofdstukken'},
       {id:'spec', t:'Specialisaties', img:'yB', s:'Duik dieper in één onderwerp: de Bijbel, mythologie, heiligen, deugden en meer.', tr:G('spec'), unit:'onderwerpen'},
       {id:'hg', t:'Hollandse glorie', img:'k11a', s:'Kunst- en vaderlandse geschiedenis in acht lessen. Rembrandt is je gids.', tr:G('hg'), unit:'lessen', single:true},
       {id:'kijk', t:'Kunst herkennen', img:'nB', s:'Stijlen uit elkaar houden, goede kunst herkennen en zien hoe een kunstwerk gemaakt is.', tr:kijk, unit:'onderwerpen'},
-      {id:'adv', t:'Gevorderden', img:'av_notredame', s:'Kunstgeschiedenis voor gevorderden, nu met gebouwen erbij. Hoofdstuk voor hoofdstuk.', tr:['kgv1','kgv2','kgv3'].filter(t=>TRACKS[t]), unit:'hoofdstukken', adv:true}
+      {id:'adv', t:'Gevorderden', img:'av_notredame', s:'Kunstgeschiedenis voor gevorderden, nu met gebouwen erbij. Hoofdstuk voor hoofdstuk.', tr:['kgv1','kgv2','kgv3','kgv4'].filter(t=>TRACKS[t]), unit:'hoofdstukken', adv:true}
     ].filter(x=>x.tr.length); }
   const tImg=k=>lrSafe(()=>P(k),'img/'+k+'.jpg');
   function lrPct(T){ let d=0,n=0; T.tr.forEach(t=>{ d+=lrDone(t); n+=lrRounds(t).length; }); return n?Math.round(d/n*100):0; }
   function lrCur(T){ const open=T.tr.filter(t=>lrSafe(()=>isOpen(t),false)&&!lrTDone(t));
     return open.find(t=>t===st.t)||open.find(t=>lrStarted(t))||open[0]||null; }
   function lrSub(T){ const dn=T.tr.filter(lrTDone).length, c=lrCur(T);
-    if(T.adv){ if(!lrSafe(()=>isOpen('kgv1'),false)) return 'Opent na Kunstgeschiedenis'; const a=['kgv1','kgv2','kgv3'].find(t=>TRACKS[t]&&!lrTDone(t))||'kgv3'; return TRACKS[a].title.replace(/^.*—\s*/,'')+(lrStarted(a)?' · '+lrDone(a)+' van '+lrRounds(a).length+' lessen':''); }
+    if(T.adv){ if(!lrSafe(()=>isOpen('kgv1'),false)) return 'Opent na Kunstgeschiedenis'; const a=['kgv1','kgv2','kgv3','kgv4'].find(t=>TRACKS[t]&&!lrTDone(t))||'kgv4'; return TRACKS[a].title.replace(/^.*—\s*/,'')+(lrStarted(a)?' · '+lrDone(a)+' van '+lrRounds(a).length+' lessen':''); }
     if(T.single){ const t=T.tr[0], d=lrDone(t), n=lrRounds(t).length; return lrTDone(t)?'Voltooid':d?d+' van '+n+' lessen klaar':n+' lessen · met Rembrandt'; }
     if(dn===T.tr.length) return 'Alles voltooid';
     if(T.id==='symb'&&c){ const i=DEEL_CHAIN.indexOf(c); return (i>=0?'Deel '+(i+1)+' van '+DEEL_CHAIN.length:lrName(c))+' · '+dn+' '+T.unit+' af'; }
