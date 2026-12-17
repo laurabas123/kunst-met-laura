@@ -20121,7 +20121,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151455';
+const BUILD='202612151460';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -20895,6 +20895,30 @@ try{ (function(){
   try{ const F=FMT_T.handel[3]; F.q.splice(at,0,'abc','abc'); }catch(e){}
 })(); }catch(e){ console.error('HA4',e); }
 /* HA4 end */
+/* BD4 start: Beeldhouwkunst les 4 — van Canova tot Rodin */
+try{ (function(){
+  const T=TRACKS.beeld; if(!T||T.rounds.some(R=>/Rodin/.test(R.title||''))) return;
+  ['bd_psy','bd_pau','bd_ugo','bd_mars','bd_cal'].forEach(k=>IMGO[k]='img/'+k+'.jpg?v=1');
+  const I=(img,t,a,y,where)=>({img,t,a,y,where,s:''});
+  const hs=s=>{ let h=7; for(const c of String(s)) h=(h*31+c.charCodeAt(0))>>>0; return h; };
+  const Q=(m,name,question,opts,exp)=>{ const p=hs(name)%3, o=opts.slice(1); o.splice(p,0,opts[0]); return {icon:null,name,in:m,question,opts:o,c:p,exp,also:[]}; };
+  const q=[
+    Q(I('bd_psy','Psyche, tot leven gewekt door de kus van Cupido','Antonio Canova','1787–1793','Musée du Louvre, Parijs'),'Bijna een kus','Cupido buigt zich over Psyche, die net uit een doodsslaap ontwaakt. Waarom vormen hun armen een grote X?',['Alles leidt je oog naar het midden: de kus die nog net niet gebeurt','Ze worstelen met elkaar','Zo kon het marmer niet breken'],'Canova bouwt het beeld op rond <b>één moment van spanning</b>. Glad, wit en volmaakt: <b>neoclassicisme</b>. Het beeld stond op een draaibare sokkel, zodat je het van alle kanten zag.'),
+    Q(I('bd_pau','Pauline Borghese als Venus Victrix','Antonio Canova','1805–1808','Galleria Borghese, Rome'),'Een appel in de hand','Napoleons zus Pauline liet zich half naakt afbeelden, met een appel in haar hand. Als wie?',['Venus, die de gouden appel won van Paris','Eva in het paradijs','Pomona, de godin van het fruit'],'De appel is de prijs uit het <b>oordeel van Paris</b>: Venus was de mooiste. Een gedurfde keuze voor een vrouw uit de hoogste kringen.'),
+    Q(I('bd_ugo','Ugolino en zijn zonen','Jean-Baptiste Carpeaux','1865–1867','The Metropolitan Museum of Art, New York'),'Opgesloten in de toren','Een vader zit verkrampt tussen zijn stervende zonen. Uit welk verhaal komt dit?',['Dantes Hel: graaf Ugolino werd met zijn zonen opgesloten tot ze verhongerden','Een Grieks treurspel over Oedipus','De Bijbel: Abraham en Isaak'],'Uit Dantes <b>Inferno</b>. Carpeaux kiest niet voor rust, maar voor <b>wanhoop</b>: de romantiek in marmer.'),
+    Q(I('bd_mars','Arc de Triomphe met ‘Het vertrek van de vrijwilligers van 1792’','François Rude (beeldengroep)','1833–1836','Parijs'),'Een stem in de steen','Op de triomfboog staat een beroemde beeldengroep van Rude: soldaten trekken ten strijde. Wat zweeft er boven hen?',['De gevleugelde Vrijheid, die hen met open mond de strijd in roept','Een engel die hen zegent','Napoleon op een paard'],'De groep heet in de volksmond <b>La Marseillaise</b>: de Vrijheid schreeuwt het strijdlied uit. Beweging en gevoel: <b>romantiek</b>.')];
+  const ids=[0,1,2,3], pl={}, pr={}; ids.forEach(x=>{ pl[x]=q[x].name; pr[x]=q[x].opts[q[x].c].replace(/<[^>]+>/g,'').split(':')[0]; });
+  q.push({icon:null,name:'Koppel',in:q[0].in,question:'Koppel elk beeld aan zijn verhaal.',opts:['Alles goed gekoppeld','Nog niet'],c:0,pairIds:ids,pairL:pl,pairR:pr,pairP:'Koppel elk beeld aan zijn verhaal. Tik eerst links en daarna rechts.',exp:'Van de rust van Canova naar het drama van de romantiek.',also:[]});
+  const big=Object.assign(I('bd_cal','De burgers van Calais','Auguste Rodin','1884–1895','Afgietsel in Victoria Tower Gardens, Londen'),{intro:'Zes mannen uit Calais, 1347. Rodin maakte er geen heldenmonument van, maar een groep mensen vol twijfel.',details:[
+    {d:'De mannen dragen een strop om hun nek en lopen op blote voeten.',q:'Wat gebeurde er in 1347?',opts:['Ze boden hun leven aan om hun stad te redden','Ze waren veroordeeld voor diefstal','Ze gingen op bedevaart'],c:0,e:'De Engelse koning beloofde Calais te sparen als zes burgers zich overgaven. Zij meldden zich: <b>zelfopoffering</b>.'},
+    {d:'Rodin wilde het beeld zonder hoge sokkel.',q:'Waarom?',opts:['Er was geen geld voor een sokkel','Zo staan ze tussen de mensen, als gewone helden','Het beeld was te zwaar'],c:1,e:'Geen helden op een voetstuk, maar <b>mensen zoals wij</b>, op ooghoogte.'},
+    {d:'Elke man kijkt een andere kant op en houdt zijn handen anders.',q:'Wat laat Rodin zien?',opts:['Dat ze verdwaald zijn','Dat ze de toeschouwers tellen','Dat ieder zijn eigen angst en twijfel voelt'],c:2,e:'Geen gezamenlijke heldenpose: iedereen worstelt <b>alleen</b> met zijn keuze.'},
+    {d:'Het beeld is van brons, met een ruw oppervlak vol knedingen.',q:'Wat maakt brons mogelijk?',opts:['Een levendig oppervlak met de sporen van Rodins handen, en meerdere afgietsels','Een glad, wit oppervlak','Kleur zonder verf'],c:0,e:'Rodin kneedde in klei; daarna werd het in <b>brons</b> gegoten. Daarom staan er afgietsels in Calais, Londen en Parijs.'}]});
+  T.rounds.push({title:'Beeldhouwkunst · Les 4 — Van Canova tot Rodin',sub:'Marmer, drama en twijfel',q,big});
+  T.badges=T.badges||[]; if(T.badges.length<T.rounds.length) T.badges.push({name:'Rodinkenner',icon:'mirror',txt:'Je ziet het verschil tussen Canova en Rodin.'});
+  try{ T.desc=(T.desc||'').replace('Van antieke goden tot Bernini en Rodin','Van antieke goden via Bernini en Canova tot Rodin'); }catch(e){}
+})(); }catch(e){ console.error('BD4',e); }
+/* BD4 end */
 </script>
 </body>
 </html>
