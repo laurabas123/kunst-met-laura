@@ -1237,6 +1237,37 @@ html:not(.fs-k) .vk-grid.vk-n2 .vk-t{min-width:0}
 }
 
 html:not(.fs-k) .pr-grid.prq{gap:8px!important}html:not(.fs-k) .pr-grid.prq .pr-img img{max-height:27svh!important}html:not(.fs-k) .pr-grid.prq .pr-l{margin-bottom:2px}
+.rg{position:fixed;inset:0;z-index:9000;background:radial-gradient(ellipse at 50% 30%,#2a2147 0%,#120d24 70%);color:#f6eedc;display:flex;align-items:center;justify-content:center;overflow:hidden;opacity:0;transition:opacity .5s}
+.rg.open{opacity:1}.rg.out{opacity:0}
+.rg-cur{position:absolute;top:0;bottom:0;width:52%;background:repeating-linear-gradient(90deg,#6e1328 0 22px,#8e1d35 22px 44px,#5a0f21 44px 60px);box-shadow:inset -20px 0 40px rgba(0,0,0,.5);z-index:3;transition:transform 1.6s cubic-bezier(.6,.05,.3,1)}
+.rg-cur.l{left:0;transform:translateX(0)}.rg-cur.r{right:0;transform:translateX(0)}
+.rg.open .rg-cur.l{transform:translateX(-92%)}.rg.open .rg-cur.r{transform:translateX(92%)}
+.rg-cur::after{content:'';position:absolute;left:0;right:0;top:0;height:46px;background:linear-gradient(#d7b46a,#8a6a2a);opacity:.9}
+.rg-in{position:relative;z-index:2;width:min(520px,92vw);max-height:100svh;overflow:auto;padding:30px 8px 24px;text-align:center}
+.rg-stage{animation:rgIn .7s ease both}@keyframes rgIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rg-lfr{display:inline-block;padding:12px 14px 0;border:9px solid #c9a24e;border-image:linear-gradient(135deg,#f3dc9a,#a37b2c,#f3dc9a,#8a6a2a) 1;background:linear-gradient(#3a2d55,#241a3c);box-shadow:0 10px 40px rgba(0,0,0,.6);position:relative;animation:rgFloat 4s ease-in-out infinite}
+.rg-lfr.sm{padding:6px 8px 0}@keyframes rgFloat{50%{transform:translateY(-6px)}}
+.rg-key{position:absolute;right:-26px;bottom:20px;font-size:2.2rem;animation:rgKey 1.6s ease-in-out infinite}@keyframes rgKey{50%{transform:rotate(-18deg) scale(1.1)}}
+.rg-line{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.5rem;line-height:1.3;margin:18px 4px 10px}.rg-line.sm{font-size:1.25rem;margin-top:0}
+.rg-stats{display:flex;gap:10px;justify-content:center;margin-top:8px}.rg-stats div{flex:1;max-width:130px;border:1px solid rgba(215,180,106,.5);border-radius:14px;padding:10px 4px;background:rgba(215,180,106,.08)}
+.rg-stats b{display:block;font-size:1.7rem;color:#e8c77a}.rg-stats span{font-size:.8rem;opacity:.8}
+.rg-door{margin:6px auto 0;width:min(300px,80vw);padding:22px 14px;border-radius:120px 120px 14px 14px;border:3px solid #d7b46a;background:linear-gradient(160deg,#f3dc9a33,#7a1f3d66);box-shadow:0 0 50px rgba(232,199,122,.45);animation:rgGlow 2.2s ease-in-out infinite}
+.rg-door span{font-size:2.6rem;display:block}.rg-door b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.9rem;color:#f3dc9a}.rg-door small{opacity:.85}
+@keyframes rgGlow{50%{box-shadow:0 0 80px rgba(232,199,122,.75)}}
+.rg-nav{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:16px}.rg-nav .btn{min-width:200px}
+.rg-skip{background:none;border:0;color:#f6eedc;opacity:.6;text-decoration:underline;font-size:.9rem}
+.rc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rc-grid .rc-cert:last-child:nth-child(odd){grid-column:1/-1;max-width:50%;justify-self:center}
+.rc-cert{position:relative;background:linear-gradient(#fbf5e6,#efe2c2);color:#2b2236;border-radius:6px;padding:8px 8px 10px;box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 0 2px #c9a24e,inset 0 0 0 5px #fbf5e6,inset 0 0 0 6px #c9a24e;animation:rgCert .6s var(--d,0s) cubic-bezier(.2,.9,.3,1.3) both;text-align:center}
+@keyframes rgCert{from{opacity:0;transform:scale(.6) rotate(-6deg)}to{opacity:1;transform:none}}
+.rc-frame{border:5px solid #b98f3e;border-image:linear-gradient(135deg,#f3dc9a,#a37b2c,#f3dc9a) 1;height:84px;overflow:hidden;background:#222}.rc-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.rc-plate{margin:6px auto 2px;padding:3px 6px;background:linear-gradient(#e6c87e,#b48a36);border-radius:3px;color:#2b1d07}.rc-plate b{display:block;font-size:.78rem;line-height:1.15}.rc-plate span{font-size:.62rem;display:block}
+.rc-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.05rem;font-weight:700;margin-top:3px}
+.rc-foot{display:flex;justify-content:space-between;font-size:.62rem;opacity:.75;margin-top:2px;padding:0 4px}.rc-sig{font-family:'Brush Script MT','Segoe Script',cursive;font-size:.95rem;opacity:1;color:#7a1f3d}
+.rc-seal{position:absolute;right:-6px;top:-6px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c0324f,#6e1328);color:#f3dc9a;font-style:normal;font-size:.62rem;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.rg-box{background:var(--card,#1c2540);border:1px solid rgba(215,180,106,.5);border-radius:18px;padding:18px;width:min(480px,94vw);max-height:92svh;overflow:auto}
+.rg-teaser{display:flex;gap:12px;align-items:center;margin:14px 0;padding:14px;border-radius:16px;border:1.5px dashed #d7b46a;background:linear-gradient(135deg,rgba(215,180,106,.16),rgba(122,31,61,.18))}.rg-teaser span{font-size:1.8rem}.rg-teaser small{display:block;opacity:.8;font-size:.82rem}
+.rg-head{display:flex;gap:12px;align-items:center;margin:0 0 12px;padding:12px;border-radius:16px;border:1px solid rgba(215,180,106,.55);background:linear-gradient(135deg,rgba(215,180,106,.14),rgba(122,31,61,.2))}.rg-head small{display:block;opacity:.8;font-size:.82rem}.rg-hb{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.rg-hl svg{width:62px;height:62px;border-radius:50%;background:#2a2147}
+@media (prefers-reduced-motion:reduce){.rg-cur,.rg-lfr,.rc-cert,.rg-door,.rg-stage{animation:none!important;transition:none!important}}
 </style>
 <style id="tf-stack">@media (min-width:900px) and (min-aspect-ratio:1/1){
 .wrap:has(.fade .fm-tf){max-width:860px!important}
@@ -16562,7 +16593,7 @@ function grandModal(t){ const ok=trackDone(t); const d=document.createElement('d
    </div><button class="btn primary lbclose">Sluiten</button>`;
   d.onclick=()=>d.remove(); document.body.appendChild(d); }
 const kennerStarted = () => (typeof KENNER_ROUNDS!=='undefined')&&KENNER_ROUNDS.some((K,r)=>K&&!K.soon&&Object.keys(res(r,'kenner')).length);
-const isOpen = t => t==='pb'?true:(t==='pb2'||t==='pb3')?(!!st.proef||deelOpen(t)):t==='hmeest'?(!!st.beta||!!(st.unl&&st.unl.hmeest)||trackDone('handel')):t==='kgv1'?!!(window.oefOpen&&oefOpen()):t==='kgv2'?(!!(window.oefOpen&&oefOpen())&&(trackDone('kgv1')||!!st.beta)):t==='kgv3'?(!!(window.oefOpen&&oefOpen())&&(trackDone('kgv2')||!!st.beta)):t==='kgv4'?(!!(window.oefOpen&&oefOpen())&&(trackDone('kgv3')||!!st.beta)):t==='kgv5'?(!!(window.oefOpen&&oefOpen())&&(trackDone('kgv4')||!!st.beta)):(TRACKS[t]&&TRACKS[t].kgc)?kgcOpen(t):(typeof DEEL_CHAIN!=='undefined'&&DEEL_CHAIN.includes(t)&&t!=='basis')?deelOpen(t):t==='basis'||t==='tech'||(t==='kenner'&&(kennerStarted()||(st.mile&&st.mile['kenner|unl'])))||t==='hg'||t==='stijl'||(TRACKS[t]&&TRACKS[t].museum)||basisDone()||st.beta||!!(st.unl&&st.unl[t]);
+const isOpen = t => (typeof royalTrackOpen==='function'&&['ra','rx','mj','mb'].includes(t))?royalTrackOpen(t):t==='pb'?true:(t==='pb2'||t==='pb3')?(!!st.proef||deelOpen(t)):t==='hmeest'?(!!st.beta||!!(st.unl&&st.unl.hmeest)||trackDone('handel')):t==='kgv1'?!!(window.oefOpen&&oefOpen()):t==='kgv2'?(!!(window.oefOpen&&oefOpen())&&(trackDone('kgv1')||!!st.beta)):t==='kgv3'?(!!(window.oefOpen&&oefOpen())&&(trackDone('kgv2')||!!st.beta)):t==='kgv4'?(!!(window.oefOpen&&oefOpen())&&(trackDone('kgv3')||!!st.beta)):t==='kgv5'?(!!(window.oefOpen&&oefOpen())&&(trackDone('kgv4')||!!st.beta)):(TRACKS[t]&&TRACKS[t].kgc)?kgcOpen(t):(typeof DEEL_CHAIN!=='undefined'&&DEEL_CHAIN.includes(t)&&t!=='basis')?deelOpen(t):t==='basis'||t==='tech'||(t==='kenner'&&(kennerStarted()||(st.mile&&st.mile['kenner|unl'])))||t==='hg'||t==='stijl'||(TRACKS[t]&&TRACKS[t].museum)||basisDone()||st.beta||!!(st.unl&&st.unl[t]);
 function chooseTrack(t){ if(!isOpen(t)){ if(TRACKS[t]&&TRACKS[t].kgc) kgcLockModal(t); else if(typeof DEEL_CHAIN!=='undefined'&&DEEL_CHAIN.includes(t)) deelLockModal(t); return; } setTrack(t); home(); }
 const ROUTE_GROUPS = [
   {id:'symb', ic:'🎨', t:'Symboliek in de kunst', s:'Eén doorlopende cursus in vijf delen: van de basis tot de kennersblik.', tr:['basis','mix','n3','n4','n5']},
@@ -20481,7 +20512,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151620';
+const BUILD='202612151640';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -20768,6 +20799,7 @@ function warmEnd(){ const W=SWQ; SWQ=null; if(!W) return; (st.warmDone||(st.warm
   const lrLock=t=>{ if(t==='kgv1') return 'Gaat open als je Kunstgeschiedenis hebt afgerond'; if(t==='kgv2') return 'Opent na Gevorderden H1'; if(t==='kgv3') return 'Opent na Gevorderden H2'; if(t==='kgv4') return 'Opent na Gevorderden H3'; if(t==='kgv5') return 'Opent na Gevorderden H4';
     if(DEEL_CHAIN.includes(t)) return lrSafe(()=>'Opent na: '+deelLockShort(t).replace(/^Eerst /,''),'Nog op slot');
     if(TRACKS[t].kgc){ const p=lrSafe(()=>kgcPrev(t),null); return p?'Opent na de meesterproef van '+TRACKS[p].title:'Nog op slot'; }
+    { const RT=['ra','rx','mj','mb'], i=RT.indexOf(t); if(i>0&&TRACKS[RT[i-1]]) return 'Opent na '+(TRACKS[RT[i-1]].short||TRACKS[RT[i-1]].title); }
     return 'Opent na Deel 1 · De basis'; };
   function lrTopics(){ const G=id=>(ROUTE_GROUPS.find(g=>g.id===id)||{tr:[]}).tr.filter(t=>TRACKS[t]);
     let symb=G('symb'); if(st.proef){ const ex=['pb2','pb3'].filter(x=>TRACKS[x]&&!symb.includes(x)); if(ex.length) symb=[...symb.slice(0,symb.indexOf('pb')+1),...ex,...symb.slice(symb.indexOf('pb')+1)]; }
@@ -20779,6 +20811,7 @@ function warmEnd(){ const W=SWQ; SWQ=null; if(!W) return; (st.warmDone||(st.warm
       {id:'spec', t:'Specialisaties', img:'yB', s:'Duik dieper in één onderwerp: de Bijbel, mythologie, heiligen, deugden en meer.', tr:G('spec'), unit:'onderwerpen'},
       {id:'hg', t:'Hollandse glorie', img:'k11a', s:'Kunst- en vaderlandse geschiedenis in acht lessen. Rembrandt is je gids.', tr:G('hg'), unit:'lessen', single:true},
       {id:'kijk', t:'Kunst herkennen', img:'nB', s:'Stijlen uit elkaar houden, goede kunst herkennen en zien hoe een kunstwerk gemaakt is.', tr:kijk, unit:'onderwerpen'},
+      {id:'royal', t:'Royal Route', img:'ra_eugenie', s:'Laura’s eigen favoriete kunst: koningen en koopmansvrouwen, rococo, mode en juwelen en de mooiste meubels. De modules gaan één voor één open.', tr:(typeof royalOpen==='function'&&royalOpen())?['ra','rx','mj','mb'].filter(t=>TRACKS[t]):[], unit:['ra','rx','mj','mb'].filter(t=>TRACKS[t]).length===1?'module':'modules'},
       {id:'adv', t:'Gevorderden', img:'av_notredame', s:'Kunstgeschiedenis voor gevorderden, nu met gebouwen erbij. Hoofdstuk voor hoofdstuk.', tr:['kgv1','kgv2','kgv3','kgv4','kgv5'].filter(t=>TRACKS[t]), unit:'hoofdstukken', adv:true}
     ].filter(x=>x.tr.length); }
   const tImg=k=>lrSafe(()=>P(k),'img/'+k+'.jpg');
@@ -20825,7 +20858,7 @@ function warmEnd(){ const W=SWQ; SWQ=null; if(!W) return; (st.warmDone||(st.warm
       const sub=dn?'Voltooid'+lrSafe(()=>' · '+trackTier(t),''):!open?lrLock(t):d||cur?d+' van '+n+' lessen'+(nx>=0?' · volgende: '+lrLes(t,nx):''):n+' lessen';
       return `<button class="lr-dl ${!open&&!dn?'lk':''}" onclick="${open||dn?`chooseTrack('${t}')`:`chooseTrack('${t}')`}"><span class="lr-dot ${dn?'done':cur?'cur':''}">${dn?'✓':lab}</span><span class="lr-tx"><b>${nm}</b><span>${sub}</span></span>${cur&&!dn?'<span class="lr-tag">Nu</span>':''}</button>`; }).join('');
     const cnx=c?lrNext(c):-1;
-    const extra=T.id==='kg'?lrSafe(()=>(window.kgFinCard?kgFinCard():'')+(window.oefCard?oefCard():''),''):'';
+    const extra=T.id==='royal'?`<div class="rg-head"><div class="rg-hl">${lauraSVG(62,true,false,true)}</div><div><b>Laura’s favoriete kunst</b><small>Rond een module af en de volgende gaat meteen open.</small><div class="rg-hb"><button class="chip" onclick="royalCertsModal()">🏅 Eregalerij</button><button class="chip" onclick="royalGala(true)">▶ Laura’s felicitatie</button></div></div></div>`:T.id==='kg'?lrSafe(()=>(window.kgFinCard?kgFinCard():'')+(window.oefCard?oefCard():''),''):'';
     const intro=T.id==='symb'&&c&&DEEL_CHAIN.includes(c)?' Je bent bij deel '+(DEEL_CHAIN.indexOf(c)+1)+'.':T.id==='kg'&&c?' Je bent bij '+TRACKS[c].title.toLowerCase()+'.':'';
     return `<div class="lr">
       <div class="hdr" style="margin-top:4px"><button class="chip" onclick="leerTopicSet(null);paths();window.scrollTo(0,0)">‹ Leren</button></div>
@@ -21991,6 +22024,242 @@ try{ (function(){
   addEventListener('load',()=>setTimeout(exp3All,60));
 })(); }catch(e){ console.error('EXP3',e); }
 /* EXP3 end */
+/* ROYALART start: Royal Route module 1 — Royal Art */
+try{ (function(){
+  if(typeof TRACKS==='undefined'||!TRACKS.handel) return;
+  const RM='Rijksmuseum, Amsterdam';
+  const M={ra_louis:{t:'Lodewijk XIV in kroningsgewaad',a:'Hyacinthe Rigaud',y:'1701',where:'Louvre, Parijs'},
+    ra_henry:{t:'Portret van Hendrik VIII',a:'Naar Hans Holbein de Jonge',y:'ca. 1537–1547',where:'Walker Art Gallery, Liverpool'},
+    ra_armada:{t:'Het Armada-portret van Elizabeth I',a:'Onbekende Engelse schilder',y:'ca. 1588',where:'Engeland (er zijn drie versies)'},
+    ra_karel:{t:'Karel I op jacht',a:'Anthony van Dyck',y:'ca. 1635',where:'Louvre, Parijs'},
+    ra_rainbow:{t:'Het Regenboogportret van Elizabeth I',a:'Toegeschreven aan Isaac Oliver of Marcus Gheeraerts de Jonge',y:'ca. 1600–1602',where:'Hatfield House, Engeland'},
+    ra_eleonora:{t:'Eleonora van Toledo met haar zoon Giovanni',a:'Agnolo Bronzino',y:'ca. 1545',where:'Galleria degli Uffizi, Florence'},
+    ra_oranje:{t:'Portret van Willem van Oranje',a:'Adriaen Thomasz. Key',y:'ca. 1579',where:RM},
+    ra_fhfam:{t:'Frederik Hendrik, Amalia van Solms en hun drie jongste dochters',a:'Gerard van Honthorst',y:'ca. 1647',where:RM},
+    ra_amalia:{t:'Portret van Amalia van Solms',a:'Atelier van Gerard van Honthorst',y:'ca. 1651',where:RM},
+    ra_w3:{t:'Portret van Willem III',a:'Caspar Netscher',y:'ca. 1680–1684',where:RM},
+    ra_mary:{t:'Portret van Mary Stuart, vrouw van Willem III',a:'Caspar Netscher',y:'ca. 1683',where:RM},
+    ra_w2mary:{t:'Willem II en Maria Stuart',a:'Gerard van Honthorst',y:'1647',where:RM},
+    ra_oranjez:{t:'De Oranjezaal in Huis ten Bosch',a:'Jacob Jordaens, Theodoor van Thulden, Gerard van Honthorst en anderen',y:'1648–1652',where:'Huis ten Bosch, Den Haag'},
+    ra_oopjen:{t:'Portret van Oopjen Coppit',a:'Rembrandt',y:'1634',where:'Rijksmuseum en Louvre (samen eigenaar)'},
+    ra_ebas:{t:'Portret van een oude vrouw, mogelijk Elisabeth Bas',a:'Ferdinand Bol (toeschrijving)',y:'ca. 1640–1645',where:RM},
+    ra_bicker:{t:'Portret van Gerard Andriesz Bicker',a:'Bartholomeus van der Helst',y:'ca. 1642',where:RM},
+    ra_kwab:{t:'Zilveren kan met deksel',a:'Adam van Vianen',y:'1614',where:RM},
+    ra_vanloon:{t:'Het huwelijk van Willem van Loon en Margaretha Bas',a:'Jan Miense Molenaer',y:'1637',where:'Museum Van Loon, Amsterdam'},
+    ra_maant:{t:'Marie-Antoinette en haar kinderen',a:'Élisabeth Vigée Le Brun',y:'1787',where:'Kasteel van Versailles'},
+    ra_andrews:{t:'Mr and Mrs Andrews',a:'Thomas Gainsborough',y:'ca. 1750',where:'National Gallery, Londen'},
+    ra_carlos:{t:'De familie van Karel IV',a:'Francisco de Goya',y:'1800–1801',where:'Museo del Prado, Madrid'},
+    ra_eugenie:{t:'Keizerin Eugénie met haar hofdames',a:'Franz Xaver Winterhalter',y:'1855',where:'Kasteel van Compiègne'},
+    ra_bertin:{t:'Portret van Louis-François Bertin',a:'Jean-Auguste-Dominique Ingres',y:'1832',where:'Louvre, Parijs'},
+    ra_madx:{t:'Madame X (Madame Pierre Gautreau)',a:'John Singer Sargent',y:'1883–1884',where:'Metropolitan Museum of Art, New York'},
+    ra_tilanus:{t:'Portret van Amalia Tilanus-van Leeuwen',a:'Thérèse Schwartze',y:'1900',where:RM},
+    ra_emma:{t:'Koningin Emma, weduwe van Willem III',a:'Jan Veth',y:'1918',where:RM},
+    ra_faberge:{t:'Het jubileumei voor vijftien jaar kroning',a:'Huis Fabergé',y:'1911',where:'Fabergé Museum, Sint-Petersburg'}};
+  const o={}; Object.keys(M).forEach(k=>{ o[k]='img/'+k+'.jpg?v=1'; try{ KH_META[k]=M[k]; }catch(e){} }); IMGO=Object.assign(window.IMGO||{},o);
+  const CL=x=>JSON.parse(JSON.stringify(x));
+  const meta=k=>{ if(M[k]) return Object.assign({img:k},M[k]); const m=CL(imgMeta(k)||{}); m.img=k; return m; };
+  const hs=s=>{ let h=7; for(const c of String(s)) h=(h*31+c.charCodeAt(0))>>>0; return h; };
+  const Q=(img,name,question,opts,exp,ex)=>{ const good=opts[0], p=hs(name+img)%3, o=opts.slice(1); o.splice(p,0,good); return Object.assign({icon:null,name,in:meta(img),question,opts:o,c:p,exp,also:[]},ex||{}); };
+  const WM=(img,question,opts,exp)=>Q(img,'Opwarmen',question,opts,'<span class="pbtag rv">Opwarmen</span>'+exp,{warmUp:1});
+  const D=(d,q,opts,e,pin)=>{ const good=opts[0], p=hs(d+q)%3, o=opts.slice(1); o.splice(p,0,good); const r={d,q,opts:o,c:p,e}; if(pin) r.pin=pin; return r; };
+  const KM=(opts,e)=>D('<b>Afsluiter:</b> wat wil dit portret vooral dat je gelooft?','Wat is de boodschap?',opts,e);
+  const PAIR=(q,L,R,txt,exp)=>{ const ids=[2,3,4,5], pl={}, pr={}; ids.forEach((x,k)=>{ pl[x]=L[k]; pr[x]=R[k]; }); return {icon:null,name:'Koppel',in:CL(q[2].in),question:txt,opts:['Alles goed gekoppeld','Nog niet'],c:0,pairIds:ids,pairL:pl,pairR:pr,pairP:txt+' Tik eerst links en daarna rechts.',exp,also:[]}; };
+  const BIG=(img,intro,details)=>Object.assign(meta(img),{intro,details});
+  const L3=(z,l,s)=>'<b>Zichtbaar:</b> '+z+'<br><b>Lezing:</b> '+l+'<br><b>Zekerheid:</b> '+s;
+
+  /* Les 1 — Vorsten als merk */
+  const q1=[WM('st_l5','Opwarmen: Bernini maakte deze buste van een jonge koning. Wie is het?',['Lodewijk XIV, de Zonnekoning','Karel I van Engeland','Filips IV van Spanje'],'Bernini kwam in 1665 naar Parijs en hakte <b>Lodewijk XIV</b> als een held in de wind.'),
+    WM('k4a','Opwarmen: wie schilderde Hendrik VIII, de koning met de zes vrouwen?',['Hans Holbein de Jonge','Anthony van Dyck','Titiaan'],'<b>Holbein</b> was hofschilder van Hendrik VIII. Zijn beeld van de koning werd eindeloos gekopieerd.'),
+    Q('ra_henry','Hendrik VIII','Wijdbeens, brede schouders, de handen bij de riem. Wat wil Hendrik VIII hiermee uitstralen?',['Kracht en mannelijkheid: een koning die een dynastie draagt','Bescheidenheid tegenover de paus en de kerk','Dat hij een geleerde vorst is die vooral leest'],L3('een man die de hele ruimte inneemt, in goud en bont.','Hendrik wilde een zoon en opvolger. Het portret toont een vorst vol kracht, ook toen hij al ziek en zwaar was.','heel zeker dat het beeld bewust werd verspreid: er bestaan tientallen kopieën, zoals deze.')),
+    Q('ra_armada','Het Armada-portret','Achter Elizabeth zie je links schepen in de zon en rechts schepen in de storm. Haar hand rust op een wereldbol. Wat claimt ze?',['Dat Engeland na de overwinning op de Armada de zeeën beheerst','Dat ze zelf een ontdekkingsreis rond de wereld maakte','Dat ze vrede sloot met Spanje en Portugal'],L3('haar vingers liggen op Amerika, de kroon staat naast haar.','In 1588 versloeg Engeland de Spaanse vloot. Elizabeth claimt de zee en de Nieuwe Wereld.','heel zeker: het portret is direct na de overwinning gemaakt.')),
+    Q('ra_karel','Karel I op jacht','Geen troon, geen harnas: de koning staat ontspannen in het veld, de hand in de zij. Wat doet Van Dyck hiermee?',['Hij toont natuurlijk gezag: koning zijn zonder het te hoeven bewijzen','Hij toont een koning die net zijn troon kwijt is','Hij maakt er een grap over de jachtpartijen van het hof'],L3('Karel kijkt op ons neer, het paard buigt zijn hoofd.','Van Dyck laat de vrij kleine koning groot en elegant lijken. Zelfs het paard buigt.','gangbaar; het lage standpunt is wel duidelijk zichtbaar.')),
+    Q('dy14','Napoleon in de Alpen','Napoleon op een steigerend paard in de sneeuw, met zijn naam in de rotsen naast Hannibal. Hoe trok hij in werkelijkheid over de pas?',['Op een muilezel, met een gids, bij rustig weer','Te voet, met de soldaten mee','In een gesloten koets'],L3('een wapperende mantel, een wijzende hand, namen van veldheren in de rotsen.','David maakte er een merk van: Napoleon als held van de geschiedenis.','heel zeker dat het niet zo ging: Napoleon vroeg zelf om “kalm op een wild paard”.'))];
+  q1.push(PAIR(q1,['Wijdbeens en breed','Een hand op de wereldbol','Ontspannen in het veld','Een steigerend paard in de sneeuw'],['Kracht en een dynastie','Heerschappij over de zee','Natuurlijk gezag','Een heldenbeeld, geen werkelijkheid'],'Koppel elk detail aan zijn boodschap.','Een vorstenportret is altijd reclame.'));
+  const b1=BIG('ra_louis','Het beroemdste vorstenportret ooit. Rigaud schilderde het als geschenk voor Lodewijks kleinzoon, maar de koning vond het zo mooi dat hij het zelf hield.',[
+    D('De koning draagt een enorme blauwe mantel met gouden lelies, gevoerd met hermelijn.','Wat zeggen de lelies en het hermelijn?',['Lelies voor de Franse koningen, hermelijn voor koninklijk gezag','Lelies voor zuiverheid, hermelijn voor een gelofte van armoede','Lelies en hermelijn waren gewoon de mode voor rijke burgers'],'De <b>fleur-de-lis</b> is het teken van de Franse kroon; <b>hermelijn</b> met zwarte staartjes mocht alleen de hoogste adel dragen.'),
+    D('Aan zijn zij hangt een oud zwaard met een gouden gevest.','Welk zwaard is dat?',['Het kroningszwaard, dat aan Karel de Grote werd toegeschreven','Een zwaard dat hij zelf in de oorlog veroverde','Een decorstuk uit de toneelzaal van Versailles'],'Het kroningszwaard <b>Joyeuse</b>: zo verbindt Lodewijk zich met Karel de Grote.'),
+    D('Op het krukje naast hem ligt de kroon.','Waarom draagt hij de kroon niet?',['Franse koningen droegen de kroon alleen bij de kroning; hij hoeft hem niet op te zetten','Hij was de kroon kwijt en liet een kopie schilderen','De kroon was te zwaar om te poseren'],'De kroon ligt erbij als teken. Het gezag zit al in de man zelf.'),
+    D('Hij houdt de scepter omgekeerd, met de punt op het kussen.','Waarom zo nonchalant?',['Echte macht hoeft zich niet in te spannen: zo zie je zijn rust','Hij leunt erop omdat hij moe is','Zo hield men een scepter in de kerk'],'Ontspanning als machtsmiddel: dezelfde truc als bij Karel I van Van Dyck.'),
+    KM(['Ik ben de staat: alle macht, rijkdom en elegantie van Frankrijk','Ik ben een gewone man die toevallig koning is','Ik ben moe van regeren'],'Lodewijk XIV als merk: <b>de Zonnekoning</b>.')]);
+
+  /* Les 2 — Vrouwen met macht */
+  const q2=[WM('dz4','Opwarmen: Elizabeth I draagt een pelikaan op haar borst. Wat zegt die?',['Ze zorgt voor haar volk zoals de pelikaan voor zijn jongen','Ze houdt van vissen','Ze komt uit een zeevarend land'],'De pelikaan voedt volgens de legende zijn jongen met zijn eigen bloed. Elizabeth als <b>moeder van het volk</b>.'),
+    WM('yy71','Opwarmen: Rubens schilderde Maria de’ Medici als strijdgodin. Welke?',['Bellona, de Romeinse godin van de oorlog','Venus, de godin van de liefde','Ceres, de godin van de oogst'],'Maria regeerde als regentes. Als <b>Bellona</b> is ze geen gewone koningin meer, maar een strijder.'),
+    Q('n3_19b','Isabella van Portugal','Titiaan schilderde deze keizerin pas nadat ze was overleden. Waarom?',['Keizer Karel V wilde haar blijven zien; hij nam het portret overal mee','Ze had in haar leven geen tijd gehad om te poseren','Ze moest op munten komen, en daar was een voorbeeld voor nodig'],'Titiaan werkte naar een ouder portret. Karel V nam het mee naar zijn klooster, waar hij zijn laatste jaren sleet. Een staatsieportret uit <b>liefde</b>.'),
+    Q('ra_rainbow','Het Regenboogportret','Elizabeth houdt een regenboog vast. Op haar mantel staan ogen en oren. Wat wil het portret zeggen?',['Ze ziet en hoort alles; zonder haar, de zon, geen regenboog','Ze kondigt aan dat het einde van de regentijd nadert','Het zijn de wapens van de families aan haar hof'],L3('ogen en oren in de plooien van haar oranje mantel, en de woorden <i>Non sine sole iris</i>.','“Geen regenboog zonder zon”: Elizabeth is de zon die vrede brengt, en ze weet alles.','vrij zeker dankzij het opschrift; welke ogen en oren precies wat betekenen, blijft uitleg.')),
+    Q('ra_mary','Mary Stuart','Deze vrouw van stadhouder Willem III werd later zelf koningin. Waarvan?',['Van Engeland, Schotland en Ierland, samen met haar man','Van Frankrijk, na de dood van Lodewijk XIV','Van de Republiek, als eerste koningin der Nederlanden'],'In 1689 werden <b>Willem III en Mary II</b> samen gekroond. Een uniek koningspaar, en een Nederlandse prins op de Engelse troon.'),
+    Q('yy7B','Een bruid op afstand','Hendrik IV van Frankrijk kijkt verliefd naar een portret. Wie ziet hij?',['Maria de’ Medici, de bruid die hij nog nooit had ontmoet','Zijn moeder, die net was overleden','Een geliefde die hij niet mocht trouwen'],'Koninklijke huwelijken werden voorbereid met <b>portretten</b>. Rubens maakt er een liefdesverhaal van, met goden als koppelaars.')];
+  q2.push(PAIR(q2,['Een portret na de dood','Een regenboog','Een gezamenlijke kroning','Een portret als kennismaking'],['Liefde van een keizer','Vrede door de koningin','Willem III en Mary II','Een koninklijk huwelijk'],'Koppel elk detail aan zijn verhaal.','Vrouwen met macht lieten zich net zo zorgvuldig in beeld brengen als koningen.'));
+  const b2=BIG('ra_eleonora','Eleonora van Toledo, hertogin van Florence, met haar zoon Giovanni. Geen glimlach, geen beweging: dit is macht in brokaat.',[
+    D('Haar jurk is van wit en goud brokaat met zwarte fluwelen patronen.','Waar was Florence beroemd om?',['Om zijde en brokaat: de jurk is reclame voor de stad én voor haar rijkdom','Om wol uit Engeland','Om kant uit Brugge'],'Florence verdiende fortuinen met <b>zijde</b>. Bronzino schilderde elke draad. Het patroon lijkt op granaatappels, een teken van vruchtbaarheid.'),
+    D('Naast haar staat een van haar zonen.','Waarom staat er een kind bij?',['Een hertogin moest erfgenamen geven: de zoon toont de toekomst van de familie','Hij was de schilder in opleiding','Kinderen mochten niet alleen thuisblijven'],'Eleonora kreeg elf kinderen. Met haar zoon laat ze zien: de <b>Medici-dynastie</b> is veilig.'),
+    D('Ze draagt een gouden net over haar haar en een dubbel parelsnoer.','Wat zeggen de parels?',['Rijkdom en zuiverheid, de deugden van een hertogin','Dat ze uit een vissersfamilie kwam','Dat ze in de rouw was'],'<b>Parels</b> kwamen van ver en waren peperduur, en stonden ook voor kuisheid.'),
+    D('Lang dacht men dat Eleonora in deze jurk begraven was.','Wat bleek toen men het graf onderzocht?',['Ze lag in een andere, eenvoudiger jurk: het verhaal was een mooie mythe','Het klopte precies','Er lag niemand in het graf'],'Een goede les in <b>zekerheid</b>: een mooi verhaal is nog geen bewijs.'),
+    KM(['Ik ben rijk, onbereikbaar en de moeder van een dynastie','Ik ben een gewone moeder die met haar kind speelt','Ik ben verdrietig en eenzaam'],'Koel, kostbaar en dynastiek: het maniërisme van <b>Bronzino</b>.')]);
+
+  /* Les 3 — Het Huis van Oranje */
+  const q3=[WM('lb1','Opwarmen: Willem III werd in 1689 koning. Van welk land?',['Engeland','Frankrijk','Pruisen'],'Willem III stak met een vloot over en werd samen met zijn vrouw Mary koning van <b>Engeland</b>.'),
+    WM('hf1','Opwarmen: deze man werd in 1815 de eerste koning der Nederlanden. Wie is het?',['Willem I','Lodewijk Napoleon','Willem van Oranje'],'<b>Willem I</b>, zoon van de laatste stadhouder. Vanaf hem is Oranje een koningshuis.'),
+    Q('ra_oranje','Willem van Oranje','De Vader des Vaderlands draagt eenvoudig zwart, met een witte kraag. Waarom zo sober?',['Zwart was duur en deftig, en paste bij de ernst van zijn strijd','Hij was in de rouw om zijn eerste vrouw','Zwart was de goedkoopste verf'],'Diep <b>zwart</b> verven was moeilijk en kostbaar. Sober is hier dus juist chic.'),
+    Q('ra_amalia','Amalia van Solms','Amalia draagt een zwaar parelsnoer. Waarom waren haar parels zo belangrijk?',['Ze waren een vermogen waard: familiekapitaal om te dragen','Ze waren een geschenk van haar dienstmeisjes','Parels droeg je alleen op je trouwdag'],'Grote, ronde <b>parels</b> waren duurder dan bijna elk ander juweel. Een vorstin droeg haar kapitaal om haar hals.'),
+    Q('ra_fhfam','Een stadhoudersfamilie','Frederik Hendrik in harnas, Amalia in zwarte zijde, drie dochters in goud en zilver. Wie regelde de huwelijken van die dochters?',['Amalia zelf: ze trouwde haar kinderen uit aan Europese vorstenhuizen','De Staten-Generaal, die daarover stemde','De dochters kozen zelf'],'Amalia van Solms was een slimme <b>huwelijksdiplomaat</b>. Haar dochters trouwden in Duitse vorstenhuizen, zoon Willem II met een Engelse koningsdochter.'),
+    Q('ra_w3','Willem III','Willem III staat in een glanzend harnas, met een veldslag op de achtergrond. Hoe heette hij later in Engeland?',['King William, samen met zijn vrouw Queen Mary','Stadhouder van Brittannië','Willem de Zwijger'],'Netscher schilderde hem als <b>legeraanvoerder</b>. Een paar jaar later was hij ook koning.')];
+  q3.push(PAIR(q3,['Sober zwart','Een parelsnoer','Dochters in goud en zilver','Een harnas'],['Deftig en kostbaar','Familiekapitaal','Huwelijksdiplomatie','Legeraanvoerder'],'Koppel elk detail aan zijn betekenis.','Oranje liet zich zien als oud adellijk vorstenhuis.'));
+  const b3=BIG('ra_oranjez','Na de dood van Frederik Hendrik in 1647 liet Amalia van Solms in haar paleis een hele zaal beschilderen ter ere van hem. Huis ten Bosch is nu het paleis van koning Willem-Alexander.',[
+    D('Elke muur, tot in de koepel, is beschilderd.','Wie betaalde voor dit alles?',['Amalia van Solms, de weduwe','De stad Den Haag','De Staten-Generaal'],'Een zaal als <b>gedenkteken</b>: Amalia maakte van haar man een Romeinse triomfator.'),
+    D('Het grootste doek toont Frederik Hendrik op een triomfwagen.','Wie schilderde die triomftocht?',['Jacob Jordaens uit Antwerpen','Rembrandt','Frans Hals'],'Een <b>Vlaamse</b> barokmeester: Amalia wilde de stijl van Rubens, en die vond ze vooral in Antwerpen.'),
+    D('Frederik Hendrik zit hoog, met lauweren en goden om hem heen.','Wat zegt dat?',['Hij wordt geëerd als een held uit de oudheid','Hij was echt in Rome geweest','Hij speelde mee in een toneelstuk'],'Een <b>allegorie</b>: een stadhouder in de Republiek wordt hier bijna een keizer.'),
+    D('De zaal werd onlangs grondig gerestaureerd.','Waarom is dat bijzonder?',['Het is een van de weinige zalen uit de Gouden Eeuw die nog bijna helemaal zo is','Hij was helemaal verwoest','Hij stond in een ander land'],'Bijna alle schilderijen hangen nog op de plek waarvoor ze gemaakt zijn: <b>een barokke totaalervaring</b>.'),
+    KM(['Oranje is net zo groots als elk koningshuis in Europa','Oranje is een eenvoudig burgergezin','Oranje is vergeten'],'De Oranjezaal: <b>propaganda in goud</b>, bedacht door een vrouw.')]);
+
+  /* Les 4 — Amsterdam: geld en gezag */
+  const q4=[WM('hm_bruid','Opwarmen: waarschijnlijk Isaak en Rebekka, geschilderd met de gezichten van een Amsterdams echtpaar. Wat valt op aan de verf op de mouw?',['Hij is zo dik dat hij bijna gebeeldhouwd lijkt','Hij is heel glad en dun','Er is goud in de verf verwerkt'],'De late <b>Rembrandt</b>: verf als reliëf.'),
+    WM('n4a','Opwarmen: Rubens en zijn vrouw Isabella Brant. Wat zegt de kamperfoelie om hen heen?',['Liefde en trouw','Rijkdom','Een lange reis'],'Een <b>huwelijksportret</b> vol liefdestekens.'),
+    Q('ra_ebas','Elisabeth Bas','Lang dacht men dat Rembrandt deze oude vrouw schilderde. Wat denken kenners nu?',['Dat het van zijn leerling Ferdinand Bol is','Dat het een vervalsing uit de negentiende eeuw is','Dat Frans Hals het maakte'],L3('een oudere vrouw in zwart met een grote molensteenkraag en handschoenen.','Waarschijnlijk is het Elisabeth Bas, de weduwe van een zeekapitein. De schilder is waarschijnlijk Ferdinand Bol.','betwist: zowel wie zij is als wie het schilderde blijft discussie.')),
+    Q('ra_oopjen','Oopjen Coppit','Oopjen draagt zwarte zijde, kant en parels. Wat hangt er aan haar gouden ketting?',['Een waaier: een luxe accessoire voor een rijke dame','Een sleutelbos van het huis','Een kruis van de kerk'],'Kant, parels, zijde en een <b>waaier</b> aan een gouden ketting. Rembrandt schilderde haar en haar man Marten ten voeten uit, zoals vorsten.'),
+    Q('ra_bicker','Gerard Bicker','De Bickers waren de machtigste familie van Amsterdam. Wat verbergt Van der Helst níet?',['Zijn forse lijf: rijkdom mocht je zien','Zijn armoede','Zijn uniform van de schutterij'],'Van der Helst was de lievelingsschilder van de <b>regenten</b>: alles glanzend, alles echt.'),
+    Q('ra_kwab','De kwabkan','Deze zilveren kan lijkt te smelten. Waarom werd zo’n stuk gemaakt?',['Als pronkstuk: om te bewonderen, niet om uit te schenken','Als gewone wijnkan voor dagelijks gebruik','Als prijs voor de beste schutter'],'De <b>kwabstijl</b> van Adam van Vianen. Hij maakte de kan ter nagedachtenis aan zijn broer Paulus, ook een zilversmid.')];
+  q4.push(PAIR(q4,['Een molensteenkraag','Een waaier aan een ketting','Een glanzende sjerp','Zilver dat lijkt te smelten'],['Een deftige weduwe','Luxe voor een rijke dame','Regentenmacht','De kwabstijl'],'Koppel elk detail aan wat het vertelt.','Amsterdam had geen koning, maar wel koninklijke rijkdom.'));
+  const b4=BIG('ra_vanloon','In 1637 trouwden Willem van Loon en Margaretha Bas. Hun grote bruiloftsschilderij hangt nu in de hal van Museum Van Loon in Amsterdam.',[
+    D('Willem en Margaretha waren allebei al eerder getrouwd geweest.','Wat zie je daarom in het gezelschap?',['Een zoon uit Willems eerste huwelijk: een samengesteld gezin','Alleen de bruid en bruidegom','Hun kleinkinderen'],'Willem had een zoon, Jan. Samen kregen ze nog <b>vier kinderen</b>. Een bruiloft is ook een familiebedrijf.'),
+    D('Er wordt gemusiceerd en gedanst.','Waarom laat Molenaer zo’n vrolijk feest zien?',['Een feest laat welvaart en harmonie zien, en een goede verbintenis','Het was eigenlijk een kroegscène','Musici waren verplicht bij elke bruiloft'],'<b>Harmonie</b> in de muziek, harmonie in het huwelijk.'),
+    D('Molenaer kwam uit Haarlem.','Met welke schilderes was hij getrouwd?',['Judith Leyster','Rachel Ruysch','Thérèse Schwartze'],'Molenaer en <b>Judith Leyster</b> trouwden in 1636, een jaar voor deze bruiloft.'),
+    D('In Museum Van Loon hangt sinds kort ook een los portret van Margaretha Bas, door Jacob Backer.','Wat is daar zo mooi aan?',['Ze is na eeuwen herenigd met haar familie in het huis','Het is een zelfportret','Het portret is gestolen en teruggevonden'],'Een portret op langdurige bruikleen bracht <b>Margaretha</b> terug bij haar familie. En een leuke knipoog: een Bas in Laura’s route.'),
+    KM(['Een geslaagde verbintenis tussen twee rijke families','Een arm gezin dat zich rijk voordoet','Een feest zonder betekenis'],'Huwelijk als <b>verbond van families</b>: de regenten deden het net als koningen.')]);
+
+  /* Les 5 — Familie in pracht */
+  const q5=[WM('n3_16b','Opwarmen: keizer Karel V poseert met een grote hond. Wat zegt die hond?',['Trouw en status: een jachthond is een adellijk dier','Dat hij van wandelen hield','Dat hij bang was'],'Grote <b>jachthonden</b> hoorden bij vorsten. Titiaan maakte er een statement van.'),
+    WM('ha_dyck','Opwarmen: Van Dyck schilderde Henriëtte van Lotharingen met een jonge page. Wat laat de page vooral zien?',['Haar rang en rijkdom: een bediende hoort bij de pracht','Dat ze een zoon had','Dat ze ging reizen'],'De page staat lager en in de schaduw: hij hoort bij de <b>pracht van zijn meesteres</b>.'),
+    Q('nkc03','Het echtpaar Lavoisier','Antoine Lavoisier, schatrijk belastingpachter en scheikundige, met zijn vrouw Marie-Anne. Wat deed zij in zijn werk?',['Ze werkte mee: ze tekende de proeven en vertaalde Engelse vakliteratuur','Ze was alleen gastvrouw bij zijn diners','Ze was zijn leerling op de universiteit'],'Marie-Anne Paulze leerde tekenen bij <b>David</b> zelf, de schilder van dit portret. Een rijk echtpaar dat zich laat zien als <b>partners</b>.'),
+    Q('ra_andrews','Mr and Mrs Andrews','Een jong echtpaar onder een eik, naast hun eigen land. Kijk naar de schoot van Mrs Andrews. Wat is daar vreemd?',['Het is niet afgeschilderd: daar moest iets komen, maar het bleef leeg','Ze houdt een dode vogel vast','Er zit een gat in het doek'],L3('een onaf plekje op haar schoot, en een enorm landgoed naast het paar.','Het landgoed toont hun bezit: een huwelijk verbond ook grond. Wat er op haar schoot moest komen, weten we niet: een boek, een waaier of een fazant.','zeker dat het onaf is; de bedoeling blijft een raadsel.')),
+    Q('ra_w2mary','Een prinselijk paar','Willem II en Maria Stuart, hier 21 en 16 jaar oud. Waarom was dit huwelijk zo belangrijk voor Oranje?',['Maria was een Engelse koningsdochter: Oranje trouwde in een koningshuis','Maria bracht een groot leger mee','Het huwelijk maakte een einde aan de oorlog met Spanje'],'Maria was de dochter van <b>Karel I</b>, de koning die je in les 1 zag. Ze trouwden al toen zij negen was.'),
+    Q('ra_emma','Koningin Emma','Koningin Emma, weduwe van Willem III. Waarom regeerde zij een tijd in plaats van haar dochter Wilhelmina?',['Wilhelmina was pas tien toen haar vader stierf; Emma werd regentes tot 1898','Wilhelmina woonde in het buitenland','Wilhelmina wilde geen koningin worden'],'Emma was <b>regentes</b> van 1890 tot 1898. Moeder en dochter: een vrouwelijk koningshuis.')];
+  q5.push(PAIR(q5,['Samen aan het werk','Een onaf plekje','Een Engelse koningsdochter','Een moeder als regentes'],['Een rijk en geleerd echtpaar','Een raadsel','Een koninklijk huwelijk','Wilhelmina was nog te jong'],'Koppel elk detail aan wat het vertelt.','Een familieportret laat altijd ook macht en bezit zien.'));
+  const b5=BIG('ra_maant','Marie-Antoinette was impopulair. Haar lievelingsschilderes Élisabeth Vigée Le Brun moest haar laten zien als liefdevolle moeder.',[
+    D('Het kroonprinsje wijst naar een lege wieg.','Waarom is de wieg leeg?',['Het jongste dochtertje, Sophie, overleed in 1787; haar figuur werd weggeschilderd','Het kind lag te slapen in een andere kamer','De wieg was een geschenk voor de volgende baby'],'Een gewone moeder in rouw: daar moest het volk <b>medelijden</b> mee krijgen.'),
+    D('De koningin draagt rood fluweel met bont, zonder kroon op haar hoofd.','Waarom geen kroon?',['Ze moest vooral moeder zijn, niet een verkwistende koningin','De kroon was verkocht','Koninginnen droegen nooit een kroon'],'Het portret moest haar bijnaam <b>Madame Déficit</b> laten vergeten.'),
+    D('Op de achtergrond staat een kast vol juwelen.','Wat had die kast met haar slechte naam te maken?',['De halssnoeraffaire: men dacht ten onrechte dat ze een peperduur collier had gekocht','Ze verkocht er sieraden uit aan het volk','Het was de kast van haar moeder'],'In 1785 zette een oplichtster haar naam onder een <b>collier</b>. Marie-Antoinette was onschuldig, maar haar naam was beschadigd.'),
+    D('Het schilderij hing in 1787 op de Salon in Parijs.','Hoe reageerde het publiek?',['Zo vijandig dat de lijst eerst leeg moest blijven, uit angst voor spot','Iedereen huilde van ontroering','Niemand kwam kijken'],'Men was bang voor gejouw. De <b>propaganda</b> kwam te laat: twee jaar later begon de Revolutie.'),
+    KM(['Ik ben een goede moeder, net als jullie','Ik ben de rijkste vrouw van Europa','Ik ben gelukkig en zorgeloos'],'Een staatsieportret als <b>reddingspoging</b>.')]);
+
+  /* Les 6 — Society, 1850–1910 */
+  const q6=[WM('kh106','Opwarmen: Madame Récamier ligt op een sofa in een witte jurk. Welke mode is dat?',['De empirestijl, naar het voorbeeld van de oudheid','De rococo-mode met panier','De mode van de Gouden Eeuw'],'Hoge taille, dunne witte stof: de <b>empire-mode</b> rond 1800.'),
+    WM('kh107','Opwarmen: Napoleon op zijn troon, met hermelijn en lauwerkrans. Welke koning herken je in dit soort beeld?',['Lodewijk XIV van Rigaud','Hendrik VIII van Holbein','Karel I van Van Dyck'],'Ingres laat Napoleon net zo pronken als de <b>Zonnekoning</b>, en zelfs als een god.'),
+    Q('ra_bertin','Monsieur Bertin','Louis-François Bertin, een rijke krantenbaas. Kijk naar zijn handen op zijn knieën. Wat zeggen ze?',['Hij is machtig en zelfverzekerd: de nieuwe burgerij heeft het voor het zeggen','Hij is ziek en moe','Hij staat op het punt om te vertrekken'],L3('grote handen als klauwen op de knieën, een recht op ons gerichte blik.','Bertin werd het beeld van de rijke burgerij. Manet zou hem de boeddha van de bourgeoisie hebben genoemd.','zeker dat het portret zo werd gezien; de uitspraak van Manet is overgeleverd, niet opgeschreven door hemzelf.')),
+    Q('ra_madx','Madame X','Een Parijse society-dame in een zwarte jurk. In 1884 werd het een schandaal. Waarom?',['Een schouderbandje was in de eerste versie van haar schouder gezakt','Ze droeg een jurk van een concurrent','Het portret was te klein'],'Sargent schilderde het <b>bandje</b> later terug. Hij vertrok kort daarna naar Londen. Kijk ook naar haar lavendelbleke huid: ze gebruikte poeder om er zo uit te zien.'),
+    Q('ra_tilanus','Amalia Tilanus','Amalia Tilanus-van Leeuwen liet zich vorstelijk portretteren door de modieuze Thérèse Schwartze. Wie schilderde Schwartze ook?',['Koningin Wilhelmina','Keizerin Eugénie','Marie-Antoinette'],'Schwartze schilderde de Amsterdamse society én het <b>Oranjehuis</b>. Ze was een van de best betaalde portretschilders van Nederland.'),
+    Q('ra_faberge','Het Fabergé-ei','Goud, emaille, diamanten en kleine schilderijtjes. Voor wie maakte Fabergé zulke eieren?',['Voor de Russische tsarenfamilie, elk jaar met Pasen','Voor rijke Nederlandse kooplieden','Voor de paus in Rome'],'Tsaar Nicolaas II gaf dit ei in 1911 aan zijn vrouw, voor <b>vijftien jaar kroning</b>. Er zitten scènes uit hun leven in.')];
+  q6.push(PAIR(q6,['Handen als klauwen','Een gezakt schouderbandje','Een koninklijke opdrachtgever','Een paasei met diamanten'],['De macht van de burgerij','Een schandaal','De best betaalde schilderes','Een geschenk van de tsaar'],'Koppel elk detail aan zijn verhaal.','Rond 1900 werd de society het nieuwe hof.'));
+  const b6=BIG('ra_eugenie','Keizerin Eugénie zit met haar hofdames in een zonnige tuin. Winterhalter was de lievelingsschilder van de vorstenhuizen van heel Europa.',[
+    D('De dames zitten in het gras, als bij een picknick in het park.','Aan welke oudere kunst doet dat denken?',['Aan de feesten in het park van de rococo, zoals bij Watteau','Aan de schuttersstukken van Frans Hals','Aan middeleeuwse altaarstukken'],'Een knipoog naar de <b>fête galante</b>. Eugénie was dol op de achttiende eeuw.'),
+    D('De jurken zijn van tule, zijde en kant, wijd uitgespreid.','Wat zat eronder?',['Een hoepelrok, de crinoline','Niets: de stof was gewoon dik','Een kussen'],'De <b>crinoline</b> maakte rokken enorm. Hoe wijder de rok, hoe chiquer.'),
+    D('Eugénie had een grote bewondering voor een vroegere koningin.','Voor wie?',['Marie-Antoinette: ze verzamelde haar meubels en voorwerpen','Elizabeth I','Amalia van Solms'],'Eugénie richtte kamers in naar <b>Marie-Antoinette</b>. Rococo werd weer mode.'),
+    D('Het licht valt zacht over alle gezichten.','Waarom was Winterhalter zo gewild?',['Hij maakte iedereen mooi, elegant en een beetje dromerig','Hij schilderde heel snel en goedkoop','Hij schilderde alleen mannen'],'Vorsten van Londen tot Wenen wilden door hem <b>geflatteerd</b> worden.'),
+    KM(['Het Franse keizerrijk is elegant, rijk en zorgeloos','Het hof is streng en somber','De keizerin is eenzaam'],'Society als <b>schouwspel</b>, net als in de rococo.')]);
+
+  /* Les 7 — Galabal: zoekplaat Goya */
+  const b7=BIG('ra_carlos','Het galabal: de hele Spaanse koninklijke familie, door Goya. Kijk goed: niet alles is wat het lijkt.',[
+    D('Zoek de schilder zelf.','Zoek de schilder zelf',['Gevonden','Iets anders','Nog zoeken'],'Linksachter, bij een groot doek in de schaduw: <b>Goya</b>. Net als Velázquez in Las Meninas schildert hij zichzelf erbij.'),
+    D('Eén vrouw draait haar gezicht weg. Zoek haar.','Zoek de vrouw die wegkijkt',['Gevonden','Iets anders','Nog zoeken'],'Waarschijnlijk is zij de nog onbekende <b>toekomstige bruid</b> van de kroonprins. Nog niet gekozen, dus nog geen gezicht.'),
+    D('De koning en de kroonprins dragen sjerpen en ordetekens.','Wat zeggen die?',['Ridderorden: tekens van rang en eer','Sportprijzen','Familiewapens van de moeder'],'Blauw-witte sjerpen van de <b>Orde van Karel III</b>: wie die draagt, hoort bij de top.'),
+    D('Goya schilderde de gezichten heel eerlijk, bijna lelijk.','Hoe reageerde de familie?',['Ze waren tevreden: Goya bleef hofschilder','Ze lieten Goya verbannen','Ze lieten het schilderij verbranden'],'Later zag men er spot in. Maar de familie was <b>tevreden</b>. Een les in zekerheid: spot zien is een lezing, geen feit.'),
+    KM(['Een koninklijke familie in al haar pracht, en een schilder die alles ziet','Een gewoon burgergezin','Een toneelvoorstelling'],'Het galabal is uit: je kijkt nu als een <b>kenner van Royal Art</b>.')]);
+
+  const T=CL(Object.assign({},TRACKS.handel,{rounds:[]}));
+  T.id='ra'; T.name='Royal Route: Royal Art'; T.eyebrow='Royal Route · Module 1'; T.title='Royal Art'; T.short='Royal Art'; T.rank='Hofkenner'; T.grand='Kenner van Royal Art'; T.icon='eye';
+  T.desc='Koningen, koninginnen, regenten en nieuw geld in hun mooiste portretten. Zes lessen, en les 7 is het galabal.';
+  T.rounds=[{title:'Royal Art · Les 1 — Vorsten als merk',sub:'Hendrik VIII, Elizabeth I, Karel I en de Zonnekoning',q:q1,big:b1},{title:'Royal Art · Les 2 — Vrouwen met macht',sub:'Koninginnen, hertoginnen en een bruid op afstand',q:q2,big:b2},{title:'Royal Art · Les 3 — Het Huis van Oranje',sub:'Van Willem van Oranje tot de Oranjezaal',q:q3,big:b3},{title:'Royal Art · Les 4 — Amsterdam: geld en gezag',sub:'Regenten, Rembrandt en Museum Van Loon',q:q4,big:b4},{title:'Royal Art · Les 5 — Familie in pracht',sub:'Landgoed, huwelijk en een lege wieg',q:q5,big:b5},{title:'Royal Art · Les 6 — Society, 1850–1910',sub:'Keizerin Eugénie, Madame X en Fabergé',q:q6,big:b6},{title:'Royal Art · Les 7 — Het galabal',sub:'Lees een heel koninklijk familieportret',q:[],big:b7}];
+  T.badges=[{name:'Merkkenner',icon:'eye',txt:'Je leest een vorstenportret als reclame.'},{name:'Koninginnenkenner',icon:'keys',txt:'Je kent de vrouwen met macht.'},{name:'Oranjekenner',icon:'tulip',txt:'Je kent het Huis van Oranje.'},{name:'Regentenkenner',icon:'owl',txt:'Je ziet geld en gezag in Amsterdam.'},{name:'Familiekenner',icon:'loupe',txt:'Je leest een familieportret.'},{name:'Society-kenner',icon:'eye',txt:'Je kent de society rond 1900.'},{name:'Hofkenner',icon:'skull',txt:'Je haalde het galabal.'}];
+  TRACKS.ra=T;
+  try{ SHORT.ra='Royal Art'; THEMES.ra=THEMES.handel||THEMES.hg; }catch(e){}
+  const Fq=['abc','abc','abc','tap','tf','abc','pair'];
+  FMT_T.ra={
+    0:{q:Fq,b:['abc','abc','abc','abc','abc'],qtap:{3:{x:15,y:87,r:8,boxes:[[5,76,26,98]],p:'Elizabeth claimt iets met haar rechterhand. <b>Tik erop.</b>'}},btap:{}},
+    1:{q:Fq,b:['abc','abc','abc','abc','abc'],qtap:{3:{x:9,y:60,r:8,boxes:[[0,53,21,69]],p:'Zoek wat Elizabeth in haar hand houdt. <b>Tik erop.</b>'}},btap:{}},
+    2:{q:Fq,b:['abc','abc','abc','abc','abc'],qtap:{3:{x:56,y:45,r:8,boxes:[[43,39,69,51]],p:'Amalia draagt haar kostbaarste bezit om haar hals. <b>Tik erop.</b>'}},btap:{}},
+    3:{q:Fq,b:['abc','abc','abc','abc','abc'],qtap:{3:{x:31,y:39,r:7,boxes:[[23,30,39,47]],p:'Oopjen houdt een luxe accessoire aan een gouden ketting. <b>Tik erop.</b>'}},btap:{}},
+    4:{q:['abc','abc','abc','tap','tf','abc','pair'],b:['abc','abc','abc','abc','abc'],qtap:{3:{x:34,y:54,r:7,boxes:[[27,47,42,61]],p:'Er is iets vreemds aan de schoot van Mrs Andrews. <b>Tik erop.</b>'}},btap:{}},
+    5:{q:['abc','abc','abc','tap','tf','abc','pair'],b:['abc','abc','abc','abc','abc'],qtap:{3:{x:24,y:32,r:7,boxes:[[17,23,33,41],[45,23,56,41]],p:'Het schandaal zat in één klein detail van haar jurk. <b>Tik erop.</b>'}},btap:{}},
+    6:{q:[],b:['tap','tap','abc','abc','abc'],qtap:{},btap:{0:{x:10,y:36,r:6,boxes:[[3,27,17,46]],p:'Zoek de <b>schilder</b> zelf. Tik erop.'},1:{x:25,y:39,r:6,boxes:[[19,30,31,49]],p:'Eén vrouw draait haar gezicht <b>weg</b>. Tik op haar.'}}}};
+  try{ Object.assign(TFS,{'ra|q|0|4':'Karel I op jacht: {l}.','ra|q|1|4':'Mary Stuart werd later koningin: {l}.','ra|q|2|4':'De huwelijken van de dochters regelde {l}.','ra|q|3|4':'Over Gerard Bicker: {l}.','ra|q|4|4':'Willem II en Maria Stuart: {l}.','ra|q|5|4':'Thérèse Schwartze schilderde ook {l}.'}); }catch(e){}
+  try{ royalAddGroup(); }catch(e){}
+})(); }catch(e){ console.error('ROYALART',e); }
+/* ROYALART end */
+/* ROYALCORE start: Royal Route — ontgrendeling, gala en oorkondes */
+try{ (function(){
+  const W=(n,f)=>{ const o=window[n]; if(typeof o==='function') window[n]=f(o); };
+  const RT=['ra','rx','mj','mb'];
+  const SYMB=()=>{ try{ return (ROUTE_GROUPS.find(g=>g.id==='symb')||{tr:[]}).tr.filter(t=>TRACKS[t]); }catch(e){ return []; } };
+  const SPECDONE=()=>{ try{ return SPECS.filter(t=>TRACKS[t]&&trackDone(t)); }catch(e){ return []; } };
+  window.royalReq=function(){ let s=false,k=false,h=false,sp=[];
+    try{ const L=SYMB(); s=L.length>0&&L.every(t=>trackDone(t)); }catch(e){}
+    try{ k=typeof kgAllPassed==='function'&&kgAllPassed(); }catch(e){}
+    try{ h=!!TRACKS.hg&&trackDone('hg'); }catch(e){}
+    sp=SPECDONE();
+    return {symb:s,kg:k,hg:h,spec:sp.length>0,specT:sp[0]||null,n:[s,k,h,sp.length>0].filter(Boolean).length}; };
+  window.royalEarned=()=>!!(st.royal&&st.royal.at);
+  window.royalOpen=()=>royalEarned()||!!st.beta;
+  window.royalTrackOpen=t=>{ if(!royalOpen()) return false; const i=RT.indexOf(t); if(i<=0) return true; if(st.beta) return true; return !!TRACKS[RT[i-1]]&&trackDone(RT[i-1]); };
+
+  /* groep in het cursusoverzicht */
+  function addGroup(){ try{ if(!royalOpen()) return; const tr=RT.filter(t=>TRACKS[t]); if(!tr.length) return; let G=ROUTE_GROUPS.find(g=>g.id==='royal');
+      if(!G){ G={id:'royal',ic:'👑',t:'Royal Route',s:'Laura’s eigen favoriete kunst: koningen, adel, rococo, mode en pronkmeubels.',tr}; ROUTE_GROUPS.push(G); } else G.tr=tr;
+      SEGN.royal='Royal'; tr.forEach(t=>{ if(!SHORT[t]) SHORT[t]=TRACKS[t].short||TRACKS[t].title; }); }catch(e){ console.error('royal group',e); } }
+  window.royalAddGroup=addGroup;
+  addEventListener('load',()=>setTimeout(addGroup,30));
+
+  /* tellers voor de terugblik */
+  function stats(){ let les=0; const imgs=new Set();
+    try{ Object.keys(TRACKS).forEach(t=>{ const T=TRACKS[t]; if(!T||!T.rounds) return; T.rounds.forEach((R,r)=>{ let ok=false; try{ ok=roundComplete(r,t); }catch(e){} if(!ok) return; les++; (R.q||[]).forEach(q=>{ if(q&&q.in&&q.in.img) imgs.add(q.in.img); }); if(R.big&&R.big.img) imgs.add(R.big.img); }); }); }catch(e){}
+    return {les,imgs:imgs.size,xp:st.xp||0}; }
+
+  /* oorkondes */
+  const CERTS=sp=>[
+    {id:'kenner',t:'Kunstkenner',s:'Ziet wat anderen missen',img:'r3a'},
+    {id:'symb',t:'Symboliek in de kunst',s:'Leest elk detail',img:'b1'},
+    {id:'kg',t:'Kunstgeschiedenis',s:'Kent elke stijl en tijd',img:(()=>{ try{ return TRACKS.kgD.rounds[0].big.img; }catch(e){ return 'hm_nw'; } })()},
+    {id:'hg',t:'Hollandse glorie',s:'Thuis in de Gouden Eeuw',img:'hm_nw'},
+    {id:'spec',t:sp?('Specialist: '+(SHORT[sp]||TRACKS[sp].title)):'Specialisatie',s:'Specialist in één onderwerp',img:(()=>{ try{ return TRACKS[sp].rounds[0].big.img; }catch(e){ return 'b1'; } })()}];
+  const esc2=s=>String(s||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
+  const dstr=d=>{ try{ return new Date(d).toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}); }catch(e){ return ''; } };
+  function certHTML(c,i){ return `<div class="rc-cert" style="--d:${i*0.35}s"><div class="rc-frame"><img src="${P(c.img)}" alt=""></div><div class="rc-plate"><b>${esc2(c.t)}</b><span>${esc2(c.s)}</span></div><div class="rc-name">${esc2(st.name||'Kunstkenner')}</div><div class="rc-foot"><span>${dstr((st.royal&&st.royal.at)||Date.now())}</span><span class="rc-sig">Laura</span></div><i class="rc-seal">KL</i></div>`; }
+  window.royalCertsModal=function(){ const sp=(st.royal&&st.royal.spec)||royalReq().specT; const d=document.createElement('div'); d.className='lb rg-lb'; d.onclick=()=>d.remove();
+    d.innerHTML=`<div class="rg-box" onclick="event.stopPropagation()"><h2 class="serif" style="margin:0 0 4px">Jouw Eregalerij</h2><p class="muted" style="margin:0 0 12px">Vijf oorkondes, verdiend met alles wat je in Kunst met Laura hebt geleerd.</p><div class="rc-grid">${CERTS(sp).map(certHTML).join('')}</div><button class="btn primary" style="width:100%;margin-top:14px" onclick="this.closest('.lb').remove()">Sluiten</button></div>`; document.body.appendChild(d); };
+
+  /* het gala */
+  const LINES=['Wauw. Kijk jou nou.','Jij hebt in deze app meer schilderijen bekeken dan de gemiddelde museumbewaker in een heel jaar. En jij hebt ze ook echt gezien.','Je weet nu waarom een hondje trouw betekent, waarom Maria blauw draagt en waarom je je zorgen moet maken zodra er een schedel op tafel ligt.','Ik ben echt ontzettend trots op je. Je bent gegroeid van kijker tot kenner.','En daarom krijg je van mij een cadeau. Een plek waar ik zelf het liefst ben: tussen goud, zijde, parels en de meest overdreven portretten ooit geschilderd.','Welkom in mijn favoriete kunstroute. Welkom in de Royal Route. Kom, dan leer je mij ook een beetje beter kennen.'];
+  window.ROYAL_LINES=LINES;
+  window.royalGala=function(replay){ document.querySelectorAll('.rg').forEach(x=>x.remove()); const R=royalReq(); const S=stats();
+    if(!replay&&!royalEarned()){ st.royal={at:Date.now(),spec:R.specT}; save(); addGroup(); }
+    const sp=(st.royal&&st.royal.spec)||R.specT; const C=CERTS(sp);
+    const d=document.createElement('div'); d.className='rg'; let step=0, tm=null;
+    const scenes=[
+      ()=>`<div class="rg-stage"><div class="rg-lfr">${lauraSVG(170,false,false,true)}</div><p class="rg-line">${LINES[0]}</p></div>`,
+      ()=>`<div class="rg-stage"><div class="rg-lfr sm">${lauraSVG(110,false,false,true)}</div><p class="rg-line">${LINES[1]}</p><div class="rg-stats"><div><b data-n="${S.les}">0</b><span>lessen</span></div><div><b data-n="${S.imgs}">0</b><span>kunstwerken</span></div><div><b data-n="${S.xp}">0</b><span>XP</span></div></div></div>`,
+      ()=>`<div class="rg-stage"><div class="rg-lfr sm">${lauraSVG(110,false,true,true)}</div><p class="rg-line">${LINES[2]}</p></div>`,
+      ()=>`<div class="rg-stage"><p class="rg-line sm">${LINES[3]}</p><div class="rc-grid">${C.map(certHTML).join('')}</div></div>`,
+      ()=>`<div class="rg-stage"><div class="rg-lfr sm">${lauraSVG(110,false,false,true)}<span class="rg-key">🗝️</span></div><p class="rg-line">${LINES[4]}</p></div>`,
+      ()=>`<div class="rg-stage">${confHTML(70)}<div class="rg-door"><span>👑</span><b>Royal Route</b><small>Royal Art · Rococo XXL · Mode en juwelen · Meubelkunst</small></div><p class="rg-line">${LINES[5]}</p></div>`];
+    const show=()=>{ clearTimeout(tm); const last=step===scenes.length-1;
+      d.innerHTML=`<div class="rg-cur l"></div><div class="rg-cur r"></div><div class="rg-in">${scenes[step]()}<div class="rg-nav"><button class="btn ${last?'primary':''}" onclick="royalGalaNext()">${last?'Naar de Royal Route':'Verder'}</button>${last?'':'<button class="rg-skip" onclick="royalGalaEnd()">Overslaan</button>'}</div></div>`;
+      try{ speak('royal',LINES[[0,1,2,3,4,5][step]],true); }catch(e){}
+      d.querySelectorAll('.rg-stats b').forEach(b=>{ const n=+b.dataset.n, t0=performance.now(); const f=t=>{ const p=Math.min(1,(t-t0)/1400); b.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('nl-NL'); if(p<1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+      if(!last) tm=setTimeout(()=>{ if(document.body.contains(d)) window.royalGalaNext(); },step===3?9000:Math.max(5200,LINES[step].length*70)); };
+    window.royalGalaNext=()=>{ if(step<scenes.length-1){ step++; show(); } else window.royalGalaEnd(); };
+    window.royalGalaEnd=()=>{ clearTimeout(tm); try{ speakStop(); }catch(e){} d.classList.add('out'); setTimeout(()=>d.remove(),500); try{ addGroup(); leerTopicSet('royal'); paths(); window.scrollTo(0,0); }catch(e){ try{ paths(); }catch(e2){} } };
+    document.body.appendChild(d); requestAnimationFrame(()=>d.classList.add('open')); show(); };
+
+  /* automatisch starten zodra alles klaar is */
+  window.royalCheck=function(){ try{ if(royalEarned()) return; const R=royalReq(); if(R.symb&&R.kg&&R.hg&&R.spec&&!document.querySelector('.rg,.lb')) setTimeout(()=>royalGala(false),600); }catch(e){} };
+  try{ W('hub',o=>function(...a){ const r=o.apply(this,a); try{ royalCheck(); royalTeaser(); }catch(e){} return r; }); }catch(e){ console.error('royal hub',e); }
+  /* gouden deur op het startscherm vanaf drie van de vier voorwaarden */
+  window.royalTeaser=function(){ try{ if(royalOpen()||document.querySelector('.rg-teaser')) return; const R=royalReq(); if(R.n<3) return; const host=document.querySelector('#app .fade, #app>div'); if(!host) return;
+      const miss=[!R.symb&&'Symboliek in de kunst',!R.kg&&'Kunstgeschiedenis',!R.hg&&'Hollandse glorie',!R.spec&&'een specialisatie'].filter(Boolean).join(', ');
+      host.insertAdjacentHTML('beforeend',`<div class="rg-teaser"><span>🔒</span><div><b>Hier wacht iets bijzonders</b><small>Rond nog af: ${miss}.</small></div></div>`); }catch(e){} };
+  /* uitleg en eregalerij boven de royal-tegels */
+  try{ W('paths',o=>function(...a){ addGroup(); const r=o.apply(this,a); try{ if(routeTab==='royal'&&!document.querySelector('.rg-head')){ const t=document.querySelector('.tiles'); if(t) t.insertAdjacentHTML('beforebegin',`<div class="rg-head"><div class="rg-hl">${lauraSVG(62,true,false,true)}</div><div><b>Laura’s favoriete kunst</b><small>De modules gaan één voor één open: begin met Royal Art.</small><div class="rg-hb"><button class="chip" onclick="royalCertsModal()">🏅 Eregalerij</button><button class="chip" onclick="royalGala(true)">▶ Laura’s felicitatie</button></div></div></div>`); } }catch(e){} return r; }); }catch(e){ console.error('royal paths',e); }
+})(); }catch(e){ console.error('ROYALCORE',e); }
+/* ROYALCORE end */
 </script>
 </body>
 </html>
