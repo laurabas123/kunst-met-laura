@@ -20479,7 +20479,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151590';
+const BUILD='202612151595';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -21988,6 +21988,7 @@ try{ (function(){
   addEventListener('load',()=>setTimeout(exp3All,60));
 })(); }catch(e){ console.error('EXP3',e); }
 /* EXP3 end */
+try{ ['kgE|s4c2'].forEach(k=>{ delete BIGPINS[k]; }); }catch(e){}
 </script>
 </body>
 </html>
