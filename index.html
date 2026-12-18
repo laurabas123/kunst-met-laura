@@ -20477,7 +20477,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151540';
+const BUILD='202612151545';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -21204,7 +21204,8 @@ try{ (function(){
    ['guldenvlies','Gulden Vlies','Lid van de ridderorde van het Gulden Vlies','orde_v','Een gouden ramsvacht aan een keten: het teken van de ridderorde die Filips de Goede in 1430 stichtte. Wie hem draagt, hoort bij de hoogste adel.','sy_vlies','Portret van Filips de Goede','Rogier van der Weyden (werkplaats)','ca. 1450',['gulden vlies','ridderorde','filips de goede']],
    ['beschermmantel','Beschermmantel','Maria die de gelovigen beschermt','maria_m','Maria spreidt haar mantel uit over knielende mensen: de Mater Misericordiae, moeder van barmhartigheid.','sy_mantel','Madonna della Misericordia','Piero della Francesca','1445–1462',['beschermmantel','mantel','misericordia']],
    ['leeuwpijlen','Leeuw met pijlen','De eenheid van de Zeven Provinciën','republiek_l','De Hollandse leeuw met een bundel van zeven pijlen: samen staan de provincies sterk. ‘Concordia res parvae crescunt’.','sy_leeuw','Leeuwen verdedigen de Hollandse Tuin, 1634','Rijksmuseum (prent)','1634',['leeuw','pijlen','republiek']],
-   ['adamschedel','Schedel aan de voet van het kruis','Adams schedel: Christus verlost de eerste mens','adam_s','Golgotha betekent ‘schedelplaats’. Volgens de legende lag Adam daar begraven. Het bloed van Christus valt op zijn schedel: de nieuwe Adam verlost de oude.','sy_adam','Drieluik met de kruisiging (middenpaneel)','Anoniem (Nederlanden)','ca. 1460',['schedel','adam','golgotha','kruis']]];
+   ['adamschedel','Schedel aan de voet van het kruis','Adams schedel: Christus verlost de eerste mens','adam_s','Golgotha betekent ‘schedelplaats’. Volgens de legende lag Adam daar begraven. Het bloed van Christus valt op zijn schedel: de nieuwe Adam verlost de oude.','sy_adam','Drieluik met de kruisiging (middenpaneel)','Anoniem (Nederlanden)','ca. 1460',['schedel','adam','golgotha','kruis']],
+   ['zonmaan','Zon en maan bij het kruis','Zon en maan: de hele schepping rouwt mee','zonmaan_s','Links de zon, rechts de maan, boven het kruis. Bij de dood van Christus werd het volgens de evangeliën donker. Zon en maan staan voor de hele schepping die meerouwt, en vaak ook voor het Oude en het Nieuwe Testament.','sy_zonmaan','Kruisiging met Maria en Johannes (reliëf)','Anoniem (Frankrijk)','late middeleeuwen',['zon','maan','kruis','kruisiging']]];
   X.forEach(([id,n,m,g,e,img,t,a,y,k],j)=>{ if(SYMB.some(S=>S.id===id)) return; const key='sx'+(j+1); try{ SYMHI[key]=img; }catch(x){} if(/^sy_/.test(img)) IMGO[img]='img/'+img+'.jpg?v=2'; SYMB.push({id,n,m,g,e,i:[[key,t,a,y]],k}); });
   try{ const nf=10; for(let c=nf;c<=Math.floor((SYMB.length-1)/25);c++) SYMCH[c]='ok'; }catch(e){}
 })(); }catch(e){ console.error('SYMX',e); }
@@ -21238,7 +21239,7 @@ try{ (function(){
 /* EMB4 end */
 /* HA4 start: handel les 4 uitgebreid met zwarte figuren in portretten */
 try{ (function(){
-  const R=TRACKS.handel&&TRACKS.handel.rounds[3]; if(!R||R.q.some(q=>q.in&&q.in.img==='ha_kam')) return;
+  const R=TRACKS.handel&&TRACKS.handel.rounds[3]; if(!R||R.q.some(q=>q.in&&q.in.img==='ha_dyck')) return;
   IMGO.ha_balt='img/ha_balt.jpg?v=1'; IMGO.ha_pran='img/ha_pran.jpg?v=1';
   const A={icon:null,name:'Een zwarte koning',in:{img:'ha_balt',t:'Balthasar, een van de drie koningen, met een bediende',a:'Anoniem (Zuidelijke Nederlanden)',y:'ca. 1480–1490',where:'Rijksmuseum, Amsterdam',s:''},
     question:'Een van de drie koningen is hier zwart, in prachtige kleren, met een bediende. Waarom schilderde men koning Balthasar vanaf de late middeleeuwen vaak zwart?',
@@ -21253,8 +21254,13 @@ try{ (function(){
     question:'Rembrandt etste in 1641 een Bijbelverhaal. Een Afrikaanse man in rijke kleren knielt voor een oude man; achter hem wacht zijn gevolg met paarden en een parasol. Wie is de knielende man?',
     opts:['De kamerling van de koningin van Ethiopië, uit het boek Handelingen','Koning Balthasar, op de terugweg uit Bethlehem','Een Afrikaanse koopman, bekeerd door een Amsterdamse dominee'],c:0,
     exp:'<b>Zichtbaar:</b> een man van aanzien met een eigen gevolg, geen bediende. <b>Verhaal:</b> de apostel Filippus doopt de schatbewaarder van de Ethiopische koningin (Handelingen 8). <b>Context:</b> in Rembrandts buurt, rond de Jodenbreestraat, woonden ook zwarte Amsterdammers; hij tekende en schilderde hen naar het leven.',also:[]};
-  const pi=R.q.findIndex(q=>q.pairIds); const at=pi<0?R.q.length:pi; R.q.splice(at,0,A,B,C);
-  try{ const F=FMT_T.handel[3]; F.q.splice(at,0,'abc','abc','abc'); }catch(e){}
+  IMGO.ha_dyck='img/ha_dyck.jpg?v=1';
+  const D={icon:null,name:'Een page met rozen',in:{img:'ha_dyck',t:'Prinses Henriëtte van Lotharingen met een page',a:'Anthony van Dyck',y:'1634',where:'Kenwood House, Londen',s:''},
+    question:'Van Dyck schilderde de prinses met een Afrikaanse page die haar rozen aanreikt. Ze legt haar hand op zijn schouder. Wat laat dat gebaar vooral zien?',
+    opts:['Haar macht en rijkdom: de page hoort bij haar pracht, net als de rozen','Haar genegenheid voor een geadopteerd kind','Dat hij haar lijfwacht was en haar beschermde'],c:0,
+    exp:'<b>Zichtbaar:</b> de page is klein, kijkt naar haar op en draagt kostbare kleren in haar kleuren. <b>Lezing:</b> zulke pages werden in Europese portretten een statussymbool, zoals een uitheems dier of zeldzame bloemen. <b>Zekerheid:</b> zijn naam is onbekend; we weten niet of hij vrij was. Van Dyck maakte dit type portret populair, ook in Holland.',also:[]};
+  const pi=R.q.findIndex(q=>q.pairIds); const at=pi<0?R.q.length:pi; R.q.splice(at,0,A,B,C,D);
+  try{ const F=FMT_T.handel[3]; F.q.splice(at,0,'abc','abc','abc','abc'); }catch(e){}
 })(); }catch(e){ console.error('HA4',e); }
 /* HA4 end */
 /* BD4 start: Beeldhouwkunst les 4 — van Canova tot Rodin */
