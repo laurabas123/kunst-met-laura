@@ -20340,10 +20340,10 @@ function duelRender(D,it){ if(document.documentElement.classList.contains('fs-k'
   const wn=!tap?`<p class="du-wn-q">Waar of niet waar?</p><div class="dr-opts">${['Waar','Niet waar'].map((p,j)=>{ const pick=j===0?side:1-side; return `<button class="btn ${done?(pick===okk?'ok':pick===D.a?'bad':''):'primary'}" ${done?'disabled':''} onclick="drillAns(${pick})">${p}</button>`; }).join('')}</div>`:'';
   const fb=done?(tap?`Het werk van ${meta(okk).a} is ${tg}.`:`${okk===side?'Waar':'Niet waar'}: het ${okk?'rechter':'linker'} werk is ${tg}.`):'';
   $(`<div><div class="dr"><div class="lcs-lab">⚔️ Duel · ${D.i+1} van ${D.items.length}</div><h2 class="serif" style="margin:4px 0 8px">${q}</h2>
+   ${done?`<div class="dr-fb ${right?'ok':'bad'}" style="margin:0 0 10px"><b>${right?'Goed gezien!':'Bijna.'}</b> ${fb} Lees hieronder per werk waarom.</div>`:''}
    ${D.i===0&&!done&&D.intro?`<p class="muted" style="margin:0 0 10px">${D.intro}</p>`:''}
    <div class="pr-grid du ${tap?'dtap':'dwn'}">${cell(it.duel[0],0,'Links')}${cell(it.duel[1],1,'Rechts')}</div>
-   ${wn}
-   ${done?`<div class="dr-fb ${right?'ok':'bad'}"><b>${right?'Goed gezien!':'Bijna.'}</b> ${fb} Lees hierboven per werk waarom.</div>`:''}</div>
+   ${wn}</div>
    ${done?nextBar(D.i<D.items.length-1?'Volgende →':'Afronden →','drillNext()',right):''}</div>`); scrollTo(0,0); }
 function duelRenderK(D,it){ const done=D.a!==null, okk=it.duel.findIndex(x=>x.sty===it.target), right=done&&D.a===okk;
   const cell=(x,k,lab)=>`<div class="pr-c ${done?(k===okk?'du-ok':(k===D.a?'du-bad':'')):''}"><div class="pr-l">${lab}</div><div class="pr-img" onclick="lb('${x.img}','')"><img src="${P(x.img)}" data-pk="${x.img}" alt=""></div>${done?(()=>{const m=kgcMeta(x.img);return `<div class="pr-s"><b>${x.sty}</b><span class="muted small">${m.a}, <i>${m.t}</i></span><span>${noteOf(D.t,x.img)||STYLE_TELL[x.sty]||''}</span></div>`;})():''}</div>`;
@@ -20479,7 +20479,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151595';
+const BUILD='202612151600';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
