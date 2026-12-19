@@ -1,0 +1,98 @@
+{
+"heilig|0|q|1": {
+"question": "Een jonge vrouw zit te lezen. Kijk wat er achter haar gebeurt. Wie is zij?"
+},
+"heilig|0|q|2": {
+"question": "Een jonge geestelijke in een rijk versierd gewaad. Kijk wat hij vasthoudt. Wie is het?"
+},
+"heilig|0|q|3": {
+"question": "Een jonge diaken tegen een gouden achtergrond. Kijk naar zijn hoofd en zijn handen. Wie is hij?"
+},
+"heilig|1|q|3": {
+"question": "Een jonge, baardloze apostel. Kijk goed naar wat hij vasthoudt, en wat eruit kruipt. Wie is het?"
+},
+"heilig|1|q|4": {
+"question": "Een man tekent Maria met het kind. Kijk in het kamertje achter hem. Wie is hij, en waarom was hij geliefd bij schilders?"
+},
+"heilig|1|q|5": {
+"question": "Een man tekent Maria met het kind. Kijk in het kamertje achter hem. Wie is hij, en waarom was hij geliefd bij schilders?"
+},
+"heilig|3|q|2": {
+"question": "Een monnik in een bruine pij met een touw als riem. Kijk naar zijn handen. Wie is hij?"
+},
+"heilig|3|q|3": {
+"question": "Een monnik in een wit habijt met een zwarte mantel. Kijk wat er naast hem staat. Wie is het?"
+},
+"heilig|4|q|0": {
+"question": "Een ruiter steekt met zijn lans een draak. Kijk ook naar de achtergrond. Wie is de ruiter?"
+},
+"heilig|4|q|2": {
+"question": "Een reus met een staf waadt door een rivier. Kijk wat hij draagt. Wie is hij?"
+},
+"heilig|4|q|3": {
+"question": "Een pelgrim met hoed en staf tilt zijn mantel op. Kijk waar hij naar wijst. Wie is hij?"
+},
+"heilig|5|b|1": {
+"d": "Onder Christus zit een man met iets vreemds in zijn handen."
+},
+"heilig|5|b|2": {
+"d": "Ook onder Christus zit een man met een attribuut. Zoek hem."
+},
+"heilig|5|b|3": {
+"d": "Rechtsonder van Christus zitten een vrouw en een man, elk met een attribuut. Kijk goed."
+},
+"deugden|0|q|0": {
+"question": "Op een wolk zit een vrouw. Kijk wat ze in haar handen houdt. Wie is zij?"
+},
+"deugden|1|q|2": {
+"question": "Een gevleugelde vrouw. Kijk naar wat ze vasthoudt. Wie is zij?"
+},
+"deugden|3|b|0": {
+"d": "In het midden stormt een man in harnas naar rechts, en iemand probeert hem tegen te houden."
+},
+"basis|2|q|0": {
+"question": "Christus geeft een knielende man iets. Kijk goed wat het is. Wie is die man, en wat betekent wat hij krijgt?"
+},
+"basis|2|q|2": {
+"question": "Een vrouw in rijke kleren. Kijk waar ze op leunt. Welke heilige is dit?"
+},
+"basis|2|q|5": {
+"question": "Kijk goed naar wat deze heilige in haar hand houdt. Wie is zij?"
+},
+"basis|2|q|6": {
+"question": "Kijk goed naar wat deze heilige in haar hand houdt. Wie is zij?"
+},
+"basis|3|q|0": {
+"question": "Een jonge man staat vastgebonden aan een zuil tussen Romeinse ruïnes. Wie is dit?"
+},
+"mix|0|q|0": {
+"question": "Een jongeman biedt ons een glas aan. Kijk naar zijn haar. Welke god is dit?"
+},
+"mix|0|q|3": {
+"question": "Een jonge vrouw overmeestert een man in bed. Kijk naar het wapen en naar wie er toekijkt. Wie is zij?"
+},
+"mix|0|b|0": {
+"d": "In het midden staat een vrouw onder een boog van bladeren. Kijk ook wat er boven haar zweeft."
+},
+"mix|0|b|1": {
+"d": "Kijk naar de groep helemaal links."
+},
+"mix|0|b|3": {
+"d": "Helemaal links staat een jonge man die iets naar de wolken steekt. Kijk naar zijn voeten en naar wat hij vasthoudt."
+},
+"mix|2|q|0": {
+"question": "Een vrouw kijkt met tranen naar de hemel. Kijk naar haar haar en naar wat er links staat. Wie is zij?"
+},
+"mix|2|q|2": {
+"question": "Een ruiter doorsteekt een draak. Kijk ook naar de achtergrond. Wie is hij?"
+},
+"mix|2|q|3": {
+"question": "Een jonge vrouw zit te lezen. Kijk wat er achter haar gebeurt. Wie is zij?"
+},
+"mix|2|q|5": {
+"question": "Een man schrijft op een eiland. Kijk wie er naast hem staat. Wie is hij?"
+},
+"mix|2|q|6": {
+"question": "Een man schrijft op een eiland. Kijk wie er naast hem staat. Wie is hij?"
+}
+}

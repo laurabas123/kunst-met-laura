@@ -1,0 +1,95 @@
+{
+"myth|0|q|1": {
+"question": "Een jongeman sluipt naar een slapende herder toe, met een koe op de achtergrond. Kijk naar zijn hoofd. Wie is de sluiper?"
+},
+"myth|0|q|3": {
+"question": "Hoog in de lucht stort een bebaarde god zich op de ondeugden. Kijk wat hij in zijn hand heeft. Wie is hij?"
+},
+"myth|0|q|4": {
+"question": "Op een berg zit een god in het midden, omringd door vrouwen en beroemde dichters. Kijk wat hij doet en waaronder hij zit. Welke god is dit?"
+},
+"myth|0|q|5": {
+"question": "Op een berg zit een god in het midden, omringd door vrouwen en beroemde dichters. Kijk wat hij doet en waaronder hij zit. Welke god is dit?"
+},
+"myth|0|b|1": {
+"d": "Een jonge god springt van een wagen. Kijk naar zijn krans en naar de dieren voor de wagen."
+},
+"myth|1|q|0": {
+"question": "Een jongeman buigt zich over het water. Kijk waar hij naar staart. Wie is hij?"
+},
+"myth|1|q|4": {
+"question": "Een jongen tuimelt uit de lucht; een oudere man vliegt ontzet naast hem. Kijk naar hun vleugels. Wie zijn ze?"
+},
+"myth|1|q|5": {
+"question": "Een jongen tuimelt uit de lucht; een oudere man vliegt ontzet naast hem. Kijk naar hun vleugels. Wie zijn ze?"
+},
+"myth|2|b|0": {
+"d": "Een vrouw wordt meegevoerd door de zee. Kijk waar ze op zit."
+},
+"myth|3|q|0": {
+"question": "Een gespierde held worstelt met blote handen met een wild dier. Wie is hij?"
+},
+"myth|3|q|1": {
+"question": "Een held in harnas maakt een vastgeketende vrouw los aan een rots. Kijk naar zijn schild. Wie is de held?"
+},
+"myth|3|q|4": {
+"question": "In een grot laat een reus zijn schapen naar buiten. Kijk goed onder de schapen. Wie is de leider van de mannen?"
+},
+"myth|3|q|5": {
+"question": "In een grot laat een reus zijn schapen naar buiten. Kijk goed onder de schapen. Wie is de leider van de mannen?"
+},
+"myth|3|b|1": {
+"d": "Links staat een godin. Kijk naar wat er om haar heen ligt, en in de boom."
+},
+"myth|3|b|2": {
+"d": "Rechts van het midden staat een godin met haar rug naar ons toe, in een bontmantel. Kijk naar haar voeten."
+},
+"myth|4|b|0": {
+"d": "Een man vliegt door de lucht met een baby in zijn armen. Kijk wat er onder hem zit."
+},
+"myth|5|b|0": {
+"d": "Een jonge man in harnas vlucht met een oude man op zijn rug, weg uit een brandende stad."
+},
+"bijbel|0|q|0": {
+"question": "Een oude man drukt een jongen tegen een steen en heft een mes. Kijk wie hem tegenhoudt, en wat er rechts staat. Welk verhaal is dit?"
+},
+"bijbel|0|q|1": {
+"question": "Een man met een baard heft iets zwaars boven zijn hoofd. Kijk wat het is. Wie is dit?"
+},
+"bijbel|0|q|3": {
+"question": "Boven het altaar van de Sixtijnse Kapel leunt een man achterover. Kijk wat er naast hem zit. Wie is hij?"
+},
+"bijbel|2|q|4": {
+"question": "Een apostel buigt zich dicht naar de opgestane Christus, die zijn hand leidt. Kijk naar die hand. Wie is die apostel?"
+},
+"bijbel|2|q|5": {
+"question": "Een apostel buigt zich dicht naar de opgestane Christus, die zijn hand leidt. Kijk naar die hand. Wie is die apostel?"
+},
+"bijbel|3|q|4": {
+"question": "Een man knielt voor Maria, die het kindje Jezus voedt. Kijk in de kamer achter hem. Wie is hij?"
+},
+"bijbel|3|q|5": {
+"question": "Een man knielt voor Maria, die het kindje Jezus voedt. Kijk in de kamer achter hem. Wie is hij?"
+},
+"bijbel|3|b|4": {
+"d": "Op de achtergrond komen links mannen en rechts vrouwen aan, allemaal met palmtakken. Kijk naar wat sommige vrouwen vasthouden."
+},
+"bijbel|5|q|0": {
+"question": "Een man in een ruw bruin kleed zit diep in gedachten in een groen landschap. Kijk naast hem. Wie is het?"
+},
+"bijbel|5|q|4": {
+"question": "Een jonge vrouw zit op de schoot van een oudere vrouw en reikt naar een kind. Wie is de oudere vrouw?"
+},
+"bijbel|5|q|5": {
+"question": "Een jonge vrouw zit op de schoot van een oudere vrouw en reikt naar een kind. Wie is de oudere vrouw?"
+},
+"bijbel|7|q|4": {
+"question": "Drie mannen hijsen een kruis omhoog met een oude man eraan. Kijk hoe hij hangt. Wie is het?"
+},
+"bijbel|7|q|5": {
+"question": "Drie mannen hijsen een kruis omhoog met een oude man eraan. Kijk hoe hij hangt. Wie is het?"
+},
+"bijbel|7|q|1": {
+"question": "Een engel stormt de kamer binnen. Een jonge vrouw draait zich geschrokken naar ons toe. Een kat schiet weg. Welk verhaal?"
+}
+}
