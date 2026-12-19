@@ -6194,7 +6194,7 @@ function courseDone(t,delay){ st.mile=st.mile||{}; if(st.mile[t+'|d']) return; s
   return setTimeout(()=>rewardModal(g,'Cursus voltooid!',`Wat een prestatie${nm}! Je hebt <b>${TRACKS[t].title}</b> helemaal afgerond, eindtoets en al. Dit verdient een plek aan de muur.`,B,'guides|done_'+(t==='basis'?'basis':g)),delay||0); }
 /* mijlpalen in een route: les af, halverwege, route voltooid */
 function roundMilestones(r){ const t=st.t, k=t+'|'+r; st.bondR=st.bondR||{}; st.mile=st.mile||{};
-  if(!st.bondR[k]){ st.bondR[k]=1; bondAdd(guideOf(t),3); xpAdd(50,'les voltooid'); try{ streakBump(); }catch(e){} try{ goalLesson(); }catch(e){} try{ questEv('round'); }catch(e){} }
+  if(!st.bondR[k]){ st.bondR[k]=1; bondAdd(guideOf(t),3); if(badgeEarned(r,t)) xpAdd(50,'les voltooid'); else xpAdd(15,'les doorlopen'); try{ streakBump(); }catch(e){} try{ goalLesson(); }catch(e){} try{ questEv('round'); }catch(e){} }
   const R=TRACKS[t].rounds.filter(x=>!x.soon), n=R.length, done=TRACKS[t].rounds.filter((x,i)=>!x.soon&&roundComplete(i,t)).length, g=guideOf(t), nm=st.name?`, ${st.name}`:'';
   if(trackDone(t) && !st.mile[t+'|d']){ st.mile[t+'|h']=1; save(); if(finPending(t)) return; return courseDone(t,1200); }
   if(n>=4 && done>=Math.ceil(n/2) && !st.mile[t+'|h']){ st.mile[t+'|h']=1; save(); const B=freshArt([t]);
@@ -7780,7 +7780,7 @@ function bonusBtn(t,r){ const k=K(r,t); if((st.bonusDone||{})[k]) return ''; ret
 /* ================= HALL OF FAME: oorkondes, badges en vrienden ================= */
 function hofTracks(){ return TRACK_ORDER.filter(t=>TRACKS[t]&&!TRACKS[t].bundle&&TRACKS[t].rounds&&TRACKS[t].rounds.some((R,r)=>R&&!R.soon&&roundComplete(r,t))); }
 function hofData(){ const b={}, g=[]; let nb=0;
-  for(const t of hofTracks()){ const R=TRACKS[t].rounds; b[t]=R.map((x,r)=>x&&!x.soon&&roundComplete(r,t)?({goud:'g',zilver:'z',brons:'b'}[tier(r,t)]||'b'):'-').join(''); nb+=b[t].replace(/-/g,'').length; if(trackDone(t)) g.push(t); }
+  for(const t of hofTracks()){ const R=TRACKS[t].rounds; b[t]=R.map((x,r)=>x&&!x.soon&&badgeEarned(r,t)?({goud:'g',zilver:'z',brons:'b'}[tier(r,t)]||'b'):'-').join(''); nb+=b[t].replace(/-/g,'').length; if(trackDone(t)) g.push(t); }
   const d=Object.keys(st.diplomas||{}); const I=xpInfo();
   return {v:1,id:uid().slice(0,8),n:st.name||'',l:I.name,b,g,d,ic:st.diploma?1:0,s:st.dqBest||0,bn:st.bonusBest||0,mm:Object.keys(st.mmSeen||{}).length,nb,at:dqDay()}; }
 function hofEnc(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
@@ -16673,16 +16673,17 @@ function editName(){ ob={s:1,only:true}; st.view='onb'; render(); }
 function roundComplete(r,t=st.t){ const R=TR(r,t); if(!R||R.soon) return false; return roundDone(r,t)===R.q.length && R.big.details.every((D,i)=>D.bonus||(i in bres(r,t))); }
 function roundPct(r,t=st.t){ const R=TR(r,t); if(R.soon) return 0; const B=R.big; const d=Object.entries(bres(r,t)).filter(([s,k])=>B.details[s]&&!B.details[s].bonus&&B.details[s].c===k).length; return (roundScore(r,t)+d)/(R.q.length+B.details.filter(D=>!D.bonus).length); }
 function tier(r,t=st.t){ const p=roundPct(r,t); return p>=0.9?'goud':p>=0.6?'zilver':'brons'; }
-function badgeModal(r){ const ok=roundComplete(r); const d=document.createElement('div'); d.className='lb';
+const BADGE_MIN=0.2; function badgeEarned(r,t=st.t){ return roundComplete(r,t)&&roundPct(r,t)>=BADGE_MIN; }
+function badgeModal(r){ const ok=badgeEarned(r), lowDone=roundComplete(r)&&!ok; const d=document.createElement('div'); d.className='lb';
   d.innerHTML = `<div class="badge-big">${badgeSVG(r,!ok)}</div>
    <div class="cap"><div class="eyebrow">Les ${r+1}</div><div class="serif" style="font-size:1.8rem;color:var(--gold2)">${BADGES[r].name}</div>
    ${ok?`<div class="tier ${tier(r)}">${tier(r)} · ${Math.round(roundPct(r)*100)}% goed</div><p style="max-width:330px">${BADGES[r].txt}</p>${tier(r)!=='goud'?'<p class="muted" style="font-size:.85rem">Speel de les opnieuw voor een hogere kleur (90% of meer = goud).</p>':''}`
-       :`<p class="muted" style="max-width:320px">Rond les ${r+1} af (alle opdrachten én het meesterwerk) om deze badge te verdienen.</p>`}</div>
+       :lowDone?`<p class="muted" style="max-width:320px">Je hebt les ${r+1} doorlopen, maar nog maar ${Math.round(roundPct(r)*100)}% goed. De badge krijg je vanaf ${Math.round(BADGE_MIN*100)}% goed. Speel de les nog eens: je oude antwoorden blijven staan tot je hem opnieuw hebt afgerond.</p><button class="btn primary" style="margin-top:8px" onclick="event.stopPropagation();this.closest('.lb').remove();roundRedo(${r})">Les opnieuw doen</button>`:`<p class="muted" style="max-width:320px">Rond les ${r+1} af (alle opdrachten én het meesterwerk) om deze badge te verdienen.</p>`}</div>
    <button class="btn primary lbclose">Sluiten</button>`;
   d.onclick=()=>d.remove(); document.body.appendChild(d); }
 const badgeShelf = () => `<div class="card"><div class="eyebrow">Jouw badges · ${TRACKS[st.t].name}</div>
   <button class="grandslot" onclick="grandModal('${st.t}')"><div class="gs-svg">${grandSVG(st.t,!trackDone(st.t))}</div><div><div class="t">${TRACKS[st.t].grand} · ${TRACKS[st.t].rank}</div><div class="s">${trackDone(st.t)?`<span class="tier ${trackTier(st.t)}">${trackTier(st.t)}</span> Grote badge behaald!`:`Grote badge voor de hele cursus: ${trackProgress(st.t)} van ${ROUNDS.length} lessen klaar`}</div></div></button>
-  <div class="shelf">${ROUNDS.map((_,r)=>`<button class="bslot ${roundComplete(r)&&!(r===ROUNDS.length-1&&finPending())?'':'locked'}" onclick="badgeModal(${r})">${badgeSVG(r,!roundComplete(r)||(r===ROUNDS.length-1&&finPending()))}${(()=>{ const lk=!roundComplete(r)||(r===ROUNDS.length-1&&finPending()); return mplaque(tier(r),BADGES[r].name,'Les '+(r+1)+(lk?' · op slot':' · '+tier(r).replace(/^./,c=>c.toUpperCase())),lk); })()}</button>`).join('')}</div></div>`;
+  <div class="shelf">${ROUNDS.map((_,r)=>`<button class="bslot ${badgeEarned(r)&&!(r===ROUNDS.length-1&&finPending())?'':'locked'}" onclick="badgeModal(${r})">${badgeSVG(r,!badgeEarned(r)||(r===ROUNDS.length-1&&finPending()))}${(()=>{ const lk=!badgeEarned(r)||(r===ROUNDS.length-1&&finPending()); return mplaque(tier(r),BADGES[r].name,'Les '+(r+1)+(lk?' · op slot':' · '+tier(r).replace(/^./,c=>c.toUpperCase())),lk); })()}</button>`).join('')}</div></div>`;
 
 
 /* ================= KOPPELSPEL, WIE BEN IK?, TIJDLIJN ================= */
@@ -18528,6 +18529,7 @@ function big(){
         <div class="serif" style="font-size:1.7rem;color:var(--gold2);line-height:1.1">Nog één stap: de eindtoets</div>
         <p style="margin-top:8px">Maak de eindtoets en ontvang je badge <b>${BADGES[st.r].name}</b>.</p>
         <button class="btn primary big" onclick="finSel=null;finalView()">Start de eindtoets 🏁</button></div>`
+      : (done&&!badgeEarned(st.r)) ? `<div class="card center award"><div class="eyebrow">Les doorlopen</div><div class="badge-big">${badgeSVG(st.r,true)}</div><p style="margin-top:8px">Je hebt ${Math.round(roundPct(st.r)*100)}% goed. De badge <b>${BADGES[st.r].name}</b> krijg je vanaf ${Math.round(BADGE_MIN*100)}% goed. De volgende les staat wel voor je open.</p><div class="row" style="justify-content:center"><button class="btn primary" onclick="roundRedo(${st.r})">Les opnieuw doen</button><button class="btn" onclick="goNext()">Toch verder →</button></div></div>`
       : done ? `${guideCheer(st.r)}<div class="card center award"><div class="eyebrow">Nieuw in je zaal</div><svg class="mf-cord" viewBox="0 0 120 40" aria-hidden="true"><path d="M8 40 L60 5 L112 40" fill="none" stroke="#c9a24f" stroke-width="2"/><circle cx="60" cy="5" r="4.5" fill="#f5d98e"/></svg>
         <div class="badge-big pop" onclick="badgeModal(${st.r})">${badgeSVG(st.r,false)}</div>
         ${mplaque(tier(st.r),BADGES[st.r].name,'Les '+(st.r+1)+' · '+tier(st.r).replace(/^./,c=>c.toUpperCase()))}
@@ -20524,7 +20526,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151985';
+const BUILD='202612151995';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
