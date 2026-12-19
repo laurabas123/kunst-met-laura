@@ -20523,7 +20523,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151950';
+const BUILD='202612151955';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -22409,6 +22409,22 @@ window.qfixApply=function(){ try{ Object.keys(QFIX).forEach(key=>{ try{ const [t
   if(v.pairLn||v.pairRn){ it.pairL=it.pairL||{}; it.pairR=it.pairR||{}; (it.pairIds||[]).forEach(id=>{ const nm=(R.q[id]||{}).name; if(v.pairLn&&v.pairLn[nm]) it.pairL[id]=v.pairLn[nm]; if(v.pairRn&&v.pairRn[nm]) it.pairR[id]=v.pairRn[nm]; }); }
  }catch(e){ console.error('qfix',key,e); } }); }catch(e){ console.error('qfix',e); } };
 qfixApply(); try{ const _sT=setTrack; setTrack=function(){ const r=_sT.apply(this,arguments); qfixApply(); return r; }; }catch(e){}
+</script>
+<script>/* GROEI: voortgang uit bestaande data (19-12) */
+try{
+ const _fm=firstMark; firstMark=function(key,ok){ const had=st.first&&(key in st.first); const r=_fm.apply(this,arguments); try{ if(!had){ const d=dqDay(); st.hday=st.hday||{}; const a=st.hday[d]||(st.hday[d]=[0,0]); a[0]++; if(ok) a[1]++; } }catch(e){} return r; };
+ const _sd=spotDone; spotDone=function(){ try{ const S=spotDay(); if(S.done&&typeof S.score==='number'){ st.spotHist=st.spotHist||{}; if(!(S.day in st.spotHist)){ st.spotHist[S.day]=S.score; save(); } } }catch(e){} return _sd.apply(this,arguments); };
+ const _ssd=sspDone; sspDone=function(){ try{ const S=sspDay(); if(S.done&&typeof S.score==='number'){ st.sspHist=st.sspHist||{}; if(!(S.day in st.sspHist)){ st.sspHist[S.day]=S.score; save(); } } }catch(e){} return _ssd.apply(this,arguments); };
+ window.growthHTML=function(){ const L=[]; const pct=(a,b)=>b?Math.round(a/b*100):0;
+  const F=Object.values(st.first||{}); if(F.length>=40){ const w=Math.min(50,Math.floor(F.length/3)); const a=F.slice(0,w), b=F.slice(-w); const pa=pct(a.reduce((s,x)=>s+x,0),w), pb=pct(b.reduce((s,x)=>s+x,0),w);
+   L.push(`<li>Je eerste ${w} vragen had je <b>${pa}%</b> in één keer goed. Je laatste ${w}: <b>${pb}%</b>.${pb>pa?' Je kijkt scherper dan toen.':''}</li>`); }
+  const hist=(H,N,nm)=>{ const E=Object.entries(H||{}).sort((x,y)=>x[0]<y[0]?-1:1); if(E.length<2) return; const first=E[0][1], last=E[E.length-1][1], best=Math.max(...E.map(x=>x[1])); L.push(`<li>${nm}: de eerste keer <b>${first}/${N}</b>, je beste score <b>${best}/${N}</b>, de laatste keer <b>${last}/${N}</b>.</li>`); };
+  try{ hist(st.spotHist,SPOT_N,'Stijlspotter'); }catch(e){} try{ hist(st.sspHist,SSP_N,'Symboolspotter'); }catch(e){}
+  try{ const T=spotTopConf()[0]; if(T){ const [a,b]=T[0].split('>'); L.push(`<li>Het stijlenpaar dat je nog het vaakst verwart: <b>${spotStyN(a)}</b> en <b>${spotStyN(b)}</b>. Daar zit je volgende stap.</li>`); } }catch(e){}
+  try{ const now=dqDay().slice(0,7); let n=0,ok=0; Object.entries(st.hday||{}).forEach(([d,v])=>{ if(d.slice(0,7)===now){ n+=v[0]; ok+=v[1]; } }); if(n>=10) L.push(`<li>Deze maand beantwoordde je <b>${n}</b> nieuwe vragen, <b>${pct(ok,n)}%</b> in één keer goed.</li>`); }catch(e){}
+  if(!L.length) return ''; return `<h2 class="hx-h">Jouw groei</h2><ul class="growth-l" style="margin:0 0 16px;padding-left:20px;line-height:1.55">${L.join('')}</ul>`; };
+ const _mv=meView; meView=function(){ const r=_mv.apply(this,arguments); try{ const h=growthHTML(); const at=document.querySelector('#app .hx-stats'); if(h&&at){ const d=document.createElement('div'); d.innerHTML=h; const sr=at.nextElementSibling&&at.nextElementSibling.classList.contains('share-row')?at.nextElementSibling:at; sr.after(d); } }catch(e){} return r; };
+}catch(e){ console.error('groei',e); }
 </script>
 </body>
 </html>
