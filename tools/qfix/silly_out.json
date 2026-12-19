@@ -1,0 +1,141 @@
+{
+"d3|1|q|5": {
+"opts": [
+"Hij zweert trouw: een eed of belofte",
+"Hij betuigt nederigheid en berouw voor God",
+"Hij wijst op het medaillon van zijn ridderorde"
+],
+"c": 0
+},
+"d3|1|q|6": {
+"opts": [
+"Hij zweert trouw: een eed of belofte",
+"Hij betuigt nederigheid en berouw voor God",
+"Hij wijst op het medaillon van zijn ridderorde"
+],
+"c": 0
+},
+"d3|3|b|1": {
+"d": "Kijk nog eens goed naar het weegschaaltje in haar hand.",
+"q": "Wat weegt ze?",
+"opts": [
+"Niets: de schaaltjes zijn leeg",
+"Een parel, tegen een klein gewicht",
+"Een gouden munt, om te zien of die vol is"
+],
+"c": 0
+},
+"d3|3|b|4": {
+"opts": [
+"Weeg je daden zorgvuldig, want God weegt straks jouw ziel",
+"Wie rijk is, wordt na zijn dood beloond in de hemel",
+"Wie eerlijk handelt, mag zijn rijkdom met een gerust hart bezitten"
+],
+"c": 0
+},
+"d3|3|q|2": {
+"opts": [
+"De schilderkunst maakt de geschiedenis en roem van het land onsterfelijk",
+"Het atelier toont hoe een schilder in Delft werkte, zonder diepere laag",
+"Het atelier moet laten zien hoeveel geld Vermeer met zijn kunst verdiende"
+],
+"c": 0
+},
+"d3|1|b|1": {
+"opts": [
+"Maria aan de ene kant, Petrus aan de andere",
+"Genade voor de geredden, straf voor de verdoemden",
+"De zuiverheid van Maria en het martelaarschap van Paulus"
+],
+"c": 1
+},
+"e1|2|q|0": {
+"opts": [
+"Liefde ontwapent de oorlog",
+"Venus waakt over de slaap van haar man",
+"Een huwelijk is altijd een strijd"
+],
+"c": 0
+},
+"e1|3|b|3": {
+"opts": [
+"Haar zware karmelietenpij",
+"De beroering in haar ziel",
+"De wind die het visioen bracht"
+],
+"c": 1
+},
+"e2|0|q|1": {
+"opts": [
+"Kaartspelen was toen een nieuwe mode in Parijs",
+"Het staat voor plannen die zomaar kunnen instorten",
+"Het liet zien hoe geduldig een goed opgevoed kind was"
+],
+"c": 1
+},
+"maur|0|b|1": {
+"opts": [
+"Hoe spieren vingers laten buigen",
+"Hij vraagt het publiek om stilte in de zaal",
+"Hoe je de hartslag aan de pols voelt"
+],
+"c": 0
+},
+"maur|0|b|2": {
+"opts": [
+"Een opgehangen dief",
+"Een arme zwerver die op straat stierf",
+"Een soldaat die in een duel was gedood"
+],
+"c": 0
+},
+"maur|2|q|4": {
+"question": "Een herberg vol eters, drinkers, spelers en verliefden. Maar Steen verstopte bovenaan, achter het opgetrokken gordijn, een tweede boodschap. Wie die ziet, kijkt anders naar de hele scène. Welke?",
+"opts": [
+"Het leven is kort als een zeepbel",
+"Het leven is een toneelstuk vol dwazen",
+"Kinderen leren het slechte voorbeeld"
+],
+"c": 0
+},
+"myth|7|b|4": {
+"opts": [
+"Hemelse schoonheid die de ziel verheft",
+"Een portret van Simonetta Vespucci als godin",
+"Een allegorie van de lente en de bloei van Florence"
+],
+"c": 0
+},
+"n3|1|q|4": {
+"opts": [
+"Als een beeld van het denken of de ziel",
+"Als een nauwkeurig portret van een Leidse geleerde in zijn huis",
+"Als een vanitas: de trap leidt alleen omlaag"
+],
+"c": 0
+},
+"n3|3|b|2": {
+"opts": [
+"Vooruit: hij wijst de weg naar de overwinning",
+"Hij wijst naar de hemel: God staat aan zijn kant",
+"De natuur verzet zich tegen hem, maar hij gaat door"
+],
+"c": 0
+},
+"pb4|3|b|2": {
+"opts": [
+"Vooruit: hij wijst de weg naar de overwinning",
+"Hij wijst naar de hemel: God staat aan zijn kant",
+"De natuur verzet zich tegen hem, maar hij gaat door"
+],
+"c": 0
+},
+"n4|2|b|1": {
+"opts": [
+"Hij gebruikt echt daglicht als onderdeel van het kunstwerk",
+"Het goud is alleen versiering, net als in een middeleeuwse kerk",
+"Het raam is later toegevoegd, in de 19e eeuw"
+],
+"c": 0
+}
+}
