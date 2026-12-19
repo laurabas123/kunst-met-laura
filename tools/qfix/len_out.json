@@ -1,0 +1,114 @@
+{
+"handel|2|q|2": {
+"opts": [
+"Munten werden naar gewicht geteld, niet per stuk",
+"Er gingen buitenlandse munten rond: wegen toonde of ze vol waren",
+"Belasting werd geheven naar het gewicht van je geld"
+],
+"c": 1
+},
+"handel|3|q|0": {
+"opts": [
+"Munten werden naar gewicht geteld, niet per stuk",
+"Er gingen buitenlandse munten rond: wegen toonde of ze vol waren",
+"Belasting werd geheven naar het gewicht van je geld"
+],
+"c": 1
+},
+"handel|3|q|1": {
+"opts": [
+"In Suriname",
+"In Nederlands-Brazilië",
+"In de Nederlandse Antillen"
+],
+"c": 1
+},
+"handel|3|q|5": {
+"opts": [
+"Een studie voor koning Balthasar in een Aanbidding",
+"Een vroeg portret van een Afrikaanse man als individu",
+"Een portret van een Afrikaanse gezant bij de paus"
+],
+"c": 1
+},
+"stijl|1|b|4": {
+"opts": [
+"Het Lam Gods",
+"De Rechtvaardige Rechters",
+"De zingende engelen"
+],
+"c": 1
+},
+"stijl|4|b|4": {
+"opts": [
+"Het moest de koning eren als redder",
+"Dat formaat was voor helden, niet voor slachtoffers",
+"Het moest een hele kerkmuur bedekken, als altaarstuk"
+],
+"c": 1
+},
+"beeld|3|q|3": {
+"opts": [
+"Marianne, met de Franse driekleur",
+"De gevleugelde Vrijheid, de Genius van de oorlog",
+"Victoria, godin van de overwinning, met een krans"
+],
+"c": 1
+},
+"beeld|3|b|3": {
+"opts": [
+"Een gladder, glanzender oppervlak dan marmer",
+"Sporen van Rodins handen, en meerdere afgietsels",
+"Eén uniek exemplaar dat niet te kopiëren is"
+],
+"c": 1
+},
+"kgv3|2|q|5": {
+"opts": [
+"Er was te weinig ruimte op de Dam",
+"De stad wilde geen triomfpoort voor één man",
+"Calvinisten wezen elke pracht af"
+],
+"c": 1
+},
+"kgv4|1|q|1": {
+"opts": [
+"Jean-Auguste-Dominique Ingres",
+"Eugène Delacroix",
+"Jacques-Louis David"
+],
+"c": 2
+},
+"kgv4|2|q|0": {
+"opts": [
+"Gotiek was goedkoper dan klassieke zuilen",
+"Gotiek gold als de nationale, christelijke stijl",
+"Het moest de oude abdij ernaast kopiëren"
+],
+"c": 1
+},
+"kgv5|0|q|2": {
+"opts": [
+"Strakke witte vlakken, zonder versiering",
+"Klassieke zuilen met een groot fronton",
+"Baksteen als boetseerklei, golvend en vol beelden"
+],
+"c": 2
+},
+"emblemen|0|b|0": {
+"opts": [
+"Hoogmoed komt voor de val",
+"Geen ploeg staat stil voor een stervend mens",
+"Elk zijn eigen lot, elk zijn eigen weg"
+],
+"c": 1
+},
+"hmeest|0|q|1": {
+"opts": [
+"Het is een negentiende-eeuwse kopie",
+"Het is gemaakt door iemand uit zijn kring",
+"Het is van zijn leerling Ferdinand Bol"
+],
+"c": 1
+}
+}
