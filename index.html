@@ -2551,7 +2551,7 @@ async function keepEnter(){ const el=document.getElementById('rcin'); const c=(e
 load();
 
 const L = ['A','B','C','D','E'];
-const $ = h => { const a=document.getElementById('app'); a.innerHTML=h; a.firstElementChild&&a.firstElementChild.classList.add('fade'); try{ navUpdate(); }catch(e){} try{ goldDecorate(); }catch(e){} try{ setTimeout(flushDefer,50); }catch(e){} window.scrollTo({top:0,behavior:'smooth'}); save(); setTimeout(()=>{ if(typeof maybeGuide==='function') maybeGuide(); },350); setTimeout(()=>{ try{ cameoFlush(); }catch(e){} },1100); };
+const $ = h => { const a=document.getElementById('app'); a.innerHTML=h; a.firstElementChild&&a.firstElementChild.classList.add('fade'); try{ navUpdate(); }catch(e){} try{ goldDecorate(); }catch(e){} try{ setTimeout(flushDefer,50); }catch(e){} window.scrollTo({top:0,behavior:'smooth'}); save(); setTimeout(()=>{ if(typeof maybeGuide==='function') maybeGuide(); },30); setTimeout(()=>{ try{ cameoFlush(); }catch(e){} },1100); };
 const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='; const isBlank=u=>typeof u==='string'&&u.startsWith(BLANK);
 /* afbeeldingen die nog op een bundel wachten, bijwerken zodra die binnen is */
 function fixPending(){ try{ document.querySelectorAll('img').forEach(im=>{ const s=im.getAttribute('src')||''; if(s.startsWith(BLANK+'#')){ const u=P(s.slice(BLANK.length+1)); if(u&&!isBlank(u)) im.src=u; } }); document.querySelectorAll('image').forEach(im=>{ const s=im.getAttribute('href')||''; if(s.startsWith(BLANK+'#')){ const u=P(s.slice(BLANK.length+1)); if(u&&!isBlank(u)) im.setAttribute('href',u); } }); }catch(e){} }
@@ -6131,7 +6131,7 @@ const TIPS={
 };
 function lauraTip(k){ st.tips=st.tips||{}; if(st.tips[k]||!TIPS[k]) return; st.tips[k]=1; save(); const [t,x]=TIPS[k];
   const m=document.createElement('div'); m.className='lb tipm'; m.dataset.vox='guides|tip_'+k; m.innerHTML=`<div class="tip-card"><div class="tip-av">${lauraSVG(0,true)}</div><div><small>Laura legt uit</small><b>${t}</b><p>${x}</p><button class="btn primary" onclick="this.closest('.lb').remove()">Snap ik</button></div></div>`;
-  setTimeout(()=>qModal(m),450); }
+  setTimeout(()=>{ const v0=st.view; setTimeout(()=>{ if(st.view!==v0){ st.tips[k]=0; save(); return; } qModal(m); },60); },0); }
 const DEFER=[];
 function midLesson(){ if(st.view==='q'&&st.i===0&&!Object.keys(res(st.r)).length) return false; return !window.ROUND_END && ['q','big','kq','match','who','tl'].includes(st.view); }
 function bigDone(){ const r=st.r, t=st.t; if(roundComplete(r)){ if(!notiOn()) notiStart();
@@ -7657,9 +7657,9 @@ function storyChoiceModal(){ if(storyCredits()<=0) return; const L=STORIES.filte
   m.innerHTML=`${confHTML(30)}<div class="gl-box guide-box in-done" onclick="event.stopPropagation()"><div class="eyebrow center">Beloning: een nieuw levensverhaal</div><div class="ob-bubble">Gefeliciteerd${nm}! Je hebt <b>De basis</b> helemaal afgerond. Kies zelf welk verhaal je vrijspeelt:</div>
    <div class="sch-list">${L.map(S=>`<button class="sch" style="--sc:${S.col}" onclick="this.closest('.lb').remove();storyUnlock('${S.id}')"><span class="sch-f">${scSVG(S.who,0,true)}</span><span><b>${S.t}</b><small>${S.sub}</small></span></button>`).join('')}</div>
    <button class="btn" style="margin-top:8px" onclick="this.closest('.lb').remove()">Later kiezen</button></div>`; qModal(m); try{ sfx(['fanfare']); }catch(e){} }
-function storiesGift(){ st.tips=st.tips||{}; if(st.tips.stories) return; st.tips.stories=1; save(); const nm=st.name?`, ${st.name}`:'';
+function storiesGift(){ st.tips=st.tips||{}; if(st.tips.stories||st.view!=='stories') return; document.querySelectorAll('.lb.tipm').forEach(x=>x.remove()); st.tips.stories=1; save(); const nm=st.name?`, ${st.name}`:'';
   const m=document.createElement('div'); m.className='lb gl-modal kcel'; m.innerHTML=`${confHTML(24)}<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${lauraSVG(0,false)}</div><div class="ob-bubble">Wat leuk dat je bij de verhalen bent${nm}! Hier leer je kunst kennen, en hoe kunst de wereld beïnvloedde, aan de hand van de levens van beroemde figuren en schilders.<br><br>Van mij krijg je er <b>twee cadeau</b>: de schilder <b>Caravaggio</b> en de Zonnekoning <b>Lodewijk XIV</b>. De anderen moet je verdienen. Onderweg komen ze vanzelf bij je langs!</div><button class="btn primary big" onclick="this.closest('.lb').remove()">Dank je, Laura!</button></div>`; qModal(m); try{ sfx('magic'); }catch(e){} }
-function storiesView(){ st.view='stories'; save(); setTimeout(storiesGift,500); storyEnsure(); auLeave();
+function storiesView(){ st.view='stories'; save(); setTimeout(()=>{ if(st.view==='stories') storiesGift(); },30); storyEnsure(); auLeave();
   if(!window.STIMG){ let k=0; const w=()=>{ if(st.view!=='stories') return; if(window.STIMG) return storiesView(); if(k++<40) setTimeout(w,250); }; setTimeout(w,250); }
   const ART={cara:'P:oB',medici:'med1',leo:'leo1',louis:'lou1',rem:'P:k11a',rubens:'rub1',vincent:'P:hg1',zeus:'P:y4',hildegard:'P:ns_hil1',botticelli:'P:m2',artemisia:'P:j5',morisot:'P:ns_mor1',christine:'P:ns_chr1',leyster:'P:h3b'};
   const FEM=['medici','hildegard','artemisia','morisot','christine','leyster'];
@@ -8061,7 +8061,7 @@ function fbView(Q,a){ const V=fbVar(), good=a===Q.c, f=fmtOf('q',st.r,st.i); con
   const pic=`<div class="fv-pic ${V==='A3'?'wide':''}" onclick="lb('${Q.in.img}','${artLbCap(Q.in)}')"><span class="fv-vd ${good?'ok':'bad'}">${good?'✓ Goed':'✗ Fout'}</span>${_bx?`<span class="ph-pinw"><img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt="">${_bx}</span>`:Q.pin?`<span class="ph-pinw"><img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt="">${[].concat(Q.pin).map(q=>`<span class="sa-pin" style="left:${q.x}%;top:${q.y}%"><i>${q.l||''}</i><b></b></span>`).join('')}</span>`:`<img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt="">`}</div>`;
   const AL=Q.also||[];
   const also=!AL.length?'':V==='A3'?`<div class="fv-tag">Ook te zien in</div><div class="fv-mos n${Math.min(3,AL.length)}">${AL.slice(0,3).map(w=>`<button onclick="lb('${w.img}','${artLbCap(w)}')"><img src="${P(w.img)}" data-pk="${w.img}" alt="${esc(w.t)}"></button>`).join('')}</div>`
-    :`<div class="fv-tag">Ook te zien in</div><div class="fv-row">${AL.slice(0,3).map(w=>`<button onclick="lb('${w.img}','${artLbCap(w)}')"><img src="${P(w.img)}" data-pk="${w.img}" alt="${esc(w.t)}"><small>${String(w.a||'').replace(/\s*\(.*?\)/g,'').split(' ').slice(-1)[0]}</small></button>`).join('')}</div>`;
+    :`<div class="fv-tag">Ook te zien in</div><div class="fv-row">${AL.slice(0,3).map(w=>`<button onclick="lb('${w.img}','${artLbCap(w)}')"><img src="${P(w.img)}" data-pk="${w.img}" alt="${esc(w.t)}"><small>${(t=>t.length>28?t.slice(0,26).replace(/[\s,;:–-]+\S*$/,'')+'…':t)(String(w.t||'').replace(/\s*\(.*?\)/g,''))}</small></button>`).join('')}</div>`;
   $(`<div>${topBar()}<div class="fv fv-scroll${AL.length?'':' fv-roomy'}">${head}${pic}<div class="fv-cap">${cap}</div>
     ${f==='pair'?'':AL.length?`${good?'':'<div class="fv-tag c"><span class="fv-wr">✗ Jouw antwoord was fout</span></div>'}<div class="fv-ans">${mythOpt(Q.opts[Q.c])}</div>`:`${good?'':'<div class="fv-wr">✗ Jouw antwoord was fout</div>'}<div class="fv-ans">${mythOpt(Q.opts[Q.c])}</div>`}
     <p class="fv-exp">${linkTerms(Q.exp,used)}</p>${kgcWhyLine(Q)}${also}
@@ -9795,7 +9795,7 @@ function rvDone(){ return st.rvDay===rvNow(); }
 function rvCard(){ const n=rvReady(), done=rvDone(), M=rvMeter();
   const sub=done?`Klaar voor vandaag · ${M.mast} van ${M.seen} beheerst`:n?`${n} kaarten klaar${(()=>{const b=rvBadCount();return b?` · ${Math.min(b,n)} eerder fout`:''})()} · 3 minuten`:'Speel een les, dan komen de vragen hier terug';
   return `<button class="rv-card ${done?'done':''}" onclick="${n||done?'rvStart()':'meterView()'}"><span class="rv-ic">${ico(done?'check':'redo')}</span><span class="rv-tx"><b>Herhaalronde</b><small>${sub}</small></span><span class="rv-bar"><i style="width:${M.seen?Math.round(M.mast/M.seen*100):0}%"></i></span></button>`; }
-function rvStart(){ try{ setTimeout(()=>lauraTip('rv'),300); }catch(e){} const items=rvPick(); if(!items.length){ return meterView(); } RV={items,i:0,ans:[]}; st.view='rv'; save(); rvView(); scrollTo(0,0); }
+function rvStart(){ try{ lauraTip('rv'); }catch(e){} const items=rvPick(); if(!items.length){ return meterView(); } RV={items,i:0,ans:[]}; st.view='rv'; save(); rvView(); scrollTo(0,0); }
 function rvView(){ if(!RV) return hub(); st.view='rv'; const x=RV.items[RV.i], q=x.q, a=RV.ans[RV.i], box=(rvS()[x.k]||{}).box||0;
   $(`<div class="dq rv"><div class="top"><button class="btn small" onclick="rvQuit()">✕ Stoppen</button><span class="dq-clock">${RV.i+1}/${RV.items.length}</span></div>
    <div class="eyebrow">Herhaalronde · ${rvCat(x.t)}${x.retry?' · nog een keer':x.bad?' · eerder fout':box?` · niveau ${box}`:' · nieuw'}</div>
@@ -9817,13 +9817,13 @@ function rvAns(k){ if(!RV||RV.ans[RV.i]!==undefined) return; const x=RV.items[RV
 function rvNext(){ if(RV.i<RV.items.length-1){ RV.i++; rvView(); scrollTo(0,0); } else rvFinish(); }
 function rvQuit(){ if(RV&&RV.ans.length) return rvFinish(); RV=null; hub(); }
 function rvFinish(){ if(!RV) return hub(); const n=RV.items.filter((x,k)=>!x.retry&&RV.ans[k]!==undefined).length, ok=RV.items.reduce((s,x,k)=>s+(!x.retry&&RV.ans[k]===x.q.c?1:0),0), fixed=RV.items.reduce((s,x,k)=>s+(x.retry&&RV.ans[k]===x.q.c?1:0),0);
-  const day=dqDay(), first=st.rvDay!==rvNow(); st.rvDay=rvNow(); st.rvCount=(st.rvCount||0)+(first?1:0);
+  const complete=RV.items.every((x,k)=>RV.ans[k]!==undefined); const day=dqDay(), first=complete&&st.rvDay!==rvNow(); if(complete) st.rvDay=rvNow(); st.rvCount=(st.rvCount||0)+(first?1:0);
   let streakMsg=''; if(first&&st.dqLast!==day){ const prev=dqPrevDay(day), prev2=dqPrevDay(prev); let s=1; if(st.dqLast===prev) s=(st.dqStreak||0)+1; else if(st.dqLast===prev2&&(st.dqFreeze||0)>0){ s=(st.dqStreak||0)+1; st.dqFreeze--; }
     st.dqStreak=s; st.dqLast=day; st.dqBest=Math.max(st.dqBest||0,s); streakMsg=`🔥 Je reeks staat op <b>${s} ${s===1?'dag':'dagen'}</b>.`; }
   save(); const M=rvMeter(); RV=null; st.view='rvres';
   $(`<div class="dq rv"><div class="top"><button class="btn small" onclick="hub()">‹ Terug</button></div>
     <div class="center" style="margin:10px 0 18px"><div class="gb-fig" style="width:110px;margin:0 auto">${lauraSVG(0,false,true)}</div>
-    <h2 class="serif" style="margin:6px 0 4px">${ok}/${n} goed onthouden</h2><p class="muted">${ok===n?'Alles zit erin. Deze kaarten zie je pas over een tijdje terug.':`De kaarten die je fout had${fixed?` (${fixed} heb je in de herkansing al goed gedaan)`:''}, komen morgen als eerste terug. Zo blijven ze hangen.`}</p>${streakMsg?`<p>${streakMsg}</p>`:''}</div>
+    <h2 class="serif" style="margin:6px 0 4px">${ok}/${n} goed onthouden</h2>${complete?'':`<p class="muted"><b>Je ronde is nog niet af.</b> Wat je deed, is bewaard. De overige kaarten staan klaar voor als je verdergaat.</p>`}<p class="muted">${ok===n?'Alles zit erin. Deze kaarten zie je pas over een tijdje terug.':`De kaarten die je fout had${fixed?` (${fixed} heb je in de herkansing al goed gedaan)`:''}, komen morgen als eerste terug. Zo blijven ze hangen.`}</p>${streakMsg?`<p>${streakMsg}</p>`:''}</div>
     ${meterHTML(M)}
     <button class="btn primary big" onclick="hub()">Terug naar vandaag</button></div>`); }
 function rvMeter(){ const S=rvS(), all=rvAll(), cats={}; let seen=0, mast=0;
@@ -9859,7 +9859,7 @@ const EW_LOOK=['Kijk eerst naar de achtergrond: goud, een diepe ruimte of losse 
 function ewLine(yr,guess){ const x=v=>((v-1250)/(1960-1250)*100).toFixed(1); const g=guess?(guess-1)*100:null;
   return `<div class="ew-line"><div class="ew-track">${EW_PER.map(p=>`<span style="left:${x(p[0])}%;width:${x(p[1])-x(p[0])}%" title="${p[2]}"></span>`).join('')}${g!==null?`<i class="ew-g" style="left:${x(Math.max(1250,g))}%;width:${(100/(1960-1250)*100).toFixed(1)}%"></i>`:''}<b class="ew-m" style="left:${x(yr)}%"></b></div><div class="ew-ticks">${[1300,1500,1700,1900].map(v=>`<span style="left:${x(v)}%">${v}</span>`).join('')}</div></div>`; }
 function ewPeriod(yr){ const p=EW_PER.find(p=>yr>=p[0]&&yr<p[1]); return p?p[2]:''; }
-function ewStart(){ try{ setTimeout(()=>lauraTip('eeuw'),300); }catch(e){} const pool=ewPool().sort(()=>Math.random()-.5); const pick=[]; const cs={}; for(const x of pool){ const c=Math.floor(x.yr/100); if((cs[c]||0)>=3) continue; cs[c]=(cs[c]||0)+1; pick.push(x); if(pick.length>=EW_N) break; }
+function ewStart(){ try{ lauraTip('eeuw'); }catch(e){} const pool=ewPool().sort(()=>Math.random()-.5); const pick=[]; const cs={}; for(const x of pool){ const c=Math.floor(x.yr/100); if((cs[c]||0)>=3) continue; cs[c]=(cs[c]||0)+1; pick.push(x); if(pick.length>=EW_N) break; }
   EW={items:pick,i:0,ans:[],pts:0}; st.view='eeuw'; ewView(); scrollTo(0,0); }
 function ewView(){ if(!EW) return hub(); st.view='eeuw'; const x=EW.items[EW.i], a=EW.ans[EW.i], cents=[13,14,15,16,17,18,19,20], cx=Math.floor(x.yr/100)+1;
   $(`<div class="dq rv ew"><div class="top"><button class="btn small" onclick="EW=null;hub()">✕ Stoppen</button><span class="dq-clock">${EW.i+1}/${EW.items.length} · ${EW.pts} pt</span></div>
@@ -9906,7 +9906,7 @@ function mmAll(){ const out=[], seen=new Set();
   const add=(o,extra)=>{ if(!o||!o.img||!o.where) return; const m=mmMuseum(o.where); if(!m||/eeuw|prent|gravure|Italië|Hollandse|Vlaamse|embleembundel/i.test(m)) return; const it={img:o.img,t:o.t,a:o.a,y:o.y,where:o.where,mus:m,...extra}; if(seen.has(o.img)){ if(extra.big){ const k=out.findIndex(x=>x.img===o.img); if(k>=0&&!out[k].big) out[k]=it; } return; } seen.add(o.img); out.push(it); };
   for(const t of Object.keys(TRACKS)){ (TRACKS[t].rounds||[]).forEach((R,r)=>{ if(!R||R.soon) return; (R.q||[]).forEach((q,i)=>add(q.in,{q:q.question,exp:q.exp,t0:t,r,i,also:q.also})); if(R.big) add(R.big,{big:1,intro:R.big.intro,story:R.big.story,details:R.big.details,t0:t,r}); }); } return out; }
 const MM_NL=/Rijksmuseum|Mauritshuis|Van Gogh Museum|Kröller|Frans Hals|Boijmans|Lakenhal|Dordrechts|Centraal Museum|Bonnefanten|Twenthe|Het Loo|Fries Museum|Groninger|Drents|Zeeuws|Krona|Stedelijk|Teylers|Singer|Amsterdam Museum|Rijksmuseum Twenthe/i;
-function mmView(){ try{ setTimeout(()=>lauraTip('mm'),300); }catch(e){} st.view='mm'; save(); const all=mmAll(), by={}; all.forEach(x=>{ (by[x.mus]=by[x.mus]||[]).push(x); });
+function mmView(){ try{ lauraTip('mm'); }catch(e){} st.view='mm'; save(); const all=mmAll(), by={}; all.forEach(x=>{ (by[x.mus]=by[x.mus]||[]).push(x); });
   const list=Object.entries(by).filter(([m,a])=>a.length>=3).sort((a,b)=>(MM_NL.test(b[0])-MM_NL.test(a[0]))||b[1].length-a[1].length);
   const q=MMQ.toLowerCase(), hits=q.length>=2?all.filter(x=>(x.t+' '+x.a+' '+x.mus).toLowerCase().includes(q)).slice(0,30):[];
   $(`<div class="dq mm"><div class="top"><button class="btn small" onclick="hub()">‹ Terug</button></div>
@@ -9936,7 +9936,7 @@ function mmCard(){ const n=Object.keys(st.mmSeen||{}).length; return `<button cl
 /* ---------- Eindexamen en diploma Iconoloog ---------- */
 let DX=null; const DX_N=10, DX_PASS=8;
 function dxOpen(){ return st.beta||!!st.diploma||(TRACKS.n5&&trackDone('n5')); }
-function dxStart(){ try{ setTimeout(()=>lauraTip('dx'),300); }catch(e){} const all=rvAll().filter(c=>!TRACKS[c.t].museum); const pick=all.sort(()=>Math.random()-.5).slice(0,DX_N); DX={items:pick,i:0,ans:[]}; st.view='dx'; dxView(); scrollTo(0,0); }
+function dxStart(){ try{ lauraTip('dx'); }catch(e){} const all=rvAll().filter(c=>!TRACKS[c.t].museum); const pick=all.sort(()=>Math.random()-.5).slice(0,DX_N); DX={items:pick,i:0,ans:[]}; st.view='dx'; dxView(); scrollTo(0,0); }
 function dxView(){ if(!DX) return hub(); st.view='dx'; const x=DX.items[DX.i], q=x.q, a=DX.ans[DX.i];
   $(`<div class="dq rv"><div class="top"><button class="btn small" onclick="DX=null;hub()">✕ Stoppen</button><span class="dq-clock">${DX.i+1}/${DX_N}</span></div>
    <div class="eyebrow">Eindexamen · diploma Iconoloog</div>
@@ -9986,7 +9986,7 @@ function rtShare(n){ const P=ROUTE[n]; const url='https://kunstmetlaura.nl/#vq='
   try{ if(navigator.share){ navigator.share({title:'Kunst met Laura',text,url}); } else { navigator.clipboard.writeText(text+' '+url); toast('Link gekopieerd: plak hem in een berichtje'); } }catch(e){ try{ navigator.clipboard.writeText(text+' '+url); toast('Link gekopieerd'); }catch(_){} } }
 function routeCard2(){ const P=rtCurrent(), N=rtNextStep(); const tot=ROUTE.filter(p=>rtPhase(p).done).length;
   return `<button class="rv-card rt-card" onclick="routeView()"><span class="rv-ic">${ico('route')}</span><span class="rv-tx"><b>Jouw route</b><small>${P?(P.n===0?'Kennismaking · daarna vijf leerfasen':`Fase ${P.n} van 5 · ${P.t} · ${rtPhase(P).pct}%`):'Alle fasen voltooid'}</small></span><span class="rv-bar"><i style="width:${Math.round(tot/ROUTE.length*100)}%"></i></span></button>`; }
-function routeView(){ try{ setTimeout(()=>lauraTip('route'),300); }catch(e){} st.view='route'; save(); const cur=rtCurrent(), N=rtNextStep();
+function routeView(){ try{ lauraTip('route'); }catch(e){} st.view='route'; save(); const cur=rtCurrent(), N=rtNextStep();
   const row=P=>{ const ph=rtPhase(P), isCur=cur&&cur.n===P.n, lock=cur&&P.n>cur.n, M=rtMission(P);
     const trs=P.tr.map(t=>{ const L=rtLessons(t), dl=DEEL_CHAIN.includes(t)&&!deelOpen(t); return `<button class="rt-tr ${L.d>=L.n&&L.n?'done':''}" ${lock?'disabled':''} onclick="chooseTrack('${t}')"><span>${dl?'🔒 ':''}${SHORT[t]||TRACKS[t].title}</span><small>${dl?deelLockShort(t):L.d+'/'+L.n}</small></button>`; }).join('');
     return `<div class="rt-ph ${ph.done?'done':''} ${isCur?'cur':''} ${lock?'lock':''}"><div class="rt-dot">${ph.done?'✓':P.n===0?'✦':P.n}</div><div class="rt-body">
@@ -20522,7 +20522,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151905';
+const BUILD='202612151910';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
