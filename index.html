@@ -1269,6 +1269,7 @@ html:not(.fs-k) .pr-grid.prq{gap:8px!important}html:not(.fs-k) .pr-grid.prq .pr-
 .rg-head{display:flex;gap:12px;align-items:center;margin:0 0 12px;padding:12px;border-radius:16px;border:1px solid rgba(215,180,106,.55);background:linear-gradient(135deg,rgba(215,180,106,.14),rgba(122,31,61,.2))}.rg-head small{display:block;opacity:.8;font-size:.82rem}.rg-hb{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.rg-hl svg{width:62px;height:62px;border-radius:50%;background:#2a2147}
 @media (prefers-reduced-motion:reduce){.rg-cur,.rg-lfr,.rc-cert,.rg-door,.rg-stage{animation:none!important;transition:none!important}}
 @media (min-width:1000px){ #app.wrap:has(.tiles){max-width:min(1320px,94vw)!important} #app.wrap:has(.tiles) .tiles{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;gap:16px!important} }
+.fm-cell{position:relative}.fm-cell>.fm-pic{width:100%;display:block}.fm-cell>.fm-zm{position:absolute;top:6px;right:6px;z-index:3;cursor:pointer;padding:0}.fm-num{position:absolute;top:6px;left:6px;z-index:2;min-width:24px;height:24px;border-radius:12px;background:rgba(11,17,32,.78);color:#f2c75c;font-weight:700;font-size:.8rem;display:grid;place-items:center;padding:0 6px}
 </style>
 <style id="tf-stack">@media (min-width:900px) and (min-aspect-ratio:1/1){
 .wrap:has(.fade .fm-tf){max-width:860px!important}
@@ -6100,7 +6101,7 @@ function cameoShow(g,type,prefix){ if(type!=='zoom'&&document.querySelector('.fm
   if(type==='fact'){ const i=nextFact(g); if(i<0){ type='praise'; } else { st.cards=st.cards||{}; st.cards[g+':'+i]=Date.now(); txt=(prefix||'')+GLINES[g].facts[i]; tag='Weetje · nieuwe kaart in je album!'; dur=9000; bondAdd(g,1); } }
   if(type==='praise'){ txt=nmF(nextLine(g,'praise')); tag=''; }
   if(type==='enc'){ txt=nmF(nextLine(g,'enc')); tag=''; dur=6000; }
-  if(type==='zoom'){ txt='Wil je een schilderij van dichtbij bekijken? <b>Tik er twee keer snel op</b> om in te zoomen. Tik je één keer, dan kies je dat schilderij als antwoord.'; tag='Tip'; dur=7000;  try{ voxPlay('guides','zoom'); }catch(e){} }
+  if(type==='zoom'){ txt='Wil je een schilderij van dichtbij bekijken? Tik op het <b>vergrootglas ⤢</b> rechtsboven. Tik je op het schilderij zelf, dan kies je het als antwoord.'; tag='Tip'; dur=7000;  try{ voxPlay('guides','zoom'); }catch(e){} }
   bondAdd(g,1); save();
   const d=document.createElement('div'); d.className='cameo'; d.setAttribute('role','status');
   d.innerHTML=`<div class="cm-fig">${G.svg(0,true)}</div><div class="cm-b"><div class="cm-n">${G.name}${tag?` <span class="cm-tag">${tag}</span>`:''}</div><div class="cm-t">${txt}</div></div>`;
@@ -8002,7 +8003,7 @@ function cmpSet(Q,item){ if(Q.cmpOther){ const rr=rng(hashS('cmp4'+Q.in.img)); c
   const all=[Q.in,...pick]; for(let i=all.length-1;i>0;i--){ const j=Math.floor(rr()*(i+1)); [all[i],all[j]]=[all[j],all[i]]; } return all; }
 function cmpHTML(Q,other,a,item){ const A=cmpSet(Q,item); if(a===null&&window._zoomTipQ!==qKey()&&!((st.zoomSeen||{})[curT()])){ window._zoomTipQ=qKey(); st.zoomSeen=st.zoomSeen||{}; st.zoomSeen[curT()]=1; st.zoomTip=(st.zoomTip||0)+1; setTimeout(()=>{ if(document.querySelector('.fm-four')&&!document.getElementById('fb')) try{ cameoShow(GUIDES.laura?'laura':camGuide(),'zoom'); }catch(e){} },900); }
   return `<div class="fm-cmp"><p class="fm-p">${item.cmpP||Q.cmpP?(item.cmpP||Q.cmpP):`Op welk van deze vier schilderijen staat een symbool voor <b>${mythOpt(item.opts[item.c]).replace(/^./,c=>c.toLowerCase())}</b>?`}</p><div class="fm-four">${A.map((w,k)=>{ const good=w===Q.in; const cls=a===null?'':good?'ok':'dim';
-    return `<button class="fm-pic ${cls}" onclick="${a!==null?`lb('${w.img}','${artLbCap(w)}')`:`cmpTap(this,${good?item.c:(item.c===0?1:0)},'${w.img}','${artLbCap(w)}')`}">${a===null?`<span class="fm-zm" onclick="event.stopPropagation();lb('${w.img}','${artLbCap(w)}')" aria-label="Vergroten">⤢</span>`:''}<img src="${P(w.img)}" alt="">${a!==null?`<small>${w.t}</small>`:''}</button>`; }).join('')}</div></div>`; }
+    return `<div class="fm-cell"><button class="fm-pic ${cls}" aria-label="${a===null?'Kies schilderij '+(k+1):esc(w.t)}" onclick="${a!==null?`lb('${w.img}','${artLbCap(w)}')`:`cmpTap(this,${good?item.c:(item.c===0?1:0)},'${w.img}','')`}"><span class="fm-num" aria-hidden="true">${k+1}</span><img src="${P(w.img)}" alt="${a===null?'Schilderij '+(k+1):esc(w.t)}">${a!==null?`<small>${w.t}</small>`:''}</button>${a===null?`<button class="fm-zm" aria-label="Vergroot schilderij ${k+1}" onclick="lb('${w.img}','')">⤢</button>`:''}</div>`; }).join('')}</div></div>`; }
 let _cmpT=null,_cmpEl=null;
 function cmpTap(el,v,img,cap){ if(_cmpT&&_cmpEl===el){ clearTimeout(_cmpT); _cmpT=null; _cmpEl=null; lb(img,cap); return; } clearTimeout(_cmpT); _cmpEl=el; el.classList.add('pend'); _cmpT=setTimeout(()=>{ _cmpT=null; _cmpEl=null; answer(v); },320); }
 /* koppel symbolen aan betekenissen */
@@ -16847,7 +16848,7 @@ function whoReset(){ (st.who||{})[K(st.r)]={}; whoView(); }
 const yearOf = y => { const m=String(y).match(/(\d{4})/); return m?+m[1]:null; };
 function periodOf(y){ return y<1400?'Middeleeuwen (gotiek)': y<1500?'Vroege renaissance (15e eeuw)': y<1600?'Hoogrenaissance, maniërisme en Noordelijke renaissance (16e eeuw)': y<1700?'Barok en Gouden Eeuw (17e eeuw)': y<1780?'Rococo en Verlichting (18e eeuw)': y<1850?'Neoclassicisme en romantiek': 'Realisme en impressionisme (19e eeuw)'; }
 function tlPool(t){ const seen={}, out=[];
-  TRACKS[t].rounds.forEach(R=>{ if(R.soon) return; [...R.q.flatMap(q=>[q.in,...q.also]), R.big].forEach(o=>{ const yr=yearOf(o.y); if(!yr||seen[o.img]) return; seen[o.img]=1; out.push({img:o.img,t:o.t,a:o.a,y:o.y,yr}); }); });
+  TRACKS[t].rounds.forEach(R=>{ if(R.soon) return; [...R.q.flatMap(q=>TRACKS[t].museum?[q.in]:[q.in,...(q.also||[])]), R.big].forEach(o=>{ if(!o) return; const yr=yearOf(o.y); if(!yr||seen[o.img]) return; seen[o.img]=1; out.push({img:o.img,t:o.t,a:o.a,y:o.y,yr}); }); });
   return out.sort((a,b)=>a.yr-b.yr); }
 function tlPick(t){ const pool=tlPool(t); if(pool.length<4) return pool.map(p=>p.img);
   const n=Math.min(6,pool.length), lo=pool[0].yr, hi=pool[pool.length-1].yr, chosen=[];
@@ -16864,10 +16865,10 @@ function timeline(mode){
   if(!tlWork || tlWork.t!==t || tlWork.mode!==st.tlMode){ tlWork=null; }
   if(!tlWork){ const o=items.map(p=>p.img); for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]];} tlWork={t,mode:st.tlMode,order:o}; }
   const byId=id=>items.find(p=>p.img===id);
-  const inFin = st.tlMode==='end'&&finalState().m&&finalState().stage===2; const title = st.tlMode==='mp'?'🎓 Meesterproef · Tijdlijn':st.tlMode==='start'?'🕰️ Starttijdlijn':inFin?'🏁 Eindtoets · 3. Tijdlijn':'🕰️ Eindtijdlijn';
+  const inFin = st.tlMode==='end'&&finalState().m&&finalState().stage===2; const title = st.tlMode==='mp'?'🎓 Meesterproef · Tijdlijn':st.tlMode==='start'?'🕰️ Starttijdlijn':inFin?'🏁 Eindtoets · onderdeel 3: Tijdlijn':'🕰️ Eindtijdlijn';
   let h=`<div><div class="top"><button class="btn small" onclick="quitToStart()">✕ Sluiten</button><button class="btn small" onclick="home()">☰ Overzicht</button></div>
     <div class="eyebrow">${TRACKS[t].name}</div><h2>${title}</h2>
-    <p class="muted">${st.tlMode==='mp'?'De meesterproef begint met een tijdlijn. Zet de schilderijen uit dit deel van oud naar nieuw. Daarna volgen de vragen. De tijdlijn telt niet mee voor je score.':st.tlMode==='start'?'Voordat je begint: zet deze schilderijen van oud naar nieuw. Geen zorgen als je het niet weet, aan het eind van deze cursus doe je precies dezelfde tijdlijn nog eens. Dan zie je hoeveel je hebt geleerd.':(inFin?'Laatste onderdeel van de eindtoets: zet de schilderijen uit deze cursus van oud naar nieuw.':'Zet de schilderijen van oud naar nieuw.')}</p>`;
+    <p class="muted">${st.tlMode==='mp'?'De meesterproef begint met een tijdlijn. Zet de schilderijen uit dit deel van oud naar nieuw. Daarna volgen de vragen. De tijdlijn telt niet mee voor je score.':st.tlMode==='start'?'Voordat je begint: zet deze schilderijen van oud naar nieuw. Geen zorgen als je het niet weet, aan het eind van deze cursus doe je precies dezelfde tijdlijn nog eens. Dan zie je hoeveel je hebt geleerd.':(inFin?(finalState().qz&&finalState().qz.items&&finalState().qz.items.length?`Onderdeel 3 van 4. Zet ${tlItems().length} werken op volgorde, van oud naar nieuw. Sommige ken je uit de lessen, andere zijn nieuw. Hierna volgen nog ${finalState().qz.items.length} vragen.`:`Laatste onderdeel van de eindtoets: zet ${tlItems().length} werken op volgorde, van oud naar nieuw. Sommige ken je uit de lessen, andere zijn nieuw.`):'Zet de schilderijen van oud naar nieuw.')}</p>`;
   if(!res){
     const lock=tlWork.locked||[];
     if(tlWork.fixing) h+=`<p class="fixnote">✏️ De schilderijen die al goed stonden zijn vastgezet (🔒). Verschuif alleen de rest.</p>`;
@@ -16905,7 +16906,7 @@ function tlStartRound(){ tlWork=null; go(0,{view:'q',i:0}); }
 /* ---------- Eindtest per pad ---------- */
 const finalState = (t=st.t) => ((st.final ||= {})[t] ||= {});
 /* alle lessen af maar eindtoets nog niet gemaakt: dan eerst de eindtoets, pas daarna de laatste badge */
-const finPending = (t=st.t) => !!TRACKS[t] && !TRACKS[t].noGames && trackDone(t) && (typeof mpOn==='function'&&mpOn(t) ? !mpPassed(t) : !finalState(t).score);
+const finPending = (t=st.t) => !!TRACKS[t] && !TRACKS[t].noGames && trackDone(t) && (typeof mpOn==='function'&&mpOn(t) ? !mpPassed(t) : !(window.finPassed?finPassed(t):finalState(t).score));
 function finBadgeModal(t,lab){ const last=TRACKS[t].rounds.length-1, B=TRACKS[t].badges[last]; const m=document.createElement('div'); m.className='lb gl-modal kcel';
   m.innerHTML=`${confHTML(40)}<div class="gl-box guide-box center" onclick="event.stopPropagation()"><div class="eyebrow">${lab||'Eindtoets gehaald!'}</div><div class="badge-big pop">${badgeSVG(last,false)}</div>
     <div class="serif" style="font-size:1.8rem;color:var(--gold2);line-height:1.1">${B.name}</div><p style="margin-top:8px">${B.txt}</p>
@@ -16951,7 +16952,7 @@ function finalView(){
   const F=st.final[t], Q=({r,i})=>ROUNDS[r].q[i];
   let h=`<div><div class="top"><button class="btn small" onclick="quitToStart()">✕ Sluiten</button><button class="btn small" onclick="home()">☰ Overzicht</button></div>
     <div class="eyebrow">${TRACKS[t].name}</div><h2>🏁 Eindtoets</h2>
-    <div class="fsteps">${(F.qz?['Wie ben ik?','Koppelen','Tijdlijn','Vragen','Uitslag']:['Wie ben ik?','Koppelen','Tijdlijn','Uitslag']).map((x,k)=>{ const S=F.qz&&F.stage===3&&F.qz.i>=F.qz.items.length?4:F.stage; return (k===0&&!F.w.length)?'':`<span class="${S===k?'cur':S>k?'done':''}">${x}</span>`; }).join('')}</div>`;
+    ${(F.stage===0&&!(F.wc||0)&&!(F.w[0]&&(F.w[0].pts!==undefined||F.w[0].wrong.length)))||(F.stage===1&&!F.w.length&&!Object.keys(F.pairs).length)?`<p class="muted fin-weg" style="font-size:.88rem">Zo telt het: ${F.w.length?`Wie ben ik? ${F.w.length*4} punten · `:''}Koppelen ${F.m.length} · Tijdlijn ${F.qz?2:tlItems().length}${F.qz?` · Vragen ${F.qz.items.length}`:''}. Samen ${(F.w.length*4)+F.m.length+(F.qz?2:tlItems().length)+(F.qz?F.qz.items.length:0)} punten. Je badge krijg je vanaf ${window.FIN_PASS||60}%.</p>`:''}<div class="fsteps">${(F.qz?['Wie ben ik?','Koppelen','Tijdlijn','Vragen','Uitslag']:['Wie ben ik?','Koppelen','Tijdlijn','Uitslag']).map((x,k)=>{ const S=F.qz&&F.stage===3&&F.qz.i>=F.qz.items.length?4:F.stage; return (k===0&&!F.w.length)?'':`<span class="${S===k?'cur':S>k?'done':''}">${x}</span>`; }).join('')}</div>`;
   if(F.stage===1){
     const done=Object.keys(F.pairs).length===F.m.length;
     h+=`<p class="muted">${t==='kg'?'Zes schilderijen uit de cursus. Tik links een schilderij aan en dan rechts de stijl waar het bij hoort. Tik op ⤢ om een schilderij te vergroten.':(t==='ra'?'Zes werken uit de lessen. Tik links een werk aan en dan rechts het verhaal dat erbij hoort.':'Zes willekeurige symbolen uit de lessen. Tik links een symbool aan en dan rechts de juiste betekenis.')}</p>
@@ -16971,11 +16972,11 @@ function finalView(){
   } else if(F.qz&&F.qz.i<F.qz.items.length){ h+=finQzHTML(F);
   } else {
     const ms=Math.max(0,F.m.length-F.miss), wp=F.w.reduce((s,w)=>s+(w.pts||0),0), wmax=F.w.length*4, TL=tlState().end, tn=tlItems().length, ts0=TL&&!TL.skipped?TL.score:0, ts=F.qz?Math.round(ts0/Math.max(1,tn)*2):ts0, tsm=F.qz?2:tn, qs=F.qz?F.qz.sc:0, qn=F.qz?F.qz.items.length:0, tot=ms+wp+ts+qs, max=F.m.length+wmax+tsm+qn, pct=Math.round(tot/max*100);
-    const firstScore=!F.score; F.score={tot,max,pct}; if(!F.best||pct>F.best) F.best=pct; save(); if(firstScore&&trackDone(t)) setTimeout(()=>{ try{ finBadgeModal(t); }catch(e){} },700); if(t==='basis'&&trackDone('basis')) setTimeout(kennerUnlockModal,900);
+    const firstScore=!F.score; F.score={tot,max,pct}; if(!F.best||pct>F.best) F.best=pct; save(); const passNow=pct>=FIN_PASS, firstPass=passNow&&!F.passed; if(passNow) F.passed=1; save(); if(firstPass&&trackDone(t)) setTimeout(()=>{ try{ finBadgeModal(t); }catch(e){} },700); if(t==='basis'&&trackDone('basis')) setTimeout(kennerUnlockModal,900);
     try{ voxLoad('guides'); }catch(e){}
     if(trackDone(t)&&!(st.mile||{})[t+'|d']) setTimeout(()=>{ try{ courseDone(t,0); }catch(e){} },2600);
     h+=`<div class="card center award">${finScene(t,pct)}<div class="eyebrow">Uitslag eindtoets</div><div class="score">${tot} / ${max}</div>
-      <p>${F.w.length?`Wie ben ik?: <b>${wp}/${wmax}</b> · `:''}Koppelen: <b>${ms}/${F.m.length}</b> · Tijdlijn: <b>${ts0}/${tn}</b>${F.qz?` (telt voor ${ts}/2 punten) · Vragen: <b>${qs}/${qn}</b>`:''}</p>
+      <table class="fin-tab" style="margin:10px auto;border-collapse:collapse;text-align:left;font-size:.92rem">${F.w.length?`<tr><td>Wie ben ik?</td><td style="padding-left:14px"><b>${wp}</b> van ${wmax} punten</td></tr>`:''}<tr><td>Koppelen</td><td style="padding-left:14px"><b>${ms}</b> van ${F.m.length} punten</td></tr><tr><td>Tijdlijn${F.qz?` <small class="muted">(${ts0} van ${tn} op de goede plek)</small>`:''}</td><td style="padding-left:14px"><b>${ts}</b> van ${tsm} punten</td></tr>${F.qz?`<tr><td>Vragen</td><td style="padding-left:14px"><b>${qs}</b> van ${qn} punten</td></tr>`:''}<tr style="border-top:1px solid rgba(255,255,255,.2)"><td><b>Totaal</b></td><td style="padding-left:14px"><b>${tot}</b> van ${max} punten = ${pct}%</td></tr></table><p class="muted" style="font-size:.85rem">Je badge krijg je vanaf ${FIN_PASS}% voor de hele eindtoets. ${pct>=FIN_PASS?(F.passed?'Gehaald.':''):'Nog niet gehaald: probeer het opnieuw, je krijgt dan andere vragen.'}</p>
       <div class="tier ${pct>=90?'goud':pct>=60?'zilver':'brons'}">${pct}%${F.best>pct?` · beste: ${F.best}%`:''}</div>
       <p style="margin-top:10px">${pct>=90?'Uitstekend! Je beheerst deze cursus.':pct>=60?'Mooi resultaat. Een paar symbolen kun je nog eens opfrissen.':'Kijk de lessen nog eens door en probeer het opnieuw: elke poging krijg je andere vragen.'}</p>
       <div class="row" style="justify-content:center">${st.t==='basis'?`<button class="btn primary" onclick="chooseTrack('mix')">Door naar level 2: Deel 2 →</button><button class="btn" onclick="paths()">Of kies een specialisatie</button>`:`<button class="btn primary" onclick="paths()">Kies je volgende cursus →</button>`}<button class="btn small" onclick="hub()">Terug naar het hoofdmenu</button></div></div>`;
@@ -17011,9 +17012,9 @@ function finQzSym(t){ const L=(window.FINQZ_SYM||{})[t]; if(!L||L.length<6) retu
     else { const tr=Math.random()<.5, said=tr?x.m:others[0].m; items.push({k,img:x.img,meta,p:`Stelling: op dit schilderij staat ${lc(x.n)} voor <b>${lc(said)}</b>.`,o:['Waar','Niet waar'],c:tr?0:1,e:`${tr?'Klopt':'Niet waar'}: ${lc(x.n)} staat voor <b>${lc(x.m)}</b>. ${x.e}`}); } });
   return items; }
 function finQzHTML(F){ const Z=F.qz, X=Z.items[Z.i], a=Z.a, n=Z.items.length;
-  let h=`<p class="muted">Vraag ${Z.i+1} van ${n}. Nieuwe schilderijen, maar dezelfde symbolen als in de lessen.</p>`;
-  if(X.k==='cmp'){ h+=`<div class="fm-cmp"><p class="fm-p">${X.p} <span class="muted">Tik op ⤢ om te vergroten.</span></p><div class="fm-four">${X.imgs.map((w,k)=>{ const cls=a===null?'':w.ok?'ok':(k===a?'bad dim':'dim'); return `<button class="fm-pic ${cls}" ${a!==null?'disabled':''} onclick="finQzA(${k})"><span class="fm-zm" onclick="event.stopPropagation();lb('${w.m.img}','${artLbCap(w.m)}')">⤢</span><img src="${P(w.m.img)}" alt="">${a!==null?`<small>${w.m.t}</small>`:''}</button>`; }).join('')}</div></div>`; }
-  else { h+=`<div class="photo fqz-ph" onclick="lb('${X.img}','${artLbCap(X.meta)}')"><img src="${P(X.img)}" alt=""></div><p class="fm-p" style="margin-top:12px">${X.p}</p>
+  let h=`<p class="muted">Onderdeel 4 van 4 · vraag ${Z.i+1} van ${n}. ${Z.lead||'Nieuwe schilderijen, maar dezelfde symbolen als in de lessen.'}</p>`;
+  if(X.k==='cmp'){ h+=`<div class="fm-cmp"><p class="fm-p">${X.p} <span class="muted">Tik op ⤢ om te vergroten.</span></p><div class="fm-four">${X.imgs.map((w,k)=>{ const cls=a===null?'':w.ok?'ok':(k===a?'bad dim':'dim'); return `<div class="fm-cell"><button class="fm-pic ${cls}" ${a!==null?'disabled':''} aria-label="Kies schilderij ${k+1}" onclick="finQzA(${k})"><span class="fm-num" aria-hidden="true">${k+1}</span><img src="${P(w.m.img)}" alt="Schilderij ${k+1}">${a!==null?`<small>${w.m.t}</small>`:''}</button>${a===null?`<button class="fm-zm" aria-label="Vergroot schilderij ${k+1}" onclick="lb('${w.m.img}','')">⤢</button>`:''}</div>`; }).join('')}</div></div>`; }
+  else { h+=`<div class="photo fqz-ph" onclick="lb('${X.img}','${a===null?'':artLbCap(X.meta)}')"><img src="${P(X.img)}" alt=""></div><p class="fm-p" style="margin-top:12px">${X.p}</p>
     <div class="opts">${X.o.map((o,k)=>{ let cls=''; if(a!==null&&k===X.c) cls='ok'; else if(a===k) cls='bad'; return `<button class="opt ${cls}" ${a!==null?'disabled':''} onclick="finQzA(${k})"><span class="l">${X.k==='tf'?(k?'✗':'✓'):L[k]}</span><span>${X.k==='tf'?o:mythOpt(o)}</span></button>`; }).join('')}</div>`; }
   if(a!==null){ const ok=a===X.c; h+=`<div class="card" id="fb"><div class="verdict ${ok?'ok':'bad'}">${ok?'Goed!':'Helaas.'}</div>${X.k!=='cmp'&&X.meta?`<p class="muted" style="margin:4px 0">${X.meta.a}, <i>${X.meta.t}</i>${X.meta.y?` (${X.meta.y})`:''}</p>`:''}<p>${linkTerms(X.e)}</p><button class="btn primary" onclick="finQzNext()">${Z.i<n-1?'Volgende vraag →':'Naar de uitslag →'}</button></div>`; }
   return h; }
@@ -17038,7 +17039,7 @@ function roundOpenTxt(r,t=st.t){ const O=roundOpenInfo(r,t), parts=[]; if(O.q.le
 function nextUp(){ const t=st.t, R=TRACKS[t].rounds, n=R.length; if(TRACKS[t].daily&&R[st.r]&&!R[st.r].soon&&!roundComplete(st.r,t)&&roundOpenInfo(st.r,t).n) return {t,r:st.r,open:true};
   for(let k=1;k<=n;k++){ const r=(st.r+k)%n; if(!R[r].soon && !roundComplete(r,t) && !(r===st.r)) return {t,r}; }
   const allBuiltDone=R.every((x,r)=>x.soon||roundComplete(r,t));
-  if(!TRACKS[t].noGames && !finalState(t).score && (trackDone(t) || (st.beta && allBuiltDone))) return {t,final:true};
+  if(!TRACKS[t].noGames && !(window.finPassed?finPassed(t):finalState(t).score) && (trackDone(t) || (st.beta && allBuiltDone))) return {t,final:true};
   for(const tt of TRACK_ORDER){ if(tt===t) continue; if(!isOpen(tt)) continue;
     const RR=TRACKS[tt].rounds; for(let r=0;r<RR.length;r++) if(!RR[r].soon && !roundComplete(r,tt)) return {t:tt,r}; }
   return null; }
@@ -17557,7 +17558,7 @@ window.buildPB56=function(){ try{ (function(){
       L.items.forEach((it,k)=>{ let Q; if(it.o){ Q=OQ(src,it.o[0],it.o[1]); const tk=TFS[src+'|q|'+it.o[0]+'|'+it.o[1]]; if(tk) TFS[id+'|q|'+r+'|'+(k+2)]=tk; } else Q=it.q;
         Q.exp=L.tag+(Q.exp||''); let ty=it.ty||'abc';
         if(ty==='tf'&&!TFS[id+'|q|'+r+'|'+(k+2)]&&!it.o) ty='abc';
-        if(ty==='cmp'){ Q.cmpOther=it.oth; Q.cmpP=it.cp+' <span class="muted">Dubbeltik om te vergroten.</span>'; }
+        if(ty==='cmp'){ Q.cmpOther=it.oth; Q.cmpP=it.cp+' <span class="muted">Tik op ⤢ om te vergroten.</span>'; }
         if(ty==='tap') qtap[k+2]=it.tap;
         q.push(Q); types.push(ty); });
       const ids=[2,3,4,5], pl={}, pr={}; ids.forEach(x=>{ pl[x]=q[x].name; pr[x]=shortAns(q[x]); });
@@ -17712,7 +17713,7 @@ window.buildPB4=function(){ try{ (function(){
     stl:STIJL('Uit welke stijl komt dit schilderij van Napoleon?',['Academische kunst','Barok','Rococo'],0,'Paul Delaroche, 1850: realistisch, verhalend en precies, zoals de kunstacademies het wilden. <b>Academische kunst van de negentiende eeuw.</b>')}];
   const rounds=[], fmt={};
   LES.forEach((L,r)=>{ const q=[...L.warm], types=['abc','abc'], qtap={};
-    L.src.forEach(([r0,i0,ty,tap,oth,cp],k)=>{ const it=Q(r0,i0); it.exp=TG[r]+(it.exp||''); if(ty==='cmp'){ delete it.duo; delete it.pairX; delete it.sym4; it.cmpOther=oth; it.cmpP=cp+' <span class="muted">Dubbeltik om te vergroten.</span>'; } q.push(it); types.push(ty);
+    L.src.forEach(([r0,i0,ty,tap,oth,cp],k)=>{ const it=Q(r0,i0); it.exp=TG[r]+(it.exp||''); if(ty==='cmp'){ delete it.duo; delete it.pairX; delete it.sym4; it.cmpOther=oth; it.cmpP=cp+' <span class="muted">Tik op ⤢ om te vergroten.</span>'; } q.push(it); types.push(ty);
       if(ty==='tap') qtap[k+2]=tap;
       const tk=TFS['n3|q|'+r0+'|'+i0]; if(tk) TFS['pb4|q|'+r+'|'+(k+2)]=tk; });
     const ids=[2,3,4,5], pl={}, pr={}; ids.forEach(x=>{ pl[x]=q[x].name; pr[x]=shortAns(q[x]); });
@@ -20523,7 +20524,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151965';
+const BUILD='202612151985';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -21213,7 +21214,7 @@ try{ (function(){
     ['pb2',1,5,'Op welk schilderij zie je het visioen van <b>de heilige Hubertus</b>?',['dy3','o1','o3']],
     ['pb2',2,6,'Op welk schilderij groeit er <b>klimop</b> als teken van trouw?',['n5','dz6','dz9']],
     ['pb2',3,6,'Welk schilderij beeldt <b>de melancholie</b> uit?',['p1','p3','p4']]];
-  A.forEach(([t,r,i,p,o])=>{ const R=TRACKS[t]&&TRACKS[t].rounds[r], F=FMT_T[t]&&FMT_T[t][r]; if(!R||!F||!R.q[i]) return; R.q[i].cmpOther=o; if(t==='pb2'&&r===0&&!R.q[i].cmpX){ R.q[i].cmpX=1; R.q[i].exp='Kijk naar zijn <b>hand</b>: hij houdt een kleine rode <b>anjer</b> vast, in die tijd hét teken van een verloving. Twijfelde je bij Vermeer? Het schilderij met Cupido aan de muur gaat over <b>liefde</b> in het algemeen, niet over een verloving. '+(R.q[i].exp||''); } if(t==='pb'&&r===2&&!R.q[i].cmpX){ R.q[i].cmpX=1; R.q[i].exp='De <b>granaatappel</b> in de hand van het Christuskind: veel zaden in één schil staan voor de gelovigen in één <b>Kerk</b>, en de vrucht die openbarst voor de <b>opstanding</b>. Let op de twijfelgevallen: het puttertje bij Rafaël verwijst naar het <b>lijden</b> van Christus, en het Lam in Gent naar zijn <b>offer</b>. '+(R.q[i].exp||''); } if(t==='pb'&&r===1&&!R.q[i].cmpX){ R.q[i].cmpX=1; R.q[i].exp='Maria wordt heel vaak afgebeeld <b>staand of zwevend op een maan</b>, in wit en blauw. Zo verbeeldt men haar onbevlekte ontvangenis, naar de vrouw uit de Apocalyps, ‘met de maan onder haar voeten’. Let op de twijfelgevallen: <b>Diana</b> draagt soms een maansikkel in haar haar, maar zij is een godin uit de mythologie. De vrouw met de toren is <b>Barbara</b>, die met het rad <b>Catharina</b>. '+(R.q[i].exp||''); } R.q[i].cmpP=p+' <span class="muted">Dubbeltik om te vergroten.</span>'; F.q[i]='cmp'; });
+  A.forEach(([t,r,i,p,o])=>{ const R=TRACKS[t]&&TRACKS[t].rounds[r], F=FMT_T[t]&&FMT_T[t][r]; if(!R||!F||!R.q[i]) return; R.q[i].cmpOther=o; if(t==='pb2'&&r===0&&!R.q[i].cmpX){ R.q[i].cmpX=1; R.q[i].exp='Kijk naar zijn <b>hand</b>: hij houdt een kleine rode <b>anjer</b> vast, in die tijd hét teken van een verloving. Twijfelde je bij Vermeer? Het schilderij met Cupido aan de muur gaat over <b>liefde</b> in het algemeen, niet over een verloving. '+(R.q[i].exp||''); } if(t==='pb'&&r===2&&!R.q[i].cmpX){ R.q[i].cmpX=1; R.q[i].exp='De <b>granaatappel</b> in de hand van het Christuskind: veel zaden in één schil staan voor de gelovigen in één <b>Kerk</b>, en de vrucht die openbarst voor de <b>opstanding</b>. Let op de twijfelgevallen: het puttertje bij Rafaël verwijst naar het <b>lijden</b> van Christus, en het Lam in Gent naar zijn <b>offer</b>. '+(R.q[i].exp||''); } if(t==='pb'&&r===1&&!R.q[i].cmpX){ R.q[i].cmpX=1; R.q[i].exp='Maria wordt heel vaak afgebeeld <b>staand of zwevend op een maan</b>, in wit en blauw. Zo verbeeldt men haar onbevlekte ontvangenis, naar de vrouw uit de Apocalyps, ‘met de maan onder haar voeten’. Let op de twijfelgevallen: <b>Diana</b> draagt soms een maansikkel in haar haar, maar zij is een godin uit de mythologie. De vrouw met de toren is <b>Barbara</b>, die met het rad <b>Catharina</b>. '+(R.q[i].exp||''); } R.q[i].cmpP=p+' <span class="muted">Tik op ⤢ om te vergroten.</span>'; F.q[i]='cmp'; });
 })(); }catch(e){ console.error('CMP4',e); }
 /* CMP4 end */
 window.TFX=window.TFX||{};
@@ -22425,6 +22426,64 @@ try{
   if(!L.length) return ''; return `<h2 class="hx-h">Jouw groei</h2><ul class="growth-l" style="margin:0 0 16px;padding-left:20px;line-height:1.55">${L.join('')}</ul>`; };
  const _mv=meView; meView=function(){ const r=_mv.apply(this,arguments); try{ const h=growthHTML(); const at=document.querySelector('#app .hx-stats'); if(h&&at){ const d=document.createElement('div'); d.innerHTML=h; const sr=at.nextElementSibling&&at.nextElementSibling.classList.contains('share-row')?at.nextElementSibling:at; sr.after(d); } }catch(e){} return r; };
 }catch(e){ console.error('groei',e); }
+</script>
+<script>/* WERKPLAN 20-12: B01 B02 B03 B04 B05 B09 B10 B11 M H */
+try{
+window.FIN_PASS=60;
+window.finPassed=t=>{ const F=finalState(t); return !!F.score&&((F.best||F.score.pct||0)>=FIN_PASS); };
+window.FINQZ_CUR={
+maur:[
+ {img:'p3c',meta:{img:'p3c',t:'Drinkende jongen (De smaak)',a:'Frans Hals',y:'ca. 1628'},p:'Kijk naar wat de jongen doet. Welk zintuig ligt het meest voor de hand?',o:['Gehoor','Smaak','Reuk'],c:1,e:'De jongen brengt een glas naar zijn mond: <b>proeven</b>. Het werk hoort bij een ronde reeks over de vijf zintuigen.'},
+ {img:'h4c',meta:{img:'h4c',t:'De Ambassadeurs',a:'Hans Holbein de Jonge',y:'1533'},p:'Vooraan op de vloer ligt een vreemde, langgerekte vorm. Wat herken je als je die schuin van opzij bekijkt?',o:['Een luit','Een schedel','Een wereldbol'],c:1,e:'De vervormde vorm is een <b>schedel</b>. Van opzij, vanaf de juiste plek, wordt hij ineens herkenbaar.'},
+ {img:'ma1',meta:{img:'ma1',t:'Meisje met de parel',a:'Johannes Vermeer',y:'ca. 1665'},p:'Kijk naar de houding van het meisje. Wat doet haar hoofd?',o:['Haar blik gaat naar een brief','Haar gezicht is precies in profiel','Haar hoofd draait over haar schouder naar ons toe'],c:2,e:'Ze <b>draait haar hoofd</b> over haar schouder naar de kijker. Die houding maakt het moment levendig, maar zegt op zich niets over wie ze was.'},
+ {img:'mb2',meta:{img:'mb2',t:'Simeon in de tempel',a:'Rembrandt',y:'1631'},p:'Welk detail helpt je deze voorstelling als het bijbelverhaal van Simeon te herkennen?',o:['De lengte van zijn mantel','De oude man houdt een kind in zijn armen, in een tempel','Het licht op zijn voorhoofd'],c:1,e:'De combinatie van <b>plaats en handeling</b>: een oude man met het kind in de tempel. Ouderdom alleen is niet genoeg.'},
+ {img:'ma4',meta:{img:'ma4',t:'Gezicht op Delft',a:'Johannes Vermeer',y:'ca. 1660–1661'},p:'Hoe trekt Vermeer je aandacht naar de toren van de Nieuwe Kerk?',o:['Met licht op de toren, tegenover donkere delen van de stad','Door de toren vooraan op de kade te zetten','Door alleen de toren in het water te laten spiegelen'],c:0,e:'De toren baadt in <b>zonlicht</b>, terwijl de voorgrond in de schaduw van de wolken ligt.'},
+ {img:'mc5',meta:{img:'mc5',t:'Het leven van de mens',a:'Jan Steen',y:'ca. 1665'},p:'Waar vind je in dit schilderij de sterkste aanwijzing voor vergankelijkheid?',o:['Bij de papegaai','Bij de pijp van een volwassene','Bij de jongen met de zeepbel op de zolder'],c:2,e:'Bovenaan, achter het gordijn, blaast een jongen naast een schedel <b>zeepbellen</b>: het leven spat net zo snel uiteen.'},
+ {img:'mb1',meta:{img:'mb1',t:'Saul en David',a:'Rembrandt',y:'ca. 1651–1658'},p:'Welke twee details ondersteunen samen dat dit Saul en David zijn?',o:['Een boek en een bril','Een harp, en een gordijn bij het gezicht van de koning','Een kroon en een weegschaal'],c:1,e:'David speelt op de <b>harp</b>; koning Saul droogt zijn tranen met het <b>gordijn</b>.'},
+ {img:'mc2',meta:{img:'mc2',t:'Moederzorg',a:'Gerard ter Borch',y:'ca. 1652–1653'},p:'Waarop richt de moeder haar aandacht?',o:['Op de hoofdhuid van het kind','Op de sluiting van de jurk','Op de plooi van de kraag'],c:0,e:'Haar handen en blik zijn bij de <b>hoofdhuid</b> van het kind. Ze zoekt naar luizen.'},
+ {img:'ma3',meta:{img:'ma3',t:'De stier',a:'Paulus Potter',y:'1647'},p:'Waardoor krijgt het dier bij Potter zoveel nadruk?',o:['Door de hoge horizon alleen','Door het aantal dieren in de verte','Door het formaat van de stier ten opzichte van het hele doek'],c:2,e:'De stier is <b>levensgroot</b> en vult bijna het hele doek. Welvaart is een mogelijke context, geen bewijs.'},
+ {img:'mb5',meta:{img:'mb5',t:'Oude vrouw en jongen met kaarsen',a:'Peter Paul Rubens',y:'ca. 1616–1617'},p:'Welk detail maakt de lezing over het doorgeven tussen generaties aannemelijk?',o:['Een gedoofde kaars op de vloer','De jongen steekt zijn kaars aan bij de oude vrouw','De vrouw kijkt in een spiegel'],c:1,e:'Het <b>contact tussen de vlam en de tweede kaars</b> maakt het verschil: oud geeft licht door aan jong.'}
+],
+hg:[
+ {img:'hd3',meta:{img:'hd3',t:'De bocht in de Herengracht',a:'Jan van der Heyden',y:'1671–1672'},p:'De schilder van deze Gouden Bocht was ook uitvinder. Welke twee stedelijke voorzieningen hielp hij verbeteren?',o:['Drinkwater en riolering','Straatverlichting en brandbestrijding','Bruggen en sluizen'],c:1,e:'Jan van der Heyden ontwierp <b>straatlantaarns</b> en een betere <b>brandspuit</b> voor Amsterdam.'},
+ {img:'he4',meta:{img:'he4',t:'De kunstgalerij van Jan Gildemeester',a:'Adriaan de Lelie',y:'1794–1795'},p:'Wat ondersteunt de lezing dat hier een kunstverzameling wordt getoond?',o:['Een schilder die één doek voltooit','Veel ingelijste werken dicht bij elkaar, bekeken door bezoekers','Een veilingmeester op een verhoging'],c:1,e:'De <b>inrichting</b> met wand-aan-wand schilderijen en de <b>bezoekers</b> die kijken geven de doorslag.'},
+ {img:'hg3',meta:{img:'hg3',t:'De drie bruiden',a:'Jan Toorop',y:'1893'},p:'Welke drie begrippen horen bij de gebruikelijke lezing van de drie bruiden?',o:['Jeugd, volwassenheid en ouderdom','Geloof, hoop en liefde','Hemels, aards en hels'],c:2,e:'Links de <b>non</b> (hemels), in het midden de <b>menselijke bruid</b> (aards), rechts de bruid met de schedelketting (<b>hels</b>).'},
+ {img:'hd5',meta:{img:'hd5',t:'Braziliaans landschap',a:'Frans Post',y:'17e eeuw'},p:'Frans Post reisde mee met Johan Maurits. In welk gebied was Johan Maurits gouverneur in dienst van de WIC?',o:['Nieuw-Nederland','De Kaapkolonie','Nederlands-Brazilië'],c:2,e:'Johan Maurits bestuurde <b>Nederlands-Brazilië</b> (1637–1644). Post schilderde er het landschap met suikerriet en molens.'},
+ {img:'hc4a',meta:{img:'hc4a',t:'Catharina Hooft met haar min',a:'Frans Hals',y:'ca. 1620'},p:'Welk onderdeel leent zich het best voor een vergelijking met de kleding van volwassenen?',o:['De houding van de min','De kraag en de kostbare stof van het kind','De achtergrond'],c:1,e:'De <b>kanten kraag en de dure stof</b> tonen welstand. Een conclusie over alle kinderen gaat verder dan dit ene portret.'},
+ {img:'rc3',meta:{img:'rc3',t:'Schuttersmaaltijd ter viering van de Vrede van Munster',a:'Bartholomeus van der Helst',y:'1648'},p:'Waaraan herken je hier specifiek een schuttersmaaltijd?',o:['Alleen aan de witte kragen','Aan de combinatie van een gedekte tafel en militaire tekens','Alleen aan het aantal mannen'],c:1,e:'De <b>tafel</b> wijst op een maaltijd; <b>wapens, vaandel en sjerpen</b> typeren de schutterij.'},
+ {img:'ha3',meta:{img:'ha3',t:'De hooiwagen (middenpaneel)',a:'Jheronimus Bosch',y:'ca. 1510–1516'},p:'Welk gedrag maakt een lezing van de wagen als beeld van hebzucht aannemelijk?',o:['Mensen uit allerlei standen verdringen elkaar om hooi te grijpen','De boeren verdelen het hooi gelijk','De omstanders laten het hooi liggen'],c:0,e:'De betekenis ontstaat door wat mensen <b>doen</b>: arm en rijk vechten om iets dat niets waard is.'},
+ {img:'rb3',meta:{img:'rb3',t:'Het zieke kind',a:'Gabriel Metsu',y:'ca. 1664–1666'},p:'Welk detail ondersteunt vooral de indruk van lichamelijke kwetsbaarheid?',o:['De richting van het licht op de wand','Het kind leunt slap tegen de moeder aan','Het formaat van het schilderij'],c:1,e:'De <b>slappe houding</b> van het kind vertelt het meest. Het kruisigingsschilderijtje aan de muur geeft daarna de context van troost.'},
+ {img:'spw',meta:{img:'spw',t:'De Nederlandse Spreekwoorden',a:'Pieter Bruegel de Oude',y:'1559'},p:'Kunstenaars van CoBrA (opgericht in 1948) waardeerden volkse beeldtaal. Welke conclusie klopt chronologisch?',o:['Bruegel en CoBrA behoorden tot dezelfde groep','Een latere groep kan oudere volksmotieven waarderen','Bruegels werk is een reactie op CoBrA'],c:1,e:'Bruegel werkte in <b>1559</b>, CoBrA ontstond in <b>1948</b>. Alleen de latere groep kan de oudere bewonderen.'},
+ {img:'ha5',meta:{img:'ha5',t:'De opwekking van Lazarus',a:'Albert van Ouwater',y:'ca. 1445–1455'},p:'Wie maakte deze vijftiende-eeuwse opwekking van Lazarus, het vroegste Haarlemse schilderij dat we kennen?',o:['Rembrandt','Pieter Lastman','Albert van Ouwater'],c:2,e:'<b>Albert van Ouwater</b>, rond 1450. Rembrandt schilderde hetzelfde verhaal bijna twee eeuwen later.'}
+]};
+const _sh=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const shOpts=X=>{ const ok=X.o[X.c]; const o=_sh(X.o.slice()); return {...X,k:'abc',o,c:o.indexOf(ok)}; };
+/* B02: geen verwante werken meer die het antwoord van een ander werk overnemen */
+window.finQzOwn=function(t){ const R=TRACKS[t].rounds, pool=[]; R.forEach((Rd,r)=>{ if(!Rd||Rd.soon) return; (Rd.q||[]).forEach((q,i)=>{ const F=((FMT_T[t]||[])[r]||{}).q||[]; const f=F[i]||'abc'; if(f!=='abc'||q.warmUp||q.learn||q.pairIds||!q.in||!q.in.img||!q.opts||q.opts.length<3||!q.question) return; if(/^Opwarmen/.test(q.question)) return; pool.push(q); }); });
+  return _sh(pool).slice(0,10).map(q=>shOpts({img:q.in.img,meta:q.in,p:q.question,o:q.opts.slice(),c:q.c,e:q.exp||''})); };
+const _fqb=finQzBuild; finQzBuild=function(t){ try{ if(FINQZ_CUR[t]) return {items:_sh(FINQZ_CUR[t].slice()).map(shOpts),i:0,a:null,sc:0,lead:'Werken uit de lessen. Kijk goed: het antwoord zit in het schilderij.'};
+  const Y=typeof finQzSym==='function'?finQzSym(t):[]; if(Y.length) return {items:Y,i:0,a:null,sc:0};
+  const O=finQzOwn(t); if(O.length>=5) return {items:O,i:0,a:null,sc:0,lead:'Vragen over werken uit de lessen.'}; return {items:[],i:0,a:null,sc:0}; }catch(e){ console.error(e); return _fqb(t); } };
+}catch(e){ console.error('werkplan1',e); }
+</script>
+<script>/* WERKPLAN 20-12: B03 B04 B05 – afgeronde les niet stilzwijgend wissen, verder = eerste open opdracht */
+try{
+ const RC=()=>window._rcReal||roundComplete;
+ window.rprevRestore=function(force){ try{ const B=st.rprev||{}; let ch=0; Object.keys(B).forEach(k=>{ const [t,r]=[B[k].t,B[k].r]; const inIt=(st.view==='q'||st.view==='big')&&st.t===t&&st.r===r; if(inIt&&!force) return; if(!RC()(r,t)){ st.results[k]=B[k].res||{}; st.bigRes=st.bigRes||{}; st.bigRes[k]=B[k].big||{}; if(st.rbak) delete st.rbak[k]; } delete B[k]; ch=1; }); if(ch) save(); }catch(e){ console.error('rprev',e); } };
+ window.roundRedo=function(r){ const t=st.t, k=K(r,t); st.rprev=st.rprev||{}; st.rprev[k]={t,r,res:JSON.parse(JSON.stringify(st.results[k]||{})),big:JSON.parse(JSON.stringify((st.bigRes||{})[k]||{}))}; save(); window._redoGo=1; try{ openRound(r); }finally{ window._redoGo=0; } };
+ window.roundDoneModal=function(r){ document.querySelectorAll('.lb.rdm').forEach(x=>x.remove()); const t=st.t, R=TR(r,t), W=t==='hg'?'Niveau':'Les'; let sc=''; try{ sc=`${roundScore(r,t)} van ${R.q.length}`; }catch(e){}
+  const m=document.createElement('div'); m.className='lb gl-modal rdm'; m.innerHTML=`<div class="gl-box guide-box center" onclick="event.stopPropagation()"><h3 style="margin:4px 0 6px">${W} ${r+1} heb je al afgerond</h3><p class="muted">${R.title.replace(/^.*?—\\s*/,'')}${sc?` · score: ${sc} goed`:''}</p>
+   <button class="btn primary big" onclick="this.closest('.lb').remove();go(${r},{view:'q',i:0})">Bekijk je antwoorden</button>
+   <button class="btn" style="margin-top:8px" onclick="this.closest('.lb').remove();roundRedo(${r})">Opnieuw doen</button>
+   <p class="muted" style="font-size:.8rem;margin:6px 0 0">Bij opnieuw doen blijft je oude score staan tot je de les helemaal opnieuw hebt afgerond.</p>
+   <button class="btn small" style="margin-top:8px" onclick="this.closest('.lb').remove()">Terug</button></div>`; document.body.appendChild(m); };
+ const _or=window.openRound; window.openRound=function(r,...a){ try{ const t=st.t, R=TR(r,t); if(!window._redoGo&&R&&!R.proefRound&&!R.soon&&RC()(r,t)) return roundDoneModal(r); }catch(e){} return _or.call(this,r,...a); };
+ /* nieuwe poging volledig af: oude reservekopie vervalt */
+ const _bd=window.bigDone; window.bigDone=function(...a){ try{ const k=K(st.r,st.t); if(st.rprev&&st.rprev[k]&&RC()(st.r,st.t)){ delete st.rprev[k]; save(); } }catch(e){} return _bd.apply(this,a); };
+ ['home','paths','hub','meView'].forEach(n=>{ const f=window[n]; if(typeof f!=='function') return; window[n]=function(...a){ try{ rprevRestore(true); }catch(e){} return f.apply(this,a); }; });
+ /* B05: Verder gaat altijd naar de eerste open opdracht */
+ const _cta=ctaBtn; ctaBtn=function(){ const h=_cta.apply(this,arguments); return h.replace(/onclick="go\((\d+),\{view:'[a-z]+',i:[^}]*\}\)"/,'onclick="openRound($1)"'); };
+}catch(e){ console.error('werkplan2',e); }
 </script>
 </body>
 </html>
