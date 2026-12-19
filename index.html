@@ -1930,7 +1930,7 @@ const BASIS_ROUNDS = [
     also:[
       {img:'g3a', t:'Het doktersbezoek', a:'Jan Steen', y:'ca. 1662', n:'Weer een bleke vrouw en een dokter: een vast grapje van Steen.', s:'Jan Steen Doctor Visit'},
       {img:'q3', t:'Venus van Urbino', a:'Titiaan', y:'1538', n:'Een hondje als trouw, of toch iets anders? Context beslist.', s:'Titian Venus of Urbino'},
-      {img:'g1', t:'Vrouw met een weegschaal', a:'Johannes Vermeer', y:'ca. 1662–1663', n:'In de grote eindtoets van deze les pas je alle drie de stappen toe.', s:'Vermeer Woman Holding a Balance'}]}
+      {img:'g1', t:'Vrouw met een weegschaal', a:'Johannes Vermeer', y:'ca. 1662–1663', n:'In het meesterwerk aan het eind van deze les pas je alle drie de stappen toe.', s:'Vermeer Woman Holding a Balance'}]}
   ],
   big:{ img:'g1', t:'Vrouw met een weegschaal', a:'Johannes Vermeer', y:'ca. 1662–1663', where:'National Gallery of Art, Washington', s:'Vermeer Woman Holding a Balance',
     intro:'Nu doe jij het zelf, in drie stappen. Eerst kijken, dan herkennen, dan begrijpen. Tik op het schilderij om het groter te zien.',
@@ -8069,7 +8069,7 @@ function fbView(Q,a){ const V=fbVar(), good=a===Q.c, f=fmtOf('q',st.r,st.i); con
     ${f==='pair'?'':AL.length?`${good?'':'<div class="fv-tag c"><span class="fv-wr">✗ Jouw antwoord was fout</span></div>'}<div class="fv-ans">${mythOpt(Q.opts[Q.c])}</div>`:`${good?'':'<div class="fv-wr">✗ Jouw antwoord was fout</div>'}<div class="fv-ans">${mythOpt(Q.opts[Q.c])}</div>`}
     <p class="fv-exp">${linkTerms(Q.exp,used)}</p>${kgcWhyLine(Q)}${also}
     <button class="fbx-redo" style="display:block;margin:14px auto 0" onclick="delete res(st.r)[st.i];question()">↺ Vraag opnieuw</button></div>
-    ${nextBar(st.i<ROUNDS[st.r].q.length-1?'Volgende vraag →':(TR(st.r)&&TR(st.r).proefRound?'Bekijk je score ★':TRACKS[curT()].kgc?'Door naar de speurtocht ★':'Door naar de eindtoets ★'),'nav(1)',good,'nav(-1)')}</div>`); scrollTo(0,0); { const go=()=>{ const t=document.querySelector('.fv-pic'), bar=document.querySelector('.nxbar'), end=document.querySelector('.fbx-redo'); if(t&&end){ { const im=t.querySelector('img'), al=document.querySelector('.fv-row')||end; const avail=innerHeight-(bar?bar.offsetHeight:0)-16, span=al.getBoundingClientRect().bottom-t.getBoundingClientRect().top; if(im){ const h=im.getBoundingClientRect().height; if(span>avail) im.style.setProperty('max-height',Math.max(130,h-(span-avail))+'px','important'); else if(avail-span>40&&document.querySelector('.fv-roomy')) im.style.setProperty('max-height',Math.min(h+(avail-span-28),innerHeight*.42)+'px','important'); } } const top0=t.getBoundingClientRect().top+scrollY-8, need=end.getBoundingClientRect().bottom+scrollY+10-(innerHeight-(bar?bar.offsetHeight:0)); scrollTo({top:Math.max(0,Math.min(top0,need)),behavior:'smooth'}); } }; setTimeout(go,450); } }
+    ${nextBar(st.i<ROUNDS[st.r].q.length-1?'Volgende vraag →':(TR(st.r)&&TR(st.r).proefRound?'Bekijk je score ★':TRACKS[curT()].kgc?'Door naar de speurtocht ★':'Door naar het meesterwerk ★'),'nav(1)',good,'nav(-1)')}</div>`); scrollTo(0,0); { const go=()=>{ const t=document.querySelector('.fv-pic'), bar=document.querySelector('.nxbar'), end=document.querySelector('.fbx-redo'); if(t&&end){ { const im=t.querySelector('img'), al=document.querySelector('.fv-row')||end; const avail=innerHeight-(bar?bar.offsetHeight:0)-16, span=al.getBoundingClientRect().bottom-t.getBoundingClientRect().top; if(im){ const h=im.getBoundingClientRect().height; if(span>avail) im.style.setProperty('max-height',Math.max(130,h-(span-avail))+'px','important'); else if(avail-span>40&&document.querySelector('.fv-roomy')) im.style.setProperty('max-height',Math.min(h+(avail-span-28),innerHeight*.42)+'px','important'); } } const top0=t.getBoundingClientRect().top+scrollY-8, need=end.getBoundingClientRect().bottom+scrollY+10-(innerHeight-(bar?bar.offsetHeight:0)); scrollTo({top:Math.max(0,Math.min(top0,need)),behavior:'smooth'}); } }; setTimeout(go,450); } }
 /* combo: goed op rij */
 function comboNote(ok){ if(!ok){ st._combo=0; return; } st._combo=(st._combo||0)+1; const c=st._combo; if(c>=3&&c%2===1){ xpAdd(5); setTimeout(()=>{ toast(`🔥 ${c} op rij! +5 XP`); },350); } }
 let KF_STILL=false;
@@ -13370,7 +13370,7 @@ const MAUR_ROUNDS = [
     in:{img:'ma3', t:'De stier', a:'Paulus Potter', y:'1647', where:'Mauritshuis, Den Haag', s:'Paulus Potter De stier Mauritshuis'},
     question:'Een levensgrote jonge stier staat in een weiland, met een boer, schapen en een kikker op de voorgrond. Waarom schilderde Potter zo’n gewoon dier zo groot?',
     opts:['Het is de god Jupiter in vermomming','Vee stond voor de rijkdom en trots van het Hollandse platteland','Het was een reclamebord voor een slagerij'], c:1,
-    exp:'In de Republiek waren koeien en stieren een bron van <b>welvaart</b>: melk, boter, kaas, vlees en leer. Potter maakte er een monumentaal “portret” van, op het formaat van een historiestuk. De stier is waarschijnlijk samengesteld uit studies van verschillende dieren. In 1795 namen Franse troepen <i>De stier</i> als oorlogsbuit mee naar Parijs. Daar groeide het uit tot een publiekslieveling van het Louvre. Na 1815 kwam het terug. <br><br><b>In het museum:</b> zoek de <b>kikker</b> en de vliegen op de huid van de stier. Potter was pas 22.',
+    exp:'In de Republiek waren koeien en stieren een bron van <b>welvaart</b>: melk, boter, kaas, vlees en leer. Potter maakte er een monumentaal “portret” van, op het formaat van een historiestuk. De stier is waarschijnlijk samengesteld uit studies van verschillende dieren. In 1795 namen Franse troepen <i>De stier</i> als oorlogsbuit mee naar Parijs. Daar groeide het uit tot een publiekslieveling van het Louvre. In 1815 keerde het schilderij terug naar Nederland. <br><br><b>In het museum:</b> zoek de <b>kikker</b> en de vliegen op de huid van de stier. Potter was pas 22.',
     also:[
       {img:'ma3a', t:'Vee bij een rivier', a:'Aelbert Cuyp', y:'17e eeuw', n:'Bij Cuyp baden de koeien in gouden avondlicht.', s:'Aelbert Cuyp cattle'},
       {img:'ma3b', t:'Vee en geiten in een weide', a:'Adriaen van de Velde', y:'1658', n:'Het Hollandse weidelandschap als zelfstandig onderwerp.', s:'Adriaen van de Velde cattle and goats'},
@@ -13395,7 +13395,7 @@ const MAUR_ROUNDS = [
       {img:'ma5c', t:'Portret van Cornelis Claesz Anslo', a:'Rembrandt', y:'1640', n:'Een eeuw later: status in een Hollands portret, nu met boeken in plaats van een valk.', s:'Rembrandt Anslo'}]}
   ],
 big:{ img:'maB', t:'De anatomische les van Dr. Nicolaes Tulp', a:'Rembrandt', y:'1632', where:'Mauritshuis, Den Haag', s:'Rembrandt Anatomische les Mauritshuis',
-    intro:'Rembrandt was 26 en net in Amsterdam komen wonen. Met dit groepsportret van chirurgen werd hij in één klap beroemd.',
+    intro:'Rembrandt was pas 25 toen hij de opdracht kreeg voor dit groepsportret. Hij was net naar Amsterdam verhuisd. Met dit groepsportret van chirurgen werd hij in één klap beroemd.',
     details:[
       {d:'Dr. Tulp, met een zwarte hoed, ontleedt met een tang de spieren van de <b>linkerarm</b> van het lijk.', q:'Waarom begint hij bij de arm, terwijl je normaal met de buik begon?', opts:['Omdat de buik al weg was','Omdat de hand gold als het meesterwerk van Gods schepping','Omdat armen makkelijker zijn'], c:1,
         e:'Bij een echte openbare les begon men met de buik, omdat die het snelst bederft. Rembrandt kiest de <b>arm en hand</b>: het meest vernuftige deel van de mens, het bewijs van <b>Gods schepping</b>, en het werktuig van de kunstenaar én de chirurg.'},
@@ -13944,7 +13944,7 @@ big:{ img:'hfB', t:'De Slag bij Waterloo', a:'Jan Willem Pieneman', y:'1824', wh
     story:'<p>Jan Willem Pieneman (1779–1853) werkte jaren aan dit doek. Koning Willem I kocht het en schonk het aan zijn zoon, de held van de slag. Later kwam het in het Rijksmuseum.</p><p>Na 1815 veranderde Nederland van republiek in <b>monarchie</b>. Kunst moest de nieuwe staat een verhaal geven: van de Gouden Eeuw tot Waterloo. Precies dat verhaal volg jij in deze cursus.</p>'
   }
 },
-{ title:"Hollandse glorie · Les 7 — Van Gogh en het fin de siècle (1880–1914)", sub:"Zonnebloemen, de kimono, De drie bruiden, de slaapkamer en de rode boom",
+{ title:"Hollandse glorie · Les 7 — Van Gogh en het fin de siècle (1880–1910)", sub:"Zonnebloemen, de kimono, De drie bruiden, de slaapkamer en de rode boom",
   q:[
 { icon:null, name:'Zonnebloemen',
     in:{img:'hg1', t:'Zonnebloemen', a:'Vincent van Gogh', y:'1888', where:'National Gallery, Londen (een andere versie in het Van Gogh Museum)', s:'Van Gogh Zonnebloemen'},
@@ -14009,7 +14009,7 @@ big:{ img:'hgB', t:'De aardappeleters', a:'Vincent van Gogh', y:'1885', where:'V
     story:'<p>Van Gogh schilderde De aardappeleters in april 1885 in <b>Nuenen</b>, waar zijn vader dominee was. Hij maakte tientallen studies van boerenkoppen en handen. Kort daarna vertrok hij naar Antwerpen en Parijs, en veranderde zijn kunst volledig.</p><p>Het schilderij hangt in het <b>Van Gogh Museum</b> in Amsterdam, dat de collectie van zijn familie bewaart, dankzij Theo en zijn vrouw Jo.</p>'
   }
 },
-{ title:"Hollandse glorie · Les 8 — De Stijl en de weg naar nu (1914–vandaag)", sub:"De grijze boom, rood-geel-blauw, de diagonaal, Jacoba van Heemskerck en na 1945",
+{ title:"Hollandse glorie · Les 8 — De weg naar De Stijl en de moderne kunst (1910–nu)", sub:"De grijze boom, rood-geel-blauw, de diagonaal, Jacoba van Heemskerck en na 1945",
   q:[
 { icon:null, name:'De grijze boom',
     in:{img:'hh1', t:'De grijze boom', a:'Piet Mondriaan', y:'1911', where:'Kunstmuseum Den Haag', s:'Mondriaan De grijze boom'},
@@ -16850,17 +16850,21 @@ function whoReset(){ (st.who||{})[K(st.r)]={}; whoView(); }
 /* --- Tijdlijn (begin en eind van elk pad) --- */
 const yearOf = y => { const m=String(y).match(/(\d{4})/); return m?+m[1]:null; };
 function periodOf(y){ return y<1400?'Middeleeuwen (gotiek)': y<1500?'Vroege renaissance (15e eeuw)': y<1600?'Hoogrenaissance, maniërisme en Noordelijke renaissance (16e eeuw)': y<1700?'Barok en Gouden Eeuw (17e eeuw)': y<1780?'Rococo en Verlichting (18e eeuw)': y<1850?'Neoclassicisme en romantiek': 'Realisme en impressionisme (19e eeuw)'; }
-function tlPool(t){ const seen={}, out=[];
-  TRACKS[t].rounds.forEach(R=>{ if(R.soon) return; [...R.q.flatMap(q=>TRACKS[t].museum?[q.in]:[q.in,...(q.also||[])]), R.big].forEach(o=>{ if(!o) return; const yr=yearOf(o.y); if(!yr||seen[o.img]) return; seen[o.img]=1; out.push({img:o.img,t:o.t,a:o.a,y:o.y,yr}); }); });
-  return out.sort((a,b)=>a.yr-b.yr); }
-function tlPick(t){ const pool=tlPool(t); if(pool.length<4) return pool.map(p=>p.img);
-  const n=Math.min(6,pool.length), lo=pool[0].yr, hi=pool[pool.length-1].yr, chosen=[];
-  for(let i=0;i<n;i++){ const target=lo+(hi-lo)*i/(n-1); let best=null;
-    pool.forEach(p=>{ if(chosen.includes(p)) return; if(chosen.some(c=>Math.abs(c.yr-p.yr)<12)) return; if(!best||Math.abs(p.yr-target)<Math.abs(best.yr-target)) best=p; });
-    if(best) chosen.push(best); }
+function tlPool(t,wide){ const seen={}, out=[];
+  TRACKS[t].rounds.forEach(R=>{ if(R.soon) return; [...R.q.flatMap(q=>TRACKS[t].museum&&!wide?[q.in]:[q.in,...(q.also||[])]), R.big].forEach(o=>{ if(!o) return; const yr=yearOf(o.y); if(!yr||seen[o.img]) return; seen[o.img]=1; out.push({img:o.img,t:o.t,a:o.a,y:o.y,yr}); }); });
+  out.sort((a,b)=>a.yr-b.yr);
+  if(!wide&&TRACKS[t].museum&&new Set(out.map(p=>p.yr)).size<6) return tlPool(t,1);
+  return out; }
+function tlPick(t){ const pool=tlPool(t); const yrs=new Set(pool.map(p=>p.yr)); if(yrs.size<4) return [];
+  const n=Math.min(6,yrs.size), lo=pool[0].yr, hi=pool[pool.length-1].yr; let chosen=[];
+  for(const gap of [12,8,5,3,1]){ chosen=[];
+    for(let i=0;i<n;i++){ const target=lo+(hi-lo)*i/(n-1); let best=null;
+      pool.forEach(p=>{ if(chosen.includes(p)) return; if(chosen.some(c=>Math.abs(c.yr-p.yr)<gap)) return; if(!best||Math.abs(p.yr-target)<Math.abs(best.yr-target)) best=p; });
+      if(best) chosen.push(best); }
+    if(chosen.length>=n) break; }
   return chosen.sort((a,b)=>a.yr-b.yr).map(p=>p.img); }
 const tlState = (t=st.t) => ((st.tl ||= {})[t] ||= {});
-function tlItems(t=st.t){ const S=tlState(t); if(!S.items||!S.items.length) S.items=tlPick(t); const pool=tlPool(t); return S.items.map(id=>pool.find(p=>p.img===id)).filter(Boolean); }
+function tlItems(t=st.t){ const S=tlState(t); const pool=tlPool(t); let L=(S.items||[]).map(id=>pool.find(p=>p.img===id)).filter(Boolean); if(L.length<4||L.length!==(S.items||[]).length||new Set(L.map(p=>p.yr)).size<L.length){ S.items=tlPick(t); delete S.end; L=S.items.map(id=>pool.find(p=>p.img===id)).filter(Boolean); } return L; }
 let tlWork=null;
 function timeline(mode){
   st.view='tl'; st.tlMode=mode||st.tlMode||'start';
@@ -16955,7 +16959,7 @@ function finalView(){
   const F=st.final[t], Q=({r,i})=>ROUNDS[r].q[i];
   let h=`<div><div class="top"><button class="btn small" onclick="quitToStart()">✕ Sluiten</button><button class="btn small" onclick="home()">☰ Overzicht</button></div>
     <div class="eyebrow">${TRACKS[t].name}</div><h2>🏁 Eindtoets</h2>
-    ${(F.stage===0&&!(F.wc||0)&&!(F.w[0]&&(F.w[0].pts!==undefined||F.w[0].wrong.length)))||(F.stage===1&&!F.w.length&&!Object.keys(F.pairs).length)?`<p class="muted fin-weg" style="font-size:.88rem">Zo telt het: ${F.w.length?`Wie ben ik? ${F.w.length*4} punten · `:''}Koppelen ${F.m.length} · Tijdlijn ${F.qz?2:tlItems().length}${F.qz?` · Vragen ${F.qz.items.length}`:''}. Samen ${(F.w.length*4)+F.m.length+(F.qz?2:tlItems().length)+(F.qz?F.qz.items.length:0)} punten. Je badge krijg je vanaf ${window.FIN_PASS||60}%.</p>`:''}<div class="fsteps">${(F.qz?['Wie ben ik?','Koppelen','Tijdlijn','Vragen','Uitslag']:['Wie ben ik?','Koppelen','Tijdlijn','Uitslag']).map((x,k)=>{ const S=F.qz&&F.stage===3&&F.qz.i>=F.qz.items.length?4:F.stage; return (k===0&&!F.w.length)?'':`<span class="${S===k?'cur':S>k?'done':''}">${x}</span>`; }).join('')}</div>`;
+    ${(F.stage===0&&!(F.wc||0)&&!(F.w[0]&&(F.w[0].pts!==undefined||F.w[0].wrong.length)))||(F.stage===1&&!F.w.length&&!Object.keys(F.pairs).length)?`<p class="muted fin-weg" style="font-size:.88rem">Zo telt het: ${F.w.length?`Wie ben ik? ${F.w.length*4} punten · `:''}Koppelen ${F.m.length} · Tijdlijn ${F.qz?2:tlItems().length}${F.qz?` · Vragen ${F.qz.items.length}`:''}. Samen ${(F.w.length*4)+F.m.length+(F.qz?2:tlItems().length)+(F.qz?F.qz.items.length:0)} punten. Je badge krijg je vanaf ${window.FIN_PASS||70}% van alle punten${F.qz?` én minstens ${Math.ceil(F.qz.items.length*0.6)} van de ${F.qz.items.length} vragen goed`:''}.</p>`:''}<div class="fsteps">${(F.qz?['Wie ben ik?','Koppelen','Tijdlijn','Vragen','Uitslag']:['Wie ben ik?','Koppelen','Tijdlijn','Uitslag']).map((x,k)=>{ const S=F.qz&&F.stage===3&&F.qz.i>=F.qz.items.length?4:F.stage; return (k===0&&!F.w.length)?'':`<span class="${S===k?'cur':S>k?'done':''}">${x}</span>`; }).join('')}</div>`;
   if(F.stage===1){
     const done=Object.keys(F.pairs).length===F.m.length;
     h+=`<p class="muted">${t==='kg'?'Zes schilderijen uit de cursus. Tik links een schilderij aan en dan rechts de stijl waar het bij hoort. Tik op ⤢ om een schilderij te vergroten.':(t==='ra'?'Zes werken uit de lessen. Tik links een werk aan en dan rechts het verhaal dat erbij hoort.':'Zes willekeurige symbolen uit de lessen. Tik links een symbool aan en dan rechts de juiste betekenis.')}</p>
@@ -16975,13 +16979,15 @@ function finalView(){
   } else if(F.qz&&F.qz.i<F.qz.items.length){ h+=finQzHTML(F);
   } else {
     const ms=Math.max(0,F.m.length-F.miss), wp=F.w.reduce((s,w)=>s+(w.pts||0),0), wmax=F.w.length*4, TL=tlState().end, tn=tlItems().length, ts0=TL&&!TL.skipped?TL.score:0, ts=F.qz?Math.round(ts0/Math.max(1,tn)*2):ts0, tsm=F.qz?2:tn, qs=F.qz?F.qz.sc:0, qn=F.qz?F.qz.items.length:0, tot=ms+wp+ts+qs, max=F.m.length+wmax+tsm+qn, pct=Math.round(tot/max*100);
-    const firstScore=!F.score; F.score={tot,max,pct}; if(!F.best||pct>F.best) F.best=pct; save(); const passNow=pct>=FIN_PASS, firstPass=passNow&&!F.passed; if(passNow) F.passed=1; save(); if(firstPass&&trackDone(t)) setTimeout(()=>{ try{ finBadgeModal(t); }catch(e){} },700); if(t==='basis'&&trackDone('basis')) setTimeout(kennerUnlockModal,900);
+    const firstScore=!F.score; F.score={tot,max,pct}; const qMin=F.qz&&qn?Math.ceil(qn*0.6):0, qOk=qs>=qMin; if(firstScore){ F.tries=(F.tries||0)+1; F.last=pct; } if(!F.best||pct>F.best) F.best=pct; const passNow=pct>=FIN_PASS&&qOk, firstPass=passNow&&!F.passed; if(passNow) F.passed=1; save(); if(firstPass&&trackDone(t)) finReward(t,'badge',700); if(t==='basis'&&trackDone('basis')) setTimeout(kennerUnlockModal,900);
     try{ voxLoad('guides'); }catch(e){}
-    if(trackDone(t)&&!(st.mile||{})[t+'|d']) setTimeout(()=>{ try{ courseDone(t,0); }catch(e){} },2600);
+    if(trackDone(t)&&F.passed&&!(st.mile||{})[t+'|d']) finReward(t,'course',2600);
     h+=`<div class="card center award">${finScene(t,pct)}<div class="eyebrow">Uitslag eindtoets</div><div class="score">${tot} / ${max}</div>
-      <table class="fin-tab" style="margin:10px auto;border-collapse:collapse;text-align:left;font-size:.92rem">${F.w.length?`<tr><td>Wie ben ik?</td><td style="padding-left:14px"><b>${wp}</b> van ${wmax} punten</td></tr>`:''}<tr><td>Koppelen</td><td style="padding-left:14px"><b>${ms}</b> van ${F.m.length} punten</td></tr><tr><td>Tijdlijn${F.qz?` <small class="muted">(${ts0} van ${tn} op de goede plek)</small>`:''}</td><td style="padding-left:14px"><b>${ts}</b> van ${tsm} punten</td></tr>${F.qz?`<tr><td>Vragen</td><td style="padding-left:14px"><b>${qs}</b> van ${qn} punten</td></tr>`:''}<tr style="border-top:1px solid rgba(255,255,255,.2)"><td><b>Totaal</b></td><td style="padding-left:14px"><b>${tot}</b> van ${max} punten = ${pct}%</td></tr></table><p class="muted" style="font-size:.85rem">Je badge krijg je vanaf ${FIN_PASS}% voor de hele eindtoets. ${pct>=FIN_PASS?(F.passed?'Gehaald.':''):'Nog niet gehaald: probeer het opnieuw, je krijgt dan andere vragen.'}</p>
-      <div class="tier ${pct>=90?'goud':pct>=60?'zilver':'brons'}">${pct}%${F.best>pct?` · beste: ${F.best}%`:''}</div>
-      <p style="margin-top:10px">${pct>=90?'Uitstekend! Je beheerst deze cursus.':pct>=60?'Mooi resultaat. Een paar symbolen kun je nog eens opfrissen.':'Kijk de lessen nog eens door en probeer het opnieuw: elke poging krijg je andere vragen.'}</p>
+      <table class="fin-tab" style="margin:10px auto;border-collapse:collapse;text-align:left;font-size:.92rem">${F.w.length?`<tr><td>Wie ben ik?</td><td style="padding-left:14px"><b>${wp}</b> van ${wmax} punten</td></tr>`:''}<tr><td>Koppelen</td><td style="padding-left:14px"><b>${ms}</b> van ${F.m.length} punten</td></tr><tr><td>Tijdlijn${F.qz?` <small class="muted">(${ts0} van ${tn} op de goede plek)</small>`:''}</td><td style="padding-left:14px"><b>${ts}</b> van ${tsm} punten</td></tr>${F.qz?`<tr><td>Vragen</td><td style="padding-left:14px"><b>${qs}</b> van ${qn} punten</td></tr>`:''}<tr style="border-top:1px solid rgba(255,255,255,.2)"><td><b>Totaal</b></td><td style="padding-left:14px"><b>${tot}</b> van ${max} punten = ${pct}%</td></tr></table><p class="muted" style="font-size:.85rem">Je badge krijg je vanaf ${FIN_PASS}% van alle punten${qMin?` én minstens ${qMin} van de ${qn} vragen goed`:''}. ${passNow?'Gehaald.':!qOk&&pct>=FIN_PASS?`Je hebt ${qs} van de ${qn} vragen goed: herkans alleen de vragen.`:F.passed?'Eerder al gehaald.':'Nog niet gehaald.'}</p>
+      <div class="tier ${pct>=90?'goud':pct>=60?'zilver':'brons'}">${pct}%</div>
+      <p class="muted" style="font-size:.85rem;margin:6px 0 0">Persoonlijk record: <b>${F.best}%</b> · Laatste poging: <b>${F.last||pct}%</b> · Pogingen: <b>${F.tries||1}</b></p>
+      ${F.qz&&!qOk?`<div class="row" style="justify-content:center;margin-top:10px"><button class="btn primary" onclick="finRetryQ()">Alleen de ${qn} vragen opnieuw</button></div>`:''}
+      <p style="margin-top:10px">${passNow?(pct>=90?'Uitstekend! Je beheerst deze cursus.':'Gehaald! Een paar onderdelen kun je nog eens opfrissen.'):!qOk?'De vragen over de werken zijn het belangrijkste deel. Herkans alleen die vragen: je andere punten blijven staan.':'Kijk de lessen nog eens door en probeer het opnieuw.'}</p>
       <div class="row" style="justify-content:center">${st.t==='basis'?`<button class="btn primary" onclick="chooseTrack('mix')">Door naar level 2: Deel 2 →</button><button class="btn" onclick="paths()">Of kies een specialisatie</button>`:`<button class="btn primary" onclick="paths()">Kies je volgende cursus →</button>`}<button class="btn small" onclick="hub()">Terug naar het hoofdmenu</button></div></div>`;
   }
   $(h+'</div>');
@@ -17103,7 +17109,7 @@ function home(){
         <div><div class="t">${R.title.replace(/^.*? — /,'')}</div><div class="s">${R.sub} · daarna: <i>${R.big.t}</i></div><div class="soon-tag">Binnenkort</div></div></div>` : `<div class="round" onclick="openRound(${r})">
         <div class="num">${['I','II','III','IV','V','VI','VII','VIII','IX','X'][r]}</div>
         <div><div class="t">${R.title.replace(/^.*? — /,'')}</div><div class="s">${R.sub}</div>${TRACKS[st.t].daily&&partLocked(st.t,r)?`<div class="j-note">🔒 ${roundOpenInfo(r-1).n?`Eerst les ${r} afmaken: nog ${roundOpenTxt(r-1)}`:'Na les '+r}</div>`:''}
-          <div class="jump">${R.q.map((q,i)=>`<button class="${i in res(r)?(res(r)[i]===q.c?'ok':'bad'):''}" onclick="event.stopPropagation();go(${r},{view:'q',i:${i}})">${i+1}</button>`).join('')}<span class="j-arr">→</span><button class="j-final ${bres(r)&&R.big.details.every((D,i)=>D.bonus||(i in bres(r)))?'ok':''}" onclick="event.stopPropagation();go(${r},{view:'big',bigStep:-1})">★ ${TRACKS[st.t].kgc?'Speurtocht':'Eindtoets'}</button></div><div class="j-note">${TRACKS[st.t].kgc?(R.proefRound?'Tien werken die je nog niet kent, daarna de speurtocht':'Opwarmen, stijlkaart, vragen en koppel, daarna de speurtocht'):(st.t==='kg'?'4 vragen':['genres','emblemen','handel','beeld','kenner','tech','hg','stijl'].includes(st.t)?R.q.length+' vragen':R.q.length+' symbolen')+', daarna de eindtoets'}: <i>${R.big.t}</i></div></div>
+          <div class="jump">${R.q.map((q,i)=>`<button class="${i in res(r)?(res(r)[i]===q.c?'ok':'bad'):''}" onclick="event.stopPropagation();go(${r},{view:'q',i:${i}})">${i+1}</button>`).join('')}<span class="j-arr">→</span><button class="j-final ${bres(r)&&R.big.details.every((D,i)=>D.bonus||(i in bres(r)))?'ok':''}" onclick="event.stopPropagation();go(${r},{view:'big',bigStep:-1})">★ ${TRACKS[st.t].kgc?'Speurtocht':'Meesterwerk'}</button></div><div class="j-note">${TRACKS[st.t].kgc?(R.proefRound?'Tien werken die je nog niet kent, daarna de speurtocht':'Opwarmen, stijlkaart, vragen en koppel, daarna de speurtocht'):(st.t==='kg'?'4 vragen':['genres','emblemen','handel','beeld','kenner','tech','hg','stijl'].includes(st.t)?R.q.length+' vragen':R.q.length+' symbolen')+', daarna het meesterwerk'}: <i>${R.big.t}</i></div></div>
         <span class="badge ${roundComplete(r)?'bdone':''}">${roundComplete(r)?`✓ klaar · ${roundScore(r)}/${R.q.length} goed`:roundDone(r)?`${roundDone(r)}/${R.q.length} gedaan`:'start'}</span>
       </div>`).join('')}
     </div>
@@ -18489,7 +18495,7 @@ function question(){ window.ROUND_END=false;
     ${Q.also.length&&!(FM&&FM.solo)?`<section class="also"><div class="also-h"><span>Ook te zien in</span>${Q.also.length>1?`<small>${Q.also.length} werken · veeg</small>`:''}</div>
       <div class="also-rail2">${Q.also.map(w=>`<figure class="aw" onclick="lb('${w.img}','${artLbCap(w)}')"><div class="aw-img"><img src="${P(w.img)}" data-pk="${w.img}" alt="${esc(w.t)}" loading="lazy">${favBtn({...w,where:whereOf(w.img,w.t)},true)}</div><figcaption><i>${w.t}</i><span>${w.a||''}</span>${w.n?`<p>${linkTerms(w.n,used)}</p>`:''}</figcaption></figure>`).join('')}</div></section>`:''}
     ${termBox(ids)}
-${nextBar(st.i<ROUNDS[st.r].q.length-1?'Volgende vraag →':(TR(st.r)&&TR(st.r).proefRound?'Bekijk je score ★':TRACKS[curT()].kgc?'Door naar de speurtocht ★':'Door naar de eindtoets ★'),'nav(1)',good,'nav(-1)')}`;
+${nextBar(st.i<ROUNDS[st.r].q.length-1?'Volgende vraag →':(TR(st.r)&&TR(st.r).proefRound?'Bekijk je score ★':TRACKS[curT()].kgc?'Door naar de speurtocht ★':'Door naar het meesterwerk ★'),'nav(1)',good,'nav(-1)')}`;
   }
   $(h+(a!==null?'':bottomNav())+'</div>'); fmtScroll(); qLayout();
 }
@@ -18505,7 +18511,7 @@ function big(){
     h += `<div class="mw-intro"><div class="mw-pic" onclick="lb('${B.img}','${artLbCap(B)}')"><img src="${P(B.img)}" data-pk="${B.img}" alt="${esc(B.t)}"><span class="mw-zoom">⤢ Inzoomen</span></div>
       <div class="mw-txt"><div class="mw-cap"><b>${B.a||''}</b><div class="meta"><i>${B.t||''}</i>${B.y?' ('+B.y+')':''}${artWhere(B)?` · ${artWhere(B)}`:''}</div></div>
       <p class="mw-lead">${B.intro}</p>
-      <div class="mw-meta"><span>🔍 ${n} details om te ontdekken</span>${(()=>{ const L=museumLink(B); return L.n==='Wikipedia'?`<a href="${wiki(B.s||(B.t+' '+(B.a||'')))}" target="_blank" rel="noopener">Meer op Wikipedia ↗</a>`:`<a href="${L.u}" target="_blank" rel="noopener">Bekijk bij ${L.n} ↗</a> · <a href="${wiki(B.s||(B.t+' '+(B.a||'')))}" target="_blank" rel="noopener">Wikipedia</a>`; })()}</div></div></div>
+      <div class="mw-meta"><span>🔍 Speurtocht: ${n} details</span>${(()=>{ const L=museumLink(B); return L.n==='Wikipedia'?`<a href="${wiki(B.s||(B.t+' '+(B.a||'')))}" target="_blank" rel="noopener">Meer op Wikipedia ↗</a>`:`<a href="${L.u}" target="_blank" rel="noopener">Bekijk bij ${L.n} ↗</a> · <a href="${wiki(B.s||(B.t+' '+(B.a||'')))}" target="_blank" rel="noopener">Wikipedia</a>`; })()}</div></div></div>
       ${nextBar('Start de speurtocht →','nav(1)',null)}`;
   } else if(st.bigStep<n){
     const D=B.details[st.bigStep], a=(st.bigStep in bres(st.r))?bres(st.r)[st.bigStep]:null;
@@ -20528,7 +20534,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612152050';
+const BUILD='202612152055';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -22433,13 +22439,20 @@ try{
 </script>
 <script>/* WERKPLAN 20-12: B01 B02 B03 B04 B05 B09 B10 B11 M H */
 try{
-window.FIN_PASS=60;
-window.finPassed=t=>{ const F=finalState(t); return !!F.score&&((F.best||F.score.pct||0)>=FIN_PASS); };
+window.FIN_PASS=70;
+window.finPassed=t=>{ const F=finalState(t); return !!F.passed; };
+/* Hertest bug 3: record, laatste poging en aantal pogingen blijven bewaard bij een nieuwe eindtoets */
+{ const _fn=finalNew; finalNew=function(){ const t=st.t, O=(st.final||{})[t]||{}; const keep={best:O.best,passed:O.passed,tries:O.tries,last:O.last}; const r=_fn.apply(this,arguments); try{ const N=st.final[t]; Object.keys(keep).forEach(k=>{ if(keep[k]!==undefined) N[k]=keep[k]; }); save(); }catch(e){} return r; }; }
+/* Hertest bug 1: alleen het vragendeel herkansen */
+window.finRetryQ=function(){ const t=st.t, F=finalState(t); F.qz=finQzBuild(t); F.score=null; F.stage=3; save(); finalView(); scrollTo(0,0); };
+/* Hertest bug 4: beloning alleen tonen zolang je nog in deze eindtoets bent; anders bewaren tot je terugkomt */
+window.finReward=function(t,kind,ms){ setTimeout(()=>{ if(st.t===t&&st.view==='final'){ try{ kind==='badge'?finBadgeModal(t):courseDone(t,0); }catch(e){} return; } st.rwq=st.rwq||{}; (st.rwq[t]=st.rwq[t]||[]); if(!st.rwq[t].includes(kind)) st.rwq[t].push(kind); save(); },ms); };
+{ const _h=home; home=function(...a){ const r=_h.apply(this,a); try{ const t=st.t, Q=(st.rwq||{})[t]; if(Q&&Q.length){ delete st.rwq[t]; save(); setTimeout(()=>{ if(st.t!==t) return; Q.forEach((k,i)=>setTimeout(()=>{ try{ k==='badge'?finBadgeModal(t):courseDone(t,0); }catch(e){} },i*600)); },300); } }catch(e){} return r; }; }
 window.FINQZ_CUR={
 maur:[
  {img:'p3c',meta:{img:'p3c',t:'Drinkende jongen (De smaak)',a:'Frans Hals',y:'ca. 1628'},p:'Kijk naar wat de jongen doet. Welk zintuig ligt het meest voor de hand?',o:['Gehoor','Smaak','Reuk'],c:1,e:'De jongen brengt een glas naar zijn mond: <b>proeven</b>. Het werk hoort bij een ronde reeks over de vijf zintuigen.'},
  {img:'h4c',meta:{img:'h4c',t:'De Ambassadeurs',a:'Hans Holbein de Jonge',y:'1533'},p:'Vooraan op de vloer ligt een vreemde, langgerekte vorm. Wat herken je als je die schuin van opzij bekijkt?',o:['Een luit','Een schedel','Een wereldbol'],c:1,e:'De vervormde vorm is een <b>schedel</b>. Van opzij, vanaf de juiste plek, wordt hij ineens herkenbaar.'},
- {img:'ma1',meta:{img:'ma1',t:'Meisje met de parel',a:'Johannes Vermeer',y:'ca. 1665'},p:'Kijk naar de houding van het meisje. Wat doet haar hoofd?',o:['Haar blik gaat naar een brief','Haar gezicht is precies in profiel','Haar hoofd draait over haar schouder naar ons toe'],c:2,e:'Ze <b>draait haar hoofd</b> over haar schouder naar de kijker. Die houding maakt het moment levendig, maar zegt op zich niets over wie ze was.'},
+ {img:'ma1',meta:{img:'ma1',t:'Meisje met de parel',a:'Johannes Vermeer',y:'ca. 1665'},p:'Waardoor lijkt het alsof je het meisje precies op het moment van omkijken betrapt?',o:['Door haar gedraaide houding, geopende lippen en directe blik','Door de symmetrische houding van haar schouders en haar gesloten mond','Door de gedetailleerde kamer die laat zien waar ze naartoe loopt'],c:0,e:'Het is de <b>combinatie</b>: het hoofd half over de schouder, de <b>lippen iets van elkaar</b> en de <b>blik recht op jou</b>. Er is geen omgeving: alleen een donkere achtergrond.'},
  {img:'mb2',meta:{img:'mb2',t:'Simeon in de tempel',a:'Rembrandt',y:'1631'},p:'Welk detail helpt je deze voorstelling als het bijbelverhaal van Simeon te herkennen?',o:['De lengte van zijn mantel','De oude man houdt een kind in zijn armen, in een tempel','Het licht op zijn voorhoofd'],c:1,e:'De combinatie van <b>plaats en handeling</b>: een oude man met het kind in de tempel. Ouderdom alleen is niet genoeg.'},
  {img:'ma4',meta:{img:'ma4',t:'Gezicht op Delft',a:'Johannes Vermeer',y:'ca. 1660–1661'},p:'Hoe trekt Vermeer je aandacht naar de toren van de Nieuwe Kerk?',o:['Met licht op de toren, tegenover donkere delen van de stad','Door de toren vooraan op de kade te zetten','Door alleen de toren in het water te laten spiegelen'],c:0,e:'De toren baadt in <b>zonlicht</b>, terwijl de voorgrond in de schaduw van de wolken ligt.'},
  {img:'mc5',meta:{img:'mc5',t:'Het leven van de mens',a:'Jan Steen',y:'ca. 1665'},p:'Waar vind je in dit schilderij de sterkste aanwijzing voor vergankelijkheid?',o:['Bij de papegaai','Bij de pijp van een volwassene','Bij de jongen met de zeepbel op de zolder'],c:2,e:'Bovenaan, achter het gordijn, blaast een jongen naast een schedel <b>zeepbellen</b>: het leven spat net zo snel uiteen.'},
@@ -22450,14 +22463,14 @@ maur:[
 ],
 hg:[
  {img:'hd3',meta:{img:'hd3',t:'De bocht in de Herengracht',a:'Jan van der Heyden',y:'1671–1672'},p:'De schilder van deze Gouden Bocht was ook uitvinder. Welke twee stedelijke voorzieningen hielp hij verbeteren?',o:['Drinkwater en riolering','Straatverlichting en brandbestrijding','Bruggen en sluizen'],c:1,e:'Jan van der Heyden ontwierp <b>straatlantaarns</b> en een betere <b>brandspuit</b> voor Amsterdam.'},
- {img:'he4',meta:{img:'he4',t:'De kunstgalerij van Jan Gildemeester',a:'Adriaan de Lelie',y:'1794–1795'},p:'Wat ondersteunt de lezing dat hier een kunstverzameling wordt getoond?',o:['Een schilder die één doek voltooit','Veel ingelijste werken dicht bij elkaar, bekeken door bezoekers','Een veilingmeester op een verhoging'],c:1,e:'De <b>inrichting</b> met wand-aan-wand schilderijen en de <b>bezoekers</b> die kijken geven de doorslag.'},
+ {img:'he4',meta:{img:'he4',t:'De kunstgalerij van Jan Gildemeester',a:'Adriaan de Lelie',y:'1794–1795'},p:'Wat vertelt de manier waarop de schilderijen zijn opgehangen over de verzamelcultuur van deze tijd?',o:['Verzamelaars toonden elk schilderij los, met veel lege wand eromheen','Een rijk gevulde wand liet de omvang, smaak en status van de verzamelaar zien','De schilderijen hingen strikt in volgorde van ontstaan'],c:1,e:'Wand aan wand, tot aan het plafond: zo liet een verzamelaar als <b>Jan Gildemeester</b> zien hoeveel hij bezat en hoe goed zijn <b>smaak</b> was. Ophangen op chronologie kwam pas in de 19e-eeuwse musea.'},
  {img:'hg3',meta:{img:'hg3',t:'De drie bruiden',a:'Jan Toorop',y:'1893'},p:'Welke drie begrippen horen bij de gebruikelijke lezing van de drie bruiden?',o:['Jeugd, volwassenheid en ouderdom','Geloof, hoop en liefde','Hemels, aards en hels'],c:2,e:'Links de <b>non</b> (hemels), in het midden de <b>menselijke bruid</b> (aards), rechts de bruid met de schedelketting (<b>hels</b>).'},
  {img:'hd5',meta:{img:'hd5',t:'Braziliaans landschap',a:'Frans Post',y:'17e eeuw'},p:'Frans Post reisde mee met Johan Maurits. In welk gebied was Johan Maurits gouverneur in dienst van de WIC?',o:['Nieuw-Nederland','De Kaapkolonie','Nederlands-Brazilië'],c:2,e:'Johan Maurits bestuurde <b>Nederlands-Brazilië</b> (1637–1644). Post schilderde er het landschap met suikerriet en molens.'},
  {img:'hc4a',meta:{img:'hc4a',t:'Catharina Hooft met haar min',a:'Frans Hals',y:'ca. 1620'},p:'Welk onderdeel leent zich het best voor een vergelijking met de kleding van volwassenen?',o:['De houding van de min','De kraag en de kostbare stof van het kind','De achtergrond'],c:1,e:'De <b>kanten kraag en de dure stof</b> tonen welstand. Een conclusie over alle kinderen gaat verder dan dit ene portret.'},
  {img:'rc3',meta:{img:'rc3',t:'Schuttersmaaltijd ter viering van de Vrede van Munster',a:'Bartholomeus van der Helst',y:'1648'},p:'Waaraan herken je hier specifiek een schuttersmaaltijd?',o:['Alleen aan de witte kragen','Aan de combinatie van een gedekte tafel en militaire tekens','Alleen aan het aantal mannen'],c:1,e:'De <b>tafel</b> wijst op een maaltijd; <b>wapens, vaandel en sjerpen</b> typeren de schutterij.'},
  {img:'ha3',meta:{img:'ha3',t:'De hooiwagen (middenpaneel)',a:'Jheronimus Bosch',y:'ca. 1510–1516'},p:'Welk gedrag maakt een lezing van de wagen als beeld van hebzucht aannemelijk?',o:['Mensen uit allerlei standen verdringen elkaar om hooi te grijpen','De boeren verdelen het hooi gelijk','De omstanders laten het hooi liggen'],c:0,e:'De betekenis ontstaat door wat mensen <b>doen</b>: arm en rijk vechten om iets dat niets waard is.'},
  {img:'rb3',meta:{img:'rb3',t:'Het zieke kind',a:'Gabriel Metsu',y:'ca. 1664–1666'},p:'Welk detail ondersteunt vooral de indruk van lichamelijke kwetsbaarheid?',o:['De richting van het licht op de wand','Het kind leunt slap tegen de moeder aan','Het formaat van het schilderij'],c:1,e:'De <b>slappe houding</b> van het kind vertelt het meest. Het kruisigingsschilderijtje aan de muur geeft daarna de context van troost.'},
- {img:'spw',meta:{img:'spw',t:'De Nederlandse Spreekwoorden',a:'Pieter Bruegel de Oude',y:'1559'},p:'Kunstenaars van CoBrA (opgericht in 1948) waardeerden volkse beeldtaal. Welke conclusie klopt chronologisch?',o:['Bruegel en CoBrA behoorden tot dezelfde groep','Een latere groep kan oudere volksmotieven waarderen','Bruegels werk is een reactie op CoBrA'],c:1,e:'Bruegel werkte in <b>1559</b>, CoBrA ontstond in <b>1948</b>. Alleen de latere groep kan de oudere bewonderen.'},
+ {img:'spw',meta:{img:'spw',t:'De Nederlandse Spreekwoorden',a:'Pieter Bruegel de Oude',y:'1559'},p:'Wat zouden kunstenaars van CoBrA aantrekkelijk kunnen vinden aan dit schilderij van Bruegel?',o:['De levendige volkscultuur, fantasie en ongewone figuren','De nauwkeurige toepassing van academische schoonheidsidealen','De strenge geometrische ordening van de voorstelling'],c:0,e:'CoBrA (1948) zocht het <b>spontane en volkse</b>: kindertekeningen, volkskunst, fantasiewezens. Bruegels krioelende dorp vol spreekwoorden past daar beter bij dan academische schoonheid of strakke geometrie.'},
  {img:'ha5',meta:{img:'ha5',t:'De opwekking van Lazarus',a:'Albert van Ouwater',y:'ca. 1445–1455'},p:'Wie maakte deze vijftiende-eeuwse opwekking van Lazarus, het vroegste Haarlemse schilderij dat we kennen?',o:['Rembrandt','Pieter Lastman','Albert van Ouwater'],c:2,e:'<b>Albert van Ouwater</b>, rond 1450. Rembrandt schilderde hetzelfde verhaal bijna twee eeuwen later.'}
 ]};
 const _sh=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
@@ -22465,9 +22478,70 @@ const shOpts=X=>{ const ok=X.o[X.c]; const o=_sh(X.o.slice()); return {...X,k:'a
 /* B02: geen verwante werken meer die het antwoord van een ander werk overnemen */
 window.finQzOwn=function(t){ const R=TRACKS[t].rounds, pool=[]; R.forEach((Rd,r)=>{ if(!Rd||Rd.soon) return; (Rd.q||[]).forEach((q,i)=>{ const F=((FMT_T[t]||[])[r]||{}).q||[]; const f=F[i]||'abc'; if(f!=='abc'||q.warmUp||q.learn||q.pairIds||!q.in||!q.in.img||!q.opts||q.opts.length<3||!q.question) return; if(/^Opwarmen/.test(q.question)) return; pool.push(q); }); });
   return _sh(pool).slice(0,10).map(q=>shOpts({img:q.in.img,meta:q.in,p:q.question,o:q.opts.slice(),c:q.c,e:q.exp||''})); };
-const _fqb=finQzBuild; finQzBuild=function(t){ try{ if(FINQZ_CUR[t]) return {items:_sh(FINQZ_CUR[t].slice()).map(shOpts),i:0,a:null,sc:0,lead:'Werken uit de lessen. Kijk goed: het antwoord zit in het schilderij.'};
+const _fqb=finQzBuild; finQzBuild=function(t){ try{ if(FINQZ_CUR[t]) return {items:_sh(FINQZ_CUR[t].slice()).map(shOpts),i:0,a:null,sc:0,lead:'Werken uit de lessen. Kijk goed en gebruik wat je in de lessen hebt geleerd. Sommige antwoorden ontdek je in het schilderij, andere haal je uit het verhaal erachter.'};
   const Y=typeof finQzSym==='function'?finQzSym(t):[]; if(Y.length) return {items:Y,i:0,a:null,sc:0};
   const O=finQzOwn(t); if(O.length>=5) return {items:O,i:0,a:null,sc:0,lead:'Vragen over werken uit de lessen.'}; return {items:[],i:0,a:null,sc:0}; }catch(e){ console.error(e); return _fqb(t); } };
+window.FIN_PAIRS={
+'maur|0|0':['Meisje met de parel','Een tronie: geen portret in opdracht'],
+'maur|0|1':['Het puttertje','Water ophalen met een emmertje'],
+'maur|0|2':['De stier','Levensgroot vee als trots van het land'],
+'maur|0|3':['Gezicht op Delft','Zonlicht op de Nieuwe Kerk'],
+'maur|0|4':['De man met de valk','Aristocratische status'],
+'maur|1|0':['Saul en David','Een koning die huilt bij harpmuziek'],
+'maur|1|1':['Simeon in de tempel','Een oude man die het kind herkent'],
+'maur|1|2':['Diana en haar nimfen','Een maansikkel boven het voorhoofd'],
+'maur|1|3':['Andromeda','Vastgeketend aan de rots, zonder redder'],
+'maur|1|4':['Oude vrouw en jongen met kaarsen','Licht doorgeven van oud aan jong'],
+'maur|2|0':['De oester','Verleiding en zinnelijkheid'],
+'maur|2|1':['De kam in Moederzorg','Het verwijderen van hoofdluis'],
+'maur|2|2':['Het onmogelijke boeket','Bloemen uit verschillende seizoenen'],
+'maur|2|3':['De lachende jongen','Een vrolijk type, geen portret'],
+'maur|2|4':['De zeepbel bij Jan Steen','Het leven is kort'],
+'hg|0|0':['Krakelingen in de marge','Een rijk versierd getijdenboek'],
+'hg|0|1':['Geertgen tot Sint Jans','Schilder bij de Sint-Jansridders'],
+'hg|0|2':['De hooiwagen','Iedereen grijpt naar wat niets waard is'],
+'hg|0|3':['De Sint-Elisabethsvloed','De ramp van 1421'],
+'hg|0|4':['Albert van Ouwater','Het vroegste Haarlemse schilderij'],
+'hg|1|0':['Cornelis Anthonisz','Amsterdam in vogelvlucht'],
+'hg|1|1':['Jan van Scorel','Schilderde voor de Utrechtse paus Adrianus VI'],
+'hg|1|2':['De eierdans','Het boerenleven als onderwerp'],
+'hg|1|3':['1566','De Beeldenstorm'],
+'hg|1|4':['De Vader des Vaderlands','Willem van Oranje'],
+'hg|2|0':['Frans Hals en de schutters','Een feestmaal van burgermilities'],
+'hg|2|1':['De Utrechtse caravaggisten','Licht en donker uit Rome'],
+'hg|2|2':['Saenredam','Gewitte kerken na de Reformatie'],
+'hg|2|3':['Meisje in het blauw','Een kind gekleed als kleine volwassene'],
+'hg|2|4':['De Nachtwacht','Een schutterij die in actie komt'],
+'hg|3|0':['Graftombe in de Nieuwe Kerk','Het graf van Willem van Oranje'],
+'hg|3|1':['Het kanonschot','De trots van de Hollandse vloot'],
+'hg|3|2':['Jan van der Heyden','Straatlantaarns en een betere brandspuit'],
+'hg|3|3':['Prinsjesdag','De verjaardag van prins Willem III'],
+'hg|3|4':['Johan Maurits als gouverneur','Nederlands-Brazilië'],
+'hg|4|0':['Cornelis Troost','De Hollandse Hogarth'],
+'hg|4|1':['Rachel Ruysch','Hofschilder in Düsseldorf'],
+'hg|4|2':['Jan van Huysum','Zijn technieken bleven geheim'],
+'hg|4|3':['De kunstgalerij van Gildemeester','Verzamelen als teken van smaak en status'],
+'hg|4|4':['Teylers Museum','Het oudste museum van Nederland'],
+'hg|5|0':['Koning Willem I','Verloor in 1830 het zuiden: België'],
+'hg|5|1':['Romantische winterlandschappen','Inspiratie uit de zeventiende eeuw'],
+'hg|5|2':['Jozef Israëls','Het harde vissersleven, met medeleven'],
+'hg|5|3':['Panorama Mesdag','Een rondgang van 360 graden'],
+'hg|5|4':['De Haagse School','Grijze luchten en Hollands licht'],
+'hg|6|0':['De zonnebloemen','Voor de kamer van Gauguin in Arles'],
+'hg|6|1':['Meisje in witte kimono','Het japonisme'],
+'hg|6|2':['De drie bruiden','Hemels, aards en hels'],
+'hg|6|3':['De slaapkamer','Rust voor de geest'],
+'hg|6|4':['De rode boom','Mondriaan vóór de abstractie'],
+'hg|7|0':['De grijze boom','Overgang naar abstractie'],
+'hg|7|1':['Rood, geel en blauw','Een universele beeldtaal'],
+'hg|7|2':['De diagonaal van Van Doesburg','Ruzie met Mondriaan'],
+'hg|7|3':['Jacoba van Heemskerck','Expressionisme in kleurvlakken'],
+'hg|7|4':['Broadway Boogie Woogie','Mondriaans ritme van New York']
+};
+(function(){ try{ Object.entries(FIN_PAIRS).forEach(([k,v])=>{ const [t,r,i]=k.split('|'); const q=TRACKS[t]&&TRACKS[t].rounds[+r]&&TRACKS[t].rounds[+r].q[+i]; if(q){ q.finName=v[0]; q.m=v[1]; } }); }catch(e){ console.error('finpairs',e); } })();
+
+try{ const W=(WHO_SETS.maur||[]).find(x=>x.opts&&x.opts[0]==='Simeon'); if(W) W.clues=['Ik wachtte in Jeruzalem op de vervulling van een goddelijke belofte en mocht een bijzonder kind in mijn armen houden.','Mij was beloofd dat ik niet zou sterven voor ik de Messias zag.','Ik ontmoette Maria en Jozef toen ze hun kind in de tempel kwamen opdragen.','Mijn lofzang begint met “Nu laat Gij, Heer, uw dienaar gaan in vrede”.']; }catch(e){}
+{ const _so=styleOf; styleOf=function(o){ try{ if(o&&/Mondriaan/.test(o.a||'')){ const y=parseInt(String(o.y||'').match(/\d{4}/)||0); if(y&&y<1911) return 'Luminisme'; if(y&&y<1917) return 'Overgang naar abstractie, onder invloed van het kubisme'; } }catch(e){} return _so.apply(this,arguments); }; }
 }catch(e){ console.error('werkplan1',e); }
 </script>
 <script>/* WERKPLAN 20-12: B03 B04 B05 – afgeronde les niet stilzwijgend wissen, verder = eerste open opdracht */
