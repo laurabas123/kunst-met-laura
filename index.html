@@ -1506,7 +1506,7 @@ html:not(.fs-k) body .fade:has(.fm-duo:not(.done)) .photo img{max-height:max(260
 .fm-four img[src*="m5.jpg"],.fm-four img[data-pk="m5"]{object-position:50% 100%!important}
 .fv-box{position:absolute;border:3px solid #f2c75c;border-radius:10px;box-shadow:0 0 0 2px rgba(0,0,0,.45),0 0 18px rgba(242,199,92,.55);pointer-events:none}
 </style>
-</head>
+<style>.intro-stage .ch-t{font-size:clamp(22px,6.6vw,48px)!important;line-height:1.08;overflow-wrap:break-word;max-width:72%;margin-left:auto!important;margin-right:auto!important}.intro-stage .wa-hint{display:none}</style></head>
 <body>
 <div class="wrap" id="app"></div>
 
@@ -7690,10 +7690,11 @@ function storyOpen(id){ { const P0=PRE_LIST.find(x=>x.id===id); if(P0){ auLeave(
   </div>`); }
 function storyPlay(id,c){ voxLoad(id); auResume(); STQ={id,c,b:0,ans:{},intro:true}; st.view='story'; storyIntro(); }
 /* hoofdstuk-opening: gordijn open, titel, jaartal */
+function introWall(S,bg){ try{ let h=wallArtHTML(bg,S,STQ.c,0); if(h) return h; const n=(S.chapters[STQ.c].beats||[]).length; for(let b=1;b<n;b++){ if(storySceneState(S,STQ.c,b).bg!==bg) break; h=wallArtHTML(bg,S,STQ.c,b); if(h) return h; } const old=window.STIMG; window.STIMG=1; try{ h=wallArtHTML(bg,S,STQ.c,0); }finally{ window.STIMG=old; } return h||''; }catch(e){} return ''; }
 function storyIntro(){ const S=storyById(STQ.id), C=S.chapters[STQ.c]; const first=storySceneState(S,STQ.c,0);
   { const tr=musTrackFor(STQ.id,first.mood); if(tr){ auStopMusic(); musPlay(tr); } else { try{ musStop(); }catch(e){} auMood(first.mood); } } sfx('sting');
   $(`<div class="storyv"><div class="hdr"><button class="chip" onclick="STQ=null;storyOpen('${S.id}')">‹ ${S.t}</button><button class="chip snd-btn" onclick="soundPanel()">${auOn()?'🔊':'🔇'}</button></div>
-    <div class="stage intro-stage" onclick="storyStart()"><div class="s-bg">${bgFor(S,first.bg)}</div>
+    <div class="stage intro-stage" onclick="storyStart()"><div class="s-bg">${bgFor(S,first.bg)}${introWall(S,first.bg)}</div>
       <div class="curtain cl"></div><div class="curtain cr"></div>
       <div class="ch-card"><div class="eyebrow">${S.pre?(S.secs?'Introductie · '+S.secs+' seconden':'Voorkenniscursus · '+(S.min===1?'15 seconden':(S.min||3)+' minuten')):'Hoofdstuk '+(STQ.c+1)+' van '+S.chapters.length}</div><div class="serif ch-t">${C.t}</div><div class="ch-y">${C.y||''}</div><div class="ch-fig">${scSVG(S.who,0,false,true)}</div></div></div>
     <div class="s-ctrl one"><button class="btn primary big" onclick="storyStart()">${S.pre?'Start ▶':'Start het hoofdstuk ▶'}</button></div>${auOn()?`<p class="center muted small" style="margin-top:8px">🔊 Met muziek en geluid. Hoor je niets? Zet het volume hoger.</p>`:`<p class="center muted small" style="margin-top:8px">🔇 Geluid staat uit. Tik rechtsboven op 🔇 om het aan te zetten.</p>`}</div>`);
@@ -20527,7 +20528,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612152035';
+const BUILD='202612152050';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
