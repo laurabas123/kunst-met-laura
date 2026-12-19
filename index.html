@@ -6431,7 +6431,7 @@ SC.hera = {name:'Hera', hairStyle:'bun', hair:'#3a2618', hat:'crown', hatC:'#d7b
 SC.napoleon = {name:'Napoleon Bonaparte', male:1, hairStyle:'short', hair:'#3a2618', hat:'bicorne', hatC:'#141414', coat:'#1f2f6e', coatSh:'#142050', cuff:'#f4efe4', hose:'#f1ece2', collar:'jabot', chain:1};
 SC.ripa = {name:'Cesare Ripa', male:1, hairStyle:'short', hair:'#3a2a1e', hairDk:'#22160e', beard:'full', hat:'cap', hatC:'#141414', coat:'#24202a', coatSh:'#141218', cuff:'#f4efe4', hose:'#141218', collar:'white'};
 SC.galileo = {name:'Galileo Galilei', male:1, hairStyle:'short', hair:'#cfc9bf', beard:'full', coat:'#2a2420', coatSh:'#1a1612', cuff:'#e9dfcc', hose:'#1a1612', collar:'shirt'};
-const scSVG = (id,size,head,clap,emo) => id==='laura' ? lauraSVG(size,head,clap) : charSVG(emo?Object.assign({},SC[id],{emo}):SC[id], size, head, clap, 'stand');
+const scSVG = (id,size,head,clap,emo) => id==='laura' ? lauraSVG(size,head,clap) : id==='gala' ? lauraSVG(size,head,clap,true) : charSVG(emo?Object.assign({},SC[id],{emo}):SC[id], size, head, clap, 'stand');
 
 /* ---------- decors ---------- */
 const BG = (()=>{ const W=360,H=440; const sv=(inner,sky)=>`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
@@ -17106,7 +17106,7 @@ function home(){
 function tlCard(mode){ const S=tlState(), n=tlItems().length, r=S[mode]; const ok=r&&!r.skipped;
   if(mode==='end' && !trackDone(st.t)) return `<div class="round soon tlcard"><div class="num">🕰️</div><div><div class="t">Eindtijdlijn</div><div class="s">Wordt beschikbaar als je alle vier de lessen van deze cursus hebt afgerond.</div></div></div>`;
   return `<button class="round resume tlcard" onclick="tlWork=null;st.r=0;timeline('${mode}')"><div class="num">🕰️</div><div><div class="t">${mode==='start'?'Starttijdlijn':'Eindtijdlijn'}</div><div class="s">${ok?`${r.score} van ${n} goed${mode==='end'&&S.start&&!S.start.skipped?` (begin: ${S.start.score})`:''} · tik om opnieuw te doen`:mode==='start'?'Zet de schilderijen van deze cursus op volgorde, vóór je begint':'Dezelfde tijdlijn als aan het begin: hoeveel ben je gegroeid?'}</div></div>${ok?`<span class="badge">${r.score}/${n}</span>`:''}</button>`; }
-function openRound(r){ if(ROUNDS[r].soon) return; { const F=st.t==='kg'&&PRE_LIST.find(x=>x.pre==='kg'&&x.les===r&&r>0); if(F&&!partLocked(st.t,r)&&!(st.film||{})[F.id]&&!Object.keys(res(r)).length){ st.film=st.film||{}; st.film[F.id]=1; save(); storyEnsure(); return storyPlay(F.id,0); } } if(r===0&&PRE_OF(st.t)&&!(st.pre||{})[st.t]&&!Object.keys(res(0)).length) return preOffer();  const i=[...ROUNDS[r].q.keys()].find(k=>!(k in res(r))); if(i!==undefined) return go(r,{view:'q',i}); const n=ROUNDS[r].big.details.length; const b=[...Array(n).keys()].find(k=>!(k in bres(r))); go(r,{view:'big',bigStep:b===undefined?(Object.keys(bres(r)).length?n:-1):b}); }
+function openRound(r){ if(ROUNDS[r].soon) return; { const F=(st.t==='kg'||st.t==='ra')&&PRE_LIST.find(x=>x.pre===st.t&&x.les===r&&(r>0||st.t==='ra')); if(F&&!partLocked(st.t,r)&&!(st.film||{})[F.id]&&!Object.keys(res(r)).length){ st.film=st.film||{}; st.film[F.id]=1; if(st.t==='ra'&&r===0){ st.pre=st.pre||{}; st.pre.ra=1; } save(); storyEnsure(); return storyPlay(F.id,0); } } if(r===0&&PRE_OF(st.t)&&!(st.pre||{})[st.t]&&!Object.keys(res(0)).length) return preOffer();  const i=[...ROUNDS[r].q.keys()].find(k=>!(k in res(r))); if(i!==undefined) return go(r,{view:'q',i}); const n=ROUNDS[r].big.details.length; const b=[...Array(n).keys()].find(k=>!(k in bres(r))); go(r,{view:'big',bigStep:b===undefined?(Object.keys(bres(r)).length?n:-1):b}); }
 function resetRound(r){ st.results[K(r)]={}; st.bigRes[K(r)]={}; go(r,{view:'q',i:0}); }
 function resetAll(){ st.results={}; st.bigRes={}; resumeFrom=null; home(); }
 
@@ -20512,7 +20512,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151720';
+const BUILD='202612151740';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -20858,7 +20858,7 @@ function warmEnd(){ const W=SWQ; SWQ=null; if(!W) return; (st.warmDone||(st.warm
       const sub=dn?'Voltooid'+lrSafe(()=>' · '+trackTier(t),''):!open?lrLock(t):d||cur?d+' van '+n+' lessen'+(nx>=0?' · volgende: '+lrLes(t,nx):''):n+' lessen';
       return `<button class="lr-dl ${!open&&!dn?'lk':''}" onclick="${open||dn?`chooseTrack('${t}')`:`chooseTrack('${t}')`}"><span class="lr-dot ${dn?'done':cur?'cur':''}">${dn?'✓':lab}</span><span class="lr-tx"><b>${nm}</b><span>${sub}</span></span>${cur&&!dn?'<span class="lr-tag">Nu</span>':''}</button>`; }).join('');
     const cnx=c?lrNext(c):-1;
-    const extra=T.id==='royal'?`<div class="rg-head"><div class="rg-hl">${lauraSVG(62,true,false,true)}</div><div><b>Laura’s favoriete kunst</b><small>Rond een module af en de volgende gaat meteen open.</small><div class="rg-hb"><button class="chip" onclick="royalCertsModal()">🏅 Eregalerij</button><button class="chip" onclick="royalGala(true)">▶ Laura’s felicitatie</button></div></div></div>`:T.id==='kg'?lrSafe(()=>(window.kgFinCard?kgFinCard():'')+(window.oefCard?oefCard():''),''):'';
+    const extra=T.id==='royal'?`<div class="rg-head"><div class="rg-hl">${lauraSVG(62,true,false,true)}</div><div><b>Laura’s favoriete kunst</b><small>Rond een module af en de volgende gaat meteen open.</small><div class="rg-hb"><button class="chip" onclick="royalCertsModal()">🏅 Eregalerij</button><button class="chip" onclick="royalGala(true)">▶ Laura’s felicitatie</button><button class="chip" onclick="preStart('ra')">🎬 Intro Royal Art</button></div></div></div>`:T.id==='kg'?lrSafe(()=>(window.kgFinCard?kgFinCard():'')+(window.oefCard?oefCard():''),''):'';
     const intro=T.id==='symb'&&c&&DEEL_CHAIN.includes(c)?' Je bent bij deel '+(DEEL_CHAIN.indexOf(c)+1)+'.':T.id==='kg'&&c?' Je bent bij '+TRACKS[c].title.toLowerCase()+'.':'';
     return `<div class="lr">
       <div class="hdr" style="margin-top:4px"><button class="chip" onclick="leerTopicSet(null);paths();window.scrollTo(0,0)">‹ Leren</button></div>
@@ -22212,6 +22212,63 @@ try{ (function(){
   try{ royalAddGroup(); }catch(e){}
 })(); }catch(e){ console.error('ROYALART',e); }
 /* ROYALART end */
+/* ROYALFILM: intro en lesovergangen voor Royal Art */
+try{ (function(){
+  const A=(k,t,a,y,x)=>({art:'P:'+k,t,a,yr:y,x});
+  const L=[
+  { id:'pre_ra0', mood:'court', pre:'ra', les:0, t:'Royal Art', sub:'Hoe laat je zien dat je macht hebt?', yrs:'1600–1900', who:'gala', col:'#3a2a1a', secs:40,
+    intro:'', outro:'Onthoud die ene vraag: <b>wat wil dit schilderij dat ik geloof?</b> We beginnen in Florence, bij Maria de’ Medici.',
+    chapters:[{ t:'Royal Art', y:'1600–1900', end:'', beats:[
+      {bg:'gallery', wall:['P:rm_marseille','P:rv_jupiter','P:ra_eugenie'], in:'gala', at:'c', s:'gala', x:'Welkom in <b>Royal Art</b>, mijn favoriete zaal. Hier draait alles om één vraag: <b>hoe laat je zien dat je macht hebt?</b>'},
+      {s:'gala', x:'Koningen hadden geen Instagram. Ze hadden <b>schilders</b>. Elk portret in deze module is een boodschap: kijk eens hoe groot ik ben.'},
+      {s:'gala', x:'We reizen in <b>zeven lessen</b> door drie eeuwen pracht. Eerst de <b>goden</b>, dan de <b>hoven</b>, dan de <b>vrouwen</b> die de mode maakten, en tot slot het <b>nieuwe geld</b>.'},
+      A('rm_marseille','De aankomst van Maria de’ Medici in Marseille','Peter Paul Rubens','1622–1625','Les 1: <b>Maria de’ Medici</b> laat zich door Rubens schilderen als godin.'),
+      A('ra_oranjez','De Oranjezaal in Huis ten Bosch','Jacob Jordaens en anderen','1648–1652','Les 2 en 3: de <b>Oranjes</b> en <b>Versailles</b> doen haar na en proberen elkaar te overtreffen.'),
+      A('ra_vanloon','Het huwelijk van Willem van Loon en Margaretha Bas','Jan Miense Molenaer','1637','Les 4: de rijke <b>Amsterdammers</b>. Geen koning, wel een hof in het klein.'),
+      A('ra_maant','Marie-Antoinette en haar kinderen','Élisabeth Vigée Le Brun','1787','Les 5: <b>Marie-Antoinette</b>, Sisi en Eugénie. Koninginnen als icoon.'),
+      A('rs_charpentier','Madame Georges Charpentier en haar kinderen','Pierre-Auguste Renoir','1878','Les 6: Parijs rond 1880, waar geld de goden vervangt. En in les 7 sluiten we af met een <b>galabal</b>.')
+    ]}]},
+  { id:'pre_ra1', mood:'court', pre:'ra', les:1, t:'Naar de Oranjes', sub:'Van Rubens’ goden naar Den Haag', yrs:'1625–1660', who:'gala', col:'#3a2a1a', secs:20,
+    intro:'', outro:'Let in deze les op het moment dat een familie <b>koninklijk</b> wordt.',
+    chapters:[{ t:'Les 2 · Het Huis van Oranje', y:'1625–1660', end:'', beats:[
+      {bg:'court', in:'gala', at:'c', s:'gala', x:'Van Parijs naar <b>Den Haag</b>. Rubens schilderde goden voor een koningin. Amalia van Solms wil precies dat voor de Oranjes: een stadhoudersfamilie die eruitziet als een koningshuis.'},
+      A('ra_oranjez','De Oranjezaal in Huis ten Bosch','Jacob Jordaens en anderen','1648–1652','Na de dood van haar man laat zij een hele zaal beschilderen: goden, lauweren, een triomftocht. Herken je de taal van Rubens?')
+    ]}]},
+  { id:'pre_ra2', mood:'court', pre:'ra', les:2, t:'Naar Versailles', sub:'De zon en zijn tegenstander', yrs:'1650–1715', who:'gala', col:'#3a2a1a', secs:20,
+    intro:'', outro:'Twee hoven, één wedstrijd in pracht. Kijk wie wie afkijkt.',
+    chapters:[{ t:'Les 3 · Versailles en de hoven van Europa', y:'1650–1715', end:'', beats:[
+      {bg:'versailles', in:'gala', at:'l', s:'gala', x:'De Oranjes wilden koninklijk <b>lijken</b>. Lodewijk XIV hoefde dat niet. Hij <b>was</b> de zon.'},
+      {in:'louissun', at:'r', s:'louissun', x:'Wie mij schildert, schildert Frankrijk. Als Jupiter, als Apollo, als de zon zelf.'},
+      {s:'gala', x:'En let op <b>Willem III</b>: de Oranjeprins uit les 2 wordt zijn grootste tegenstander. Daarna kijken we ook naar Spanje en Engeland.'}
+    ]}]},
+  { id:'pre_ra3', mood:'court', pre:'ra', les:3, t:'Naar Amsterdam', sub:'Een hof zonder koning', yrs:'1630–1680', who:'gala', col:'#3a2a1a', secs:20,
+    intro:'', outro:'Kijk niet alleen <b>wat</b> ze dragen, maar ook <b>hoe</b>.',
+    chapters:[{ t:'Les 4 · Van Loon en de Amsterdamse elite', y:'1630–1680', end:'', beats:[
+      {bg:'amsterdam', in:'gala', at:'c', s:'gala', x:'Terug naar Holland. Hier geen koning, maar kooplieden die rijker zijn dan menige vorst. Zij nemen de pracht van het hof over, maar dragen die <b>ingetogen</b>: zwart, kant en parels.'},
+      A('ra_vanloon','Het huwelijk van Willem van Loon en Margaretha Bas','Jan Miense Molenaer','1637','Een bruiloft als verbond tussen twee families. Precies zoals bij de koningen uit les 1 tot en met 3.')
+    ]}]},
+  { id:'pre_ra4', mood:'court', pre:'ra', les:4, t:'Naar de koninginnen', sub:'Het portret als imago', yrs:'1580–1870', who:'gala', col:'#3a2a1a', secs:20,
+    intro:'', outro:'Vraag je bij elke vorstin af: welk <b>imago</b> wil zij hier neerzetten?',
+    chapters:[{ t:'Les 5 · Koninginnen en keizerinnen', y:'1580–1870', end:'', beats:[
+      {bg:'palace', in:'gala', at:'c', s:'gala', x:'Na de burgers gaan we terug naar het hof. Nu kijken we naar de <b>vrouwen</b>. Een koningin moest vaak niet machtig lijken, maar <b>moeder</b>. Of juist een modeicoon.'},
+      A('ra_maant','Marie-Antoinette en haar kinderen','Élisabeth Vigée Le Brun','1787','Dit portret moest de reputatie van Marie-Antoinette redden. Lukte dat? Dat ontdek je in deze les.')
+    ]}]},
+  { id:'pre_ra5', mood:'court', pre:'ra', les:5, t:'Naar Parijs', sub:'Nieuw geld', yrs:'1830–1900', who:'gala', col:'#3a2a1a', secs:20,
+    intro:'', outro:'Nieuw geld wil er net zo deftig uitzien als oud geld. Zie je hoe?',
+    chapters:[{ t:'Les 6 · Society en nieuw geld', y:'1830–1900', end:'', beats:[
+      {bg:'paris', in:'gala', at:'c', s:'gala', x:'Rond 1880 zijn er geen goden meer nodig. Geld, mode en een jurk van Worth zeggen genoeg. Het hof is verhuisd naar de <b>salons van Parijs</b>.'},
+      A('rs_charpentier','Madame Georges Charpentier en haar kinderen','Pierre-Auguste Renoir','1878','De vrouw van een uitgever, geschilderd als een vorstin in haar eigen salon.')
+    ]}]},
+  { id:'pre_ra6', mood:'court', pre:'ra', les:6, t:'Het galabal', sub:'Terug bij de goden', yrs:'1670', who:'gala', col:'#3a2a1a', secs:20,
+    intro:'', outro:'Gebruik alles wat je weet. Wie is wie, en wat wil dit schilderij dat je gelooft?',
+    chapters:[{ t:'Les 7 · Het galabal', y:'1670', end:'', beats:[
+      {bg:'versailles', in:'gala', at:'c', s:'gala', x:'En dan het <b>galabal</b>. We eindigen waar we begonnen: bij de <b>goden</b>. Van Maria de’ Medici tot Madame Charpentier heb je gezien hoe macht zich liet schilderen.'},
+      A('rv_nocret','De familie van Lodewijk XIV als goden van de Olympus','Jean Nocret','1670','Een hele koninklijke familie op de Olympus. Dit is de crème de la crème.')
+    ]}]}
+  ];
+  L.forEach(x=>{ if(!PRE_LIST.find(y=>y.id===x.id)) PRE_LIST.push(x); });
+})(); }catch(e){ console.error('ROYALFILM',e); }
+
 /* Royal Art eindtoets: eigen koppelparen (werk -> verhaal) */
 try{ const RAF={rm_opvoeding:['De opvoeding van Maria','Wijsheid, kunst en welsprekendheid als leraren'],rm_lyon:['De ontmoeting in Lyon','Een huwelijk als dat van Jupiter en Juno'],rm_apo:['De apotheose van Hendrik IV','Een moord, en een vrouw krijgt de macht'],rm_juliers:['Maria bij Gulik','Een overwinning waar zij niet bij was'],ra_amalia:['Amalia van Solms','Parels als familiekapitaal'],ra_w2mary:['Willem II en Maria Stuart','Oranje trouwt in een koningshuis'],ra_mary:['Mary Stuart','Later koningin van drie rijken'],rv_jupiter:['Lodewijk XIV als Jupiter','De opstand van de adel verslagen'],rv_infblauw:['Infanta in het blauw','Een portret voor een verloofde in Wenen'],ra_hmancini:['Hortense Mancini','Op de vlucht in mannenkleren'],ra_kwab:['De zilveren kwabkan','Om te bewonderen, niet om te schenken'],ra_hortense:['Hortense de Beauharnais','Moeder van een latere keizer'],ra_eugenie:['Keizerin Eugénie','Bewonderaar van Marie-Antoinette'],ra_madx:['Madame X','Een schandaal om één bandje'],ra_bertin:['Monsieur Bertin','De macht van de nieuwe burgerij'],rs_bal:['Tissots bal','Elke ruche precies geschilderd'],rq_sisi:['Keizerin Sisi','Diamanten sterren in het haar'],ra_mtrip:['Maria Trip','Rijkdom, ingetogen gedragen']};
   TRACKS.ra.rounds.forEach(R=>(R.q||[]).forEach(q=>{ const k=q.in&&q.in.img; if(RAF[k]&&!q.warmUp){ q.finName=RAF[k][0]; q.m=RAF[k][1]; } })); }catch(e){}
@@ -22231,8 +22288,8 @@ try{ (function(){
     return {symb:s,kg:k,hg:h,spec:sp.length>0,specT:sp[0]||null,n:[s,k,h,sp.length>0].filter(Boolean).length}; };
   window.royalEarned=()=>!!(st.royal&&st.royal.at);
   window.royalOpen=()=>royalEarned()||!!st.beta||!!st.royalPreview;
-  try{ const o=new URLSearchParams(location.search).get('open'); if(o==='royal'||o==='gala'){ st.royalPreview=1; try{ save(); }catch(e){}
-      addEventListener('load',()=>setTimeout(()=>{ try{ addGroup(); if(o==='gala') royalGala(true); else { leerTopicSet('royal'); paths(); scrollTo(0,0); } history.replaceState(null,'',location.pathname); }catch(e){ console.error('royal link',e); } },1400)); } }catch(e){}
+  try{ const o=new URLSearchParams(location.search).get('open'); if(o==='royal'||o==='gala'||o==='raintro'){ st.royalPreview=1; try{ save(); }catch(e){}
+      addEventListener('load',()=>setTimeout(()=>{ try{ addGroup(); if(o==='raintro'){ try{ preStart('ra'); }catch(e){} } else if(o==='gala') royalGala(true); else { leerTopicSet('royal'); paths(); scrollTo(0,0); } history.replaceState(null,'',location.pathname); }catch(e){ console.error('royal link',e); } },1400)); } }catch(e){}
   window.royalTrackOpen=t=>{ if(!royalOpen()) return false; const i=RT.indexOf(t); if(i<=0) return true; if(st.beta) return true; return !!TRACKS[RT[i-1]]&&trackDone(RT[i-1]); };
 
   /* groep in het cursusoverzicht */
@@ -22291,7 +22348,7 @@ try{ (function(){
       const miss=[!R.symb&&'Symboliek in de kunst',!R.kg&&'Kunstgeschiedenis',!R.hg&&'Hollandse glorie',!R.spec&&'een specialisatie'].filter(Boolean).join(', ');
       host.insertAdjacentHTML('beforeend',`<div class="rg-teaser"><span>🔒</span><div><b>Hier wacht iets bijzonders</b><small>Rond nog af: ${miss}.</small></div></div>`); }catch(e){} };
   /* uitleg en eregalerij boven de royal-tegels */
-  try{ W('paths',o=>function(...a){ addGroup(); const r=o.apply(this,a); try{ if(routeTab==='royal'&&!document.querySelector('.rg-head')){ const t=document.querySelector('.tiles'); if(t) t.insertAdjacentHTML('beforebegin',`<div class="rg-head"><div class="rg-hl">${lauraSVG(62,true,false,true)}</div><div><b>Laura’s favoriete kunst</b><small>De modules gaan één voor één open: begin met Royal Art.</small><div class="rg-hb"><button class="chip" onclick="royalCertsModal()">🏅 Eregalerij</button><button class="chip" onclick="royalGala(true)">▶ Laura’s felicitatie</button></div></div></div>`); } }catch(e){} return r; }); }catch(e){ console.error('royal paths',e); }
+  try{ W('paths',o=>function(...a){ addGroup(); const r=o.apply(this,a); try{ if(routeTab==='royal'&&!document.querySelector('.rg-head')){ const t=document.querySelector('.tiles'); if(t) t.insertAdjacentHTML('beforebegin',`<div class="rg-head"><div class="rg-hl">${lauraSVG(62,true,false,true)}</div><div><b>Laura’s favoriete kunst</b><small>De modules gaan één voor één open: begin met Royal Art.</small><div class="rg-hb"><button class="chip" onclick="royalCertsModal()">🏅 Eregalerij</button><button class="chip" onclick="royalGala(true)">▶ Laura’s felicitatie</button><button class="chip" onclick="preStart('ra')">🎬 Intro Royal Art</button></div></div></div>`); } }catch(e){} return r; }); }catch(e){ console.error('royal paths',e); }
 })(); }catch(e){ console.error('ROYALCORE',e); }
 /* ROYALCORE end */
 </script>
