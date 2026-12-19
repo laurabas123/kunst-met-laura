@@ -1500,6 +1500,7 @@ html:not(.fs-k) body .fade:has(.fm-duo:not(.done)) .photo img{max-height:max(260
 @keyframes mfspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion: reduce){.badge-big.pop .mf,.grand-big.pop .mf,.badge-big.pop .mf::after,.grand-big.pop .mf::after,.award::before{animation:none!important}}
 @media (min-width:900px){ body .fade.wstack.wstack:has(>.photo),body .fade.wstack.wstack:has(>.mini>.photo),body .fade.wstack.wstack{grid-template-columns:1fr!important;max-width:1180px;margin-inline:auto} .fade.wstack>*{min-width:0} .fade.wstack .photo{width:fit-content!important;max-width:100%!important;margin:0 auto!important;overflow:visible!important} .fade.wstack .photo img.art-wstack.art-wstack{width:auto!important;max-width:100%!important;height:auto!important;max-height:56svh!important;min-height:0!important;display:block} .fade.wstack>*:not(:first-child){width:100%;max-width:860px;margin-inline:auto} }
+@media (min-width:900px){ body .tiles{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))!important;gap:14px!important} body .tiles .tile{padding:10px 10px 12px!important;min-width:0} body .tiles .tile .tn{font-size:.95rem!important;margin-top:6px} body .tiles .tile .tm{font-size:.78rem!important} body .tiles .tile .now{font-size:.62rem!important} }
 </style>
 </head>
 <body>
@@ -17505,7 +17506,8 @@ window.buildPB2=function(){ try{ (function(){
   window.PB_FILMS2=[{ id:'pb2f_1', mood:'renaissance', pre:'pb2', les:0, t:'Deel 2 · Waar komt het symbool vandaan?', sub:'Introductie in 30 seconden', yrs:'', who:'laura', col:'#3a3050', min:1, secs:30, intro:'', outro:'Onthoud: mythologie, Bijbel, natuur en allegorie.',
     chapters:[{ t:'Deel 2 · Waar komt het symbool vandaan?', y:'', end:'', beats:[
       {bg:'mus_ren', mus:'josquin', wall:['P:yB','P:oB','P:pB'], in:'laura', at:'c', s:'laura', x:'Welkom in deel 2! Je kunt nu kijken en lezen. Maar waar komen al die symbolen eigenlijk vandaan?'},
-      {s:'laura', x:'Uit vier bronnen: de mythologie, de Bijbel en de heiligen, de natuur, en de allegorie, waarin een idee een mens wordt.'},
+      {s:'laura', x:'Bijna altijd uit een van deze vier bronnen: de <b>mythologie</b>, de <b>Bijbel en de heiligen</b>, de <b>natuur</b> en de <b>allegorie</b>.'},
+      {s:'laura', x:'Allegorie klinkt ingewikkeld, maar is het niet: een idee, zoals de liefde of de tijd, krijgt de gedaante van een mens.'},
       {s:'laura', x:'Elke les één bron. Aan het eind wacht een zoekplaat vol verborgen boodschappen. Kom mee!'}]}]}];
   PRE_LIST.push(...window.PB_FILMS2);
   const _orQ=window.openRound; window.openRound=function(r,...a){ const t=st.t; if(t==='pb2'){ st.pre=st.pre||{}; if(!st.pre.pb2) st.pre.pb2='film'; if(r===0&&!(st.film||{}).pb2f_1&&!Object.keys(res(r,t)||{}).length){ st.film=st.film||{}; st.film.pb2f_1=1; save(); try{ storyEnsure(); }catch(e){} return storyPlay('pb2f_1',0); } } return _orQ.call(this,r,...a); };
@@ -20514,7 +20516,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151830';
+const BUILD='202612151840';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
