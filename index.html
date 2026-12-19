@@ -7846,39 +7846,39 @@ const FMT_T={mix:{
      btap:{2:{x:65,y:15,r:7,boxes:[[51,3,79,27]],p:'Ergens hangt het teken van de verdreven Habsburgers: een <b>dubbelkoppige adelaar</b>. Waar? Tik erop.'}}}
 }};
 FMT_T.mix[4]={q:['tf','tap','abc','cmp','tf','abc','pair'], b:['tf','abc','tf','abc','tf'],
-  qtap:{1:{x:56,y:66,r:6,boxes:[[49,59,63,73]],p:'Elizabeth draagt een sieraad met een vogel die zijn jongen voedt. <b>Waar?</b> Tik erop.'}}, btap:{}};
+  qtap:{1:{x:56,y:66,r:6,boxes:[[49,59,63,73]],p:'Welk sieraad toont Elizabeth als <b>moeder van haar volk</b>? Tik erop.'}}, btap:{}};
 FMT_T.mix[5]={q:['tf','abc','tap','cmp','tf','abc','pair'], b:['tf','abc','tf','abc','tf'],
   qtap:{2:{x:45,y:65,r:7,boxes:[[38,54,55,81]],p:'Christus zegent de kijker met een gebaar. <b>Waar zie je dat?</b> Tik erop.'}}, btap:{}};
 
 /* Kunstgeschiedenis: vaste vormen per les, met één tikvraag */
 FMT_T.kg=(()=>{ const Q=[['tf','tap','abc','tf'],['tf','tap','tf','abc'],['tf','abc','tap','tf'],['tf','abc','tap','abc'],['tap','tf','abc','tf'],['tap','abc','tf','abc'],['tf','abc','tap','tf'],['tf','abc','tap','abc']];
-  const T={0:{1:{x:22,y:55,r:8,boxes:[[13,25,32,92],[70,25,88,92]],p:'Naast de troon zijn de engelen niet achter maar <b>boven elkaar</b> gezet. Tik op zo’n engel.'}},
-    1:{1:{x:30,y:50,r:6,boxes:[[21,41,39,59]],p:'Joachim en Anna begroeten elkaar heel teder. <b>Tik op het moment van de kus.</b>'}},
-    2:{2:{x:52,y:56,r:6,boxes:[[41,50,64,62]],p:'De groet van de engel staat letterlijk in het goud, van zijn mond naar Maria. <b>Tik op die woorden.</b>'}},
-    3:{2:{x:51,y:68,r:6,boxes:[[45,60,57,76]],p:'Op het veld staat een <b>vogelverschrikker</b>, verkleed als boogschutter. Tik erop.'}},
-    4:{0:{x:5,y:64,r:6,boxes:[[0,52,15,78]],p:'Petrus komt drie keer voor. Links, bij het water, haalt hij een munt uit een vis. <b>Tik op hem.</b>'}},
-    5:{0:{x:56,y:35,r:8,boxes:[[39,22,72,48]],p:'Kleine Cupido’s spelen met de <b>wapens van Mars</b>. Tik op hen.'}},
-    6:{2:{x:57,y:22,r:6,boxes:[[51,14,63,30]],p:'Boven de stad slaat iets in dat het schilderij zijn naam gaf. <b>Tik erop.</b>'}},
-    7:{2:{x:19,y:14,r:7,boxes:[[9,3,31,25]],p:'Eén lamp verlicht fel de donkere ruimte, vol wolken van engelen. <b>Tik op de lamp.</b>'}}};
+  const T={0:{1:{x:22,y:55,r:8,boxes:[[13,25,32,92],[70,25,88,92]],p:'Deze schilder kende nog geen echte <b>diepte</b>. Waar zie je dat het duidelijkst? Tik erop.'}},
+    1:{1:{x:30,y:50,r:6,boxes:[[21,41,39,59]],p:'Deze schilder liet als een van de eersten <b>echte gevoelens</b> zien. Waar het sterkst? Tik erop.'}},
+    2:{2:{x:52,y:56,r:6,boxes:[[41,50,64,62]],p:'Hoe weet je <b>wat</b> de engel tegen Maria zegt? Tik erop.'}},
+    3:{2:{x:51,y:68,r:6,boxes:[[45,60,57,76]],p:'Eén figuur op het veld is <b>geen echte mens</b>. Welke? Tik erop.'}},
+    4:{0:{x:5,y:64,r:6,boxes:[[0,52,15,78]],p:'Dit is het verhaal van de <b>belastingpenning</b>. Waar haalt Petrus het geld vandaan? Tik op hem.'}},
+    5:{0:{x:56,y:35,r:8,boxes:[[39,22,72,48]],p:'Waaraan zie je dat de <b>liefde de oorlog</b> heeft overwonnen? Tik erop.'}},
+    6:{2:{x:57,y:22,r:6,boxes:[[51,14,63,30]],p:'Wat gaf dit schilderij zijn <b>naam</b>? Tik erop.'}},
+    7:{2:{x:19,y:14,r:7,boxes:[[9,3,31,25]],p:'Waar komt het <b>licht</b> in deze donkere ruimte vandaan? Tik erop.'}}};
   const o={}; KG_ROUNDS.forEach((R,r)=>{ o[r]={q:Q[r], b:R.big.details.map((_,i)=>i%2?'abc':'tf'), qtap:T[r]||{}, btap:{}}; }); return o; })();
 FMT_T.stijl={
-  0:{q:['abc','tap','tf','cmp','abc','tf'], b:['tf','abc','tf','abc','tf'], qtap:{1:{x:50,y:22,r:10,boxes:[[20,13,82,31]],p:'Masaccio liet een vlakke muur diep lijken met een gewelf vol vakjes die naar achteren kleiner worden. <b>Tik op dat gewelf.</b>'}}},
+  0:{q:['abc','tap','tf','cmp','abc','tf'], b:['tf','abc','tf','abc','tf'], qtap:{1:{x:50,y:22,r:10,boxes:[[20,13,82,31]],p:'Masaccio liet een vlakke muur <b>diep</b> lijken. Waar zie je dat trucje het best? Tik erop.'}}},
   1:{q:['abc','abc','tf','cmp','abc','tf'], b:['abc','tf','abc','tf','abc']},
-  2:{q:['abc','tap','tf','cmp','abc','tf'], b:['tf','abc','tf','abc','tf'], qtap:{1:{x:73,y:45,r:7,boxes:[[62,32,84,62]],p:'Christus roept Mattheüs vanuit de schaduw, met een wijzend gebaar. <b>Tik op Christus.</b>'}}},
+  2:{q:['abc','tap','tf','cmp','abc','tf'], b:['tf','abc','tf','abc','tf'], qtap:{1:{x:73,y:45,r:7,boxes:[[62,32,84,62]],p:'Iemand roept Mattheüs vanuit de schaduw. <b>Wie</b>? Tik op hem.'}}},
   3:{q:['abc','abc','tf','cmp','abc','tf'], b:['tf','abc','tf','abc','tf']},
   4:{q:['abc','abc','tf','cmp','abc','tf'], b:['abc','tf','abc','tf','abc']},
-  5:{q:['abc','tap','tf','cmp','abc','tf'], b:['tf','abc','tf','abc','tf'], qtap:{1:{x:84,y:45,r:9,boxes:[[74,10,95,90]],p:'Seurat werkte met puntjes pure kleur. Rechts wandelt een dame met een aapje aan de lijn. <b>Tik op haar.</b>'}}},
+  5:{q:['abc','tap','tf','cmp','abc','tf'], b:['tf','abc','tf','abc','tf'], qtap:{1:{x:84,y:45,r:9,boxes:[[74,10,95,90]],p:'Wie in dit park heeft een heel <b>ongewoon huisdier</b> bij zich? Tik op haar.'}}},
   6:{q:['abc','abc','tf','cmp','abc','tf'], b:['tf','abc','tf','abc','tf']}};
 FMT_T.tech={
   0:{q:['tf','abc','tf','pair','abc'], b:['tf','abc','tf','tf','tf']},
-  1:{q:['tf','abc','tf','pair','tf'], b:['tf','abc','tf','abc','tap'], btap:{4:{x:20,y:70,r:7,boxes:[[8,60,32,80],[55,60,86,78]],p:'Van Gogh schilderde niet alleen bloemen in volle bloei. Tik op een bloem die al <b>verwelkt</b> is.'}}},
-  2:{q:['tf','abc','tf','pair','tf'], b:['tap','abc','tf','abc','tf'], btap:{0:{x:18,y:20,r:6,boxes:[[11,13,26,27]],p:'Dürer zette zijn naam en het jaartal trots in de prent. <b>Waar?</b> Tik erop.'}}},
-  3:{q:['tf','abc','tf','pair','tf'], b:['tf','tap','abc','tf','abc'], btap:{1:{x:24,y:54,r:6,boxes:[[15,47,33,61],[27,5,53,21],[51,17,66,29]],p:'Michelangelo maakte sommige lichaamsdelen <b>opvallend groot</b>. Tik op zo’n lichaamsdeel.'}}}};
+  1:{q:['tf','abc','tf','pair','tf'], b:['tf','abc','tf','abc','tap'], btap:{4:{x:20,y:70,r:7,boxes:[[8,60,32,80],[55,60,86,78]],p:'Waaraan zie je dat ook deze bloemen <b>vergankelijk</b> zijn? Tik erop.'}}},
+  2:{q:['tf','abc','tf','pair','tf'], b:['tap','abc','tf','abc','tf'], btap:{0:{x:18,y:20,r:6,boxes:[[11,13,26,27]],p:'Hoe weet je zeker dat dit van <b>Dürer</b> is, en uit welk jaar? Tik erop.'}}},
+  3:{q:['tf','abc','tf','pair','tf'], b:['tf','tap','abc','tf','abc'], btap:{1:{x:24,y:54,r:6,boxes:[[15,47,33,61],[27,5,53,21],[51,17,66,29]],p:'Klopt de <b>verhouding</b> van dit lichaam overal? Tik op wat niet klopt.'}}}};
 FMT_T.bijbel={
   0:{q:['tf','abc','tap','tf','pair'], b:['tap','abc','tf','abc'], qtap:{2:{x:85,y:76,r:6,boxes:[[68,58,100,94]],p:'Deze jongen herken je aan wat hij in zijn hand houdt. <b>Wat is het?</b> Tik erop.'}}, btap:{0:{x:87,y:10,r:6,boxes:[[72,0,100,24]],p:'Er verschijnt iets wonderlijks dat het feest verstoort. <b>Waar?</b> Tik erop.'}}},
   1:{q:['tf','abc','tap','tf','pair'], b:['tf','abc','tf','tap','abc'], qtap:{2:{x:48,y:6,r:6,boxes:[[36,0,60,14]],p:'Ergens zit een symbool van de <b>Heilige Geest</b>. Zie jij het? Tik erop.'}}, btap:{3:{x:85,y:45,r:6,boxes:[[70,14,100,86]],p:'Iemand kijkt <b>jaloers</b> toe hoe de vader vergeeft. Tik op hem.'}}},
   2:{q:['tap','abc','tf','tf','pair'], b:['tf','tap','abc','tf','abc'], qtap:{0:{x:31,y:46,r:6,boxes:[[26,35,37,60]],p:'Een van hen zal Christus verraden. <b>Wie is het?</b> Tik op hem.'}}, btap:{1:{x:28,y:93,r:6,boxes:[[20,85,36,100]],p:'Onderaan ligt iets dat aan <b>Adam</b> herinnert. Waar? Tik erop.'}}},
-  3:{q:['tf','abc','tap','tf','pair'], b:['tap','abc','tf','abc','tf'], qtap:{2:{x:50,y:32,r:6,boxes:[[38,22,62,42]],p:'De <b>Heilige Geest</b> is in dit schilderij aanwezig. Waar zie je hem? Tik erop.'}}, btap:{0:{x:51,y:30,r:6,boxes:[[39,20,63,40]],p:'In het midden staat het symbool van Christus als <b>offer</b>. Tik erop.'}}},
+  3:{q:['tf','abc','tap','tf','pair'], b:['tap','abc','tf','abc','tf'], qtap:{2:{x:50,y:32,r:6,boxes:[[38,22,62,42]],p:'De <b>Heilige Geest</b> is in dit schilderij aanwezig. Waar zie je hem? Tik erop.'}}, btap:{0:{x:51,y:30,r:6,boxes:[[39,20,63,40]],p:'Om wat draait dit hele altaarstuk? Tik op het <b>middelpunt</b>.'}}},
   4:{q:['tf','abc','tf','tf','pair'], b:['tap','abc','tf','abc','tf'], qtap:{}, btap:{0:{x:15,y:82,r:6,boxes:[[3,68,32,97]],p:'Een <b>koning met gevolg</b> komt de bouw inspecteren. Waar? Tik op hem.'}}},
   5:{q:['tf','tap','abc','tf','pair'], b:['tf','abc','tap','abc','tf'], qtap:{1:{x:50,y:70,r:6,boxes:[[37,55,63,85]],p:'In het licht houdt een oude man iets heel bijzonders vast. <b>Wat?</b> Tik erop.'}}, btap:{2:{x:63,y:58,r:6,boxes:[[57,52,70,65]],p:'Ergens staat een dier dat voor Christus als <b>offer</b> staat. Tik erop.'}}},
   6:{q:['tf','abc','tf','tf','pair'], b:['tf','abc','tap','abc','tf'], qtap:{}, btap:{2:{x:16,y:22,r:6,boxes:[[3,12,32,34]],p:'Iemand houdt het licht vast bij dit verraad. <b>Wie?</b> Tik op haar.'}}},
@@ -7888,27 +7888,27 @@ FMT_T.myth={
   1:{q:['tf','abc','tf','pair','tap'], b:['tf','tap','abc','tf','abc'], qtap:{4:{x:75,y:35,r:6,boxes:[[52,8,98,64]],p:'Iemand vloog te dicht bij de zon. <b>Wie valt er?</b> Tik op hem.'}}, btap:{1:{x:66,y:7,r:6,boxes:[[50,0,83,17]],p:'Daphne verandert al in een boom. <b>Waar zie je dat begint?</b> Tik erop.'}}},
   2:{q:['tap','abc','tf','pair','tf'], b:['tf','tap','abc','tf','abc'], qtap:{0:{x:60,y:20,r:6,boxes:[[49,4,76,36]],p:'Jupiter verschijnt hier in een vermomming. <b>Waar zie je hem?</b> Tik erop.'}}, btap:{1:{x:13,y:58,r:6,boxes:[[1,47,26,69]],p:'Ver weg staan Europa’s <b>vriendinnen</b>, wanhopig zwaaiend. Waar? Tik op hen.'}}},
   3:{q:['tf','abc','tf','pair','tf'], b:['tap','abc','tf','abc','tf'], qtap:{}, btap:{0:{x:85,y:48,r:6,boxes:[[72,24,99,73]],p:'Iemand moet kiezen wie de mooiste godin is. <b>Wie?</b> Tik op hem.'}}},
-  4:{q:['tf','abc','tf','tf','pair'], b:['tf','tap','abc','abc','tf'], qtap:{}, btap:{1:{x:88,y:64,r:6,boxes:[[74,45,100,83]],p:'Juno herken je aan haar vaste <b>vogel</b>. Waar is hij? Tik erop.'}}},
+  4:{q:['tf','abc','tf','tf','pair'], b:['tf','tap','abc','abc','tf'], qtap:{}, btap:{1:{x:88,y:64,r:6,boxes:[[74,45,100,83]],p:'Waaraan herken je <b>Juno</b>? Tik erop.'}}},
   5:{q:['tf','abc','tf','tf','pair'], b:['tf','tap','abc','tf','abc'], qtap:{}, btap:{1:{x:40,y:27,r:6,boxes:[[27,14,53,41]],p:'De oude man redt iets heel kostbaars uit de brandende stad. <b>Wat?</b> Tik erop.'}}},
   6:{q:['tf','abc','tf','tf','pair'], b:['tf','abc','tap','abc','tf'], qtap:{}, btap:{2:{x:22,y:85,r:6,boxes:[[4,71,41,99]],p:'Ergens spelen kleine engeltjes met de <b>wapens</b> van de koning. Waar? Tik erop.'}}},
   7:{q:['tf','abc','tf','tf','pair'], b:['tf','tap','abc','tf','abc'], qtap:{}, btap:{1:{x:15,y:20,r:6,boxes:[[0,0,33,46]],p:'Iemand blaast Venus naar de kust. <b>Wie?</b> Tik erop.'}}}};
 FMT_T.heilig={
   0:{q:['tap','abc','tf','tf','pair'], b:['tf','abc','tap','abc','tf'], qtap:{0:{x:15,y:30,r:6,boxes:[[0,12,33,52],[0,60,22,84]],p:'Deze heilige herken je aan het voorwerp waarop ze leunt. <b>Waar is het?</b> Tik erop.'}}, btap:{2:{x:12,y:8,r:6,boxes:[[0,0,32,19]],p:'Mantegna verstopte een <b>ruiter</b> in de wolken. Waar? Tik erop.'}}},
   1:{q:['tap','abc','tf','tf','pair'], b:['tap','abc','tf','abc','tf'], qtap:{0:{x:70,y:64,r:6,boxes:[[57,50,83,79]],p:'Deze apostel herken je aan wat hij vasthoudt. <b>Wat?</b> Tik erop.'}}, btap:{0:{x:32,y:15,r:6,boxes:[[6,0,59,33]],p:'Iemand helpt Mattheüs met schrijven. <b>Wie?</b> Tik erop.'}}},
-  2:{q:['tap','abc','tf','tf','pair'], b:['tf','tap','abc','tf','abc'], qtap:{0:{x:84,y:69,r:6,boxes:[[77,61,91,77]],p:'Deze geleerde herken je aan een <b>dier</b> dat in de schaduw rondloopt. Waar is het? Tik erop.'}}, btap:{1:{x:65,y:92,r:6,boxes:[[12,80,38,100],[50,76,85,100]],p:'Vooraan staan twee <b>vogels</b>. Tik op een van de twee.'}}},
+  2:{q:['tap','abc','tf','tf','pair'], b:['tf','tap','abc','tf','abc'], qtap:{0:{x:84,y:69,r:6,boxes:[[77,61,91,77]],p:'Deze geleerde herken je aan een <b>dier</b> dat in de schaduw rondloopt. Waar is het? Tik erop.'}}, btap:{1:{x:65,y:92,r:6,boxes:[[12,80,38,100],[50,76,85,100]],p:'Welke dieren vooraan hebben hier een <b>symbolische</b> betekenis? Tik op een ervan.'}}},
   3:{q:['tap','abc','tf','tf','pair'], b:['tf','abc','tf','abc','tf'], qtap:{0:{x:72,y:80,r:6,boxes:[[48,66,96,93]],p:'Je herkent deze heilige aan een <b>dier</b>. Waar zit het? Tik erop.'}}, btap:{}},
   4:{q:['tf','abc','tf','tf','pair'], b:['tf','abc','tf','abc','tf'], qtap:{}, btap:{}},
-  5:{q:['tap','abc','tf','tf','pair'], b:['tap','abc','tf','abc','tf'], qtap:{0:{x:50,y:87,r:6,boxes:[[28,78,72,96]],p:'Eén voorwerp laat Maria’s <b>zuiverheid</b> zien. Waar zit het? Tik erop.'}}, btap:{0:{x:60,y:30,r:6,boxes:[[51,19,69,43]],p:'Naast Christus houdt iemand de <b>sleutels</b> van de hemel. Tik op hem.'}}}};
+  5:{q:['tap','abc','tf','tf','pair'], b:['tap','abc','tf','abc','tf'], qtap:{0:{x:50,y:87,r:6,boxes:[[28,78,72,96]],p:'Eén voorwerp laat Maria’s <b>zuiverheid</b> zien. Waar zit het? Tik erop.'}}, btap:{0:{x:60,y:30,r:6,boxes:[[51,19,69,43]],p:'Wie staat er naast Christus? Je herkent hem aan zijn <b>attribuut</b>. Tik op hem.'}}}};
 FMT_T.deugden={
-  0:{q:['tf','abc','tf','tf','pair'], b:['tap','abc','tf','abc','tf'], qtap:{}, btap:{0:{x:51,y:49,r:6,boxes:[[42,38,60,60]],p:'In het midden kijkt iets ons aan dat <b>alles ziet</b>. Tik erop.'}}},
+  0:{q:['tf','abc','tf','tf','pair'], b:['tap','abc','tf','abc','tf'], qtap:{}, btap:{0:{x:51,y:49,r:6,boxes:[[42,38,60,60]],p:'Wie houdt hier <b>toezicht</b> op alle zonden? Tik erop.'}}},
   1:{q:['tf','abc','tf','tf','pair'], b:['tf','tap','abc','tf','abc'], qtap:{}, btap:{1:{x:52,y:92,r:6,boxes:[[36,83,68,100]],p:'Op de vloer ligt iets dat voor de <b>zonde</b> staat. Tik erop.'}}},
-  2:{q:['tf','abc','tf','tf','pair'], b:['tf','abc','tf','tap','abc'], qtap:{}, btap:{3:{x:92,y:70,r:6,boxes:[[82,56,100,86]],p:'Ergens staat het spreekwoord <b>paarlen voor de zwijnen</b> in beeld. Waar? Tik erop.'}}},
-  3:{q:['tf','abc','tf','tf','pair'], b:['tf','abc','tap','abc','tf'], qtap:{}, btap:{2:{x:10,y:25,r:6,boxes:[[0,3,25,49]],p:'Iemand staat voor het lijdende <b>Europa</b>, in rouwkleren. Tik op haar.'}}}};
+  2:{q:['tf','abc','tf','tf','pair'], b:['tf','abc','tf','tap','abc'], qtap:{}, btap:{3:{x:92,y:70,r:6,boxes:[[82,56,100,86]],p:'Zoek het spreekwoord over kostbaarheden <b>verspillen</b> aan wie ze niet waardeert. Tik erop.'}}},
+  3:{q:['tf','abc','tf','tf','pair'], b:['tf','abc','tap','abc','tf'], qtap:{}, btap:{2:{x:10,y:25,r:6,boxes:[[0,3,25,49]],p:'Wie staat voor het continent dat al <b>dertig jaar oorlog</b> lijdt? Tik op haar.'}}}};
 FMT_T.ge={
-  0:{q:['tap','abc','tf','tf','pair'], b:['tf','tap','abc','abc'], qtap:{0:{x:48,y:46,r:6,boxes:[[39,35,59,59]],p:'De vrouw houdt iets heel kleins in evenwicht. <b>Wat?</b> Tik erop.'}}, btap:{1:{x:36,y:63,r:6,boxes:[[30,47,43,79]],p:'Er loopt een klein <b>meisje in goudgeel</b> tussen de schutters. Tik op haar.'}}},
-  1:{q:['tap','abc','tf','tf','pair'], b:['tf','abc','tap','abc'], qtap:{0:{x:39,y:66,r:6,boxes:[[29,54,49,79]],p:'Een van de vruchten is al <b>aangetast</b>. Tik erop.'}}, btap:{2:{x:68,y:72,r:6,boxes:[[54,57,83,89]],p:'Ergens hangt een <b>half geschilde citroen</b>. Tik erop.'}}},
-  2:{q:['tf','tap','abc','tf','pair'], b:['tf','abc','tap','abc'], qtap:{1:{x:79,y:81,r:6,boxes:[[65,71,93,91]],p:'Rechts staat een <b>vogelval</b>. Waar? Tik erop.'}}, btap:{2:{x:79,y:69,r:6,boxes:[[71,61,87,77]],p:'Langs de oever lopen drie kleine <b>vrouwtjes</b>. Tik op hen.'}}},
-  3:{q:['tf','abc','tf','tf','pair'], b:['tap','abc','tf','abc','tf'], qtap:{}, btap:{0:{x:49,y:8,r:6,boxes:[[39,0,59,17]],p:'Ergens hapt een <b>vogel</b> naar adem. Zie jij hem? Tik erop.'}}}};
+  0:{q:['tap','abc','tf','tf','pair'], b:['tf','tap','abc','abc'], qtap:{0:{x:48,y:46,r:6,boxes:[[39,35,59,59]],p:'Wat <b>weegt</b> deze vrouw eigenlijk? Tik erop.'}}, btap:{1:{x:36,y:63,r:6,boxes:[[30,47,43,79]],p:'Wie draagt het <b>embleem</b> van de schutterij, een kip met klauwen? Tik op haar.'}}},
+  1:{q:['tap','abc','tf','tf','pair'], b:['tf','abc','tap','abc'], qtap:{0:{x:39,y:66,r:6,boxes:[[29,54,49,79]],p:'Waaraan zie je dat ook deze overvloed <b>vergankelijk</b> is? Tik erop.'}}, btap:{2:{x:68,y:72,r:6,boxes:[[54,57,83,89]],p:'Welke vrucht staat voor iets wat mooi oogt maar <b>zuur</b> smaakt? Tik erop.'}}},
+  2:{q:['tf','tap','abc','tf','pair'], b:['tf','abc','tap','abc'], qtap:{1:{x:79,y:81,r:6,boxes:[[65,71,93,91]],p:'Welk <b>gevaar</b> dreigt er in dit winterlandschap? Tik erop.'}}, btap:{2:{x:79,y:69,r:6,boxes:[[71,61,87,77]],p:'Langs de oever lopen drie kleine <b>vrouwtjes</b>. Tik op hen.'}}},
+  3:{q:['tf','abc','tf','tf','pair'], b:['tap','abc','tf','abc','tf'], qtap:{}, btap:{0:{x:49,y:8,r:6,boxes:[[39,0,59,17]],p:'Waarom kijken de kinderen zo <b>angstig</b>? Tik op de oorzaak.'}}}};
 function fmtP(T,r){ return T==='basis'?FMT_PILOT[r]:(FMT_T[T]||{})[r]; }
 const FMT_SYM=['basis','mix','deugden','bijbel','myth','heilig','ge','n3'];
 function fmtAuto(kind,T,r,i){ const R=TRACKS[T]&&TRACKS[T].rounds[r]; if(!R) return null;
@@ -7925,29 +7925,29 @@ function fmtBase(kind,T,r,i){ const FP=fmtP(T,r); let f; if(FP) f=(kind==='q'?FP
 
 /* extra tikvragen: minimaal één per symboliekles */
 function tapAddAll(){ const A=[
- ['e1',0,'b',0,{x:43,y:44,r:5,boxes:[[39,39,48,49]],p:'Een van de heiligen draagt een <b>lam</b>. Tik erop.'}],
+ ['e1',0,'b',0,{x:43,y:44,r:5,boxes:[[39,39,48,49]],p:'Welke heilige herken je aan een <b>dier</b>? Tik op het dier.'}],
  ['e1',1,'b',1,{x:19,y:94,r:5,boxes:[[15,89,24,99]],p:'Ergens in dit schilderij zit een verwijzing naar <b>Adam</b>. Tik erop.'}],
- ['e1',2,'b',1,{x:63,y:66,r:6,boxes:[[57,52,70,84]],p:'Venus rijdt als <b>wellust</b> op een centaur. Waar? Tik erop.'}],
+ ['e1',2,'b',1,{x:63,y:66,r:6,boxes:[[57,52,70,84]],p:'Hoe laat de schilder zien dat ongebreidelde <b>lust</b> een beest is? Tik erop.'}],
  ['e1',3,'b',0,{x:22,y:43,r:5,boxes:[[14,38,29,48]],p:'De engel houdt iets vast waarmee hij Teresa raakt. <b>Wat?</b> Tik erop.'}],
  ['e2',0,'b',3,{x:64,y:91,r:6,boxes:[[55,86,75,96]],p:'David schilderde een <b>opdracht</b>, als op een grafsteen. Waar? Tik erop.'}],
- ['e2',1,'b',1,{x:63,y:13,r:5,boxes:[[59,9,69,18]],p:'De Vrijheid draagt een <b>teken uit de oudheid</b> op haar hoofd. Tik erop.'}],
+ ['e2',1,'b',1,{x:63,y:13,r:5,boxes:[[59,9,69,18]],p:'Waaraan herken je dat deze vrouw de <b>Vrijheid</b> is? Tik erop.'}],
  ['e2',2,'b',0,{x:94,y:93,r:5,boxes:[[90,86,99,99]],p:'Tik op het <b>kleinste</b> vlak met een primaire kleur.'}],
  ['e2',3,'b',0,{x:48,y:49,r:6,boxes:[[39,43,57,56]],p:'In de nis ligt het oudste teken van de dood. Tik erop.'}],
  ['d3',3,'b',2,{x:72,y:20,r:6,boxes:[[50,0,95,45]],p:'Aan de achterwand hangt een schilderij met een <b>Bijbels tafereel</b>. Waar? Tik erop.'}],
- ['n3',0,'b',1,{x:41.5,y:56,r:5,boxes:[[37,51,46,61]],p:'Achterin zie je het <b>koningspaar</b>, maar niet in het echt. Waar? Tik erop.'}],
- ['n3',1,'b',0,{x:5,y:76,r:5,boxes:[[0,70,11,82]],p:'De valsspeler verstopt een <b>kaart</b>. Waar? Tik erop.'}],
- ['n3',2,'b',3,{x:80,y:68,r:6,boxes:[[76,58,86,82]],p:'In de hel is iemand <b>op een muziekinstrument gespietst</b>. Waar? Tik erop.'}],
- ['n3',3,'b',0,{x:12,y:88,r:6,boxes:[[0,84,24,93],[28,90,58,99]],p:'David liet <b>namen</b> in de rotsen beitelen. Waar? Tik erop.'}],
- ['n4',0,'b',3,{x:6,y:42,r:6,boxes:[[0,34,14,55]],p:'Iemand verdedigt Christus en <b>snijdt een oor af</b>. Tik op hem.'}],
- ['n4',1,'q',0,{x:50,y:29,r:6,boxes:[[40,21,60,37]],p:'Van Eyck schilderde iets waarin je de <b>hele kamer van achteren</b> ziet. Tik erop.'}],
+ ['n3',0,'b',1,{x:41.5,y:56,r:5,boxes:[[37,51,46,61]],p:'Hoe zijn de koning en koningin <b>toch</b> aanwezig? Tik erop.'}],
+ ['n3',1,'b',0,{x:5,y:76,r:5,boxes:[[0,70,11,82]],p:'Hoe speelt de valsspeler <b>vals</b>? Tik op het bewijs.'}],
+ ['n3',2,'b',3,{x:80,y:68,r:6,boxes:[[76,58,86,82]],p:'Waarom is <b>muziek</b> in deze hel geen pretje? Tik op het bewijs.'}],
+ ['n3',3,'b',0,{x:12,y:88,r:6,boxes:[[0,84,24,93],[28,90,58,99]],p:'Met wie vergelijkt Napoleon zich hier? Kijk goed naar de <b>rotsen</b>. Tik erop.'}],
+ ['n4',0,'b',3,{x:6,y:42,r:6,boxes:[[0,34,14,55]],p:'Wie verdedigt Christus met <b>geweld</b>? Tik op hem.'}],
+ ['n4',1,'q',0,{x:50,y:29,r:6,boxes:[[40,21,60,37]],p:'Hoe laat Van Eyck zien wie er <b>nog meer</b> in de kamer is? Tik erop.'}],
  ['n4',2,'b',0,{x:24,y:44,r:5,boxes:[[14,39,32,49]],p:'De engel houdt iets vast waarmee hij Teresa raakt. <b>Wat?</b> Tik erop.'}],
  ['n4',3,'b',3,{x:70,y:91,r:5,boxes:[[58,86,84,96]],p:'David droeg het schilderij op aan zijn vriend. <b>Waar staat dat?</b> Tik erop.'}],
- ['n4',4,'b',1,{x:60,y:12,r:5,boxes:[[55,7,66,17]],p:'Ze draagt een teken van <b>vrijheid</b> uit de oudheid. Tik erop.'}],
- ['n4',5,'q',1,{x:16,y:35,r:6,boxes:[[6,22,28,48]],p:'Op de piano zit een danseres die zich <b>op haar rug krabt</b>. Tik op haar.'}],
+ ['n4',4,'b',1,{x:60,y:12,r:5,boxes:[[55,7,66,17]],p:'Waaraan herken je dat deze vrouw de <b>Vrijheid</b> is? Tik erop.'}],
+ ['n4',5,'q',1,{x:16,y:35,r:6,boxes:[[6,22,28,48]],p:'Wie heeft <b>maling</b> aan de les? Tik op haar.'}],
  ['n5',1,'q',1,{x:60,y:55,r:5,boxes:[[54,50,66,61]],p:'Vermeer schilderde iets met maar een paar witte toetsen. <b>Wat?</b> Tik erop.'}],
- ['n5',2,'q',0,{x:52,y:37,r:5,boxes:[[46,28,58,48]],p:'Eén man draagt <b>geen hoed</b>: hij is de knecht. Tik op hem.'}],
- ['n5',3,'q',0,{x:58,y:61,r:6,boxes:[[32,50,70,67]],p:'Om haar hals kronkelt een <b>slang</b>. Tik erop.'}],
- ['n5',4,'b',0,{x:50,y:86,r:6,boxes:[[28,76,74,99]],p:'Op de vloer ligt een <b>vervormde schedel</b>. Tik erop.'}]
+ ['n5',2,'q',0,{x:52,y:37,r:5,boxes:[[46,28,58,48]],p:'Wie hoort er <b>niet</b> bij de staalmeesters zelf? Tik op hem.'}],
+ ['n5',3,'q',0,{x:58,y:61,r:6,boxes:[[32,50,70,67]],p:'Hoe kwam zij aan haar <b>einde</b>? Tik op het bewijs.'}],
+ ['n5',4,'b',0,{x:50,y:86,r:6,boxes:[[28,76,74,99]],p:'Wat zie je alleen goed als je <b>schuin</b> langs het schilderij kijkt? Tik erop.'}]
  ];
  A.forEach(([T,r,k,i,spec])=>{ try{ const R=TRACKS[T]&&TRACKS[T].rounds[r]; if(!R) return; FMT_T[T]=FMT_T[T]||{};
    let P=fmtP(T,r); if(!P){ P={q:(R.q||[]).map((_,j)=>fmtAuto('q',T,r,j)||'abc'), b:((R.big&&R.big.details)||[]).map((_,j)=>fmtAuto('b',T,r,j)||'abc'), qtap:{}, btap:{}}; if(T==='basis') FMT_PILOT[r]=P; else FMT_T[T][r]=P; }
@@ -17579,7 +17579,7 @@ window.buildPB56=function(){ try{ (function(){
     warm:[WM('o4','Opwarmen uit deel 1: achter deze heilige wordt een hoge toren gebouwd. Wie is zij?',['Barbara','Catharina','Margaretha'],'De <b>toren</b> is het attribuut van <b>Barbara</b>: haar vader sloot haar erin op.'),
           WM('n1','Opwarmen: het kind Jezus houdt een papegaai bij zich. Waarom een papegaai?',['Hij staat voor Maria als nieuwe Eva','Hij laat zien hoe rijk de schenker was','Hij is een teken van ijdelheid'],'Een papegaai kon ‘Ave’ zeggen: het omgekeerde van ‘Eva’. Maria als <b>nieuwe Eva</b>.')],
     items:[{o:[1,0],ty:'tf'},
-      {q:NQ('e5mer','De muizenval','Op het rechterluik werkt Jozef in zijn werkplaats. Wat maakt hij?',['Een muizenval','Een stoel','Een wieg'],'<b>Letterlijk:</b> een muizenval op de werkbank. <b>Betekenis:</b> volgens Augustinus was het kruis een muizenval voor de duivel. <b>Bron:</b> een preek van Augustinus.'),ty:'tap',tap:{x:31,y:44,r:7,boxes:[[20,35,43,55]],p:'Jozef heeft iets gemaakt om <b>de duivel te vangen</b>. Tik erop.'}},
+      {q:NQ('e5mer','De muizenval','Op het rechterluik werkt Jozef in zijn werkplaats. Wat maakt hij?',['Een muizenval','Een stoel','Een wieg'],'<b>Letterlijk:</b> een muizenval op de werkbank. <b>Betekenis:</b> volgens Augustinus was het kruis een muizenval voor de duivel. <b>Bron:</b> een preek van Augustinus.'),ty:'tap',tap:{x:31,y:44,r:7,boxes:[[20,35,43,55]],p:'Waar is Jozef mee bezig, en wat heeft dat met de <b>duivel</b> te maken? Tik erop.'}},
       {q:NQ('e5por','Iris en akelei','Voor het kindje staan vazen met een iris en een akelei. Waar verwijzen die naar?',['Het verdriet van Maria en de Heilige Geest','De lente','De rijkdom van de schenker'],'De <b>iris</b> heeft bladeren als zwaarden: het zwaard van smart dat Maria’s hart doorboort. De <b>akelei</b> lijkt op duiven: de Heilige Geest.')},
       {o:[1,4]},
       {o:[1,2],ty:'cmp',oth:['x5','d4a','e5por'],cp:'Op welk schilderij wordt <b>een rechter levend gevild</b>?'}],
@@ -17650,8 +17650,8 @@ window.buildPB56=function(){ try{ (function(){
     {d:'Hogarth maakte er een tegenhanger bij, met gezonde, vrolijke mensen.',q:'Hoe heet die?',...MIX(['Beer Street','Wine Lane','Tea Road'],'z63'),e:'In <b>Beer Street</b> drinkt men bier en bloeit alles. Bier was ‘gezond’, jenever niet.'},
     STIJL('Uit welke tijd komt deze prent?',['Achttiende-eeuwse satire','Barok','Romantiek'],'Hogarth, 1751: een moraliserende prent voor een groot publiek. <b>Achttiende-eeuwse satire</b>, uit de tijd van de Verlichting.')]);
   Z6.title='Zoekplaat — Gin Lane';
-  A.rounds.push(Z5); A.fmt[4]={q:[],qtap:{},b:['tap','tap'].concat(Z5.big.details.slice(2).map(()=>'abc')),btap:{0:{x:43,y:75,r:8,boxes:[[33,63,52,88]],p:'Zoek <b>Prins Carnaval</b>: een dikke man op een ton. Tik erop.'},1:{x:66,y:79,r:8,boxes:[[57,66,75,91]],p:'Zoek nu <b>Vrouw Vasten</b>: een magere figuur op een kar. Tik erop.'}}};
-  B.rounds.push(Z6); B.fmt[4]={q:[],qtap:{},b:['tap','tap'].concat(Z6.big.details.slice(2).map(()=>'abc')),btap:{0:{x:49,y:68,r:8,boxes:[[31,52,67,83]],p:'Zoek de <b>moeder</b> die haar baby laat vallen. Tik erop.'},1:{x:12,y:38,r:8,boxes:[[0,24,25,53]],p:'Zoek de enige zaak die <b>goed draait</b>: de pandjesbaas. Tik erop.'}}};
+  A.rounds.push(Z5); A.fmt[4]={q:[],qtap:{},b:['tap','tap'].concat(Z5.big.details.slice(2).map(()=>'abc')),btap:{0:{x:43,y:75,r:8,boxes:[[33,63,52,88]],p:'Wie staat hier voor <b>feesten en vreten</b>? Tik op hem.'},1:{x:66,y:79,r:8,boxes:[[57,66,75,91]],p:'En wie staat voor <b>soberheid</b>? Tik erop.'}}};
+  B.rounds.push(Z6); B.fmt[4]={q:[],qtap:{},b:['tap','tap'].concat(Z6.big.details.slice(2).map(()=>'abc')),btap:{0:{x:49,y:68,r:8,boxes:[[31,52,67,83]],p:'Waar zie je wat jenever met <b>moeders</b> doet? Tik erop.'},1:{x:12,y:38,r:8,boxes:[[0,24,25,53]],p:'Welke zaak draait in deze ellende juist <b>goed</b>? Tik erop.'}}};
   FMT_T.pb5=A.fmt; FMT_T.pb6=B.fmt;
   const mk=(id,src,name,desc,rounds,last)=>{ const N=TRACKS[src]; const T={id,name,eyebrow:name.replace(' — ',' · '),title:name.replace(' — ',': '),rank:N.rank||'Kenner',grand:N.grand||'Iconoloog',icon:N.icon||'eye',desc,rounds,badges:CL(N.badges||[]).slice(0,4).concat([last])}; while(T.badges.length<5) T.badges.push({name:'Kenner',icon:'eye',txt:'Les afgerond.'}); TRACKS[id]=T; };
   mk('pb5','e1','Deel 5 — Symbolen door de eeuwen I','Van de middeleeuwen tot de barok: hoe symbolen per tijd veranderen. Elke les: twee opwarmers, tikken, koppelen, welke van de vier en een meesterwerk. Aan het eind: de zoekplaat van Bruegels Carnaval en Vasten.',A.rounds,{name:'Vastenmeester',icon:'eye',txt:'Je las Carnaval en Vasten van hoek tot hoek.'});
@@ -17794,7 +17794,7 @@ window.buildPB3=function(){ try{ (function(){
       {d:'Zoek nu iemand die <b>met zijn hoofd tegen de muur</b> loopt.', q:'Zoek de koppige man', opts:['Gevonden','Iets anders'], c:0, e:'Linksonder rent een man in een half harnas met zijn hoofd tegen een muur. Dat zeggen we nog steeds.'},
       ...SD.map(x=>CL(x)),
       STIJL('Uit welke stijl komt dit werk?',['Noordelijke renaissance','Barok','Romaans'],0,'Pieter Bruegel de Oude, Antwerpen, 1559. Volkse taferelen vol details: <b>Noordelijke renaissance</b>.')]}});
-  fmt[4]={q:[], b:['tap','tap'].concat(SD.map(()=>'abc'),['abc']), qtap:{}, btap:{0:{x:47,y:76,r:7,boxes:[[41,64,53,89]],p:'Ergens <b>bedriegt een vrouw haar man</b>: ze hangt hem een blauwe mantel om. Tik op haar.'},1:{x:17,y:83,r:6,boxes:[[11,73,23,93]],p:'Zoek iemand die <b>met zijn hoofd tegen de muur</b> loopt. Tik erop.'}}};
+  fmt[4]={q:[], b:['tap','tap'].concat(SD.map(()=>'abc'),['abc']), qtap:{}, btap:{0:{x:47,y:76,r:7,boxes:[[41,64,53,89]],p:'Ergens wordt een man <b>bedrogen</b> door zijn vrouw. Waar? Tik op haar.'},1:{x:17,y:83,r:6,boxes:[[11,73,23,93]],p:'Zoek het spreekwoord over iemand die <b>koppig</b> het onmogelijke probeert. Tik erop.'}}};
   FMT_T.pb3=fmt;
   TRACKS.pb3={id:'pb3', name:'Deel 3 — De taal van het beeld', eyebrow:'Deel 3 · De taal van het beeld', title:'Deel 3: De taal van het beeld', rank:'Kenner', grand:'Iconoloog', icon:'eye',
     desc:'Niet alleen voorwerpen vertellen iets: ook <b>kleur, gebaar, plaats en licht</b>. Elke les begint met twee opwarmers, daarna opdrachten en een meesterwerk dat afsluit met een stijlvraag. Aan het eind: de zoekplaat van Bruegels Spreekwoorden.',
@@ -17921,8 +17921,8 @@ try{ (function(){
     {d:'Twee torens van 157 meter, vol spitsen en pinakels.', q:'Welke stijl?', opts:['Gotiek','Romaans','Barok'], c:0, e:'Spits, hoog en opengewerkt: <b>gotiek</b>.'},
     {d:'De Dom werd in 1248 begonnen, maar pas in 1880 afgebouwd, naar de middeleeuwse tekeningen.', q:'Wat vertelt dat?', opts:['Een gebouw kan in een oude stijl worden afgebouwd: kijk ook naar de datum','Alles van na 1500 is romaans','De bouwers waren de tekeningen kwijt'], c:0, e:'De vorm is gotisch, maar de torens zijn 19e-eeuws. Stijl en bouwjaar zijn niet altijd hetzelfde. Daarover meer in het hoofdstuk over de 19e eeuw.'}]};
   const rounds=[{title:'Les 1 — Romaans: rond, dik en zwaar',sub:'ca. 1000–1200',q:L1,big:B1},{title:'Les 2 — Gotiek: spits, hoog en licht',sub:'ca. 1140–1350',q:L2,big:B2},{title:'Les 3 — Laatgotiek: kant van steen',sub:'ca. 1350–1550',q:L3,big:B3},{title:'Hoofdstuktoets — Welke stijl?',sub:'Schilderijen en gebouwen door elkaar',q:L4,big:B4}];
-  FMT_T.kgv1={0:{q:['abc','tap','abc','abc','tf','abc','pair'],b:['abc','abc','abc','abc'],qtap:{1:{x:50,y:80,r:8,boxes:[[43,73,58,89],[14,79,41,93],[61,79,93,93],[43,26,60,36],[8,34,24,44],[76,34,92,44]],p:'Zoek de <b>vorm</b> die deze stijl verraadt: een boog. Tik erop.'}},btap:{}},
-    1:{q:['abc','abc','abc','tap','abc','tf','pair'],b:['abc','abc','abc','abc'],qtap:{3:{x:84,y:60,r:9,boxes:[[68,46,97,80]],p:'Zoek de stenen armen die van buitenaf tegen de muren leunen. Tik erop.'}},btap:{}},
+  FMT_T.kgv1={0:{q:['abc','tap','abc','abc','tf','abc','pair'],b:['abc','abc','abc','abc'],qtap:{1:{x:50,y:80,r:8,boxes:[[43,73,58,89],[14,79,41,93],[61,79,93,93],[43,26,60,36],[8,34,24,44],[76,34,92,44]],p:'Welke <b>vorm</b> verraadt meteen dat dit gotiek is? Tik erop.'}},btap:{}},
+    1:{q:['abc','abc','abc','tap','abc','tf','pair'],b:['abc','abc','abc','abc'],qtap:{3:{x:84,y:60,r:9,boxes:[[68,46,97,80]],p:'Hoe blijven deze hoge, dunne muren <b>overeind</b>? Tik op het antwoord.'}},btap:{}},
     2:{q:['abc','abc','abc','abc','abc','tf','pair'],b:['abc','abc','abc','abc'],qtap:{},btap:{}},
     3:{q:['abc','abc','abc','abc','abc','abc','abc','abc'],b:['abc','abc'],qtap:{},btap:{}}};
   Object.assign(TFS,{'kgv1|q|0|4':'{}.','kgv1|q|1|5':'{}.','kgv1|q|2|5':'{}.'});
@@ -17989,7 +17989,7 @@ try{ (function(){
     {d:'In het midden rijst een hoog, versierd middenstuk op met beelden en een trapgevel.', q:'Wat verraadt dat middenstuk?', opts:['Het blijft een Vlaamse topgevel, nu in renaissancekleren','Het is een gotische kerktoren','Het is later door Bernini toegevoegd'], c:0, e:'De vorm blijft <b>noordelijk</b>: hoog, met een topgevel. Alleen de versiering is nieuw. Zo mengden de Nederlanden de renaissance met hun eigen traditie.'},
     ST('Welke stijl?',['Renaissance','Gotiek','Barok'],'Klassieke orden en symmetrie, maar met een Vlaamse topgevel: <b>noordelijke renaissance</b>, 1561–1565.')]};
   const rounds=[{title:'Les 1 — Florence: de wedergeboorte',sub:'ca. 1420–1490',q:L1,big:B1},{title:'Les 2 — Rome: volmaakt in balans',sub:'ca. 1500–1570',q:L2,big:B2},{title:'Hoofdstuktoets — Gotiek, renaissance of barok?',sub:'Schilderijen en gebouwen door elkaar',q:L3,big:B3}];
-  FMT_T.kgv2={0:{q:['abc','abc','abc','tap','abc','tap','abc','pair'],b:['abc','abc','abc','abc'],qtap:{3:{x:32,y:24,r:9,boxes:[[23,5,42,42]],p:'Waar valt het licht de koepel binnen? Tik erop.'},5:{x:72,y:40,r:7,boxes:[[43,34,100,47]],p:'Het was een tehuis voor <b>vondelingen</b>. Waar zie je dat aan de gevel? Tik erop.'}},btap:{0:{x:50,y:48,r:10,boxes:[[37,16,63,84]],p:'Zoek het gebouw met de <b>volmaakte vorm</b>. Tik erop.'}}},
+  FMT_T.kgv2={0:{q:['abc','abc','abc','tap','abc','tap','abc','pair'],b:['abc','abc','abc','abc'],qtap:{3:{x:32,y:24,r:9,boxes:[[23,5,42,42]],p:'Waar valt het licht de koepel binnen? Tik erop.'},5:{x:72,y:40,r:7,boxes:[[43,34,100,47]],p:'Het was een tehuis voor <b>vondelingen</b>. Waar zie je dat aan de gevel? Tik erop.'}},btap:{0:{x:50,y:48,r:10,boxes:[[37,16,63,84]],p:'Welk gebouw volgt het renaissance-ideaal van de <b>volmaakte vorm</b>? Tik erop.'}}},
     1:{q:['abc','abc','abc','tap','abc','tf','abc','pair'],b:['abc','abc','abc','abc'],qtap:{3:{x:50,y:76,r:9,boxes:[[8,62,93,90]],p:'Welke onderdelen komen direct uit de <b>klassieke bouwkunst</b> van de Romeinen? Tik erop.'}},btap:{}},
     2:{q:['abc','abc','abc','abc','abc','abc','abc','abc'],b:['abc','abc','abc'],qtap:{},btap:{}}};
   Object.assign(TFS,{'kgv2|q|1|5':'{}.'});
@@ -18088,8 +18088,8 @@ try{ (function(){
     ST('Welke stijl?',['Rococo','Barok','Classicisme'],'Wit, goud, pastel en rocailles: <b>rococo</b>, 1745–1754.')]};
   const rounds=[{title:'Les 1 — Rome: de barok wil overtuigen',sub:'ca. 1580–1680',q:L1,big:B1},{title:'Les 2 — Frankrijk: orde voor de Zonnekoning',sub:'ca. 1660–1715',q:L2,big:B2},{title:'Les 3 — Holland: klassiek en ingetogen',sub:'ca. 1630–1700',q:L3,big:B3},{title:'Hoofdstuktoets — Renaissance, barok, classicisme of rococo?',sub:'Schilderijen en gebouwen door elkaar',q:L4,big:B4}];
   FMT_T.kgv3={0:{q:['abc','abc','abc','tap','abc','abc','abc','abc','pair'],b:['abc','abc','abc','abc'],qtap:{3:{x:50,y:42,r:8,boxes:[[41,25,59,58]],p:'Waar zie je wie deze kerk liet bouwen? Tik erop.'}},btap:{}},
-    1:{q:['abc','abc','abc','abc','tap','abc','abc','abc','pair'],b:['abc','abc','abc','abc'],qtap:{4:{x:20,y:40,r:10,boxes:[[0,8,30,70]],p:'Waar hangen de <b>spiegels</b>? Tik erop.'}},btap:{}},
-    2:{q:['abc','abc','abc','tap','abc','abc','abc','pair'],b:['abc','abc','abc','abc'],qtap:{3:{x:52,y:45,r:6,boxes:[[43,40,61,50]],p:'Waar zie je het driehoekige <b>fronton</b>? Tik erop.'}},btap:{}},
+    1:{q:['abc','abc','abc','abc','tap','abc','abc','abc','pair'],b:['abc','abc','abc','abc'],qtap:{4:{x:20,y:40,r:10,boxes:[[0,8,30,70]],p:'Waaraan dankt deze zaal haar <b>naam</b>? Tik erop.'}},btap:{}},
+    2:{q:['abc','abc','abc','tap','abc','abc','abc','pair'],b:['abc','abc','abc','abc'],qtap:{3:{x:52,y:45,r:6,boxes:[[43,40,61,50]],p:'Welk onderdeel komt rechtstreeks van een <b>Griekse tempel</b>? Tik erop.'}},btap:{}},
     3:{q:['abc','abc','abc','abc','abc','abc','abc','abc'],b:['abc','abc','abc'],qtap:{},btap:{}}};
   TRACKS.kgv3={id:'kgv3',name:'Gevorderden H3',eyebrow:'Kunstgeschiedenis voor gevorderden',title:'Gevorderden · H3 — Barok en classicisme',rank:'Kenner',grand:'Barokkenner',icon:'spot',
     desc:'Van Borromini’s golvende gevels in Rome tot de strenge orde van Versailles en het stadhuis op de Dam. Je leert barok, classicisme en rococo uit elkaar houden, in steen en in verf. <b>3 lessen en een hoofdstuktoets.</b>',
@@ -18181,7 +18181,7 @@ try{ (function(){
     {d:'Geen stenen gevel, geen zuilen: alleen het ijzeren skelet.', q:'Wat is hier nieuw?', opts:['De constructie is zelf de vorm: niets wordt verstopt','Het is het eerste gebouw van ijzer ooit','Het is een kopie van een oude toren'], c:0, e:'De Eiffeltoren laat zijn <b>constructie</b> zien. Een voorproefje van de 20e eeuw.'},
     {d:'De toren werd gebouwd voor de Wereldtentoonstelling van 1889, honderd jaar na de Revolutie.', q:'Wat vierde Frankrijk ermee?', opts:['De vooruitgang van techniek en industrie','De terugkeer van de koning','De overwinning op Engeland'], c:0, e:'Een monument voor de <b>vooruitgang</b>: de 19e eeuw keek terug én vooruit.'}]};
   const rounds=[{title:'Les 1 — Neoclassicisme: terug naar de oudheid',sub:'ca. 1760–1830',q:L1,big:B1},{title:'Les 2 — Neostijlen: het verleden als kostuum',sub:'ca. 1830–1900',q:L2,big:B2},{title:'Les 3 — IJzer, glas en art nouveau',sub:'ca. 1850–1910',q:L3,big:B3},{title:'Hoofdstuktoets — Welke stijl van de 19e eeuw?',sub:'Schilderijen, prenten en gebouwen door elkaar',q:L4,big:B4}];
-  FMT_T.kgv4={0:{q:['abc','abc','abc','abc','abc','tap','abc','pair'],b:['abc','abc','abc','abc'],qtap:{5:{x:52,y:12,r:8,boxes:[[40,3,63,24]],p:'Bovenop staat een wagen met <b>vier paarden</b>. Tik erop.'}},btap:{}},
+  FMT_T.kgv4={0:{q:['abc','abc','abc','abc','abc','tap','abc','pair'],b:['abc','abc','abc','abc'],qtap:{5:{x:52,y:12,r:8,boxes:[[40,3,63,24]],p:'Wat staat er bovenop, als teken van <b>overwinning</b>? Tik erop.'}},btap:{}},
     1:{q:['abc','abc','abc','abc','abc','tap','abc','abc','pair'],b:['abc','abc','abc','abc'],qtap:{5:{x:35,y:30,r:8,boxes:[[28,12,41,52],[58,12,71,52]],p:'Waar zie je de <b>gotische</b> inspiratie het duidelijkst? Tik erop.'}},btap:{}},
     2:{q:['abc','abc','abc','tap','abc','abc','tap','abc','pair'],b:['abc','abc','abc','abc'],qtap:{3:{x:25,y:22,r:10,boxes:[[8,5,45,45]],p:'Er staat iets in de hal dat je in een gebouw niet verwacht. Tik erop.'},6:{x:50,y:15,r:8,boxes:[[38,4,62,28]],p:'Waar zie je dat de toren nog <b>in aanbouw</b> is? Tik erop.'}},btap:{}},
     3:{q:['abc','abc','abc','abc','abc','abc','abc','abc'],b:['abc','abc'],qtap:{},btap:{}}};
@@ -20512,7 +20512,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612151680';
+const BUILD='202612151685';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -21060,9 +21060,9 @@ try{ (function(){
   const Fq=['abc','abc','abc','tap','tf','abc','pair'];
   FMT_T.handel={
     0:{q:Fq, b:['tap','abc','abc','abc','abc'], qtap:{3:{x:62,y:84,r:10,boxes:[[29,69,100,100]],p:'Op de tafel van deze heren ligt iets dat van ver kwam. <b>Tik erop.</b>'}}, btap:{0:{x:84,y:12,r:6,boxes:[[77,2,91,25]],p:'Ergens in deze kamer hangt een briefje met een spreuk. <b>Tik erop.</b>'}}},
-    1:{q:Fq, b:['abc','abc','abc','abc','abc'], qtap:{3:{x:48,y:63,r:7,boxes:[[42,55,54,72]],p:'De Hollanders mochten het eiland bijna nooit af. Tik op de <b>enige verbinding</b> met de stad.'}}, btap:{}},
-    2:{q:Fq, b:['abc','abc','abc','abc','abc'], qtap:{3:{x:41,y:62,r:8,boxes:[[34,47,48,77]],p:'Aan het water staat een machine waarmee de lading uit de schepen kwam. <b>Tik erop.</b>'}}, btap:{}},
-    3:{q:Fq, b:['abc','abc','abc','abc','abc'], qtap:{3:{x:7,y:50,r:8,boxes:[[1,19,14,85]],p:'Een opperkoopman van de VOC staat met zijn vrouw in Batavia. Maar er staat nog iemand, half achter hen. <b>Tik op hem.</b>'}}, btap:{}},
+    1:{q:Fq, b:['abc','abc','abc','abc','abc'], qtap:{3:{x:48,y:63,r:7,boxes:[[42,55,54,72]],p:'De Hollanders mochten het eiland bijna nooit af. Hoe kwamen ze in de <b>stad</b>? Tik erop.'}}, btap:{}},
+    2:{q:Fq, b:['abc','abc','abc','abc','abc'], qtap:{3:{x:41,y:62,r:8,boxes:[[34,47,48,77]],p:'Hoe kwam de zware <b>lading</b> uit de schepen? Tik erop.'}}, btap:{}},
+    3:{q:Fq, b:['abc','abc','abc','abc','abc'], qtap:{3:{x:7,y:50,r:8,boxes:[[1,19,14,85]],p:'Een opperkoopman van de VOC met zijn vrouw in Batavia. Wie laat zien waar hun <b>rijkdom</b> op rustte? Tik op hem.'}}, btap:{}},
     4:{q:Fq, b:['abc','abc','abc','abc','abc'], qtap:{3:{x:70,y:22,r:10,boxes:[[46,0,94,48]],p:'Achter de vrouw hangt een schilderij dat de boodschap verraadt. <b>Tik erop.</b>'}}, btap:{}},
     5:{q:[], b:['tap','tap','abc','abc','abc'], qtap:{}, btap:{
       0:{img:'hk_hees',prog:1,x:70,y:20,r:8,boxes:BX,p:'Thomas Hees was gezant in Algiers. Zoek iets wat hij <b>uit Noord-Afrika</b> meenam. Tik erop.'},
@@ -21181,12 +21181,12 @@ try{ (function(){
   try{ SHORT.hmeest='De Hollandse meesters'; THEMES.hmeest=THEMES.handel||THEMES.hg; }catch(e){}
   const Fq=['abc','abc','abc','tap','tf','abc','pair'];
   FMT_T.hmeest={
-    0:{q:Fq,b:['abc','abc','abc','abc','abc'],qtap:{3:{x:52,y:52,r:8,boxes:[[43,43,64,62]],p:'Kijk naar hun handen. <b>Tik op het gebaar</b> dat alles zegt.'}},btap:{}},
+    0:{q:Fq,b:['abc','abc','abc','abc','abc'],qtap:{3:{x:52,y:52,r:8,boxes:[[43,43,64,62]],p:'Wat zegt hier <b>alles</b> over hun liefde? Tik erop.'}},btap:{}},
     1:{q:Fq,b:['abc','abc','abc','abc','abc'],qtap:{3:{x:50,y:86,r:6,boxes:[[44,79,57,95]],p:'De drinker draagt iets op zijn borst dat zijn trouw verraadt. <b>Tik erop.</b>'}},btap:{}},
     2:{q:Fq,b:['abc','abc','abc','abc','abc'],qtap:{3:{x:65,y:20,r:10,boxes:[[30,0,100,42]],p:'Achter de vrouw hangt iets wat naar de wereld buiten verwijst. <b>Tik erop.</b>'}},btap:{}},
     3:{q:Fq,b:['abc','abc','abc','abc','abc'],qtap:{3:{x:75,y:13,r:10,boxes:[[57,0,96,28]],p:'In deze kamer hangt een schilderij dat troost moet bieden. <b>Tik erop.</b>'}},btap:{}},
     4:{q:Fq,b:['abc','abc','abc','abc','abc'],qtap:{3:{x:22,y:87,r:8,boxes:[[12,80,32,95],[73,26,91,35],[72,78,87,87],[8,82,16,89]],p:'Ergens in dit boeket zie je al dat het niet blijft. <b>Tik erop.</b>'}},btap:{}},
-    5:{q:[],b:['tap','tap','abc','abc','abc'],qtap:{},btap:{0:{x:64,y:71,r:6,boxes:[[60,66,68,76],[53,90,61,100]],p:'Zoek iemand die <b>gevallen</b> is. Tik erop.'},1:{x:5,y:96,r:6,boxes:[[0,90,11,100]],p:'Niet alles is vrolijk. Zoek iets wat aan de <b>dood</b> herinnert. Tik erop.'}}}};
+    5:{q:[],b:['tap','tap','abc','abc','abc'],qtap:{},btap:{0:{x:64,y:71,r:6,boxes:[[60,66,68,76],[53,90,61,100]],p:'Ook op het ijs gaat niet alles <b>goed</b>. Waar? Tik erop.'},1:{x:5,y:96,r:6,boxes:[[0,90,11,100]],p:'Niet alles is vrolijk. Zoek iets wat aan de <b>dood</b> herinnert. Tik erop.'}}}};
   try{ Object.assign(TFS,{'hmeest|q|0|4':'Op de snijtafel lag {l}.','hmeest|q|1|4':'Judith Leyster signeerde met {l}.','hmeest|q|2|4':'De kalme zee op het schilderij betekent: {l}.','hmeest|q|3|4':'Kenners denken nu {l}.','hmeest|q|4|4':'Het bijzondere aan deze stier: {l}.'}); }catch(e){}
   try{ const G=ROUTE_GROUPS.find(g=>g.id==='spec'); if(G&&!G.tr.includes('hmeest')) G.tr.splice(G.tr.indexOf('handel')+1,0,'hmeest'); }catch(e){}
 })(); }catch(e){ console.error('HMEEST',e); }
