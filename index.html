@@ -20535,7 +20535,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612152110';
+const BUILD='202612152115';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -23306,7 +23306,7 @@ try{ const E={een:GOALS.een,twee:GOALS.twee,drie:GOALS.drie}; Object.keys(GOALS)
 
 /* ---------- 10. Pijl pas na een verzoek om hulp ---------- */
 const pinHide=()=>{ document.querySelectorAll('#app .ph-pinw').forEach(w=>{ if(w.dataset.pinx) return; if(!w.querySelector('.sa-pin')) return; w.dataset.pinx='1'; if(document.getElementById('fb')){ return; } w.classList.add('pin-hid'); const b=document.createElement('button'); b.className='chip pin-ask'; b.type='button'; b.textContent='📍 Waar moet ik kijken?'; b.style.margin='8px 0 0'; b.onclick=()=>{ w.classList.remove('pin-hid'); b.remove(); try{ tr('hint','pin|'+(st.t||'')+'|'+(st.r||0)+'|'+(st.view==='big'?'b'+st.bigStep:'q'+st.i)); }catch(e){} }; (w.closest('.frame')||w).insertAdjacentElement('afterend',b); }); };
-new MutationObserver(()=>{ try{ pinHide(); }catch(e){} }).observe(document.documentElement,{childList:true,subtree:true});
+/* Laura 20-12: pijlen blijven zichtbaar; hulpvraag-modus staat uit */ window.PIN_HINT=false; if(window.PIN_HINT) new MutationObserver(()=>{ try{ pinHide(); }catch(e){} }).observe(document.documentElement,{childList:true,subtree:true});
 
 /* ---------- 11. Afbeelding laadt niet: duidelijke melding, opnieuw proberen, timer pauzeren ---------- */
 document.addEventListener('error',e=>{ const im=e.target; if(!im||im.tagName!=='IMG'||!im.closest('#app')) return; if(!im.closest('.frame,.ph-pinw,.ing-fr,.sm-c,.dq-img,.hd-img')) return; if(im.dataset.errShown) return; im.dataset.errShown='1';
@@ -23343,6 +23343,69 @@ window.faqView=function(){ st.view='faq'; $(`<div><div class="hdr"><button class
 { const _m2=meView; meView=function(...a){ const r=_m2.apply(this,a); try{ const L=document.querySelector('#app details.hx-more .hx-list'); if(L&&!L.querySelector('.faq-r')){ L.insertAdjacentHTML('afterbegin',`<button class="hx-row faq-r" onclick="faqView()"><span class="hx-ic">❓</span><span class="hx-tx"><b>Veelgestelde vragen</b><small>Wat kost het? · voortgang kwijt</small></span><span class="hx-r">›</span></button>`); } }catch(e){} return r; }; }
 
 })(); }catch(e){ console.error('teamplan',e); }
+</script>
+<script>
+/* Laura 20-12: zoveel mogelijk werken uit musea buiten Italië (geen vergunning nodig) */
+(function(){
+const I=(img,t,a,y,where)=>({img,t,a,y,where,s:''});
+const MER=I('q2b','Mérode-altaarstuk (middenpaneel)','Robert Campin (werkplaats)','ca. 1427–1432','The Cloisters (Met), New York');
+const ADAM=I('it_adam','Adam en Eva','Lucas Cranach de Oude','1526','Courtauld Gallery, Londen');
+const KEYS=I('it_keys','Christus geeft Petrus de sleutels','Peter Paul Rubens','ca. 1614','Wallace Collection, Londen');
+const LIT=I('q17a','Madonna Litta','Leonardo da Vinci (werkplaats)','ca. 1490','Hermitage, Sint-Petersburg');
+const MAS=I('x4b','De kruisiging van Petrus','Masaccio','1426','Gemäldegalerie, Berlijn');
+const JUS=I('dz2','De heilige Justina met de eenhoorn','Moretto da Brescia','ca. 1530','Kunsthistorisches Museum, Wenen');
+const GR=I('s4b2','Madonna in het groen','Rafaël','ca. 1505–1506','Kunsthistorisches Museum, Wenen');
+const DAPH=I('it_daph','Apollo en Daphne','Piero del Pollaiuolo','ca. 1470–1480','National Gallery, Londen');
+const HEN=I('it_henry','Portret van Hendrik VIII','werkplaats van Hans Holbein de Jonge','ca. 1537–1547','Walker Art Gallery, Liverpool');
+const L=[
+ ['basis',0,1,MER,'De engel Gabriël knielt voor Maria. Op tafel staat een kan met een witte lelie. Waar staat die lelie voor?',[['een knielende engel met een witte lelie bij Maria','een knielende engel en een kan met een witte lelie op tafel']]],
+ ['pb',0,1,MER,'Een engel met vleugels knielt bij een jonge vrouw die leest. Wat voor verhaal is dit?',[['een boek, een tuin','een boek, een kamer'],['de witte lelie in zijn hand','de witte lelie op tafel']]],
+ ['pb',1,1,MER,'Opwarmen: bij Gabriël en Maria staat een bloem in een kan. Welke?',[]],
+ ['basis',0,2,I('q3a','Het Arnolfini-portret','Jan van Eyck','1434','National Gallery, Londen'),'Aan de voeten van het echtpaar staat een klein hondje. Wat betekent het?',[['een klein opgerold hondje aan het voeteneind van het bed','een klein hondje aan de voeten van het echtpaar'],['Bij Titiaan wordt het schilderij vaak gezien als huwelijksgeschenk; het slapende hondje wijst dan op huwelijkstrouw.','Bij Van Eyck staat het hondje bij een echtpaar; het wijst dan op huwelijkstrouw.']]],
+ ['basis',0,4,ADAM,'Eva plukt een appel en Adam houdt er al een vast. Wat stelt de appel voor?',[['Eva die Adam een vrucht aanreikt','Eva die een appel plukt, en Adam met een appel in zijn hand']]],
+ ['pb',0,0,ADAM,null,[['Een vrouw reikt een man een vrucht aan','Een vrouw plukt een vrucht voor een man'],['en zij geeft hem een appel','en zij plukt een appel voor hem']]],
+ ['bijbel',4,1,ADAM,'Eva plukt een appel en Adam houdt er al een vast. In de boom kronkelt een slang. Wat volgt er direct op dit moment in het verhaal?',[]],
+ ['basis',2,0,KEYS,null,[['een gouden en een zilveren sleutel','twee sleutels'],['Goud staat voor de macht in de hemel','Vaak is de ene sleutel van goud en de andere van zilver: goud staat voor de macht in de hemel']]],
+ ['pb',1,3,KEYS,null,[]],['pb',1,6,KEYS,null,[]],
+ ['bijbel',7,2,KEYS,'Een oude man knielt voor Christus en ontvangt twee sleutels. Wie is die man?',[]],
+ ['basis',3,1,LIT,'Het kindje Jezus houdt een vogeltje met een rood vlekje vast. Wat betekent het?',[['de kleine Johannes geeft Jezus een vogeltje met een rood vlekje','het kindje Jezus met een vogeltje met een rood vlekje in zijn hand']]],
+ ['pb',2,3,LIT,'Het kindje Jezus houdt een puttertje met een rood vlekje vast.',[['kinderen met een vogeltje','een kind met een vogeltje in zijn hand']]],
+ ['bijbel',0,0,I('it_isaac','Het offer van Isaak','Andrea del Sarto','ca. 1528','Gemäldegalerie Alte Meister, Dresden'),'Een oude man houdt een jongen vast bij een stenen altaar en heft een mes. Kijk wie er aankomt, en wat er links staat. Welk verhaal is dit?',[]],
+ ['bijbel',0,2,I('it_david','David met het hoofd van Goliath','Caravaggio','ca. 1606–1607','Kunsthistorisches Museum, Wenen'),null,[['Bij Caravaggio is het hoofd van Goliath een zelfportret van de schilder','Caravaggio schilderde dit onderwerp meerdere keren. In een latere versie gaf hij Goliath zijn eigen gezicht']]],
+ ['bijbel',1,1,I('u2a','De vlucht naar Egypte','Bartolomé Esteban Murillo','ca. 1647–1650','Detroit Institute of Arts'),'Een man leidt een ezel waarop een vrouw met een kindje zit. Waarom zijn zij op reis?',[['Carracci maakte er een van de eerste “ideale landschappen” van.','Murillo maakt er een gewoon, warm gezinstafereel van.']]],
+ ['bijbel',1,2,I('u3a','De doop van Christus','Guido Reni','ca. 1622–1623','Kunsthistorisches Museum, Wenen'),'Johannes giet water over het hoofd van Christus. Boven hen daalt een witte duif neer. Wat stelt de duif voor?',[['De Heilige Geest, samen met God de Vader','De Heilige Geest, die op Christus neerdaalt'],['Zo zijn hier Vader (de handen), Zoon en Heilige Geest samen','Zo zijn Vader (de stem), Zoon en Heilige Geest samen']],'CUT:Een beroemd detail'],
+ ['bijbel',2,3,I('w4a','Noli me tangere','Titiaan','ca. 1514','National Gallery, Londen'),'In een landschap knielt een vrouw met lang haar. Een man met een schoffel wendt zich van haar af. Wat zegt hij tegen haar?',[['De vrouw in het rood met het lange haar','De vrouw met het lange haar en de zalfpot']]],
+ ['bijbel',3,2,I('x3a','Pinksteren','El Greco','ca. 1600','Prado, Madrid'),null,[]],
+ ['bijbel',3,3,MAS,'Twee mannen slaan een oude man met zijn hoofd naar beneden aan een kruis. Waarom ondersteboven?',[['Caravaggio toont vooral het zware, gewone werk van de beulen.','Masaccio vertelt het heel sober, op een klein paneel van een altaarstuk.']]],
+ ['bijbel',7,4,MAS,'Twee mannen slaan een oude man aan een kruis. Kijk hoe hij hangt. Wie is het?',[['Caravaggio laat de beulen zwoegen, met hun gezichten weggedraaid.','Masaccio laat de beulen gewoon hun werk doen, zonder drama.']]],
+ ['bijbel',7,5,MAS,'Twee mannen slaan een oude man aan een kruis. Kijk hoe hij hangt. Wie is het?',[['Caravaggio laat de beulen zwoegen, met hun gezichten weggedraaid.','Masaccio laat de beulen gewoon hun werk doen, zonder drama.']]],
+ ['myth',1,0,I('z1a','Echo en Narcissus','John William Waterhouse','1903','Walker Art Gallery, Liverpool'),null,[]],
+ ['myth',4,3,I('it_pers','Perseus en Andromeda','Titiaan','ca. 1554–1556','Wallace Collection, Londen'),null,[['Piero di Cosimo laat Perseus twee keer zien: bovenin vliegend, en daarna staand op de rug van het monster.','Titiaan laat Perseus met getrokken zwaard uit de lucht duiken, recht op het monster af.']]],
+ ['deugden',0,1,I('d2a','Caritas','Andrea del Sarto','1518','Louvre, Parijs'),'Een vrouw geeft een kind de borst, terwijl andere kinderen om haar heen zitten. Het is geen Maria. Welke deugd is dit?',[]],
+ ['d3',0,0,JUS,'Naast een jonge heilige ligt een eenhoorn rustig op de grond. Waarom juist een eenhoorn?',[['Op een portret als dit, waarschijnlijk rond een huwelijk, zegt hij: deze bruid is deugdzaam.','Bij de heilige Justina zegt hij: zij is kuis en zuiver.']]],
+ ['pb2',3,1,JUS,'Opwarmen: naast een jonge vrouw ligt een eenhoorn. Waarom juist een eenhoorn?',[]],
+ ['d3',1,1,GR,null,[['Maria is een mens die tot de hemel wordt opgenomen, dus ze draagt allebei.','Maria is een mens die tot de hemel behoort, dus ze draagt allebei.']]],
+ ['pb3',0,3,GR,null,[['Maria is een mens die tot de hemel wordt opgenomen, dus ze draagt allebei.','Maria is een mens die tot de hemel behoort, dus ze draagt allebei.']]],
+ ['d3',2,2,DAPH,null,[]],['pb6',2,0,DAPH,null,[]],
+ ['n3',3,0,HEN,'Holbein en zijn werkplaats schilderden Hendrik VIII frontaal, met brede schouders, gespreide benen en handen bij zijn dolk. Wat wilde de koning dat we zagen?',[]],
+ ['pb4',3,3,HEN,'Holbein en zijn werkplaats schilderden Hendrik VIII frontaal, met brede schouders, gespreide benen en handen bij zijn dolk. Wat wilde de koning dat we zagen?',[]],
+];
+window.IT_SWAP=L; window.itMiss=[];
+try{ FMT_PILOT[0].qtap[2]=Object.assign({},FMT_PILOT[0].qtap[2],{x:55,y:88,r:9,boxes:[[44,80,66,97]]}); }catch(e){}
+try{ const B=FMT_T.bijbel; B[7].qtap[2]=Object.assign({},B[7].qtap[2],{x:39,y:72,r:7,boxes:[[28,62,50,84]]}); B[0].qtap[2]=Object.assign({},B[0].qtap[2],{x:80,y:70,r:8,boxes:[[64,42,100,98]]}); B[3].qtap[2]=Object.assign({},B[3].qtap[2],{x:50,y:4,r:6,boxes:[[38,0,62,12]]}); }catch(e){}
+window.itSwapApply=function(){ L.forEach(([t,r,i,inn,qn,reps,cut])=>{ try{ const q=TRACKS[t].rounds[r].q[i]; if(!q) return;
+  q.in=Object.assign({},inn); if(qn) q.question=qn;
+  (reps||[]).forEach(([a,b])=>{ let hit=false; ['question','exp'].forEach(f=>{ if(typeof q[f]==='string'&&q[f].includes(a)){ q[f]=q[f].split(a).join(b); hit=true; } }); if(Array.isArray(q.opts)) q.opts=q.opts.map(o=>{ if(typeof o==='string'&&o.includes(a)){ hit=true; return o.split(a).join(b);} return o; }); if(!hit&&!(q.exp||'').includes(b)&&!(q.opts||[]).includes(b)) itMiss.push(t+r+i+': '+a.slice(0,40)); });
+  if(cut&&typeof q.exp==='string'){ const k=q.exp.indexOf(cut.slice(4)); if(k>0) q.exp=q.exp.slice(0,k).replace(/\s+$/,''); }
+  if(Array.isArray(q.also)) q.also=q.also.filter(a=>a&&a.img!==inn.img);
+ }catch(e){ itMiss.push('ERR '+t+r+i+' '+e.message); } }); };
+const IT_RE=/Ital|Rome\b|Florence|Venetië|Milaan|Napels|Uffizi|Vaticaan|Borghese|Bargello|Pitti|Accademia|Brera|Siena|Padua|Assisi|Ravenna|Mantua|Urbino|Parma|Bologna|Bergamo|Pisa|Perugia|Capodimonte|Sixtijnse|Doria|Barberini|Capitolin|Fontanellato|Genua|Turijn/;
+const IT_TR=/^(basis|mix|n3|e1|deugden|bijbel|myth|heilig|ge|d3|pb\d*)$/;
+window.itAlsoFilter=function(){ try{ const W=(typeof ALSO_WHERE!=='undefined')?ALSO_WHERE:{}; Object.keys(TRACKS).forEach(t=>{ if(!IT_TR.test(t)) return; (TRACKS[t].rounds||[]).forEach(R=>(R.q||[]).forEach(q=>{ if(Array.isArray(q.also)) q.also=q.also.filter(x=>!(x&&IT_RE.test(x.where||W[x.img]||''))); })); }); }catch(e){} };
+const itAll=()=>{ itSwapApply(); itAlsoFilter(); };
+window.addEventListener('load',()=>{ itAll(); setTimeout(itAll,1500); setTimeout(itAll,5000); });
+try{ itAll(); const _s2=setTrack; setTrack=function(){ const r=_s2.apply(this,arguments); itAll(); return r; }; }catch(e){}
+})();
 </script>
 </body>
 </html>
