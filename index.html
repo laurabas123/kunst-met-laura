@@ -20615,7 +20615,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612152235';
+const BUILD='202612152240';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -24097,6 +24097,70 @@ try{ (function(){
        ['Ezelsbrug','Ranken en bladeren? <b>Sullivan en art nouveau.</b> Strakke vlakken en lijnen? Op weg naar <b>De Stijl</b> en het Nieuwe Bouwen.']]},
      badge:{name:'Ornamentlezer',icon:'loupe',txt:'Je leest ornament, van Sullivan tot De Stijl.'},
      pins:{0:{x:50,y:22,l:''},1:{x:25,y:50,l:''},2:{x:50,y:62,l:''},3:{x:85,y:85,l:''},4:{x:70,y:40,l:''}}}];
+  }
+
+  { const RO=tg('Romaans'), GO=tg('Gotiek'), LG=tg('Laatgotiek'), MET='Metropolitan Museum of Art, New York', CL='The Cloisters (Metropolitan Museum of Art), New York';
+    const I={cuxa:X('kx_cuxa','Kloostergang uit Sant Miquel de Cuxa','Anoniem','ca. 1130–1140',CL),
+      cuxacap:X('kx_cuxacap','Kapiteel uit Cuxa','Anoniem','ca. 1130–1140',CL),
+      pontaut:X('kx_pontaut','Kapittelzaal uit Notre-Dame-de-Pontaut','Anoniem','12de eeuw',CL),
+      langon:X('kx_langon','Kapel uit Notre-Dame-du-Bourg in Langon','Anoniem','na 1126',CL),
+      trie:X('kx_trie','Kloostergang uit Trie','Anoniem','eind 15de eeuw',CL),
+      guilhem:X('kx_guilhem','Kloostergang uit Saint-Guilhem-le-Désert','Anoniem','eind 12de – begin 13de eeuw',CL),
+      memling:X('kx_memling','De annunciatie','Hans Memling','ca. 1465–1470',MET),
+      fenton:X('kx_fenton','Het schip van de kathedraal van Salisbury','Roger Fenton','1858',MET),
+      bisson:X('kx_bisson','Notre-Dame, Parijs','Bisson Frères','jaren 1850',MET),
+      schap:X('kx_schap','De Sainte-Chapelle','Edouard Baldus','jaren 1860',MET),
+      milan:X('kx_milan','De dom van Milaan','Otto Henry Bacher','1886',MET),
+      meryon:X('kx_meryon','De absis van de Notre-Dame','Charles Meryon','1854',MET)};
+    KX.kgv1=[
+    {title:'Les 4 — Kloosters in New York: The Cloisters',sub:'romaans en gotiek in het museum, ca. 1100–1500',
+     q:[W(M('av_brussel'),'Opwarmen: kant van steen, vol pinakels en beelden. Welke stijl?',['Laatgotiek','Romaans','Renaissance','Barok'],'<b>Laatgotiek</b>: het stadhuis van Brussel.'),
+        W(M('av_cadoro'),'Opwarmen: een paleis aan het water, met spitsbogen en maaswerk. In welke stad?',['Venetië','Florence','Brugge','Parijs'],'De Ca’ d’Oro in <b>Venetië</b>.'),
+        q(I.cuxa,'Steen voor steen','Deze kloostergang uit Cuxa in de Pyreneeën (ca. 1130–1140) staat nu in New York. Hoe kwam hij daar?',['De stenen werden verkocht, verscheept en weer opgebouwd','Een Amerikaanse kunstenaar bouwde hem na als kopie','Hij stond er al sinds de middeleeuwen','Hij werd in één stuk met een schip vervoerd'],RO+'Rond 1900 verkochten Franse dorpen en boeren de stenen van vervallen kloosters. Beeldhouwer George Grey Barnard verzamelde ze; later bouwde het Metropolitan Museum ze op in <b>The Cloisters</b> (1938).'),
+        q(I.cuxacap,'Monsters in het klooster','Romaanse beeldhouwers vulden kapitelen met fantasiedieren, zoals hier in Cuxa. Wat vond de heilige Bernardus daarvan?',['Afleiding: monniken moesten bidden, niet kijken','Prachtig: hij liet er overal meer van hakken','Te duur: hij liet ze verkopen aan de stad','Te klein: hij wilde ze twee keer zo groot'],RO+'Bernardus van Clairvaux klaagde rond 1125 over ‘belachelijke monsters’ in kloostergangen: ze leidden af van het gebed. Zijn cisterciënzers bouwden daarom <b>sober</b>.'),
+        q(I.langon,'Een donkere kapel','De kapel uit Langon: een halfronde absis, dikke muren. Waar komt het licht binnen? Tik erop.',['Gevonden','Iets anders'],RO+'Door een <b>klein raampje</b> in de absis. Dikke muren moeten het stenen gewelf dragen, dus grote ramen kunnen niet: <b>romaans</b>.'),
+        q(I.pontaut,'Tussen twee stijlen','De kapittelzaal uit Pontaut (12de eeuw): zware ronde zuilen, maar ribben in het gewelf en bijna spitse bogen. Wat zie je?',['De overgang van romaans naar gotiek','Zuivere hoge gotiek uit de 14de eeuw','Een renaissancezaal met klassieke zuilen','Een barokke zaal vol stucwerk'],RO+'Zware zuilen zijn nog <b>romaans</b>, maar de ribben en licht spitse bogen wijzen al naar de <b>gotiek</b>. Stijlen wisselen niet op één dag.'),
+        q(I.trie,'Spits en slank','De kloostergang uit Trie is van eind 15de eeuw. Wat is er anders dan in Cuxa?',['Spitsere bogen en slankere zuilen: gotiek','Rondere bogen en dikkere zuilen: romaans','Geen bogen meer, alleen houten balken','Alles is van rode baksteen gemaakt'],LG+'Driehonderd jaar later: <b>spitse bogen</b> op slanke zuilen. Ook dit klooster werd steen voor steen naar New York gebracht.'),
+        pair(I.guilhem,[2,4,5,6],{2:'Kloostergang uit Cuxa',4:'Kapel uit Langon',5:'Kapittelzaal uit Pontaut',6:'Kloostergang uit Trie'},{2:'Steen voor steen naar New York',4:'Dikke muren, klein raam',5:'Tussen romaans en gotiek',6:'Spits en slank: gotiek'},'Koppel elk werk aan wat het bijzonder maakt.',RO+'In The Cloisters loop je in één middag van <b>romaans naar gotiek</b>.')],
+     big:{...I.guilhem, intro:'Nog een kloostergang uit Zuid-Frankrijk, nu in New York. Kijk goed naar de zuilen.', details:[
+        {d:'Kijk naar de kapitelen bovenop de zuilen.', q:'Waarop lijken de bladeren?', opts:['Op Romeinse, Korinthische kapitelen','Op gotisch maaswerk','Op Chinese lotusbloemen','Op Egyptische papyrus'], c:0, e:'De beeldhouwers kenden de <b>Romeinse ruïnes</b> in Zuid-Frankrijk. Vandaar ook de naam romaans: op de manier van de Romeinen.'},
+        {d:'Boven de zuilen staan bogen.', q:'Welke vorm hebben ze?', opts:['Rondbogen','Spitsbogen','Hoefijzerbogen','Platte balken'], c:0, e:'<b>Rondbogen</b>: rond, dik en zwaar, het kenmerk van romaans.'},
+        {d:'Eén zuil is helemaal bewerkt met patronen, de rest is glad.', q:'Wat zegt dat over de beeldhouwers?', opts:['Ze maakten de kloostergang tot een rijk versierde plek','Ze hadden geen tijd om alle zuilen af te maken','Ze gebruikten de zuil om hun naam in te hakken','Ze herstelden zo een gebroken zuil'], c:0, e:'Afwisseling was bewust: gladde zuilen naast <b>rijk bewerkte</b>. Elke stap door de gang gaf iets nieuws te zien.'},
+        {d:'Langs de gang staan stenen banken.', q:'Wat deden monniken in een kloostergang?', opts:['Wandelen, lezen en stil bidden','Markt houden met mensen uit de stad','Paarden stallen voor de nacht','Oefenen met zwaard en schild'], c:0, e:'De kloostergang verbond kerk, slaapzaal en eetzaal. Hier liepen monniken, lazen en baden: een <b>stille tuin</b> in het hart van het klooster.'},
+        SX(['Romaans','Gotiek','Renaissance','Barok'],'Rondbogen en Romeinse kapitelen: <b>romaans</b>, eind 12de eeuw.')]},
+     fmt:{q:['abc','abc','abc','abc','tap','abc','abc','pair'],b:['abc','abc','abc','abc','abc'],qtap:{4:{x:49,y:47,r:8,boxes:[[42,36,56,60]],p:'Waar komt het <b>licht</b> binnen? Tik erop.'}},btap:{}},
+     card:{sty:'Kloostergang',t:'Zo kijk je naar een middeleeuws klooster',rows:[
+       ['Waar en wanneer?','Overal in Europa, vanaf ongeveer 1000. Deze kloostergangen komen uit Frankrijk en Spanje en staan nu in New York.'],
+       ['De kloostergang','Een overdekte gang rond een tuin. Hij verbindt de kerk met slaapzaal, eetzaal en <b>kapittelzaal</b>.'],
+       ['Kapitelen','Bovenop de zuilen: bladeren, dieren en verhalen. Romaanse beeldhouwers waren dol op <b>fantasiedieren</b>.'],
+       ['Van rond naar spits','Oudere kloosters hebben <b>rondbogen</b>, latere <b>spitsbogen</b>. Zo zie je de stijl veranderen.'],
+       ['Ezelsbrug','Rondboog op een dikke zuil met monsters erop? <b>Romaans.</b> Spitsboog op een slanke zuil? <b>Gotiek.</b>']]},
+     badge:{name:'Kloosterganger',icon:'keys',txt:'Je leest een middeleeuws klooster.'},
+     pins:{0:{x:40,y:25,l:''},1:{x:50,y:8,l:''},2:{x:25,y:45,l:''},3:{x:40,y:82,l:''},4:{x:60,y:40,l:''}}},
+    {title:'Les 5 — Gotiek op doek, papier en foto',sub:'ca. 1460–1890',
+     q:[W(I.cuxa,'Opwarmen: een kloostergang uit de Pyreneeën die nu in New York staat. Welke stijl?',['Romaans','Gotiek','Renaissance','Barok'],'Cuxa, ca. 1130: <b>romaans</b>.'),
+        W(I.trie,'Opwarmen: slanke zuilen en spitse bogen, eind 15de eeuw. Welke stijl?',['Laatgotiek','Romaans','Renaissance','Barok'],'De kloostergang uit Trie: <b>laatgotiek</b>.'),
+        q(I.memling,'Een verhaal in Vlaanderen','Memling schilderde de engel bij Maria in een Vlaamse kamer, met een gotische stad achter het raam. Waarom?',['Zo leek het verhaal dichtbij, in de eigen tijd van de kijker','Omdat Maria volgens de Bijbel uit Brugge kwam','Omdat schilders Nazareth niet mochten afbeelden','Omdat de opdrachtgever een kamer wilde verkopen'],GO+'Vlaamse schilders zetten bijbelverhalen in <b>hun eigen tijd</b>: een kamer met een gotisch raam, een bed, een kast. Zo kon de kijker zich het verhaal goed voorstellen.'),
+        q(I.fenton,'Het ritme van het schip','Roger Fenton fotografeerde in 1858 het schip van de kathedraal van Salisbury. Wat laat de foto goed zien?',['Hoe hoog en ritmisch zuilen en bogen zich herhalen','Hoe donker en laag romaanse kerken waren','Hoe kleurrijk het glas-in-lood in de ramen is','Hoe druk het er tijdens de zondagsmis was'],GO+'Foto’s waren nog zwart-wit en de belichting duurde lang: mensen zie je niet. Wel het <b>ritme</b> van de bogen. Salisbury (1220–1258) is Engelse vroege gotiek.'),
+        q(I.bisson,'Het roosvenster','De gebroeders Bisson fotografeerden rond 1855 de gevel van de Notre-Dame. Tik op het grote ronde venster.',['Gevonden','Iets anders'],GO+'Het <b>roosvenster</b>: een cirkel vol maaswerk en glas-in-lood. Van binnen gloeit het in rood en blauw, met Maria in het midden.'),
+        q(I.schap,'Muren van glas','Baldus fotografeerde de Sainte-Chapelle (1248) in Parijs. Waarom heeft deze kapel bijna geen muren?',['Steunberen dragen het gewicht, de muren worden glas','Het geld was op voordat de muren klaar waren','De koning wilde vanuit zijn paleis naar binnen kijken','Er was in de 13de eeuw nog niet genoeg steen'],GO+'Gotiek in het extreme: tussen slanke <b>steunberen</b> zit vooral <b>glas-in-lood</b>, honderden vierkante meters. Lodewijk IX bouwde de kapel voor de doornenkroon van Christus.'),
+        q(I.milan,'Een woud van torentjes','Otto Bacher etste in 1886 de dom van Milaan. Wat valt op?',['Een woud van torentjes en beelden: Italiaanse laatgotiek','Een strakke, kale gevel zonder enige versiering','Een grote koepel naar Romeins voorbeeld','Een ronde, losstaande toren naast de kerk'],LG+'De dom van Milaan werd gebouwd vanaf 1386 tot in de 19de eeuw: ruim honderd <b>pinakels</b> en duizenden beelden.'),
+        pair(I.meryon,[2,3,5,6],{2:'Memling',3:'Salisbury',5:'Sainte-Chapelle',6:'Dom van Milaan'},{2:'Een bijbelverhaal in een Vlaamse kamer',3:'Het ritme van het schip',5:'Muren van glas',6:'Een woud van torentjes'},'Koppel elk werk aan wat het bijzonder maakt.',GO+'Schilders, etsers en de eerste fotografen lieten de <b>gotiek</b> overal zien.')],
+     big:{...I.meryon, intro:'Charles Meryon etste in 1854 de achterkant van de Notre-Dame, gezien vanaf de Seine.', details:[
+        {d:'Achter de kerk zie je een krans van schuine bogen.', q:'Wat zijn dat?', opts:['Luchtbogen die de hoge muren steunen','Trappen om op het dak te komen','Waterleidingen van de stad','Versiering zonder enige functie'], c:0, e:'<b>Luchtbogen</b> vangen de zijwaartse kracht van het gewelf op. Daardoor kunnen de muren dun zijn en vol glas.'},
+        {d:'Bovenop de westgevel staan twee vierkante torens.', q:'Wat valt op aan die torens?', opts:['Ze hebben geen spits: die is nooit gebouwd','Ze hebben geen klokken: die hingen er nooit','Ze hebben geen ramen: ze zijn dicht','Ze zijn precies volgens plan afgebouwd'], c:0, e:'Op de torens zouden ooit <b>spitsen</b> komen, maar die werden nooit gebouwd. De vlakke afsluiting werd juist het handelsmerk van de Notre-Dame.'},
+        {d:'Kijk naar het dak in het midden: er staat geen torenspits.', q:'Waarom niet, in 1854?', opts:['De oude spits was afgebroken; een nieuwe kwam in 1859','Er heeft daar nooit een spits gestaan','De spits was net door de bliksem getroffen','De spits stond toen los naast de kerk'], c:0, e:'De middeleeuwse spits werd eind 18de eeuw afgebroken. Viollet-le-Duc zette er in 1859 een nieuwe op. Die verbrandde in 2019 en werd in 2024 opnieuw geplaatst.'},
+        {d:'Op de kade werken mensen met paard en wagen.', q:'Wat laat Meryon zien met dat gewone tafereel?', opts:['Dat de kerk bij het dagelijkse leven van de stad hoort','Een beroemde veldslag uit de geschiedenis','Reclame voor een vervoersbedrijf','Een droom die nooit echt bestond'], c:0, e:'Meryon etste het <b>oude Parijs</b>, net voordat Haussmann het veranderde. Kathedraal en kadewerk horen bij elkaar.'},
+        SX(['Gotiek','Romaans','Renaissance','Barok'],'Luchtbogen, spitse ramen en hoogte: <b>gotiek</b>. De Notre-Dame werd gebouwd van 1163 tot ongeveer 1345.')]},
+     fmt:{q:['abc','abc','abc','abc','tap','abc','abc','pair'],b:['abc','abc','abc','abc','abc'],qtap:{4:{x:53,y:51,r:8,boxes:[[44,43,62,59]],p:'Waar zit het <b>roosvenster</b>? Tik erop.'}},btap:{}},
+     card:{sty:'Gotiek in beeld',t:'Zo zie je de gotiek in beeld',rows:[
+       ['Waar en wanneer?','Vlaamse schilders rond 1450, en in de 19de eeuw etsers en de eerste fotografen.'],
+       ['In de schilderkunst','Vlaamse meesters zetten bijbelverhalen in <b>gotische kamers en steden</b>, alsof het gisteren gebeurde.'],
+       ['Op papier','Etsers als Meryon tekenen de kathedraal als <b>hart van de oude stad</b>.'],
+       ['Op foto','Fotografen als Baldus en Fenton leggen de kathedralen vast, ook voor de <b>restauraties</b> van de 19de eeuw.'],
+       ['Ezelsbrug','Luchtbogen, roosvensters en spitse ramen: <b>gotiek</b>, op welk materiaal je het ook ziet.']]},
+     badge:{name:'Kathedraalkijker',icon:'eye',txt:'Je ziet de gotiek op doek, papier en foto.'},
+     pins:{0:{x:75,y:36,l:''},1:{x:58,y:12,l:''},2:{x:63,y:22,l:''},3:{x:30,y:66,l:''},4:{x:55,y:40,l:''}}}];
   }
 
 /*__MORE__*/
