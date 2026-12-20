@@ -20615,7 +20615,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612152215';
+const BUILD='202612152220';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -23853,6 +23853,45 @@ try{ (function(){
   kgvMig3();
 })(); }catch(e){ console.error('KGV2X',e); }
 /* KGV2X end */
+</script>
+<script>
+/* ACHTER start: leerweg Achter de schermen + Ontdek-opdrachten naar Specialisaties */
+try{ (function(){
+  ING.miljoen={t:'Waarom is een schilderij een miljoen waard?',dur:'2 minuten',img:'ra_oopjen',steps:[
+   {img:'ra_oopjen',q:'Het Rijksmuseum en het Louvre kochten in 2016 samen de portretten van Marten en Oopjen van Rembrandt. Voor hoeveel?',o:['Samen 160 miljoen euro','Samen 16 miljoen euro','Samen 1,6 miljard euro'],c:0,e:'Voor <b>160 miljoen euro</b>, voor het paar. Er zijn bijna geen Rembrandts meer te koop, dit zijn zijn enige portretten ten voeten uit als paar, en twee grote musea wilden ze. <b>Zeldzaam, beroemd en gewild</b>: dan stijgt de prijs.'},
+   {img:'vb2',q:'In 1987 werd een andere versie van Van Goghs Zonnebloemen geveild voor bijna 25 miljoen pond, toen een wereldrecord. Wat dreef de prijs zo hoog op?',o:['Zijn levensverhaal, en kopers die tegen elkaar opboden','De dure verf: hij gebruikte goud en echt lapis lazuli','De maat: hoe groter het doek, hoe hoger de prijs'],c:0,e:'Van Gogh verkocht bij zijn leven bijna niets. Zijn <b>verhaal</b> en zijn herkenbare stijl maakten hem later wereldberoemd. Op een veiling bepaalt de <b>vraag</b> de prijs: twee kopers die hetzelfde willen, drijven elkaar op.'},
+   {img:'k14b',q:'Museum Boijmans betaalde in 1937 een fortuin voor deze ‘Vermeer’. Wat gebeurde met de waarde toen bleek dat Van Meegeren hem had geschilderd?',o:['Die stortte in, terwijl het doek precies hetzelfde bleef','Die verdubbelde, omdat het verhaal zo beroemd werd','Die bleef gelijk, want het is even mooi geschilderd'],c:0,e:'De waarde zat niet in de verf, maar in de <b>naam</b> en de <b>echtheid</b>. Hetzelfde doek was ineens weinig meer waard. Onthoud: <b>zeldzaamheid + naam + echtheid + verhaal + vraag</b> maken samen de prijs.'}],
+   next:[['Echt of vervalst?',"ingOpen('vals')"],['Terug naar Achter de schermen',"achterView()"]]};
+  try{ if(typeof ROUTES!=='undefined'){ ROUTES.miljoen='miljoen'; ROUTES.waarde='miljoen'; } }catch(e){}
+  const ACH=[['waarom','Waarom is dit kunst?','Mondriaan · 2 min'],['vals','Echt of vervalst?','Van Meegeren · 2 min'],['roof','De grootste kunstroof','Rembrandt · 2 min'],['miljoen','Waarom is een schilderij een miljoen waard?','Rembrandt en Van Gogh · 2 min']];
+  ['waarom','vals','roof'].forEach(id=>{ try{ const N=ING[id].next; if(N&&N[1]&&/weekView/.test(N[1][1])) N[1]=['Terug naar Achter de schermen',"achterView()"]; }catch(e){} });
+  const KIJK=['melkmeisje','nachtwacht','vangogh','licht','verf','beweging','lucas','zelf'], VERH=['primavera','draak'];
+  const MOVED=new Set([...ACH.map(x=>x[0]),...KIJK,...VERH]);
+  const dn=id=>!!(st.ing&&st.ing[id]);
+  const row=(id,t,s)=>{ const D=ING[id]; return `<button class="hx-row ${dn(id)?'done':''}" onclick="ingOpen('${id}')"><span class="hx-ic" style="width:46px;height:46px;border-radius:10px;overflow:hidden"><img src="${P(D.img)}" alt="" style="width:100%;height:100%;object-fit:cover"></span><span class="hx-tx"><b>${t||D.t}</b><small>${s||D.dur}</small></span><span class="hx-r">${dn(id)?'✓':'›'}</span></button>`; };
+  window.achterView=function(){ st.view='achter'; const n=ACH.filter(x=>dn(x[0])).length;
+    $(`<div class="hx"><div class="hdr"><button class="chip" onclick="leerTopicSet(null);paths();window.scrollTo(0,0)">‹ Leren</button></div><h1>Achter de schermen</h1><p class="muted">Hoe werkt de kunstwereld? Vier korte opdrachten over echtheid, diefstal, waarde en de vraag wat kunst eigenlijk is.${n?' Je deed er '+n+' van de 4.':''}</p><div class="hx-list">${ACH.map(([id,t,s])=>row(id,t,s)).join('')}</div></div>`); window.scrollTo(0,0); };
+  const ring=p=>{ const C=2*Math.PI*17; return `<span class="lr-ring"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" fill="none" stroke="var(--line)" stroke-width="4.5"/>${p>0?`<circle cx="21" cy="21" r="17" fill="none" stroke="var(--gold)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${(C*p/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 21 21)"/>`:''}</svg>${p>0?`<b>${p}%</b>`:''}</span>`; };
+  const card=id=>{ const D=ING[id]; return `<button class="oz-c" onclick="ingOpen('${id}')" style="text-align:left;border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden;background:var(--card,transparent);color:inherit"><img src="${P(D.img)}" alt="" style="width:100%;height:90px;object-fit:cover;display:block"><span style="display:block;padding:8px 10px"><b style="display:block;line-height:1.25">${D.t}</b><small class="muted">${D.dur}${dn(id)?' · ✓':''}</small></span></button>`; };
+  const grid=ids=>`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">${ids.filter(i=>ING[i]).map(card).join('')}</div>`;
+  const _p=paths; paths=function(...a){ const r=_p.apply(this,a); try{
+    const lr=document.querySelector('#app .lr'); if(!lr) return r;
+    const L=lr.querySelector('.lr-list');
+    if(L&&!L.querySelector('[data-ach]')){ const n=ACH.filter(x=>dn(x[0])).length, p=Math.round(n/ACH.length*100);
+      const b=document.createElement('button'); b.className='lr-li'; b.dataset.ach='1'; b.setAttribute('onclick','achterView()');
+      b.innerHTML=`<span class="lr-ic"><img src="${P('k14b')}" alt=""></span><span class="lr-tx"><b>Achter de schermen</b><span>${n===ACH.length?'Alles gedaan':ACH.length+' korte opdrachten'+(n?' · '+n+' gedaan':'')}</span></span>${ring(p)}<span class="lr-chev">›</span>`;
+      const adv=[...L.querySelectorAll('.lr-li')].find(x=>/Gevorderden/.test(x.textContent)); if(adv) L.insertBefore(b,adv); else L.appendChild(b); }
+    const oz=document.querySelector('.ozelf');
+    if(oz&&!oz.dataset.ach){ oz.dataset.ach='1'; const g=oz.querySelector('div[style*="grid-template-columns"]');
+      if(g){ [...g.querySelectorAll('.oz-c')].forEach(c=>{ const m=(c.getAttribute('onclick')||'').match(/ingOpen\('([a-z]+)'\)/); if(m&&MOVED.has(m[1])) c.remove(); }); if(!g.querySelector('.oz-c')) g.remove(); }
+      const pp=oz.querySelector('p.muted'); if(pp) pp.textContent='Om te beginnen: zeven dagen anders kijken, of ontdek je eigen kunstsmaak. Meer korte opdrachten staan bij Achter de schermen en bij Specialisaties.'; }
+    const h=lr.querySelector('h1.lr-h1');
+    if(h&&h.textContent.trim()==='Specialisaties'&&!lr.querySelector('.spec-oz')){ const d=document.createElement('div'); d.className='spec-oz'; d.style.marginTop='28px';
+      d.innerHTML=`<h2 class="hx-h">Een werk goed bekijken</h2><p class="muted small" style="margin:-4px 0 8px">Korte opdrachten van één of twee minuten: licht, verf, compositie en details.</p>${grid(KIJK)}<h2 class="hx-h" style="margin-top:22px">Verhalen en symbolen</h2><p class="muted small" style="margin:-4px 0 8px">Wie is wie? Herken de figuren aan hun attributen.</p>${grid(VERH)}`;
+      lr.appendChild(d); }
+  }catch(e){ console.error('achter',e); } return r; };
+})(); }catch(e){ console.error('ACHTER',e); }
+/* ACHTER end */
 </script>
 </body>
 </html>
