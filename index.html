@@ -20534,7 +20534,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612152070';
+const BUILD='202612152075';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -23139,5 +23139,17 @@ addEventListener('resize',()=>document.querySelectorAll('.ph-pinw.ld').forEach(w
 setInterval(()=>document.querySelectorAll('.ph-pinw.ld').forEach(w=>pinPlace(w)),1500);
 </script>
 <style>.ph-pinw:not(.ld) .sa-pin{visibility:hidden}</style>
+<script>/* Royal Art · Les 6: De Wyndham-zussen van Sargent */
+try{ (function(){ const R=TRACKS.ra&&TRACKS.ra.rounds[5]; if(!R||R.q.some(q=>q.in&&q.in.img==='ra_wyndham')) return;
+ window.IMGO=Object.assign(window.IMGO||{},{ra_wyndham:'img/ra_wyndham.jpg'});
+ const W={img:'ra_wyndham',t:'De Wyndham-zussen: Lady Elcho, Mrs. Adeane en Mrs. Tennant',a:'John Singer Sargent',y:'1899',where:'Metropolitan Museum of Art, New York'};
+ try{ KH_META.ra_wyndham={t:W.t,a:W.a,y:W.y,where:W.where,s:''}; }catch(e){}
+ const q={icon:null,name:'De drie Gratiën',in:W,question:'Drie zussen uit de Londense society, geschilderd door John Singer Sargent in 1899. Kijk naar de gouden lijst boven hen. Wie hangt daar?',opts:['Hun moeder, in een ouder portret','Koningin Victoria, als blijk van trouw','Een van de zussen, in een spiegel'],c:0,
+  exp:'Boven de zussen hangt een portret van hun <b>moeder</b>, Madeline Wyndham, geschilderd door George Frederic Watts. Hun vader, de rijke Londenaar Percy Wyndham, bestelde dit enorme doek van bijna drie meter hoog. Op de Royal Academy in 1900 noemde de Prince of Wales het <b>“The Three Graces”</b>: de drie Gratiën. Kijk ook naar de witte japonnen: van dichtbij zijn het losse, snelle vegen. Met die vlotte toets werd Sargent de meest gevraagde portretschilder van de society.',also:[{img:'ra_madx',t:'Madame X (Madame Pierre Gautreau)',a:'John Singer Sargent',y:'1883–1884',n:'Vijftien jaar eerder: het schandaal waarmee Sargent Parijs verliet.'}]};
+ const at=R.q.findIndex(x=>x.pairIds); const pos=at>=0?at:R.q.length; R.q.splice(pos,0,q); const F=FMT_T.ra&&FMT_T.ra[5]; if(F&&F.q) F.q.splice(pos,0,'abc');
+ const mig=()=>{ try{ if(!st||st.raWynMig) return; const O=(st.results||{})[K(5,'ra')]; if(O) Object.keys(O).map(Number).filter(i=>i>=pos).sort((a,b)=>b-a).forEach(i=>{ O[i+1]=O[i]; delete O[i]; }); st.raWynMig=1; save(); }catch(e){} };
+ mig(); { const _sT=setTrack; setTrack=function(t,...a){ if(t==='ra') mig(); return _sT.call(this,t,...a); }; }
+})(); }catch(e){ console.error('wyndham',e); }
+</script>
 </body>
 </html>
