@@ -20615,7 +20615,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612152220';
+const BUILD='202612152225';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -23892,6 +23892,101 @@ try{ (function(){
   }catch(e){ console.error('achter',e); } return r; };
 })(); }catch(e){ console.error('ACHTER',e); }
 /* ACHTER end */
+</script>
+<script>
+/* KGVX start: extra lessen voor gevorderden H1, H3, H4, H5 (zelfde opbouw als de basis) */
+try{ (function(){
+  if(typeof TRACKS==='undefined') return;
+  const X=(img,t,a,y,where)=>({img,t,a,y,where,s:''});
+  const RV='<span class="pbtag rv">Opwarmen</span>';
+  const tg=s=>'<span class="pbtag">'+s+'</span>';
+  const q=(img,name,question,opts,exp,extra)=>Object.assign({icon:null,name,in:img,question,opts,c:0,exp,also:[]},extra||{});
+  const W=(img,question,opts,exp)=>q(img,'Opwarmen',question,opts,RV+exp,{warmUp:1});
+  const pair=(img,ids,L,R,P,exp)=>({icon:null,name:'Koppel',in:img,question:P,opts:['Alles goed gekoppeld','Nog niet'],c:0,pairIds:ids,pairL:L,pairR:R,pairP:P+' Tik eerst links en daarna rechts.',exp,also:[]});
+  const SX=(opts,e)=>({d:'<b>Afsluiter:</b> welke stijl?',q:'Welke stijl?',opts,c:0,e});
+  const M=k=>{ try{ const m=kgcMeta(k); return {img:k,t:m.t,a:m.a,y:m.y||'',where:m.where||'',s:''}; }catch(e){ return {img:k,t:'',a:'',y:'',where:'',s:''}; } };
+  const KX={};
+  { const LB=tg('Laatbarok'), RC=tg('Rococo'), BQ=tg('Barok'), HC=tg('Hollands classicisme');
+    const I={delsen:X('hx_delsen','Erepoort van de buitenlandse kooplieden in Wenen, 1699','Johann Adam Delsenbach naar Fischer von Erlach','na 1699','Metropolitan Museum of Art, New York'),
+      kothg:X('hx_kothg','Beker met de Karlskirche in Wenen','Anton Kothgasser','ca. 1820–1830','Metropolitan Museum of Art, New York'),
+      zwinger:X('hx_zwinger','De Zwinger in Dresden','Samuel Prout','ca. 1833','Metropolitan Museum of Art, New York'),
+      harold:X('hx_tiepharold','De investituur van bisschop Harold, voorstudie voor Würzburg','Giovanni Battista Tiepolo','ca. 1751–1752','Metropolitan Museum of Art, New York'),
+      nepomuk:X('hx_nepomuk','Ontwerp voor het zilveren graf van Johannes Nepomuk in Praag','Jeremias Jakob Sedelmayr','ca. 1729','Metropolitan Museum of Art, New York'),
+      tiep:X('hx_tiepplan','Allegorie van de planeten en werelddelen, voorstudie voor Würzburg','Giovanni Battista Tiepolo','1752','Metropolitan Museum of Art, New York'),
+      peter:X('gx_paninipeter','De Sint-Pieter van binnen','Giovanni Paolo Panini','na 1754','Metropolitan Museum of Art, New York'),
+      quattro:X('hx_quattro','De Vierstromenfontein op het Piazza Navona','Giovanni Battista Falda','na 1691','Metropolitan Museum of Art, New York'),
+      popolo:X('hx_popolo','Gezicht op het Piazza del Popolo','Giovanni Battista Piranesi','ca. 1750','Metropolitan Museum of Art, New York'),
+      salute:X('gx_guardi','Het Canal Grande met de Santa Maria della Salute','Francesco Guardi','ca. 1760','Art Institute of Chicago'),
+      witte:X('gx_dewitte','De Oude Kerk in Delft van binnen','Emanuel de Witte','ca. 1680','Art Institute of Chicago'),
+      modern:X('gx_paninimod','Het moderne Rome','Giovanni Paolo Panini','1757','Metropolitan Museum of Art, New York')};
+    KX.kgv3=[
+    {title:'Les 4 — Laatbarok en rococo: Wenen, Dresden, Würzburg',sub:'ca. 1690–1770',
+     q:[W(M('bq_maurits'),'Opwarmen: strak, symmetrisch, met pilasters en een fronton, aan het water in Den Haag. Welke stijl?',['Hollands classicisme','Italiaanse barok','Rococo','Late gotiek'],'Het Mauritshuis: <b>Hollands classicisme</b>, rustig en ingetogen.'),
+        W(M('bq_versailles'),'Opwarmen: een eindeloos lang paleis, gebouwd om één koning te laten stralen. Welke koning?',['Lodewijk XIV','Frans I','Filips II','Karel V'],'Versailles: de <b>Zonnekoning</b>.'),
+        q(I.delsen,'Theater van hout en gips','Fischer von Erlach ontwierp in 1699 deze erepoort voor een keizerlijk huwelijk in Wenen. Wat zie je?',['Een tijdelijke poort vol beelden, wolken en beweging','Een stevige stadspoort om Wenen te verdedigen','Een gotisch portaal dat later is verbouwd','Een strakke poort zonder enige versiering'],LB+'Zulke <b>erepoorten</b> waren van hout en gips en stonden er een paar weken. Barok is ook <b>theater</b>: indruk maken, het liefst groots. De prent komt uit Fischers boek over de geschiedenis van de bouwkunst.'),
+        q(I.kothg,'Een kerk op een glas','Op dit glas staat de Karlskirche in Wenen. Naast de koepel staan twee reuzenzuilen met reliëfs die omhoog draaien. Waar komt dat idee vandaan?',['Van de Romeinse Zuil van Trajanus','Van de klokkentoren van Pisa','Van de torens van de Dom van Keulen','Van de obelisken uit Egypte'],LB+'Fischer von Erlach mengde alles: een tempelfront, een koepel zoals in Rome en twee zuilen naar de <b>Zuil van Trajanus</b>. Zo werd de kerk (vanaf 1716) een keizerlijk monument. Het glas is van rond 1825: de kerk was al een toeristische trekpleister.'),
+        q(I.zwinger,'Een poort van de Zwinger','Samuel Prout tekende een paviljoen van de Zwinger in Dresden (1710–1728). Waar zit het wapen van de vorst? Tik erop.',['Gevonden','Iets anders'],LB+'Boven de boog zit een groot <b>wapenschild</b> tussen krullen en beelden. De Zwinger was het feestterrein van August de Sterke: geen muur blijft kaal.'),
+        q(I.harold,'Geschiedenis als toneel','Tiepolo schilderde in Würzburg hoe een bisschop in 1168 hertog werd. Dit is zijn voorstudie. Hoe ziet de scène eruit?',['Als een toneelstuk: een gordijn, een trap en kostuums','Als een kerkraam: plat, met goud en zwarte lijnen','Als een foto: precies zoals het in 1168 was','Als een kaart: alles van bovenaf gezien'],LB+'Tiepolo zet de middeleeuwse gebeurtenis in <b>Venetiaanse kostuums uit de zestiende eeuw</b>, onder een gordijn als in een theater. Licht, kleur en drama.'),
+        q(I.nepomuk,'Een graf van zilver','Een ontwerp voor het zilveren graf van Johannes Nepomuk in de Sint-Vitus in Praag (1729). Waarom zoveel engelen, wolken en zilver?',['Om pelgrims te overweldigen en aan de hemel te laten denken','Omdat zilver toen goedkoper was dan marmer','Omdat de kerk het graf eigenlijk wilde verbergen','Omdat het graf in een museum moest komen staan'],LB+'Nepomuk werd in 1729 heilig verklaard. Zijn graf moest <b>pelgrims raken</b>: honderden kilo’s zilver, engelen die het lichaam omhoog dragen. Barok wil overweldigen.'),
+        pair(I.tiep,[2,3,5,6],{2:'Erepoort in Wenen',3:'Karlskirche',5:'Tiepolo in Würzburg',6:'Graf van Nepomuk'},{2:'Tijdelijk theater van hout en gips',3:'Zuilen naar de Zuil van Trajanus',5:'Een gordijn als in een theater',6:'Engelen en zilver voor pelgrims'},'Koppel elk werk aan wat het bijzonder maakt.',LB+'Na 1700 bloeit de barok in <b>Oostenrijk, Bohemen en Duitsland</b>: nog meer beweging, licht en goud.')],
+     big:{...I.tiep, intro:'Tiepolo’s voorstudie voor het grote trappenhuis van Würzburg. Je kijkt omhoog, de hemel in.', details:[
+        {d:'In het licht in het midden zweeft een god met een stralende zon.', q:'Wie is dat?', opts:['Apollo, de zonnegod','Neptunus, de zeegod','Mars, de oorlogsgod','Bacchus, de wijngod'], c:0, e:'<b>Apollo</b> brengt licht over de wereld. De boodschap: de prins-bisschop van Würzburg laat zijn licht schijnen, net als de zon.'},
+        {d:'Langs alle vier de randen zitten groepen mensen, dieren en schatten.', q:'Wat stellen die vier groepen voor?', opts:['De vier werelddelen die toen bekend waren','De vier seizoenen van het jaar','De vier evangelisten met hun symbolen','De vier windstreken van een kompas'], c:0, e:'Europa, Azië, Afrika en Amerika, met kamelen, olifanten en krokodillen. Het plafond zegt: <b>de hele wereld eert de vorst</b>.'},
+        {d:'Onderaan zit Europa op een troon, met muziek, boeken en kunst om haar heen.', q:'Waarom komt Europa juist aan deze kant?', opts:['Wie de trap op loopt, ziet Europa en de vorst als laatste','Europa was het kleinste werelddeel en kreeg de rand','Tiepolo begon onderaan en had daar de meeste verf','Die kant lag in de schaduw en telde minder mee'], c:0, e:'Bij Europa hangt het portret van de prins-bisschop, en Tiepolo schilderde ook <b>zichzelf</b> erbij. Het hoogtepunt komt als laatste, boven aan de trap.'},
+        {d:'Linksboven hangt een figuur over de rand, alsof hij uit het plafond valt.', q:'Wat wilde Tiepolo daarmee?', opts:['De grens tussen echt en geschilderd laten verdwijnen','Laten zien dat het plafond nog niet af was','Plaats overlaten voor echte stenen beelden','De bezoeker waarschuwen voor vallend pleisterwerk'], c:0, e:'Dit heet <b>illusionisme</b>: de geschilderde wereld loopt door in de echte zaal. Laatbarok en rococo houden van die verwarring.'},
+        SX(['Laatbarok','Gotiek','Renaissance','Romaans'],'Licht, hemel, beweging en illusie: <b>laatbarok</b>, Tiepolo, 1752. Het echte plafond in Würzburg is een van de grootste fresco’s ter wereld.')]},
+     fmt:{q:['abc','abc','abc','abc','tap','abc','abc','pair'],b:['abc','abc','abc','abc','abc'],qtap:{4:{x:68,y:27,r:9,boxes:[[55,14,86,37]],p:'Waar zit het <b>wapen</b> van de vorst? Tik erop.'}},btap:{}},
+     card:{sty:'Laatbarok',t:'Zo herken je laatbarok en rococo',rows:[
+       ['Waar en wanneer?','Oostenrijk, Zuid-Duitsland en Bohemen, ongeveer 1690 tot 1770. Na de overwinning op de Turken bij Wenen (1683) bouwen keizers, vorsten en kloosters volop.'],
+       ['Beweging','Gebogen gevels, koepels, <b>uivormige torens</b> en trappenhuizen als toneel.'],
+       ['Illusie','Plafonds lijken open te gaan naar de hemel. Tiepolo is de grote meester van het <b>fresco</b>.'],
+       ['Rococo','Daarna wordt het lichter: <b>wit, goud en pastel</b>, met schelpvormige krullen. Die krul heet <b>rocaille</b>, vandaar de naam.'],
+       ['Ezelsbrug','Barok wil overweldigen, <b>rococo wil verleiden</b>. Zwaar en donker goud? Barok. Licht, speels en pastel? Rococo.']]},
+     badge:{name:'Hemelkijker',icon:'eye',txt:'Je herkent laatbarok en rococo.'},
+     pins:{0:{x:35,y:50,l:''},1:{x:50,y:9,l:''},2:{x:37,y:86,l:''},3:{x:8,y:20,l:''},4:{x:55,y:40,l:''}}},
+    {title:'Les 5 — Barok op doek en papier',sub:'Rome, Venetië en Holland, ca. 1630–1760',
+     q:[W(I.kothg,'Opwarmen: een koepelkerk in Wenen met twee reuzenzuilen ernaast. Wie bouwde hem?',['Fischer von Erlach','Gian Lorenzo Bernini','Francesco Borromini','Jules Hardouin-Mansart'],'De Karlskirche van <b>Fischer von Erlach</b>.'),
+        W(I.tiep,'Opwarmen: een plafond dat openbreekt naar de hemel, met figuren die over de rand hangen. Hoe heet dat?',['Illusionisme','Pointillisme','Realisme','Kubisme'],'<b>Illusionisme</b>: Tiepolo in Würzburg.'),
+        q(I.peter,'Klein onder de koepel','Panini schilderde de Sint-Pieter van binnen. Wat wil zo’n reusachtige, rijk versierde kerk bij de bezoeker oproepen?',['Ontzag: je voelt je klein onder de macht van kerk en paus','Rust: een kale ruimte om in stilte te bidden','Gezelligheid: een kleine kerk voor het eigen dorp','Nieuwsgierigheid: elke kapel is een klein museum'],BQ+'Na de Reformatie wilde de katholieke kerk <b>overtuigen en overweldigen</b>. Marmer, goud, licht, en onder de koepel het bronzen baldakijn van Bernini.'),
+        q(I.quattro,'Vier reuzen rond een rots','Bernini zette vier reuzen rond een rots, met een obelisk erbovenop (1651). Wat stellen de reuzen voor?',['Vier grote rivieren uit vier werelddelen','Vier evangelisten met hun boeken','Vier pausen uit de familie Pamphili','Vier seizoenen van het jaar'],BQ+'Nijl, Ganges, Donau en Río de la Plata: <b>vier werelddelen</b> die de paus eren. Een fontein als toneelstuk, met water dat echt stroomt.'),
+        q(I.popolo,'Een plein als toneel','Piranesi etste het Piazza del Popolo. Midden op het plein staat iets dat uit Egypte komt. Tik erop.',['Gevonden','Iets anders'],BQ+'De <b>obelisk</b> kwam via het oude Rome uit Egypte. Paus Sixtus V zette hem in 1589 neer als richtpunt: drie straten komen hier samen, met twee <b>tweelingkerken</b> als poort.'),
+        q(I.salute,'Een dankkerk in Venetië','Guardi schilderde de Santa Maria della Salute. Venetië bouwde haar als dank voor het einde van een ramp in 1631. Welke ramp?',['Een pestepidemie','Een overstroming','Een aardbeving','Een oorlog met Genua'],BQ+'Na de <b>pest</b> van 1630–1631 beloofde Venetië Maria een kerk. Longhena bouwde een achthoek met een grote koepel en enorme krullen als steunen.'),
+        q(I.witte,'Wit en sober','Emanuel de Witte schilderde de Oude Kerk in Delft. Waarom ziet deze kerk er zo anders uit dan de Sint-Pieter?',['Protestanten haalden beelden en goud weg: het woord staat centraal','Delft had na de oorlog geen geld meer voor versiering','De Witte liet alle versiering weg omdat hij snel werkte','In Holland was marmer in kerken verboden door de koning'],HC+'Na de Reformatie werden Hollandse kerken <b>witgekalkt</b>. De <b>preekstoel</b> werd het middelpunt, niet het altaar. Rome wil overweldigen, Holland zoekt soberheid.'),
+        pair(I.modern,[2,3,5,6],{2:'Sint-Pieter van binnen',3:'Vierstromenfontein',5:'Santa Maria della Salute',6:'Oude Kerk in Delft'},{2:'Overweldigen met marmer en goud',3:'Vier rivieren, vier werelddelen',5:'Een dankkerk na de pest',6:'Wit en sober: de preekstoel centraal'},'Koppel elk werk aan wat het bijzonder maakt.',BQ+'Schilders en etsers maakten de barok beroemd, tot ver buiten Rome.')],
+     big:{...I.modern, intro:'Panini’s tweede droomgalerij: niet het oude, maar het moderne Rome van Michelangelo, Bernini en Borromini.', details:[
+        {d:'Midden in de zaal staat een groot marmeren beeld van een man met baard en stenen tafels.', q:'Wie is dat?', opts:['Mozes van Michelangelo','David van Michelangelo','Neptunus van Bernini','Petrus van Bernini'], c:0, e:'De <b>Mozes</b> van Michelangelo, gemaakt voor het graf van paus Julius II. Panini rekent hem tot het moderne Rome: kunst van na de oudheid.'},
+        {d:'Links hangt een schilderij van een paleisgevel met een grote fontein ervoor.', q:'Welke fontein is dit?', opts:['De Trevifontein','De Vierstromenfontein','De Tritonfontein','De Fontana di Paola'], c:0, e:'De <b>Trevifontein</b> (1732–1762) was in 1757 nog in aanbouw. Water, rotsen en beelden in één groot theater: laatbarok.'},
+        {d:'Helemaal links: een koepelkerk, een obelisk en een rots met reuzen.', q:'Welk plein is dit?', opts:['Piazza Navona','Het Sint-Pietersplein','Piazza del Popolo','Het Capitool'], c:0, e:'De <b>Vierstromenfontein</b> van Bernini voor de kerk van Borromini: de twee grote rivalen van de barok, oog in oog.'},
+        {d:'Daarboven hangt een schilderij van een plein met armen van zuilen en een koepel.', q:'Waarom gaf Bernini het Sint-Pietersplein die gebogen zuilengangen?', opts:['Als armen van de kerk die de gelovigen omarmen','Om de zon tegen te houden in de zomer','Omdat er ronde huizen stonden die moesten blijven','Om er de wekelijkse markt in te houden'], c:0, e:'Bernini zei het zelf: de colonnade zijn de <b>moederlijke armen</b> van de kerk. Barok wil je meenemen, ook letterlijk.'},
+        {d:'<b>Afsluiter:</b> wat laat dit schilderij zien?', q:'Panini maakte dit als tegenhanger van Het oude Rome. Wat toont het?', opts:['Het Rome van renaissance en barok','Rome zoals het in de middeleeuwen was','Een plan voor een Rome dat nooit kwam','De kerken die de paus liet afbreken'], c:0, e:'Panini schilderde twee galerijen: <b>Het oude Rome</b> (uit H2) en <b>Het moderne Rome</b>. Samen tonen ze waarom elke kunstenaar naar Rome wilde.'}]},
+     fmt:{q:['abc','abc','abc','abc','tap','abc','abc','pair'],b:['abc','abc','abc','abc','abc'],qtap:{4:{x:57,y:42,r:8,boxes:[[52,2,63,82]],p:'Wat komt er uit <b>Egypte</b>? Tik erop.'}},btap:{}},
+     card:{sty:'Barok in beeld',t:'Zo zie je de barok in schilderijen en prenten',rows:[
+       ['Waar en wanneer?','Rome en Venetië, ongeveer 1630 tot 1760, en als tegenhanger de Hollandse Republiek.'],
+       ['Kerk als theater','Katholieke kerken willen <b>overweldigen</b>: marmer, goud, licht en beelden die bewegen.'],
+       ['De stad als toneel','Pausen leggen <b>pleinen, fonteinen en obelisken</b> aan als richtpunten in de stad.'],
+       ['Vedute','Schilders als Panini, Canaletto en Guardi maken <b>stadsgezichten</b> voor reizigers. Piranesi etst Rome voor heel Europa.'],
+       ['Ezelsbrug','Goud en beweging in een kerk? <b>Katholieke barok.</b> Wit, kaal en een preekstoel? <b>Protestants Holland.</b>']]},
+     badge:{name:'Vedutist',icon:'loupe',txt:'Je ziet de barok op doek en papier.'},
+     pins:{0:{x:50,y:74,l:''},1:{x:21,y:62,l:''},2:{x:9,y:80,l:''},3:{x:17,y:49,l:''},4:{x:50,y:30,l:''}}}];
+  }
+
+/*__MORE__*/
+  const MIG={};
+  Object.entries(KX).forEach(([t,LS])=>{ const T=TRACKS[t]; if(!T||T._kgvx) return; const L=T.rounds.length-1, n=LS.length; if(!T.rounds[L]||!T.rounds[L].proefRound) return;
+    T._kgvx=1; MIG[t]=[L,n];
+    const F=FMT_T[t]||(FMT_T[t]={}); Object.keys(F).map(Number).filter(i=>i>=L).sort((a,b)=>b-a).forEach(i=>{ F[i+n]=F[i]; delete F[i]; });
+    LS.forEach((X0,k)=>{ const idx=L+k; const R={title:X0.title,sub:X0.sub,q:X0.q,big:X0.big};
+      if(X0.card){ const C=X0.card; if(R.q[2]) R.q[2].learn={t:C.t,rows:C.rows,lab:'🖼️ Stijlkaart'}; try{ KGV_CARDS[t+'|'+idx+'|2']=C; }catch(e){} }
+      T.rounds.splice(idx,0,R); F[idx]=X0.fmt;
+      if(T.badges) T.badges.splice(idx,0,X0.badge);
+      if(X0.pins) BIGPINS[t+'|'+X0.big.img]=Object.assign({},BIGPINS[t+'|'+X0.big.img]||{},X0.pins); });
+    const P=T.rounds[T.rounds.length-1]; P.title=P.title.replace(/^Les \d+/,'Les '+T.rounds.length);
+    T.desc=String(T.desc||'').replace(/<b>\d+ lessen en 1 meesterproef\.<\/b>/,'<b>'+(T.rounds.length-1)+' lessen en 1 meesterproef.</b>');
+  });
+  window.kgvMig4=function(){ try{ if(typeof st!=='undefined'&&st){ const D=(st.kgvMig4&&typeof st.kgvMig4==='object')?st.kgvMig4:{}; let ch=0; Object.entries(MIG).forEach(([t,[L,n]])=>{ if(D[t]) return; ['results','bigRes'].forEach(f=>{ const O=st[f], a=t+':'+L, b=t+':'+(L+n); if(O&&O[a]&&!O[b]){ O[b]=O[a]; delete O[a]; } }); D[t]=1; ch=1; }); if(ch){ st.kgvMig4=D; save(); } } }catch(e){ console.error('kgvmig4',e); } };
+  kgvMig4();
+})(); }catch(e){ console.error('KGVX',e); }
+/* KGVX end */
 </script>
 </body>
 </html>
