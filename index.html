@@ -16605,7 +16605,7 @@ function grandModal(t){ const ok=trackDone(t); const d=document.createElement('d
    </div><button class="btn primary lbclose">Sluiten</button>`;
   d.onclick=()=>d.remove(); document.body.appendChild(d); }
 const kennerStarted = () => (typeof KENNER_ROUNDS!=='undefined')&&KENNER_ROUNDS.some((K,r)=>K&&!K.soon&&Object.keys(res(r,'kenner')).length);
-const isOpen = t => (typeof royalTrackOpen==='function'&&['ra','rx','mj','mb'].includes(t))?royalTrackOpen(t):t==='pb'?true:(t==='pb2'||t==='pb3')?(!!st.proef||deelOpen(t)):t==='hmeest'?(!!st.beta||!!(st.unl&&st.unl.hmeest)||trackDone('handel')):t==='kgv1'?!!(window.oefOpen&&oefOpen()):t==='kgv2'?(!!(window.oefOpen&&oefOpen())&&(trackDone('kgv1')||!!st.beta)):t==='kgv3'?(!!(window.oefOpen&&oefOpen())&&(trackDone('kgv2')||!!st.beta)):t==='kgv4'?(!!(window.oefOpen&&oefOpen())&&(trackDone('kgv3')||!!st.beta)):t==='kgv5'?(!!(window.oefOpen&&oefOpen())&&(trackDone('kgv4')||!!st.beta)):(TRACKS[t]&&TRACKS[t].kgc)?kgcOpen(t):(typeof DEEL_CHAIN!=='undefined'&&DEEL_CHAIN.includes(t)&&t!=='basis')?deelOpen(t):t==='basis'||t==='tech'||(t==='kenner'&&(kennerStarted()||(st.mile&&st.mile['kenner|unl'])))||t==='hg'||t==='stijl'||(TRACKS[t]&&TRACKS[t].museum)||basisDone()||st.beta||!!(st.unl&&st.unl[t]);
+const isOpen = t => (typeof royalTrackOpen==='function'&&['ra','rx','mj','mb'].includes(t))?royalTrackOpen(t):t==='pb'?true:(t==='pb2'||t==='pb3')?(!!st.proef||deelOpen(t)):t==='hmeest'?(!!st.beta||!!(st.unl&&st.unl.hmeest)||trackDone('handel')):t==='kgv1'?!!(window.oefOpen&&oefOpen()):t==='kgv2'?(!!(window.oefOpen&&oefOpen())&&(!!st.beta||kgcOpen('kgv2'))):t==='kgv3'?(!!(window.oefOpen&&oefOpen())&&(!!st.beta||kgcOpen('kgv3'))):t==='kgv4'?(!!(window.oefOpen&&oefOpen())&&(!!st.beta||kgcOpen('kgv4'))):t==='kgv5'?(!!(window.oefOpen&&oefOpen())&&(!!st.beta||kgcOpen('kgv5'))):(TRACKS[t]&&TRACKS[t].kgc)?kgcOpen(t):(typeof DEEL_CHAIN!=='undefined'&&DEEL_CHAIN.includes(t)&&t!=='basis')?deelOpen(t):t==='basis'||t==='tech'||(t==='kenner'&&(kennerStarted()||(st.mile&&st.mile['kenner|unl'])))||t==='hg'||t==='stijl'||(TRACKS[t]&&TRACKS[t].museum)||basisDone()||st.beta||!!(st.unl&&st.unl[t]);
 function chooseTrack(t){ if(!isOpen(t)){ if(TRACKS[t]&&TRACKS[t].kgc) kgcLockModal(t); else if(typeof DEEL_CHAIN!=='undefined'&&DEEL_CHAIN.includes(t)) deelLockModal(t); return; } setTrack(t); home(); }
 const ROUTE_GROUPS = [
   {id:'symb', ic:'🎨', t:'Symboliek in de kunst', s:'Eén doorlopende cursus in vijf delen: van de basis tot de kennersblik.', tr:['basis','mix','n3','n4','n5']},
@@ -17102,7 +17102,7 @@ function home(){
         <button class="btn primary" onclick="paths()">Kies je vervolg →</button></div>`:''}
     <div class="rounds" style="margin-top:12px">
     ${PRE_OF(st.t)?`<div class="round pre-round" onclick="preStart('${st.t}')"><div class="num">✦</div><div><div class="t">${PRE_OF(st.t).secs?'🎬 Introfilmpje':'Voorkenniscursus'}</div><div class="s">${PRE_OF(st.t).secs?PRE_OF(st.t).t+' · '+PRE_OF(st.t).secs+' seconden':PRE_OF(st.t).sub+' · '+(PRE_OF(st.t).min===1?'15 seconden':(PRE_OF(st.t).min||3)+' minuten')}</div></div><span class="badge ${(st.pre||{})[st.t]==='done'?'bdone':''}">${(st.pre||{})[st.t]==='done'?'✓ gedaan':'aanbevolen'}</span></div>`:''}
-    ${st.t==='myth'?godCard():''}${TRACKS[st.t]&&TRACKS[st.t].kgc?kgFinCard()+(window.oefOpen&&oefOpen()?'<div style="margin:8px 0;display:grid;gap:8px">'+oefCard()+kgvCard()+'</div>':'')+kgTimeline(st.t):''}${(st.t==='pb'||st.t==='pb2')&&window.pbFilmRow?pbFilmRow():''}
+    ${st.t==='myth'?godCard():''}${TRACKS[st.t]&&TRACKS[st.t].kgc?(TRACKS[st.t].kgv?'':kgFinCard()+(window.oefOpen&&oefOpen()?'<div style="margin:8px 0;display:grid;gap:8px">'+oefCard()+kgvCard()+'</div>':''))+kgTimeline(st.t):''}${(st.t==='pb'||st.t==='pb2')&&window.pbFilmRow?pbFilmRow():''}
     ${st.t==='kg'?`<div class="round pre-round" onclick="spotStart()"><div class="num">🔍</div><div><div class="t">Stijlspotter</div><div class="s">Elke dag 10 schilderijen, alle stijlen door elkaar · 90 seconden</div></div><span class="badge ${spotDay().done?'bdone':''}">${spotDay().done?'✓ vandaag':'dagelijks'}</span></div>`:''}
     ${ROUNDS.map((R,r)=> R.soon ? `<div class="round soon">
         <div class="num">${['I','II','III','IV','V','VI','VII','VIII','IX','X'][r]}</div>
@@ -18439,7 +18439,7 @@ const LEARN_X={
 function lcsView(Q,L){ const k=qKey(); if(!window.LCS||LCS.k!==k) window.LCS={k,s:0};
   const X=LEARN_X[L.t]||[], steps=[{t:'intro'}].concat(L.rows.map(r=>({t:'row',r})), X[1]?[{t:'task'}]:[]), n=steps.length; LCS.s=Math.max(0,Math.min(LCS.s,n-1)); const S=steps[LCS.s], last=LCS.s===n-1;
   const bars=steps.map((_,i)=>`<i class="${i<LCS.s?'done':i===LCS.s?'on':''}" onclick="event.stopPropagation();LCS.s=${i};question()"></i>`).join('');
-  const lab=L.lab||(['stijl','kg'].includes(curT())?'🖼️ Stijlkaart':'📜 Bronkaart');
+  const lab=L.lab||(['stijl','kg'].includes(curT())||(TRACKS[curT()]&&TRACKS[curT()].kgc)?'🖼️ Stijlkaart':'📜 Bronkaart');
   const card=S.t==='intro'?`<div class="lcs-lab">${lab}</div><h2 class="serif">${L.t}</h2>${X[0]?`<p class="lcs-hook">${X[0]}</p>`:''}<p class="lcs-tip">Tik voor ${L.rows.length} kenmerken</p>`
     :S.t==='row'?`<div class="lcs-num">${LCS.s} / ${L.rows.length}</div><b class="lcs-t">${S.r[0]}</b><p>${S.r[1]}</p>`
     :`<div class="lcs-lab">🔍 Speuropdracht</div><p>${X[1]}</p>`;
@@ -18472,7 +18472,7 @@ function question(){ window.ROUND_END=false;
   if(Q.learn&&a===null&&!LREAD[qKey()]&&innerWidth<900) return lcsView(Q,Q.learn);
   if(Q.learn&&a===null&&LREAD[qKey()]&&!LREAD[qKey()+'|k']&&KGC_KIJK[T]&&KGC_KIJK[T][st.r]){ const K=KGC_KIJK[T][st.r], H=KGC[KGC_IDS.indexOf(T)].ch[st.r], sts=[...new Set(K.map(k=>KGC_STY[k]))].sort((x,y)=>(y===H.sty)-(x===H.sty)), kk=qKey(); return kgcRun(T,kgcMix(K),sts,'kijk',()=>{ LREAD[kk+'|k']=1; question(); }); }
   if(Q.learn&&a===null&&LREAD[qKey()]&&!LREAD[qKey()+'|d']&&window.KGC_DUEL&&KGC_DUEL[T]&&KGC_DUEL[T][st.r]&&(!KGC_KIJK[T]||!KGC_KIJK[T][st.r]||LREAD[qKey()+'|k'])){ const kk=qKey(); return duelStart(T,st.r,()=>{ LREAD[kk+'|d']=1; question(); }); }
-  if(Q.learn&&a===null&&!LREAD[qKey()]){ const L=Q.learn; $(`<div>${topBar()}<div class="lc2"><div class="lc2-hd"><div class="lc2-img" onclick="lb('${Q.in.img}','${artLbCap(Q.in)}')"><img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt=""></div><div><div class="lc-h">${L.lab||(['stijl','kg'].includes(curT())?'🖼️ Stijlkaart':'📜 Bronkaart')}</div><h2 class="serif">${L.t}</h2>${(LEARN_X[L.t]||[])[0]?`<p class="lc2-hook">${LEARN_X[L.t][0]}</p>`:''}</div></div>
+  if(Q.learn&&a===null&&!LREAD[qKey()]){ const L=Q.learn; $(`<div>${topBar()}<div class="lc2"><div class="lc2-hd"><div class="lc2-img" onclick="lb('${Q.in.img}','${artLbCap(Q.in)}')"><img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt=""></div><div><div class="lc-h">${L.lab||(['stijl','kg'].includes(curT())||(TRACKS[curT()]&&TRACKS[curT()].kgc)?'🖼️ Stijlkaart':'📜 Bronkaart')}</div><h2 class="serif">${L.t}</h2>${(LEARN_X[L.t]||[])[0]?`<p class="lc2-hook">${LEARN_X[L.t][0]}</p>`:''}</div></div>
    <div class="lc2-rail" onscroll="lc2Dots(this)">${L.rows.map(r=>`<div class="lc2-card"><b>${r[0]}</b><p>${r[1]}</p></div>`).join('')}</div>
    <div class="lc2-dots"></div>${(LEARN_X[L.t]||[])[1]?`<div class="lc2-task"><b>🔍 Speuropdracht</b><p>${LEARN_X[L.t][1]}</p></div>`:''}</div>${nextBar('Naar de vraag →',"LREAD[qKey()]=1;question();scrollTo(0,0)",null,st.i>0?'nav(-1)':null)}</div>`); scrollTo(0,0); requestAnimationFrame(lc2Pack); return; }
   if(a===null) window._tapXY=null; const FM=fmtQ(Q,a), showPh=!FM||FM.photo||(a!==null&&FM.after);
@@ -20349,7 +20349,7 @@ var KGC_PROEFT={kgA:["kw08", "kz33", "kz12", "kz68", "kz34", "kz55"]};
 var KGC_SPARE={kgA:["kz56", "kz69", "kz70", "kz71", "kz72", "kz73", "kz74", "kz75", "kz76", "kz77", "kz78", "kz79", "kz80", "kw15"]};
 Object.assign(KGC_DNOTE||{},{kz01:'een icoon op paneel: gouden achtergrond, platte figuren en een strenge, kalme blik.',kz02:'een kleine icoon met goud en fijne gouden lijntjes in de kleding.',kz03:'goud en email: Christus recht van voren, met fijne gouden lijntjes.',kz04:'goud en email, een plechtige Maria tegen een gouden achtergrond.',kz05:'iconen met gouden achtergronden en vaste, eeuwenoude voorbeelden.',kz06:'een mozaïek van steentjes, met gouden stralenkrans en een strenge blik.',kz07:'een kalm gezicht met lange neus en amandelogen, tegen een gouden stralenkrans.',kz08:'een miniatuur met gouden achtergrond en fijne, sierlijke plooien.',kz09:'een icoon uit Constantinopel: goud, vlak en stil.',kz10:'een icoon uit Kreta in Byzantijnse traditie: goud, fijne lijnen, kalme gezichten.',kz11:'een miniatuur met gouden achtergrond en fijne gouden lijntjes.',kz12:'goud achter de figuur en sierlijke, dunne lijnen in de plooien.',kz13:'een Grieks gebedenboek: kleine figuren in goud, fijn en plechtig.',kz21:'een stijve, frontale Christus met grote ogen, nog zonder lijden: romaans.',kz22:'een houten troonmadonna: stijf, recht van voren, het kind als kleine volwassene.',kz23:'een muurschildering met dikke zwarte contouren en felle vlakke kleuren.',kz24:'een muurschildering in banden van kleur, met stevige zwarte lijnen.',kz25:'een apsis vol felle vlakken en dikke contouren, zonder goudmozaïek.',kz26:'een stenen kapiteel: zware figuren die in de vorm geperst zijn.',kz27:'een troonmadonna: stijf, symmetrisch en recht van voren.',kz28:'een bladzijde in vlakke kleurbanden met dikke contouren.',kz30:'een miniatuur met krachtige lijnen en vlakke kleuren.',kz31:'email in felle vlakken met stevige contouren: romaans uit het Maasland.',kz32:'een profeet in felle vlakken email met dikke lijnen.',kz33:'steen, met stijve figuren die in het blok passen.',kz34:'een grote beginletter in stevige lijnen en vlakke kleuren.',kz41:'gotisch glas-in-lood: licht door gekleurd glas, figuren in medaillons.',kz42:'een slanke Maria in een S-bocht, met een lieve glimlach.',kz43:'sierlijk gebogen houding en zachte, golvende plooien.',kz44:'de troonmadonna wordt zachter: een glimlach en een levendig kind.',kz45:'een paneel met spitse boog en goud, met zachte, sierlijke figuren.',kz46:'een spitse lijst in de vorm van een gotische spitsboog, met goud en een teder gebaar tussen moeder en kind.',kz47:'goud en spitse vormen, met slanke, sierlijke figuren.',kz48:'een gotisch paneel met spitse bogen en levendige vertelling.',kz49:'goud met een spitse lijst, maar een Maria met volume en gevoel.',kz50:'een slanke heilige onder een spitse boog.',kz51:'verdriet en emotie in de gezichten, op goud: Sienese gotiek.',kz52:'een gotische troon met spitse vormen en zachte gezichten.',kz53:'Maria zit op de grond, teder en sierlijk, tegen goud.',kz54:'een elegante Maria in een S-bocht, speels met het kind.',kz55:'een slanke engel met zachte, golvende plooien.',kz56:'een engel in een driehoekig, spits paneel met goud.',kz61:'golvende lijnen en zachte roze en groene tinten: internationale gotiek.',kz62:'sierlijke figuren in kostbare kleuren, zonder echte diepte.',kz63:'veel goud, brokaat en lieflijke engelen.',kz64:'een hofstoet van jonge vrouwen in kostbare kleren.',kz65:'een kostbaar gebedenboek: fijne figuurtjes in goud en blauw.',kz66:'het gebedenboek van een hertog: verfijnd, kleurrijk en vol details.',kz67:'lieflijk en verfijnd, met golvende lijnen en goud.',kz68:'een sierlijke engel in een prachtig harnas: hofkunst.',kz69:'goud, golvende plooien en kostbare details.',kz70:'slanke figuren met golvende, kostbare kleding.',kz71:'sierlijke figuren in rijke kleuren en goud.',kz72:'Maria in een tuin vol bloemen en goud: lieflijk en verfijnd.',kz73:'een getijdenboek met bloemranken en fijne figuurtjes.',kz74:'een hemel vol sierlijke engelen in rijke kleuren.',kz75:'een getijdenboek: verfijnde figuren, bloemranken en goud.',kz76:'goud, brokaat en sierlijke details.',kz77:'golvende lijnen en zachte kleuren: lieflijk en elegant.',kz78:'een getijdenboek met fijne figuurtjes en bloemranken.',kz79:'verfijnd en kleurrijk, met kostbare details.',kz80:'het werk van de gebroeders Van Limburg: verfijnd en vol details.',kw01:'een goudmozaïek in een kerk: platte, plechtige figuren recht van voren tegen goud.',kw04:'een kerk vol mozaïek: goud, groen en een plechtig kruis in de apsis.',kw05:'Christus in een gouden koepel, streng en recht van voren: een goudmozaïek.',kw07:'een goudmozaïek: een keizerin plat en plechtig tegen goud.',kw08:'drie figuren recht van voren tegen een gouden achtergrond: Byzantijns mozaïek.',kw10:'een mozaïek van kleine steentjes: grote ogen en fijne lijnen.',kw11:'goudmozaïek in een koepel: een heilige tegen goud.',kw14:'Maria op een troon tegen een gouden hemel: een goudmozaïek.',kw15:'een koepel vol goudmozaïek, met Christus in het midden.',kw25:'een romaanse muurschildering: dikke contouren en vlakke kleuren.'});
 var KGC_STY={kz01:'Byzantijns',kz02:'Byzantijns',kz03:'Byzantijns',kz04:'Byzantijns',kz05:'Byzantijns',kz06:'Byzantijns',kz07:'Byzantijns',kz08:'Byzantijns',kz09:'Byzantijns',kz10:'Byzantijns',kz11:'Byzantijns',kz12:'Byzantijns',kz13:'Byzantijns',kz21:'Romaans',kz22:'Romaans',kz23:'Romaans',kz24:'Romaans',kz25:'Romaans',kz26:'Romaans',kz27:'Romaans',kz28:'Romaans',kz30:'Romaans',kz31:'Romaans',kz32:'Romaans',kz33:'Romaans',kz34:'Romaans',kz41:'Gotiek',kz42:'Gotiek',kz43:'Gotiek',kz44:'Gotiek',kz45:'Gotiek',kz46:'Gotiek',kz47:'Gotiek',kz48:'Gotiek',kz49:'Gotiek',kz50:'Gotiek',kz51:'Gotiek',kz52:'Gotiek',kz53:'Gotiek',kz54:'Gotiek',kz55:'Gotiek',kz56:'Gotiek',kz61:'Internationale gotiek',kz62:'Internationale gotiek',kz63:'Internationale gotiek',kz64:'Internationale gotiek',kz65:'Internationale gotiek',kz66:'Internationale gotiek',kz67:'Internationale gotiek',kz68:'Internationale gotiek',kz69:'Internationale gotiek',kz70:'Internationale gotiek',kz71:'Internationale gotiek',kz72:'Internationale gotiek',kz73:'Internationale gotiek',kz74:'Internationale gotiek',kz75:'Internationale gotiek',kz76:'Internationale gotiek',kz77:'Internationale gotiek',kz78:'Internationale gotiek',kz79:'Internationale gotiek',kz80:'Internationale gotiek',kw01:'Byzantijns',kw04:'Byzantijns',kw05:'Byzantijns',kw07:'Byzantijns',kw08:'Byzantijns',kw10:'Byzantijns',kw11:'Byzantijns',kw14:'Byzantijns',kw15:'Byzantijns',kw25:'Romaans'};
-function kgcPool(t,raw){ const C=KGC[KGC_IDS.indexOf(t)], R=TRACKS[t].rounds.at(-1), later=new Set(); R.sets.forEach(S=>S.forEach(q=>later.add(q.in.img))); const P={}; const add=(sty,img)=>{ if(!img||KGC_DSKIP.has(img)||later.has(img)) return; (P[sty]=P[sty]||[]); if(!P[sty].includes(img)) P[sty].push(img); };
+function kgcPool(t,raw){ if(TRACKS[t]&&TRACKS[t].kgv&&window.kgvPool) return kgvPool(t); const C=KGC[KGC_IDS.indexOf(t)], R=TRACKS[t].rounds.at(-1), later=new Set(); R.sets.forEach(S=>S.forEach(q=>later.add(q.in.img))); const P={}; const add=(sty,img)=>{ if(!img||KGC_DSKIP.has(img)||later.has(img)) return; (P[sty]=P[sty]||[]); if(!P[sty].includes(img)) P[sty].push(img); };
   Object.values((KGC_KIJK[t]||{})).forEach(L=>L.forEach(k=>later.add(k))); Object.values(((window.KGC_WARM||{})[t])||{}).forEach(L=>L.forEach(k=>later.add(k))); (KGC_PROEFT[t]||[]).forEach(k=>later.add(k)); (KGC_SPARE[t]||[]).forEach(k=>add(KGC_STY[k],k)); C.ch.forEach(H=>{ H.q.forEach(Q=>{ if(!Q.nw) add(H.sty,Q.img); }); if(H.big) add(H.sty,H.big.img); }); if(!raw){ const want=new Set(Object.keys(P).concat((window.KGC_PAIRDEF||{})[t]||[])); R.sets.forEach(S=>S.forEach(q=>(q.opts||[]).forEach(o=>want.add(o)))); [...want].forEach(sty=>{ if((P[sty]||[]).length>=6) return; KGC_IDS.forEach(u=>{ if(u===t) return; let Q; try{ Q=kgcPool(u,1)[sty]; }catch(e){} (Q||[]).forEach(k=>add(sty,k)); }); }); } return P; }
 function kgcPair(t,r){ const R=TRACKS[t].rounds[r], A=res(r,t)||{}, cnt={}; R.q.forEach((q,i)=>{ if(!(i in A)||A[i]===q.c) return; const k=[q.opts[q.c],q.opts[A[i]]].sort().join('|'); cnt[k]=(cnt[k]||0)+1; }); const P=kgcPool(t);
   const ok=k=>{ const [a,b]=k.split('|'); return (P[a]||[]).length>=3&&(P[b]||[]).length>=3; }; const best=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).find(ok); if(best) return best.split('|');
@@ -20428,7 +20428,7 @@ function drillNext(){ st.view='drill'; const D=DRL; if(D.i<D.items.length-1){ D.
     $(`<div><div class="dr" style="text-align:center"><div class="gb-fig" style="max-width:150px;margin:10px auto">${G.svg(0,false)}</div><h2 class="serif">${ok} van de ${n} goed</h2><p style="margin:8px 0 18px">${msg}</p></div>${nextBar((D.mode==='kijk'||D.mode==='duel')?'Naar de vragen →':'Naar de verschilkaart →','const f=DRL.after;DRL=null;f&&f()',null,null)}</div>`); scrollTo(0,0); return; } const o=kgcTry(D.t); o.drill=0; save(); const G=GUIDES[guideOf(D.t)];
   $(`<div><div class="dr" style="text-align:center"><div class="gb-fig" style="max-width:160px;margin:10px auto">${G.svg(0,false)}</div><h2 class="serif">${D.ok} van de ${D.items.length} goed</h2><p>${D.ok>=7?'Je ziet het verschil. Op naar de volgende ronde!':'Lees de verschilkaart nog één keer rustig door. Daarna start je de volgende ronde.'}</p></div>
    ${nextBar('Start de volgende ronde →',`DRL=null;kgcProefRetry('${D.t}',${D.r})`,null,null)}${D.ok<7?`<p class="center" style="margin-top:8px"><button class="btn" onclick="kgcVK('${D.t}',()=>{ DRL=null; kgcProefRetry('${D.t}',${D.r}); })">Bekijk de verschilkaart</button></p>`:''}</div>`); scrollTo(0,0); }
-function kgcProefDone(t,r){ const sc=kgcProefScore(t), ok=sc>=8, i=kgcIdx(t), nx=KGC_IDS[i+1], G=GUIDES[guideOf(t)], o=kgcTry(t);
+function kgcProefDone(t,r){ const sc=kgcProefScore(t), ok=sc>=8, i=kgcIdx(t), nx=(TRACKS[t].kgv?KGV_IDS[KGV_IDS.indexOf(t)+1]:KGC_IDS[i+1]), G=GUIDES[guideOf(t)], o=kgcTry(t);
   if(ok){ st.kgPass=st.kgPass||{}; if(!st.kgPass[t]){ st.kgPass[t]=dqDay(); } save(); }
   else if(!o.cnt){ o.fails++; o.cnt=1; o.day=dqDay(); o.drill=1; save(); }
   if(!ok){ const left=3-o.fails, fe=10-sc; try{ hub(); }catch(e){} const m=document.createElement('div'); m.className='lb gl-modal'; m.onclick=()=>m.remove();
@@ -20436,7 +20436,7 @@ function kgcProefDone(t,r){ const sc=kgcProefScore(t), ok=sc>=8, i=kgcIdx(t), nx
     document.body.appendChild(m); return; }
   try{ hub(); }catch(e){}
   const m=document.createElement('div'); m.className='lb gl-modal kcel'; m.onclick=()=>m.remove();
-  m.innerHTML=`${ok?confHTML(40):''}<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${G.svg(0,ok)}</div><div class="ob-bubble">${ok?`<b>Geslaagd: ${sc} van de 10!</b><br>${nx?`Je bent nu ${TRACKS[t].rank}. De cursus <b>${TRACKS[nx].title}</b> gaat morgen om 8:00 open.`:`Je hebt de hele route afgerond. Je bent nu officieel <b>Kunsthistoricus</b>!`}`:`<b>${sc} van de 10.</b><br>Je hebt er 8 nodig om door te gaan. Lees de uitleg bij de werken die fout gingen nog eens en probeer de meesterproef opnieuw.`}</div>
+  m.innerHTML=`${ok?confHTML(40):''}<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${G.svg(0,ok)}</div><div class="ob-bubble">${ok?`<b>Geslaagd: ${sc} van de 10!</b><br>${nx?`Je bent nu ${TRACKS[t].rank}. De cursus <b>${TRACKS[nx].title}</b> gaat morgen om 8:00 open.`:`Je hebt de hele route afgerond. Je bent nu officieel <b>${TRACKS[t].grand||'Kunsthistoricus'}</b>!`}`:`<b>${sc} van de 10.</b><br>Je hebt er 8 nodig om door te gaan. Lees de uitleg bij de werken die fout gingen nog eens en probeer de meesterproef opnieuw.`}</div>
    ${ok?`<button class="btn primary big" onclick="this.closest('.lb').remove();home()">${nx?'Tot morgen!':'Verder'}</button>`:`<button class="btn primary big" onclick="kgcProefRetry('${t}',${r});this.closest('.lb').remove()">Meesterproef opnieuw</button><button class="btn" style="margin-top:8px" onclick="this.closest('.lb').remove();home()">Later</button>`}</div>`;
   document.body.appendChild(m); try{ if(ok) sfx(['fanfare','clap']); }catch(e){} }
 function kgcProefNext(t){ const o=kgcTry(t); if(o.cnt){ o.n++; o.cnt=0; } }
@@ -20534,7 +20534,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612152055';
+const BUILD='202612152065';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -20818,7 +20818,7 @@ function warmEnd(){ const W=SWQ; SWQ=null; if(!W) return; (st.warmDone||(st.warm
   const lrName=t=>String(SHORT[t]||TRACKS[t].title||'').replace(/^(Deel \d+):\s*/,'$1 · ').replace(/^\w/,c=>c.toUpperCase()).replace(/ · (\w)/,(m,c)=>' · '+c.toUpperCase());
   const lrLes=(t,r)=>{ const R=TRACKS[t].rounds[r]; return R&&R.proefRound?'Meesterproef':'Les '+(r+1); };
   const lrImg=(t,r)=>{ const R=TRACKS[t].rounds[r>=0?r:0]; return lrSafe(()=>P(R.big.img),''); };
-  const lrLock=t=>{ if(t==='kgv1') return 'Gaat open als je Kunstgeschiedenis hebt afgerond'; if(t==='kgv2') return 'Opent na Gevorderden H1'; if(t==='kgv3') return 'Opent na Gevorderden H2'; if(t==='kgv4') return 'Opent na Gevorderden H3'; if(t==='kgv5') return 'Opent na Gevorderden H4';
+  const lrLock=t=>{ if(t==='kgv1') return 'Gaat open als je Kunstgeschiedenis hebt afgerond'; if(t==='kgv2') return 'Opent na de meesterproef van H1'; if(t==='kgv3') return 'Opent na de meesterproef van H2'; if(t==='kgv4') return 'Opent na de meesterproef van H3'; if(t==='kgv5') return 'Opent na de meesterproef van H4';
     if(DEEL_CHAIN.includes(t)) return lrSafe(()=>'Opent na: '+deelLockShort(t).replace(/^Eerst /,''),'Nog op slot');
     if(TRACKS[t].kgc){ const p=lrSafe(()=>kgcPrev(t),null); return p?'Opent na de meesterproef van '+TRACKS[p].title:'Nog op slot'; }
     { const RT=['ra','rx','mj','mb'], i=RT.indexOf(t); if(i>0&&TRACKS[RT[i-1]]) return 'Opent na '+(TRACKS[RT[i-1]].short||TRACKS[RT[i-1]].title); }
@@ -22601,6 +22601,528 @@ try{
 </script>
 <script>/* WERKPLAN 5: B06 Escape sluit bovenste venster */
 document.addEventListener('keydown',e=>{ if(e.key!=='Escape') return; const l=[...document.querySelectorAll('.lb')].filter(x=>x.offsetParent!==null||getComputedStyle(x).position==='fixed'); const top=l[l.length-1]; if(!top) return; const b=top.querySelector('[data-close],.lb-x,.x,button[aria-label*="luit"]'); if(b) b.click(); else top.remove(); e.preventDefault(); });
+</script>
+<script>/* GEVORDERDEN v2 – data: gebouwen, stijlkaarten, extra speurtochtdetails, meesterproeven, verschilkaarten, films */
+window.GVM={
+worms:['Dom van Worms','onbekende bouwmeesters','ca. 1130–1181','Worms'],
+mainz:['Dom van Mainz','onbekende bouwmeesters','975–1239','Mainz'],
+hildes:['Sint-Michaëlskerk','bisschop Bernward','1010–1033','Hildesheim'],
+sernin:['Basiliek van Saint-Sernin','onbekende bouwmeesters','ca. 1080–1120','Toulouse'],
+miniato:['San Miniato al Monte','onbekende bouwmeesters','1013–1207','Florence'],
+ambrog:['Sant’Ambrogio','onbekende bouwmeesters','11e–12e eeuw','Milaan'],
+modena:['Dom van Modena','Lanfranco','1099–1184','Modena'],
+reims:['Kathedraal van Reims','Jean d’Orbais e.a.','1211–1275','Reims'],
+salis:['Kathedraal van Salisbury','onbekende bouwmeesters','1220–1258','Salisbury'],
+beauvais:['Kathedraal van Beauvais, koor','onbekende bouwmeesters','1225–1272','Beauvais'],
+laon:['Kathedraal van Laon','onbekende bouwmeesters','ca. 1160–1230','Laon'],
+stras:['Kathedraal van Straatsburg','Erwin von Steinbach e.a.','1176–1439','Straatsburg'],
+westm:['Westminster Abbey','Henry of Reynes e.a.','vanaf 1245','Londen'],
+leon:['Kathedraal van León','onbekende bouwmeesters','1205–1301','León'],
+romb:['Sint-Romboutskathedraal','Keldermans','toren 1452–1520','Mechelen'],
+antwkat:['Onze-Lieve-Vrouwekathedraal','Jan en Pieter Appelmans e.a.','1352–1521','Antwerpen'],
+kings:['King’s College Chapel','Reginald Ely, John Wastell','1446–1515','Cambridge'],
+doge:['Dogenpaleis','onbekende bouwmeesters','1340–1442','Venetië'],
+leuven:['Stadhuis van Leuven','Matheus de Layens','1448–1469','Leuven'],
+middelb:['Stadhuis van Middelburg','Keldermans','1452–1520','Middelburg'],
+oudenaarde:['Stadhuis van Oudenaarde','Hendrik van Pede','1526–1537','Oudenaarde'],
+goudajan:['Sint-Janskerk','onbekende bouwmeesters','15e–16e eeuw','Gouda'],
+rucellai:['Palazzo Rucellai','Leon Battista Alberti','1446–1451','Florence'],
+medici:['Palazzo Medici Riccardi','Michelozzo','1444–1484','Florence'],
+spirito:['Santo Spirito','Filippo Brunelleschi','1444–1487','Florence'],
+pazzi:['Pazzikapel en kloosterhof van Santa Croce','Filippo Brunelleschi','ca. 1430–1461','Florence'],
+andrea:['Sant’Andrea','Leon Battista Alberti','vanaf 1472','Mantua'],
+farnese:['Palazzo Farnese','Antonio da Sangallo en Michelangelo','1517–1589','Rome'],
+marciana:['Biblioteca Marciana','Jacopo Sansovino','1537–1588','Venetië'],
+chambord:['Kasteel van Chambord','onbekende bouwmeesters','1519–1547','Chambord'],
+escorial:['El Escorial','Juan Bautista de Toledo en Juan de Herrera','1563–1584','bij Madrid'],
+urbino:['Palazzo Ducale','Luciano Laurana','ca. 1454–1482','Urbino'],
+chenon:['Kasteel van Chenonceau','onbekende bouwmeesters','1514–1559','Chenonceaux'],
+frederiksb:['Slot Frederiksborg','Hans en Lourens van Steenwinckel','1600–1620','Hillerød'],
+ludwigsk:['Villa Barbaro','Andrea Palladio','1554–1560','Maser'],
+campid:['Piazza del Campidoglio','Michelangelo','vanaf 1536','Rome'],
+breda:['Kasteel van Breda','Tommaso Vincidor','vanaf 1536','Breda'],
+vecchio:['Palazzo Vecchio','Arnolfo di Cambio','1299–1314','Florence'],
+pubblico:['Palazzo Pubblico','onbekende bouwmeesters','1297–1310','Siena'],
+frari:['Santa Maria Gloriosa dei Frari','onbekende bouwmeesters','1250–1338','Venetië'],
+zanipolo:['Santi Giovanni e Paolo','onbekende bouwmeesters','1333–1430','Venetië'],
+salute:['Santa Maria della Salute','Baldassare Longhena','1631–1687','Venetië'],
+melk:['Abdij van Melk','Jakob Prandtauer','1702–1736','Melk'],
+zwinger:['De Zwinger','Matthäus Daniel Pöppelmann','1710–1728','Dresden'],
+trevi:['Trevifontein','Nicola Salvi','1732–1762','Rome'],
+agnese:['Sant’Agnese in Agone','Francesco Borromini','1652–1672','Rome'],
+stpaul:['St Paul’s Cathedral','Christopher Wren','1675–1710','Londen'],
+belved:['Oberes Belvedere','Johann Lukas von Hildebrandt','1717–1723','Wenen'],
+carolus:['Sint-Carolus Borromeuskerk','Pieter Huyssens','1615–1621','Antwerpen'],
+invalid:['Les Invalides','Libéral Bruant en Jules Hardouin-Mansart','1671–1706','Parijs'],
+louvrecol:['Oostgevel van het Louvre','Claude Perrault en Louis Le Vau','1667–1670','Parijs'],
+mansion:['Banqueting House','Inigo Jones','1619–1622','Londen'],
+nieuwek:['Nieuwe Kerk','Pieter Noorwits en Bartholomeus van Bassen','1649–1656','Den Haag'],
+huistb:['Huis ten Bosch','Pieter Post','1645–1652','Den Haag'],
+trippen:['Trippenhuis','Justus Vingboons','1660–1662','Amsterdam'],
+oostkerk:['Oostkerk','Pieter Post e.a.','1647–1667','Middelburg'],
+lakenhal:['Lakenhal','Arent van ’s-Gravesande','1640','Leiden'],
+amalien:['Amalienburg','François de Cuvilliés','1734–1739','München'],
+sanssouci:['Sanssouci','Georg Wenzeslaus von Knobelsdorff','1745–1747','Potsdam'],
+madel:['La Madeleine','Pierre-Alexandre Vignon','1807–1842','Parijs'],
+britmus:['British Museum','Robert Smirke','1823–1852','Londen'],
+altes:['Altes Museum','Karl Friedrich Schinkel','1823–1830','Berlijn'],
+capitol:['Capitool','William Thornton e.a.','1793–1863','Washington'],
+walhalla:['Walhalla','Leo von Klenze','1830–1842','Donaustauf'],
+glypto:['Glyptothek','Leo von Klenze','1816–1830','München'],
+arcdt:['Arc de Triomphe','Jean Chalgrin','1806–1836','Parijs'],
+votiv:['Votivkirche','Heinrich von Ferstel','1856–1879','Wenen'],
+wienrath:['Stadhuis van Wenen','Friedrich von Schmidt','1872–1883','Wenen'],
+hungparl:['Parlementsgebouw','Imre Steindl','1885–1904','Boedapest'],
+pancras:['Station St Pancras','George Gilbert Scott','1868–1876','Londen'],
+munrath:['Nieuwe stadhuis van München','Georg von Hauberrisser','1867–1909','München'],
+bdom:['Berliner Dom','Julius Raschdorff','1894–1905','Berlijn'],
+petitp:['Petit Palais','Charles Girault','1897–1900','Parijs'],
+burgth:['Burgtheater','Gottfried Semper en Carl von Hasenauer','1874–1888','Wenen'],
+batllo:['Casa Batlló','Antoni Gaudí','1904–1906','Barcelona'],
+tassel:['Hôtel Tassel','Victor Horta','1893–1894','Brussel'],
+secess:['Secessiongebouw','Joseph Maria Olbrich','1897–1898','Wenen'],
+mila:['Casa Milà','Antoni Gaudí','1906–1912','Barcelona'],
+stoclet:['Palais Stoclet','Josef Hoffmann','1905–1911','Brussel'],
+solvay:['Hôtel Solvay','Victor Horta','1895–1900','Brussel'],
+dageraad:['De Dageraad','Michel de Klerk en Piet Kramer','1919–1923','Amsterdam'],
+lydia:['Huize Lydia','Jan Boterenbrood','1927','Amsterdam'],
+sieraad:['Het Sieraad','Arend Jan Westerman','1922–1925','Amsterdam'],
+jaffa:['De Bijenkorf','Piet Kramer','1924–1926','Den Haag'],
+zonnestr:['Sanatorium Zonnestraal','Jan Duiker en Bernard Bijvoet','1926–1931','Hilversum'],
+sonnev:['Huis Sonneveld','Brinkman en Van der Vlugt','1929–1933','Rotterdam'],
+glaspal:['Glaspaleis','Frits Peutz','1933–1935','Heerlen'],
+savoye:['Villa Savoye','Le Corbusier','1928–1931','Poissy'],
+tugend:['Villa Tugendhat','Ludwig Mies van der Rohe','1928–1930','Brno'],
+barcpav:['Barcelonapaviljoen','Ludwig Mies van der Rohe','1929 (herbouwd 1986)','Barcelona'],
+paimio:['Sanatorium Paimio','Alvar Aalto','1929–1933','Paimio'],
+tusch:['Theater Tuschinski','Hijman Louis de Jong','1918–1921','Amsterdam'],
+empire:['Empire State Building','Shreve, Lamb & Harmon','1930–1931','New York'],
+rock30:['30 Rockefeller Plaza','Raymond Hood','1931–1933','New York'],
+guardian:['Guardian Building','Wirt Rowland','1928–1929','Detroit'],
+eros:['Eros Cinema','Sohrabji Bhedwar','1938','Mumbai']
+};
+window.GVM_X={
+av_luchtfig:['Luchtboogfiguren op de Sint-Janskathedraal','foto A.G. Schull','ca. 1880','Rijksmuseum, Amsterdam'],
+av_luchtmuz:['Vier luchtboogfiguren in de vorm van muzikanten','foto A.G. Schull','ca. 1880','Rijksmuseum, Amsterdam']
+};
+
+/* Stijlkaarten: [track|ronde|vraag] -> kaart (sty = stijl waarvoor de kaart geldt) */
+window.KGV_CARDS={
+'kgv1|0|0':{sty:'Romaans',t:'Zo herken je een romaans gebouw',rows:[
+ ['Waar en wanneer?','West-Europa, ongeveer 1000 tot 1200. De tijd van kloosters, pelgrimstochten en kerken van dikke steen.'],
+ ['Rond','De <b>rondboog</b>: een halve cirkel boven deuren, ramen en galerijen. Net als bij de Romeinen, vandaar de naam.'],
+ ['Dik en zwaar','<b>Dikke muren</b> dragen het stenen gewelf. Daarom zijn de ramen klein en is het binnen schemerig.'],
+ ['Een burcht van God','Zware torens, een gesloten <b>westwerk</b>, en als versiering een <b>rondboogfries</b>: een rij kleine boogjes onder de dakrand.'],
+ ['Romaans of gotiek?','Romaans is <b>rond, dik en donker</b>. Gotiek is <b>spits, hoog en licht</b>. Ezelsbrug: <b>rond en zwaar? Romaans. Spits naar de hemel? Gotisch.</b>']]},
+'kgv1|1|2':{sty:'Gotiek',t:'Zo herken je een gotisch gebouw',rows:[
+ ['Waar en wanneer?','Rond 1140 begint het bij Parijs. Daarna verspreidt de gotiek zich over heel Europa; de hoogtijdagen liggen tussen 1200 en 1350.'],
+ ['Spits','De <b>spitsboog</b> leidt het gewicht steiler naar beneden dan een rondboog. Zo kun je veel hoger bouwen.'],
+ ['Steun van buiten','<b>Luchtbogen</b> en steunberen duwen van buitenaf tegen de muur. De muur zelf hoeft bijna niets meer te dragen.'],
+ ['Muren van licht','Grote <b>glas-in-loodramen</b> en ronde <b>roosvensters</b>. Gekleurd licht als beeld van de hemel.'],
+ ['Gotiek of romaans?','Kijk eerst naar de boog. Spits en hoog met veel glas: <b>gotiek</b>. Rond, dik en met kleine ramen: <b>romaans</b>.']]},
+'kgv1|2|2':{sty:'Laatgotiek',t:'Zo herken je laatgotiek',rows:[
+ ['Waar en wanneer?','Ongeveer 1350 tot 1550. In de Nederlanden heet het ook <b>Brabantse gotiek</b>.'],
+ ['Kant van steen','<b>Maaswerk</b>, <b>pinakels</b> en opengewerkte torens: de steen lijkt kantwerk.'],
+ ['Voor de stad','Niet alleen kerken. Rijke burgers bouwen <b>stadhuizen</b>, lakenhallen en belforten in dezelfde stijl.'],
+ ['Vol beeldjes','Overal figuren: heiligen, maar ook <b>muzikanten, ambachtslieden en duiveltjes</b>, zoals de luchtboogfiguren van de Sint-Jan in Den Bosch.'],
+ ['Laatgotiek of hooggotiek?','Hooggotiek wil vooral <b>hoog en licht</b>. Laatgotiek wil vooral <b>versieren</b>. Ezelsbrug: <b>hoog is hooggotiek, kant is laatgotiek.</b>']]},
+'kgv2|0|2':{sty:'Renaissance',t:'Zo herken je een renaissancegebouw',rows:[
+ ['Waar en wanneer?','Florence, vanaf ongeveer 1420. Brunelleschi meet de ruïnes van Rome op en bouwt weer zoals de Romeinen.'],
+ ['Terug naar Rome','<b>Rondbogen op slanke zuilen</b>, pilasters, kroonlijsten en driehoekige frontons uit de klassieke bouwkunst.'],
+ ['Maat en getal','Alles is <b>berekend</b>: gelijke afstanden, eenvoudige verhoudingen. Net als het perspectief in de schilderkunst.'],
+ ['Rust','Geen torens die naar de hemel wijzen, maar <b>rustige, horizontale</b> gevels, met een koepel als bekroning.'],
+ ['Renaissance of romaans?','Allebei rondbogen! Romaans: <b>dikke pijlers, zwaar en donker</b>. Renaissance: <b>slanke zuilen, licht en afgemeten</b>. Ezelsbrug: <b>rondboog op een dikke pijler? Romaans. Op een slanke zuil? Renaissance.</b>']]},
+'kgv2|1|2':{sty:'Hoogrenaissance',t:'Zo herken je de hoogrenaissance',rows:[
+ ['Waar en wanneer?','Rome, ongeveer 1500 tot 1530: Bramante, Michelangelo en Rafaël werken voor de paus. Daarna bouwt Palladio in en rond Venetië.'],
+ ['Volmaakt in balans','Geen onderdeel overheerst. Breedte en hoogte houden elkaar in <b>evenwicht</b>.'],
+ ['Cirkel en koepel','De <b>cirkel</b> geldt als volmaakte vorm: rond tempeltje, koepel, ronde zaal.'],
+ ['Tempelfront','Een <b>tempelfront</b> met zuilen en een driehoekig fronton, ook op een villa of kerk.'],
+ ['Renaissance of barok?','Renaissance is <b>rustig, symmetrisch en in balans</b>. Barok <b>beweegt</b>: gebogen gevels, drama en licht. Ezelsbrug: <b>rust is renaissance, beweging is barok.</b>']]},
+'kgv3|0|2':{sty:'Barok',t:'Zo herken je barokke bouwkunst',rows:[
+ ['Waar en wanneer?','Rome, ongeveer 1600 tot 1700. Na de Reformatie wil de katholieke kerk de gelovigen weer <b>raken</b>.'],
+ ['Golvende gevels','Gevels <b>buigen</b> naar voren en naar achteren: hol, bol, hol. Kijk naar Borromini.'],
+ ['Theater','Verborgen ramen zetten <b>licht als een spotlight</b> op beelden. Bouwkunst, beeldhouwkunst en schilderkunst smelten samen.'],
+ ['Groot gebaar','Pleinen met <b>zuilengangen</b>, brede trappen en fonteinen: alles om indruk te maken.'],
+ ['Barok of renaissance?','Renaissance is <b>rustig en in balans</b>. Barok <b>beweegt en verrast</b>. Ezelsbrug: <b>rust is renaissance, beweging is barok.</b>']]},
+'kgv3|1|2':{sty:'Classicisme',t:'Zo herken je het Franse classicisme',rows:[
+ ['Waar en wanneer?','Frankrijk, ongeveer 1630 tot 1715. Lodewijk XIV, de Zonnekoning, wil orde en macht laten zien.'],
+ ['Orde','Lange, <b>symmetrische</b> gevels met rechte lijnen en een vast ritme van ramen en pilasters.'],
+ ['Klassieke regels','Zuilen en pilasters volgens de <b>klassieke orden</b>, en bijna geen gebogen gevels.'],
+ ['Pracht binnen','Buiten streng, binnen <b>goud en spiegels</b>, zoals in de Spiegelzaal.'],
+ ['Classicisme of barok?','Barok <b>golft en verrast</b>. Classicisme is <b>recht, streng en voorspelbaar</b>. Ezelsbrug: <b>golven is barok, rechte lijn is classicisme.</b>']]},
+'kgv3|2|2':{sty:'Hollands classicisme',t:'Zo herken je het Hollandse classicisme',rows:[
+ ['Waar en wanneer?','De Republiek, ongeveer 1630 tot 1700: Jacob van Campen, Pieter Post en de familie Vingboons.'],
+ ['Sober en klassiek','<b>Pilasters</b>, een driehoekig <b>fronton</b> en slingers van fruit, in baksteen en zandsteen. Ingetogen.'],
+ ['Burgertrots','Geen koningspaleizen, maar <b>stadhuizen</b>, grachtenhuizen en het Mauritshuis.'],
+ ['Wat ervoor kwam','Daarvoor bouwde men <b>trapgevels</b> met rode baksteen en witte banden. Het classicisme maakt het rustiger en strakker.'],
+ ['Classicisme of rococo?','Rococo is <b>licht, speels en vol schelpkrullen</b>. Classicisme is <b>streng en symmetrisch</b>. Ezelsbrug: <b>krul en pastel? Rococo. Recht en rustig? Classicisme.</b>']]},
+'kgv4|0|3':{sty:'Neoclassicisme',t:'Zo herken je het neoclassicisme',rows:[
+ ['Waar en wanneer?','Ongeveer 1750 tot 1830. Na de opgravingen in Pompeji en tijdens de Verlichting en de revoluties.'],
+ ['Echt Grieks en Romeins','<b>Tempelfronten</b>, zuilen en koepels, vaak bijna precies nagemaakt naar antieke voorbeelden.'],
+ ['Streng en wit','Weinig versiering, grote kale vlakken. Na de rococo moet het weer <b>ernstig</b> worden.'],
+ ['Voor de burger','Niet voor de kerk of de koning alleen: <b>musea, parlementen, beurzen en poorten</b>.'],
+ ['Neoclassicisme of classicisme?','Het classicisme (17e eeuw) dient de vorst en heeft nog barokke pracht. Het neoclassicisme is <b>strenger en archeologisch precies</b>. Ezelsbrug: <b>neo is nauwkeurig nagemaakt.</b>']]},
+'kgv4|1|2':{sty:'Neogotiek',t:'Zo herken je de neostijlen',rows:[
+ ['Waar en wanneer?','Ongeveer 1830 tot 1900. Elke opdrachtgever kiest een stijl uit het verleden, als een <b>kostuum</b>.'],
+ ['Neogotiek','<b>Spitsbogen en torentjes</b> voor kerken, parlementen en stadhuizen. In Nederland: Pierre Cuypers.'],
+ ['Neorenaissance en neobarok','Rijk versierde gevels, <b>koepels en beelden</b> voor musea, opera’s en stations.'],
+ ['Nieuwe functies','Een <b>station of parlement</b> in middeleeuwse vormen: dat bestond in de middeleeuwen nog niet.'],
+ ['Neogotiek of echte gotiek?','Kijk naar het <b>bouwjaar</b>, de <b>functie</b> en de strakke, regelmatige details. Ezelsbrug: <b>een station in gotiek? Neogotiek.</b>']]},
+'kgv4|2|2':{sty:'Art nouveau',t:'Zo herken je ijzer, glas en art nouveau',rows:[
+ ['Waar en wanneer?','Ongeveer 1850 tot 1910: wereldtentoonstellingen, stations en warenhuizen.'],
+ ['IJzer en glas','Een <b>ijzeren skelet</b> met glas ertussen. De constructie mag je zien: Crystal Palace, Eiffeltoren.'],
+ ['Art nouveau','<b>Golvende lijnen</b> uit de natuur: ranken, bloemen en de zweepslaglijn. Horta, Gaudí, Guimard.'],
+ ['Nieuwe kunst','In Nederland heet het <b>Nieuwe Kunst</b>, in Duitsland Jugendstil, in Wenen Secession.'],
+ ['Art nouveau of art deco?','Art nouveau is <b>golvend en plantaardig</b> (rond 1900). Art deco is <b>strak, geometrisch en glanzend</b> (jaren twintig en dertig). Ezelsbrug: <b>nouveau krult als een plant, deco knipt als een schaar.</b>']]},
+'kgv5|0|2':{sty:'Amsterdamse School',t:'Zo herken je de Amsterdamse School en De Stijl',rows:[
+ ['Waar en wanneer?','Nederland, ongeveer 1910 tot 1930. Twee bewegingen tegelijk, maar tegenpolen.'],
+ ['Amsterdamse School','<b>Baksteen als boetseerklei</b>: golvende gevels, torentjes, siermetselwerk en glas-in-lood. Vaak sociale woningbouw.'],
+ ['De Stijl','Alleen <b>rechte lijnen en vlakken</b> in rood, geel en blauw, met zwart, wit en grijs. Rietveld, Oud, Mondriaan.'],
+ ['Ambacht of abstractie','De Amsterdamse School is <b>ambachtelijk en expressief</b>. De Stijl wil een <b>universele, abstracte</b> beeldtaal.'],
+ ['Amsterdamse School of De Stijl?','Rond, baksteen en versierd: <b>Amsterdamse School</b>. Hoekig, vlak en primaire kleuren: <b>De Stijl</b>. Ezelsbrug: <b>klei of liniaal?</b>']]},
+'kgv5|1|2':{sty:'Nieuwe Bouwen',t:'Zo herken je het Nieuwe Bouwen',rows:[
+ ['Waar en wanneer?','Ongeveer 1920 tot 1940: het Bauhaus, Le Corbusier en in Nederland de Van Nellefabriek.'],
+ ['Licht, lucht en ruimte','Grote <b>glazen gevels</b>, platte daken, wit pleisterwerk. Gezond wonen en werken.'],
+ ['Functie eerst','Geen versiering: de vorm volgt uit wat het gebouw moet <b>doen</b>.'],
+ ['Nieuwe materialen','<b>Beton, staal en glas</b>. Een skelet draagt het gebouw, dus de gevel is vrij.'],
+ ['Nieuwe Bouwen of De Stijl?','De Stijl gebruikt <b>kleurvlakken</b> als compositie. Het Nieuwe Bouwen is <b>functioneel</b>, vaak wit en glas. Ezelsbrug: <b>kleur als kunst? De Stijl. Glas voor de gezondheid? Nieuwe Bouwen.</b>']]},
+'kgv5|2|2':{sty:'Art deco',t:'Zo herken je art deco en wat daarna kwam',rows:[
+ ['Waar en wanneer?','Art deco: ongeveer 1920 tot 1940, van Parijs tot New York. Daarna volgen het modernisme, het brutalisme en het deconstructivisme.'],
+ ['Art deco','<b>Strakke geometrie</b>: trapvormen, zonnestralen, zigzag, en glanzende materialen als chroom en marmer.'],
+ ['Na 1945','Torens van <b>staal en glas</b>, ruw beton, en <b>organische</b> vormen zoals Fallingwater en de opera van Sydney.'],
+ ['Na 1980','Het <b>deconstructivisme</b> trekt vormen uit elkaar, ontworpen met de computer: Gehry in Bilbao.'],
+ ['Art deco of Nieuwe Bouwen?','Art deco is <b>luxe en versierd</b>. Nieuwe Bouwen is <b>sober en functioneel</b>. Ezelsbrug: <b>glitter? Deco. Wit en glas? Nieuwe Bouwen.</b>']]}
+};
+window.KGV_LEARNX={
+'Zo herken je een romaans gebouw':['Waarom lijken de oudste kerken van Europa op burchten?','Kijk in de volgende vragen eerst naar de vorm van de bogen. Tel daarna de ramen: zijn het er weinig en klein?'],
+'Zo herken je een gotisch gebouw':['Hoe krijg je een stenen kerk van veertig meter hoog vol glas?','Zoek straks bij elk gebouw de spitsboog, en kijk aan de buitenkant naar schuine stenen armen.'],
+'Zo herken je laatgotiek':['Waarom gingen bouwers versieren tot de steen op kant leek?','Kijk straks niet alleen naar de boog, maar naar de randen, torens en daken: hoeveel versiering zie je?'],
+'Zo herken je een renaissancegebouw':['Waarom gingen bouwers in Florence ineens Romeinse ruïnes opmeten?','Zoek straks de rondboog, en kijk waarop hij rust: een dikke pijler of een slanke zuil?'],
+'Zo herken je de hoogrenaissance':['Hoe ziet een gebouw eruit dat volmaakt wil zijn?','Kijk straks naar de verhoudingen: is er één deel dat overheerst, of houdt alles elkaar in evenwicht?'],
+'Zo herken je barokke bouwkunst':['Hoe laat je een stenen gevel bewegen?','Kijk straks naar de gevels van opzij: buigen ze naar voren en naar achteren?'],
+'Zo herken je het Franse classicisme':['Wat zegt een gevel van vierhonderd meter over een koning?','Kijk straks of de gevel recht is of golft, en of alle ramen in hetzelfde ritme staan.'],
+'Zo herken je het Hollandse classicisme':['Hoe bouwden rijke burgers zonder op te scheppen?','Zoek straks het driehoekige fronton en de platte pilasters tegen de gevel.'],
+'Zo herken je het neoclassicisme':['Waarom zien zoveel musea eruit als Griekse tempels?','Kijk straks of een gebouw bijna een kopie lijkt van een tempel, en hoe sober de versiering is.'],
+'Zo herken je de neostijlen':['Waarom kreeg een spoorwegstation een gotische toren?','Kijk straks naar het bouwjaar en de functie: past die bij de stijl?'],
+'Zo herken je ijzer, glas en art nouveau':['Wat gebeurt er als ijzer net zo buigzaam lijkt als een plant?','Zoek straks het ijzeren skelet, en kijk of de lijnen recht zijn of golven.'],
+'Zo herken je de Amsterdamse School en De Stijl':['Hoe kunnen twee Nederlandse stijlen uit dezelfde tijd zo verschillend zijn?','Vraag je straks bij elk gebouw af: is dit gemaakt met klei of met een liniaal?'],
+'Zo herken je het Nieuwe Bouwen':['Waarom wilden architecten ineens alles wit en van glas?','Kijk straks naar het dak, de ramen en de versiering: wat is er weggelaten?'],
+'Zo herken je art deco en wat daarna kwam':['Waarom glansde New York in de jaren dertig?','Kijk straks naar de top van de torens: zie je trapvormen, zonnestralen of zigzag?']
+};
+
+/* extra detail voor de speurtocht (5 in plaats van 4), komt vóór de afsluiter */
+window.KGV_BIGX={
+'kgv1|0':{d:'Binnen hing in de halfronde uitbouw achter het altaar de Christus uit de eerste les.',q:'Hoe heet zo’n halfronde uitbouw?',opts:['Een apsis','Een transept','Een crypte'],e:'Een <b>apsis</b>. Het transept is de dwarsbeuk, de crypte ligt onder de kerk. De romaanse apsis was vaak helemaal beschilderd.'},
+'kgv1|1':{d:'Boven de middelste deur van de westgevel zit een groot rond raam met stenen spaken.',q:'Hoe heet zo’n raam?',opts:['Een roosvenster','Een oculus','Een lantaarn'],e:'Een <b>roosvenster</b>: stenen maaswerk als bloembladen, gevuld met glas-in-lood. Een oculus is een eenvoudig rond gat, zonder maaswerk.'},
+'kgv1|2':{d:'Bij een restauratie in 2010 kwam er tussen de oude luchtboogfiguren een nieuwe bij: een engel met een mobiele telefoon.',q:'Wat zegt dat over zo’n kathedraal?',opts:['Restauratoren voegen soms bewust iets van hun eigen tijd toe','Alle beelden op de luchtbogen zijn pas in 2010 gemaakt','De engel zat er al in de middeleeuwen'],e:'De beeldhouwers gingen door in de geest van de middeleeuwers, die ook figuren uit hun <b>eigen tijd</b> maakten: muzikanten, ambachtslieden. Een kathedraal wordt nooit echt af.'},
+'kgv2|0':{d:'Op het grote plein lopen bijna geen mensen.',q:'Waarom is de stad zo leeg?',opts:['Het gaat om de volmaakte ruimte zelf, niet om een verhaal','De bewoners waren gevlucht voor de pest','De schilder kon geen figuren schilderen'],e:'De <b>ideale stad</b> is een gedachte-experiment: hoe ziet een stad eruit die helemaal volgens maat en perspectief is gebouwd? Mensen zouden alleen afleiden.'},
+'kgv2|1':{d:'De zuilen rondom zijn van de Dorische orde: eenvoudig, zonder krullen of bladeren.',q:'Waarom past die strenge orde bij een kapel voor Petrus?',opts:['De Dorische orde gold als sterk en mannelijk, passend bij een martelaar','Ze was het goedkoopst om te maken','Andere orden waren in Rome verboden'],e:'Volgens de bouwmeesters van de renaissance had elke orde een <b>karakter</b>. De sobere Dorische orde paste bij een sterke heilige als Petrus.'},
+'kgv3|0':{d:'Aan beide zijkanten van de kapel zitten leden van de familie Cornaro in loges, als in een theater.',q:'Wat doet dat met jou als kijker?',opts:['Je wordt toeschouwer bij een heilig toneelstuk','Je ziet alleen wie het beeld betaalde','Ze leiden de aandacht af van Teresa'],e:'Bernini maakt de kapel tot <b>theater</b>: de familie kijkt, net als jij, naar het wonder. Het licht valt als een spotlight van boven. Dat is barok.'},
+'kgv3|1':{d:'De tuin van André Le Nôtre is ingedeeld met rechte lanen, vijvers en geschoren hagen.',q:'Wat vertelt die tuin?',opts:['Zelfs de natuur gehoorzaamt aan de koning','De koning hield vooral van wilde natuur','Het was een moestuin voor het hof'],e:'Een <b>Franse tuin</b> is geometrie: alles is recht, symmetrisch en onder controle. Net als het hof, net als het land.'},
+'kgv3|2':{d:'Bovenop staat een koepeltoren, en het fronton zit vol beelden van Artus Quellinus.',q:'Wat was het stadhuis voor de Amsterdammers?',opts:['Het achtste wereldwonder: de trots van de rijkste stad','Een paleis voor de stadhouder','Een kerk voor het stadsbestuur'],e:'Tijdgenoten noemden het het <b>achtste wereldwonder</b>. Pas in 1808 werd het een koninklijk paleis, voor Lodewijk Napoleon.'},
+'kgv4|0':{d:'Onder de koepel liet Léon Foucault in 1851 een lange slinger heen en weer zwaaien.',q:'Wat liet die slinger zien?',opts:['Dat de aarde draait','Dat de koepel scheef stond','Hoe laat het precies was'],e:'De slinger zwaaide steeds in dezelfde richting, terwijl de vloer met de <b>draaiende aarde</b> meedraaide. Een tempel van de wetenschap.'},
+'kgv4|1':{d:'Cuypers versierde de gevels met tegeltableaus en beelden van Nederlandse kunstenaars.',q:'Waarom die versiering?',opts:['Het gebouw vertelt zelf de geschiedenis van de Nederlandse kunst','Om de bakstenen tegen de regen te beschermen','Het was een eis van koning Willem III'],e:'Het Rijksmuseum is een <b>prentenboek</b> van de Nederlandse kunst. Koning Willem III vond het juist te katholiek en noemde het een klooster.'},
+'kgv4|2':{d:'Binnen loopt een brede trap van marmer in vele kleuren, met balkons eromheen.',q:'Waarvoor diende die trap vooral?',opts:['Om te zien en gezien te worden','Om snel naar de nooduitgang te lopen','Om de decors naar boven te dragen'],e:'In de pauze liep heel Parijs over deze trap. De balkons zijn <b>tribunes</b>: de bezoekers zelf waren het spektakel. Neobarok in optima forma.'},
+'kgv5|0':{d:'Op de bovenverdieping kun je de wanden wegschuiven: één open ruimte of aparte kamers.',q:'Wat wilde Truus Schröder daarmee?',opts:['Een flexibel huis dat met het gezin meebeweegt','Minder stoken in de winter','Meer muren om schilderijen op te hangen'],e:'Overdag <b>één ruimte</b>, ’s avonds aparte slaapkamers. Rietveld en Schröder ontwierpen het samen: wonen als compositie.'},
+'kgv5|1':{d:'De werkplaatsvleugel heeft een gevel helemaal van glas, losgehangen van de dragende constructie.',q:'Hoe heet zo’n gevel?',opts:['Een vliesgevel','Een trapgevel','Een lijstgevel'],e:'Een <b>vliesgevel</b>: een dunne huid van glas die niets draagt. Dat kan omdat een skelet van beton en staal het gebouw draagt.'},
+'kgv5|2':{d:'De schelpen zijn bekleed met ruim een miljoen witte en crèmekleurige tegels.',q:'Waarom glanzen ze zo?',opts:['De tegels weerkaatsen het licht van de zon en het water','Ze zijn van glas','Ze worden elke dag schoongespoten'],e:'De Zweedse tegels hebben een licht glanzende en een matte variant. Zo <b>verandert</b> het gebouw met het licht, van wit naar goud.'}
+};
+
+/* Meesterproef: [beeld, stijl, [twee andere opties], toelichting] */
+window.KGV_PROEF={
+kgv1:[
+ ['gv_worms','Romaans',['Gotiek','Laatgotiek'],'Ronde torens, rondbogen en een rondboogfries.'],
+ ['gv_reims','Gotiek',['Romaans','Laatgotiek'],'Spitsbogen boven de deuren, een roosvenster en alles wijst omhoog.'],
+ ['gv_leuven','Laatgotiek',['Gotiek','Romaans'],'Een stadhuis vol torentjes, maaswerk en beeldnissen: kant van steen.'],
+ ['gv_hildes','Romaans',['Gotiek','Laatgotiek'],'Blokvormig, dikke muren, kleine ronde ramen.'],
+ ['gv_salis','Gotiek',['Romaans','Laatgotiek'],'Spitse ramen, steunberen en een torenspits van 123 meter.'],
+ ['gv_kings','Laatgotiek',['Gotiek','Romaans'],'Enorme ramen, pinakels op elke steunbeer: Engelse laatgotiek.'],
+ ['gv_sernin','Romaans',['Gotiek','Laatgotiek'],'Een pelgrimskerk met rondbogen en een toren van verdiepingen met ronde boogjes.'],
+ ['kz63','Laatgotiek',['Gotiek','Romaans'],'Goud, sierlijke figuren en kostbare details: de schilderkunst van de internationale gotiek, rond 1400.'],
+ ['gv_laon','Gotiek',['Romaans','Laatgotiek'],'Diepe portalen met spitsbogen, een roosvenster en opengewerkte torens.'],
+ ['gv_middelb','Laatgotiek',['Gotiek','Romaans'],'Een rijk versierd stadhuis met beelden, pinakels en dakkapellen.'],
+ ['gv_miniato','Romaans',['Gotiek','Laatgotiek'],'Italiaans romaans: marmer in banden, maar rondbogen.'],
+ ['gv_stras','Gotiek',['Laatgotiek','Romaans'],'Een gevel als een stenen web van spitsbogen, rond een groot roosvenster.'],
+ ['gv_romb','Laatgotiek',['Gotiek','Romaans'],'Een enorme toren, helemaal bekleed met maaswerk en nissen.'],
+ ['kz25','Romaans',['Gotiek','Laatgotiek'],'Dikke contouren, felle vlakke kleuren en een starre Maria: romaans.'],
+ ['gv_westm','Gotiek',['Romaans','Laatgotiek'],'Spitsboogramen, steunberen en torens die omhoog willen.'],
+ ['gv_doge','Laatgotiek',['Gotiek','Romaans'],'Galerijen van spitsbogen en maaswerk als kant: Venetiaanse laatgotiek.'],
+ ['gv_ambrog','Romaans',['Gotiek','Laatgotiek'],'Baksteen, rondbogen in rijen en een zware klokkentoren.'],
+ ['kz45','Gotiek',['Romaans','Laatgotiek'],'Goud met spitse bogen in de lijst en slanke figuren met gevoel: gotiek.'],
+ ['gv_oudenaarde','Laatgotiek',['Gotiek','Romaans'],'Een stadhuis vol spitse ramen, pinakels en een opengewerkte toren.'],
+ ['gv_beauvais','Gotiek',['Romaans','Laatgotiek'],'Het hoogste gotische koor ooit, met luchtbogen als een woud.'],
+ ['gv_mainz','Romaans',['Gotiek','Laatgotiek'],'Zware torens met rondbogen en een rondboogfries.'],
+ ['gv_antwkat','Laatgotiek',['Gotiek','Romaans'],'Een toren die naar boven steeds opener en sierlijker wordt.'],
+ ['gv_leon','Gotiek',['Romaans','Laatgotiek'],'Spitsbogen en een roosvenster: Franse gotiek in Spanje.'],
+ ['kz24','Romaans',['Gotiek','Laatgotiek'],'Platte figuren met dikke lijnen en grote ogen.'],
+ ['kz61','Laatgotiek',['Gotiek','Romaans'],'Sierlijke plooien, goud en elegantie: de verfijnde stijl rond 1400.'],
+ ['gv_modena','Romaans',['Gotiek','Laatgotiek'],'Rondbogen, galerijen en zuiltjes: Italiaans romaans.'],
+ ['kz41','Gotiek',['Romaans','Laatgotiek'],'Glas-in-lood: het gekleurde licht van de gotische kathedraal.'],
+ ['gv_goudajan','Laatgotiek',['Gotiek','Romaans'],'Brede spitsboogramen met maaswerk: de laatgotische hallenkerk.'],
+ ['kz22','Romaans',['Gotiek','Laatgotiek'],'Een stijve, frontale Maria op een troon: romaans beeldsnijwerk.'],
+ ['kz46','Gotiek',['Romaans','Laatgotiek'],'Een Maria met zachte blik onder een spitse lijst: Sienese gotiek.']],
+kgv2:[
+ ['gv_rucellai','Renaissance',['Gotiek','Barok'],'Pilasters in drie lagen, rondboogramen en een kroonlijst: Alberti.'],
+ ['gv_vecchio','Gotiek',['Renaissance','Barok'],'Een vesting met kantelen en een hoge toren: middeleeuws, gotisch.'],
+ ['dy1','Barok',['Renaissance','Gotiek'],'Fel licht uit het donker en echte, bijna ruwe mensen: Caravaggio.'],
+ ['gv_spirito','Renaissance',['Gotiek','Barok'],'Een sobere, berekende kerk van Brunelleschi.'],
+ ['gv_frari','Gotiek',['Renaissance','Barok'],'Baksteen, spitse ramen en een hoge toren: Venetiaanse gotiek.'],
+ ['gv_farnese','Renaissance',['Barok','Gotiek'],'Een strakke, horizontale gevel met frontons boven de ramen.'],
+ ['nkd04','Renaissance',['Barok','Gotiek'],'Rustige, ronde vormen in balans: hoogrenaissance.'],
+ ['gv_chambord','Renaissance',['Gotiek','Barok'],'Franse renaissance: symmetrisch met pilasters, maar nog een woud van torentjes op het dak.'],
+ ['jm3','Barok',['Renaissance','Gotiek'],'Drama, sterke contrasten en een bijbelverhaal als toneelstuk.'],
+ ['gv_pubblico','Gotiek',['Renaissance','Barok'],'Spitsbogen in de ramen, kantelen en een slanke toren.'],
+ ['gv_medici','Renaissance',['Gotiek','Barok'],'Ruwe stenen onderaan, gladde bovenaan, en een zware kroonlijst.'],
+ ['gv_marciana','Renaissance',['Barok','Gotiek'],'Twee lagen bogen met klassieke zuilen: Sansovino in Venetië.'],
+ ['kz47','Gotiek',['Renaissance','Barok'],'Goud, spitse lijsten en sierlijke figuren.'],
+ ['gv_escorial','Renaissance',['Barok','Gotiek'],'Streng, symmetrisch en berekend: Spaanse renaissance.'],
+ ['q8a','Barok',['Renaissance','Gotiek'],'Licht en schaduw, gevoel en devotie: barok.'],
+ ['gv_pazzi','Renaissance',['Gotiek','Barok'],'Een rustige kloosterhof met rondbogen op slanke zuilen.'],
+ ['gv_zanipolo','Gotiek',['Renaissance','Barok'],'Hoge spitse ramen en een baksteengevel.'],
+ ['gv_andrea','Renaissance',['Barok','Gotiek'],'Een gevel als een Romeinse triomfboog: Alberti.'],
+ ['gv_urbino','Renaissance',['Gotiek','Barok'],'Een paleis met rustige gevels voor een humanistische vorst.'],
+ ['q19c','Barok',['Renaissance','Gotiek'],'Een druk, levendig feest vol beweging.'],
+ ['gv_chenon','Renaissance',['Gotiek','Barok'],'Een kasteel als een brug, met regelmatige ramen en pilasters.'],
+ ['nkb06','Renaissance',['Gotiek','Barok'],'Een helder portret met echte ruimte en licht.'],
+ ['gv_ludwigsk','Renaissance',['Barok','Gotiek'],'Een villa met een tempelfront: Palladio.'],
+ ['kz43','Gotiek',['Renaissance','Barok'],'Een Maria in een sierlijke S-bocht.'],
+ ['gv_campid','Renaissance',['Barok','Gotiek'],'Een plein als één ontwerp, met reuzenpilasters: Michelangelo.'],
+ ['q7','Barok',['Renaissance','Gotiek'],'Een verleidelijk moment met een directe blik naar jou.'],
+ ['gv_frederiksb','Renaissance',['Gotiek','Barok'],'Noordelijke renaissance: baksteen met zandstenen banden, symmetrisch.'],
+ ['gv_breda','Renaissance',['Gotiek','Barok'],'Een kasteel met een regelmatige, symmetrische gevel.'],
+ ['q15','Renaissance',['Barok','Gotiek'],'Rustige schoonheid en zachte kleuren: Titiaan.'],
+ ['q13c','Barok',['Renaissance','Gotiek'],'Een heilige in warm licht, vol gevoel: Murillo.']],
+kgv3:[
+ ['gv_salute','Barok',['Classicisme','Renaissance'],'Een koepelkerk met enorme krullen als steunen, aan het water.'],
+ ['gv_louvrecol','Classicisme',['Barok','Renaissance'],'Een lange, strenge zuilenrij: Frans classicisme.'],
+ ['gv_amalien','Rococo',['Barok','Classicisme'],'Een speels jachtpaviljoen in zachte kleuren.'],
+ ['gv_agnese','Barok',['Renaissance','Classicisme'],'Een golvende gevel tussen twee torens: Borromini.'],
+ ['gv_huistb','Classicisme',['Barok','Rococo'],'Hollands classicisme: sober, symmetrisch, met een koepel.'],
+ ['nkg08','Rococo',['Barok','Classicisme'],'Een sierlijk, licht en luchtig tafereel: rococo.'],
+ ['gv_melk','Barok',['Rococo','Classicisme'],'Een klooster als paleis, met gebogen torens en een koepel.'],
+ ['gv_trippen','Classicisme',['Barok','Renaissance'],'Reuzenpilasters en een fronton op een grachtenhuis.'],
+ ['x2','Renaissance',['Barok','Classicisme'],'Een hemelvaart in evenwicht, met heldere kleuren: Titiaan.'],
+ ['gv_trevi','Barok',['Classicisme','Rococo'],'Een fontein als theaterdecor, vol beweging.'],
+ ['gv_nieuwek','Classicisme',['Barok','Renaissance'],'Een strakke, centrale kerk zonder versiering.'],
+ ['gv_sanssouci','Rococo',['Barok','Classicisme'],'Een zomerpaleis met vrolijke beelden en zachte kleuren.'],
+ ['gv_stpaul','Barok',['Classicisme','Renaissance'],'Een enorme koepel met torens en dramatische gevels: Engelse barok.'],
+ ['gv_mansion','Classicisme',['Renaissance','Barok'],'Een strakke, symmetrische gevel naar Palladio: Inigo Jones.'],
+ ['nkg11','Rococo',['Barok','Classicisme'],'Een luchtige, frivole scène in pastel.'],
+ ['gv_zwinger','Barok',['Rococo','Classicisme'],'Paviljoens vol beelden en gebogen lijnen, rond een plein.'],
+ ['gv_oostkerk','Classicisme',['Barok','Renaissance'],'Een sobere, achthoekige koepelkerk.'],
+ ['y5','Renaissance',['Barok','Classicisme'],'Rafaël: harmonie en balans.'],
+ ['gv_belved','Barok',['Classicisme','Rococo'],'Een paleis met gebogen daken en uitbundige gevels.'],
+ ['gv_lakenhal','Classicisme',['Barok','Rococo'],'Pilasters en een fronton op een Hollandse gevel.'],
+ ['nkg13','Rococo',['Barok','Classicisme'],'Dansende figuren in een luchtig paviljoen.'],
+ ['gv_carolus','Barok',['Renaissance','Classicisme'],'Een rijk versierde gevel vol beeldhouwwerk: Antwerpse barok.'],
+ ['gv_invalid','Classicisme',['Barok','Renaissance'],'Strenge, lange gevels en een koepel: voor de Zonnekoning.'],
+ ['nkg14','Rococo',['Classicisme','Barok'],'Een elegant portret in zachte pasteltinten.'],
+ ['j5','Barok',['Renaissance','Classicisme'],'Drama en sterke contrasten: Artemisia Gentileschi.'],
+ ['e1','Renaissance',['Barok','Classicisme'],'Zachte vormen, warm licht en klassieke rust.'],
+ ['nkg17','Rococo',['Barok','Classicisme'],'Een licht, zwevend plafond vol pastel.'],
+ ['yy73','Classicisme',['Barok','Rococo'],'Herders in een helder, rustig landschap: Poussin.'],
+ ['q8c','Barok',['Renaissance','Classicisme'],'Een stralende verschijning vol beweging.'],
+ ['kg1e','Renaissance',['Barok','Classicisme'],'Een Madonna in volmaakte rust: Rafaël.']],
+kgv4:[
+ ['gv_madel','Neoclassicisme',['Neobarok','Neogotiek'],'Een Romeinse tempel midden in Parijs.'],
+ ['gv_votiv','Neogotiek',['Neoclassicisme','Neobarok'],'Spitse torens en maaswerk, maar 19e-eeuws.'],
+ ['gv_batllo','Art nouveau',['Neobarok','Neogotiek'],'Golvende gevels, alsof het huis leeft: Gaudí.'],
+ ['gv_bdom','Neobarok',['Neoclassicisme','Neogotiek'],'Een enorme koepel met rijke versiering.'],
+ ['gv_britmus','Neoclassicisme',['Neobarok','Neogotiek'],'Een rij Griekse zuilen en een tempelfront.'],
+ ['gv_wienrath','Neogotiek',['Neobarok','Neoclassicisme'],'Een stadhuis vol spitsen en pinakels.'],
+ ['gv_tassel','Art nouveau',['Neobarok','Neoclassicisme'],'Een gevel met een zachte, golvende erker: Horta.'],
+ ['gv_altes','Neoclassicisme',['Neobarok','Neogotiek'],'Een lange zuilenrij: Schinkel.'],
+ ['gv_petitp','Neobarok',['Neoclassicisme','Art nouveau'],'Een uitbundige toegangspoort met koepel en beelden.'],
+ ['gv_hungparl','Neogotiek',['Neobarok','Neoclassicisme'],'Spitse torentjes rond een koepel: een parlement.'],
+ ['gv_secess','Art nouveau',['Neoclassicisme','Neobarok'],'Een strak blok met een koepel van gouden blaadjes.'],
+ ['gv_capitol','Neoclassicisme',['Neobarok','Neogotiek'],'Zuilen, frontons en een grote koepel.'],
+ ['gv_pancras','Neogotiek',['Neobarok','Neoclassicisme'],'Een station met spitsbogen, torens en baksteen.'],
+ ['gv_mila','Art nouveau',['Neobarok','Neogotiek'],'Een gevel als golvende rotsen, zonder één rechte lijn.'],
+ ['gv_burgth','Neobarok',['Neoclassicisme','Neogotiek'],'Een gebogen theatergevel vol beelden en zuilen.'],
+ ['gv_walhalla','Neoclassicisme',['Neobarok','Neogotiek'],'Een Griekse tempel op een heuvel aan de Donau.'],
+ ['nkc06','Neoclassicisme',['Neobarok','Art nouveau'],'Een strak, antiek tafereel: neoclassicisme in verf.'],
+ ['gv_munrath','Neogotiek',['Neobarok','Neoclassicisme'],'Een stadhuis vol spitse gevels en een gotische toren.'],
+ ['gv_stoclet','Art nouveau',['Neoclassicisme','Neobarok'],'Een strakke villa met sierlijke randen: Weense Secession.'],
+ ['gv_glypto','Neoclassicisme',['Neobarok','Neogotiek'],'Een museum met een Ionisch tempelfront.'],
+ ['gv_solvay','Art nouveau',['Neobarok','Neogotiek'],'Een gevel met golvende ijzeren balkons: Horta.'],
+ ['nkc02','Neoclassicisme',['Neobarok','Art nouveau'],'Een strak, heldhaftig portret: David.'],
+ ['gv_arcdt','Neoclassicisme',['Neobarok','Neogotiek'],'Een Romeinse triomfboog voor Napoleon.'],
+ ['nkc18','Neoclassicisme',['Art nouveau','Neobarok'],'Een sober, klassiek portret.'],
+ ['nkc09','Neoclassicisme',['Neobarok','Art nouveau'],'Een marmeren held naar Grieks voorbeeld: Canova.'],
+ ['gv_bdom','Neobarok',['Neoclassicisme','Neogotiek'],'Een enorme koepel met rijke versiering.'],
+ ['gv_votiv','Neogotiek',['Neoclassicisme','Neobarok'],'Spitse torens en maaswerk, maar 19e-eeuws.'],
+ ['gv_batllo','Art nouveau',['Neobarok','Neogotiek'],'Golvende gevels, alsof het huis leeft: Gaudí.'],
+ ['gv_petitp','Neobarok',['Neoclassicisme','Art nouveau'],'Een uitbundige toegangspoort met koepel en beelden.'],
+ ['gv_pancras','Neogotiek',['Neobarok','Neoclassicisme'],'Een station met spitsbogen, torens en baksteen.']],
+kgv5:[
+ ['gv_dageraad','Amsterdamse School',['De Stijl','Nieuwe Bouwen'],'Golvende baksteen, een ronde hoek: Amsterdamse School.'],
+ ['gv_savoye','Nieuwe Bouwen',['De Stijl','Art deco'],'Een witte doos op palen, met lange raamstroken.'],
+ ['gv_empire','Art deco',['Nieuwe Bouwen','Amsterdamse School'],'Een toren die in trappen smaller wordt.'],
+ ['nkj41','De Stijl',['Nieuwe Bouwen','Art deco'],'Alleen rechte lijnen en primaire kleuren.'],
+ ['gv_zonnestr','Nieuwe Bouwen',['De Stijl','Art deco'],'Wit, glas en beton: gezond licht voor patiënten.'],
+ ['gv_lydia','Amsterdamse School',['Nieuwe Bouwen','Art deco'],'Baksteen met torentjes en sierlijk metselwerk.'],
+ ['gv_tusch','Art deco',['Amsterdamse School','Nieuwe Bouwen'],'Een rijk versierde theatergevel met twee torens.'],
+ ['gv_tugend','Nieuwe Bouwen',['De Stijl','Art deco'],'Een villa met grote glaspartijen en een plat dak.'],
+ ['nkj43','De Stijl',['Nieuwe Bouwen','Art deco'],'Een raster van zwarte lijnen met kleurvlakken.'],
+ ['gv_rock30','Art deco',['Nieuwe Bouwen','Amsterdamse School'],'Een slanke wolkenkrabber die trapsgewijs omhoog gaat.'],
+ ['gv_sieraad','Amsterdamse School',['Art deco','Nieuwe Bouwen'],'Een school met golvende baksteenvormen en torentjes.'],
+ ['gv_barcpav','Nieuwe Bouwen',['De Stijl','Art deco'],'Vrijstaande wanden, glas en marmer: Mies.'],
+ ['gv_guardian','Art deco',['Amsterdamse School','Nieuwe Bouwen'],'Oranje baksteen met trapvormige torens.'],
+ ['nkj83','De Stijl',['Nieuwe Bouwen','Art deco'],'Een ruitcompositie van lijnen en kleur.'],
+ ['gv_sonnev','Nieuwe Bouwen',['De Stijl','Art deco'],'Een witte villa met lange raamstroken.'],
+ ['gv_jaffa','Amsterdamse School',['Art deco','Nieuwe Bouwen'],'Een gebogen gevel van baksteen en glas: Piet Kramer.'],
+ ['gv_eros','Art deco',['Nieuwe Bouwen','Amsterdamse School'],'Een bioscoop met strakke banden en een trapvormige top.'],
+ ['gv_paimio','Nieuwe Bouwen',['Art deco','De Stijl'],'Een wit sanatorium met terrassen voor licht en lucht.'],
+ ['nkj02','De Stijl',['Nieuwe Bouwen','Art deco'],'Rood, geel en blauw, gescheiden door zwarte lijnen.'],
+ ['gv_glaspal','Nieuwe Bouwen',['Art deco','De Stijl'],'Een warenhuis met een gevel van glas.'],
+ ['gv_dageraad','Amsterdamse School',['De Stijl','Nieuwe Bouwen'],'Golvende baksteen, een ronde hoek: Amsterdamse School.'],
+ ['gv_empire','Art deco',['Nieuwe Bouwen','Amsterdamse School'],'Een toren die in trappen smaller wordt.'],
+ ['nkj41','De Stijl',['Nieuwe Bouwen','Art deco'],'Alleen rechte lijnen en primaire kleuren.'],
+ ['gv_savoye','Nieuwe Bouwen',['De Stijl','Art deco'],'Een witte doos op palen, met lange raamstroken.'],
+ ['gv_lydia','Amsterdamse School',['Nieuwe Bouwen','Art deco'],'Baksteen met torentjes en sierlijk metselwerk.'],
+ ['gv_tusch','Art deco',['Amsterdamse School','Nieuwe Bouwen'],'Een rijk versierde theatergevel met twee torens.'],
+ ['nkj43','De Stijl',['Nieuwe Bouwen','Art deco'],'Een raster van zwarte lijnen met kleurvlakken.'],
+ ['gv_zonnestr','Nieuwe Bouwen',['De Stijl','Art deco'],'Wit, glas en beton: gezond licht voor patiënten.'],
+ ['gv_sieraad','Amsterdamse School',['Art deco','Nieuwe Bouwen'],'Een school met golvende baksteenvormen en torentjes.'],
+ ['gv_rock30','Art deco',['Nieuwe Bouwen','Amsterdamse School'],'Een slanke wolkenkrabber die trapsgewijs omhoog gaat.']]
+};
+window.KGV_TELL={
+'Romaans':'rondbogen, dikke muren, kleine ramen en zware torens; in verf dikke contouren en vlakke kleuren',
+'Gotiek':'spitsbogen, luchtbogen, grote glas-in-loodramen en alles wijst omhoog; in verf goud, spitse lijsten en slanke figuren',
+'Laatgotiek':'spitsbogen vol maaswerk, pinakels en beeldjes, ook bij stadhuizen; in verf goud en verfijnde, sierlijke figuren',
+'Renaissance':'rondbogen op slanke klassieke zuilen, pilasters, kroonlijsten en rustige, berekende verhoudingen',
+'Barok':'golvende gevels, grote gebaren, drama en licht: alles beweegt',
+'Classicisme':'strakke symmetrie, rechte lijnen, pilasters en een driehoekig fronton: sober en ordelijk',
+'Rococo':'licht en speels: wit, goud en pastel, met schelpvormige krullen',
+'Neoclassicisme':'een bijna exacte Griekse of Romeinse tempel: zuilen, fronton, koepel, streng en sober',
+'Neogotiek':'spitsbogen en torentjes uit de middeleeuwen, maar op een 19e-eeuws gebouw als parlement, stadhuis of station',
+'Neobarok':'zware, rijke versiering, koepels, beelden en goud: pracht voor opera, theater of keizer',
+'Art nouveau':'golvende lijnen uit de natuur: ranken, bloemen, zweeplijnen, ijzer en glas',
+'Amsterdamse School':'baksteen als boetseerklei: golvende gevels, torentjes en siermetselwerk',
+'De Stijl':'alleen rechte lijnen en vlakken in rood, geel, blauw, zwart, wit en grijs',
+'Nieuwe Bouwen':'wit, glas en staal: platte daken, lange raamstroken en geen versiering',
+'Art deco':'strakke, glanzende geometrie: trapvormen, zonnestralen, zigzag en luxe materialen'
+};
+window.KGV_VK={
+kgv1:{t:'Romaans, gotiek of laatgotiek?',intro:'Stel jezelf bij elk gebouw drie vragen. Samen verraden ze de stijl.',ezel:'Rond en zwaar? Romaans. Spits naar de hemel? Gotiek. Kant van steen? Laatgotiek.',steps:[
+ {q:'Welke boog zie je?',tiles:[['Romaans','av_laach','Een rondboog: een halve cirkel'],['Gotiek','av_amiens','Een spitsboog: twee bogen met een punt'],['Laatgotiek','av_brussel','Spitsbogen vol maaswerk en pinakels']]},
+ {q:'Hoe zijn de muren?',tiles:[['Romaans','av_speyer','Dik, met kleine ramen'],['Gotiek','av_saintechap','Bijna helemaal van glas'],['Laatgotiek','av_domutr','Opengewerkt, als kant']]},
+ {q:'Wie bouwde het?',tiles:[['Romaans','av_olv','Kloosters en bisschoppen: de kerk als burcht'],['Gotiek','av_notredame','Bisschoppen en koningen: de kathedraal'],['Laatgotiek','av_luchtfig','Ook steden en burgers, met beeldjes van gewone mensen']]}]},
+kgv2:{t:'Gotiek, renaissance of barok?',intro:'In Italië staan de drie stijlen soms in één straat. Deze vragen helpen je kiezen.',ezel:'Spits en omhoog? Gotiek. Rond en in balans? Renaissance. Golvend en theatraal? Barok.',steps:[
+ {q:'Welke boog en welke lijn?',tiles:[['Gotiek','av_amiens','Spitsboog, alles wijst omhoog'],['Renaissance','av_innoc','Rondboog op slanke zuilen, rustig en horizontaal'],['Barok','av_piet','Grote gebaren: zuilengangen als armen om een plein']]},
+ {q:'Hoe voelt het?',tiles:[['Gotiek','av_saintechap','Hemels licht'],['Renaissance','av_temp','Volmaakte balans'],['Barok','av_piet','Beweging en theater']]}]},
+kgv3:{t:'Renaissance, barok, classicisme of rococo?',intro:'Vier stijlen in tweehonderd jaar. Kijk naar de gevel en naar de versiering.',ezel:'Rust? Renaissance. Golven? Barok. Rechte lijn? Classicisme. Krul en pastel? Rococo.',steps:[
+ {q:'Hoe beweegt de gevel?',tiles:[['Renaissance','av_temp','Rustig en rond, in evenwicht'],['Barok','bq_carlino','Golvend: hol en bol'],['Classicisme','bq_maurits','Recht en symmetrisch'],['Rococo','bq_wies','Licht en speels, vooral binnen']]},
+ {q:'Hoeveel versiering?',tiles:[['Renaissance','av_rotonda','Klassieke zuilen, verder sober'],['Barok','bq_ivo','Veel, en dramatisch'],['Classicisme','bq_versailles','Streng buiten, pracht binnen'],['Rococo','bq_wies','Overal schelpkrullen in wit, goud en pastel']]}]},
+kgv4:{t:'Neoclassicisme, neogotiek, neobarok of art nouveau?',intro:'In de 19e eeuw draagt elk gebouw een kostuum uit het verleden, of juist iets heel nieuws.',ezel:'Griekse tempel? Neoclassicisme. Spits voor een station of parlement? Neogotiek. Koepel en goud? Neobarok. Golvende plant? Art nouveau.',steps:[
+ {q:'Welk verleden draagt het?',tiles:[['Neoclassicisme','nq_panth','Een Griekse of Romeinse tempel'],['Neogotiek','nq_parl','Een middeleeuwse kathedraal'],['Neobarok','nq_opera','Een barok paleis'],['Art nouveau','hg3a','Geen verleden: lijnen uit de natuur']]},
+ {q:'Hoe is de versiering?',tiles:[['Neoclassicisme','nq_brand','Sober en streng'],['Neogotiek','nq_rijks','Spitsen, torentjes en tegeltableaus'],['Neobarok','nq_opera','Zwaar en uitbundig, vol goud en beelden'],['Art nouveau','hg3a','Golvend en sierlijk']]}]},
+kgv5:{t:'Amsterdamse School, De Stijl, Nieuwe Bouwen of art deco?',intro:'Vier stromingen uit dezelfde jaren. Kijk naar het materiaal en de vorm.',ezel:'Klei? Amsterdamse School. Liniaal en primaire kleur? De Stijl. Wit en glas? Nieuwe Bouwen. Glitter en trappen? Art deco.',steps:[
+ {q:'Welk materiaal?',tiles:[['Amsterdamse School','mq_schip','Baksteen, als klei gevormd'],['De Stijl','mq_schr','Vlakken in wit, grijs en primaire kleuren'],['Nieuwe Bouwen','mq_nelle','Glas, staal en beton'],['Art deco','mq_chrys','Glanzend metaal en natuursteen']]},
+ {q:'Welke vorm?',tiles:[['Amsterdamse School','mq_scheep','Golvend en versierd'],['De Stijl','mq_unie','Hoekig en vlak'],['Nieuwe Bouwen','mq_bauh','Strak en functioneel'],['Art deco','mq_chrys','Trapvormen en zonnestralen']]}]}
+};
+window.KGV_FILMS=[
+{ id:'kgf_v1', mood:'renaissance', pre:'kgv1', les:0, t:'Welkom bij de bouwkunst', sub:'Hoofdstuk 1 in 30 seconden', yrs:'1000–1550', who:'laura', col:'#3a3050', min:1, secs:30, intro:'', outro:'Onthoud: rond is romaans, spits is gotisch.',
+ chapters:[{ t:'Gevorderden H1 · Romaans en gotiek', y:'ca. 1000–1550', end:'', beats:[
+  {bg:'mus_med', mus:'gagliarde', wall:['P:av_laach','P:av_amiens','P:av_sintjan'], in:'laura', at:'c', s:'laura', x:'Welkom bij Kunstgeschiedenis voor gevorderden! Je kent de stijlen nu op schilderijen. Nu leer je ze ook in <b>steen</b> lezen.'},
+  {s:'laura', x:'Het geheim zit vaak in één vorm: de <b>boog</b>. Kijk daar voortaan altijd als eerste naar.'},
+  {art:'P:av_laach', t:'Abdijkerk van Maria Laach', a:'Duitsland', yr:'ca. 1093–1230', x:'Romaans: <b>rond, dik en zwaar</b>. Rondbogen en kleine ramen, als een burcht van God.'},
+  {art:'P:av_amiens', t:'Kathedraal van Amiens', a:'Frankrijk', yr:'1220–1270', x:'Gotiek: <b>spits, hoog en licht</b>. De spitsboog laat de kerk naar de hemel groeien.'},
+  {art:'P:av_luchtfig', t:'Luchtboogfiguren op de Sint-Jan', a:'foto A.G. Schull', yr:'ca. 1880', x:'En de late gotiek: <b>kant van steen</b>, vol beeldjes, tot op de luchtbogen.'},
+  {s:'laura', x:'Drie lessen, en dan de meesterproef. Kijk eerst naar de boog. Kom mee!'}]}]},
+{ id:'kgf_v2', mood:'renaissance', pre:'kgv2', les:0, t:'Welkom in de renaissance', sub:'Hoofdstuk 2 in 30 seconden', yrs:'1420–1600', who:'laura', col:'#3a3050', min:1, secs:30, intro:'', outro:'Onthoud: een rondboog op een slanke zuil? Renaissance.',
+ chapters:[{ t:'Gevorderden H2 · Renaissance', y:'ca. 1420–1600', end:'', beats:[
+  {bg:'mus_ren', mus:'josquin', wall:['P:av_duomo','P:av_innoc','P:av_temp'], in:'laura', at:'c', s:'laura', x:'We zijn in Florence, rond 1420. De bouwers kijken niet meer omhoog naar de hemel, maar <b>terug naar Rome</b>.'},
+  {s:'laura', x:'De spitsboog verdwijnt. De <b>rondboog</b> komt terug, maar nu op slanke zuilen, en alles wordt berekend.'},
+  {art:'P:av_duomo', t:'Koepel van de Dom van Florence', a:'Filippo Brunelleschi', yr:'1420–1436', x:'Brunelleschi bouwt een koepel van 45 meter breed, <b>zonder steigers</b> eronder.'},
+  {art:'P:av_temp', t:'Tempietto', a:'Donato Bramante', yr:'ca. 1502–1510', x:'In Rome wordt het nog strenger: een kleine <b>Romeinse tempel</b>, volmaakt in balans.'},
+  {s:'laura', x:'Rust, maat en getal. Zie jij straks het verschil met de gotiek? Kom mee!'}]}]},
+{ id:'kgf_v3', mood:'renaissance', pre:'kgv3', les:0, t:'Welkom in de barok', sub:'Hoofdstuk 3 in 30 seconden', yrs:'1600–1780', who:'laura', col:'#3a3050', min:1, secs:30, intro:'', outro:'Onthoud: golven is barok, rechte lijn is classicisme, krul en pastel is rococo.',
+ chapters:[{ t:'Gevorderden H3 · Barok en classicisme', y:'ca. 1600–1780', end:'', beats:[
+  {bg:'mus_bar', mus:'frescobaldi', wall:['P:bq_gesu','P:bq_versailles','P:bq_wies'], in:'laura', at:'c', s:'laura', x:'Rome, rond 1600. De kerk wil de gelovigen weer <b>raken</b>. De bouwkunst wordt theater.'},
+  {art:'P:bq_carlino', t:'San Carlo alle Quattro Fontane', a:'Francesco Borromini', yr:'gevel 1665–1667', x:'De barok: gevels die <b>golven</b>, hol en bol, alsof de steen beweegt.'},
+  {art:'P:bq_versailles', t:'Paleis van Versailles', a:'Le Vau en Hardouin-Mansart', yr:'1668–1684', x:'In Frankrijk kiest de Zonnekoning voor <b>orde</b>: het classicisme. Recht, lang en streng.'},
+  {art:'P:bq_wies', t:'Wieskirche', a:'Dominikus en Johann Baptist Zimmermann', yr:'1745–1754', x:'En daarna wordt het weer speels: de <b>rococo</b>. Wit, goud en schelpkrullen.'},
+  {s:'laura', x:'Barok, classicisme of rococo? Na drie lessen zie je het. Kom mee!'}]}]},
+{ id:'kgf_v4', mood:'renaissance', pre:'kgv4', les:0, t:'Welkom in de negentiende eeuw', sub:'Hoofdstuk 4 in 30 seconden', yrs:'1750–1910', who:'laura', col:'#3a3050', min:1, secs:30, intro:'', outro:'Onthoud: kijk bij een neostijl altijd naar het bouwjaar en de functie.',
+ chapters:[{ t:'Gevorderden H4 · De negentiende eeuw', y:'ca. 1750–1910', end:'', beats:[
+  {bg:'mus_neo', mus:'gavotte', wall:['P:nq_panth','P:nq_parl','P:nq_opera'], in:'laura', at:'c', s:'laura', x:'Welkom in de eeuw van <b>machines en musea</b>. Er wordt meer gebouwd dan ooit.'},
+  {s:'laura', x:'Maar welke stijl kies je dan? Veel architecten pakken het verleden erbij, als een <b>kostuum</b>.'},
+  {art:'P:nq_panth', t:'Het Panthéon', a:'Jacques-Germain Soufflot', yr:'1758–1790', x:'Eerst een strenge Griekse en Romeinse tempel: het <b>neoclassicisme</b>.'},
+  {art:'P:nq_parl', t:'Palace of Westminster', a:'Charles Barry en Augustus Pugin', yr:'1840–1870', x:'Daarna de middeleeuwen in nieuwe kleren: de <b>neogotiek</b>.'},
+  {art:'P:nq_eiffel', t:'De Eiffeltoren in aanbouw', a:'Gustave Eiffel', yr:'1888', x:'En ondertussen iets heel nieuws: <b>ijzer en glas</b>, en de golvende lijnen van de art nouveau.'},
+  {s:'laura', x:'Echt of nagemaakt? Dat leer je zien. Kom mee!'}]}]},
+{ id:'kgf_v5', mood:'renaissance', pre:'kgv5', les:0, t:'Welkom in de moderne bouwkunst', sub:'Hoofdstuk 5 in 30 seconden', yrs:'1910–nu', who:'laura', col:'#3a3050', min:1, secs:30, intro:'', outro:'Onthoud: klei, liniaal, glas of glitter?',
+ chapters:[{ t:'Gevorderden H5 · Modern bouwen', y:'ca. 1910–nu', end:'', beats:[
+  {bg:'mus_hallm', mus:'arabesque1', wall:['P:mq_schip','P:mq_schr','P:mq_nelle','P:mq_chrys','P:mq_bilb'], in:'laura', at:'c', s:'laura', x:'De laatste zaal: de <b>twintigste eeuw</b>. Architecten kiezen geen oude stijl meer, maar iets nieuws.'},
+  {art:'P:mq_schip', t:'Het Schip', a:'Michel de Klerk', yr:'1917–1920', x:'In Amsterdam wordt baksteen <b>boetseerklei</b>: de Amsterdamse School.'},
+  {art:'P:mq_schr', t:'Rietveld Schröderhuis', a:'Gerrit Rietveld', yr:'1924', x:'In Utrecht alleen <b>rechte lijnen en primaire kleuren</b>: De Stijl.'},
+  {art:'P:mq_nelle', t:'Van Nellefabriek', a:'Brinkman en Van der Vlugt', yr:'1925–1931', x:'En in Rotterdam: <b>licht, lucht en ruimte</b>. Glas, staal en geen versiering.'},
+  {s:'laura', x:'Van baksteen tot titanium. Laatste hoofdstuk, kom mee!'}]}]}
+];
+
+/* GEVORDERDEN v2 – zelfde opbouw als Kunstgeschiedenis: film, stijlkaarten, opwarmen, koppel, speurtocht (5), verschilkaart en meesterproef */
+try{ (function(){
+ const IDS=['kgv1','kgv2','kgv3','kgv4','kgv5']; window.KGV_IDS=IDS;
+ /* beelden en gegevens */
+ const IM={};
+ Object.keys(GVM).forEach(k=>{ IM['gv_'+k]='img/gv_'+k+'.jpg'; KH_META['gv_'+k]={t:GVM[k][0],a:GVM[k][1],y:GVM[k][2],where:GVM[k][3],s:''}; });
+ Object.keys(GVM_X).forEach(k=>{ IM[k]='img/'+k+'.jpg'; KH_META[k]={t:GVM_X[k][0],a:GVM_X[k][1],y:GVM_X[k][2],where:GVM_X[k][3],s:''}; });
+ window.IMGO=Object.assign(window.IMGO||{},IM);
+ const M=k=>({img:k,...KH_META[k]});
+ if(!IDS.every(t=>TRACKS[t])) return;
+
+ /* luchtboogfiguren van de Sint-Jan: zien en een vraag erover */
+ { const R=TRACKS.kgv1.rounds[2], F=FMT_T.kgv1[2], TL='<span class="pbtag">Laatgotiek</span>';
+   if(!R.q.some(q=>q.in&&q.in.img==='av_luchtfig')){
+    const qa={icon:null,name:'Op de luchtbogen',in:M('av_luchtfig'),question:'Een foto van rond 1880, hoog op de Sint-Jan in Den Bosch. Waar zitten al die stenen figuren?',opts:['Op de schuine luchtbogen, die de muren van buitenaf steunen','Op de dakrand, als waterspuwers die het regenwater afvoeren','In nissen boven de ingang van de kerk'],c:0,exp:TL+'Ze zitten in rijen <b>op de luchtbogen</b>: de schuine stenen armen die het gewelf steunen. Daarom heten ze <b>luchtboogfiguren</b>. Waterspuwers zitten aan de dakrand en hebben een goot in hun lijf; deze figuren zitten bovenop de boog.',also:[]};
+    const qb={icon:null,name:'Muzikanten van steen',in:M('av_luchtmuz'),question:'Vier luchtboogfiguren van dichtbij. Wie stellen ze voor?',opts:['Muzikanten uit de stad','Apostelen met attributen','Engelen met wierookvaten'],c:0,exp:TL+'Gewone <b>muzikanten</b>: een luitspeler, een doedelzakspeler, een man met bekkens. Op de luchtbogen zitten ook ambachtslieden, dieren en duiveltjes. Zo kwam het hele middeleeuwse leven op de kathedraal.',also:[]};
+    const at=R.q.findIndex(q=>q.pairIds); const pos=at>=0?at:R.q.length;
+    R.q.splice(pos,0,qa,qb); if(F&&F.q) F.q.splice(pos,0,'abc','abc'); } }
+
+ /* stijlkaarten */
+ Object.entries(KGV_CARDS).forEach(([k,C])=>{ const [t,r,i]=k.split('|'); const q=TRACKS[t].rounds[+r]&&TRACKS[t].rounds[+r].q[+i]; if(q) q.learn={t:C.t,rows:C.rows,lab:'🖼️ Stijlkaart'}; });
+ try{ Object.assign(LEARN_X,KGV_LEARNX); }catch(e){}
+
+ /* speurtocht: vijf details, net als in de basis */
+ Object.entries(KGV_BIGX).forEach(([k,D])=>{ const [t,r]=k.split('|'); const R=TRACKS[t].rounds[+r]; if(!R||!R.big) return; const Ds=R.big.details; if(Ds.some(x=>x.d===D.d)) return; const last=Ds[Ds.length-1]; const at=last&&/Afsluiter/.test(last.d||'')?Ds.length-1:Ds.length; Ds.splice(at,0,{d:D.d,q:D.q,opts:D.opts.slice(),c:0,e:D.e}); const F=FMT_T[t][+r]; if(F&&F.b) F.b.splice(at,0,'abc'); });
+
+ /* meesterproef in plaats van de hoofdstuktoets */
+ const sw=(ok,alts)=>{ const r=(k,txt,cl)=>`<div class="sw-r ${cl}"><b>${k}</b><span>${txt}</span></div>`; return '<div class="sw">'+r('Waarom '+ok,'Herkenbaar aan: '+(KGV_TELL[ok]||'')+'.','ok')+alts.map(a=>KGV_TELL[a]?r('Waarom niet '+a,'Dan zou je dit zien: '+KGV_TELL[a]+'.','no'):'').join('')+'</div>'; };
+ const RANK={kgv1:'Kenner van romaans en gotiek',kgv2:'Kenner van de renaissance',kgv3:'Kenner van barok en classicisme',kgv4:'Kenner van de negentiende eeuw',kgv5:'Kenner van de moderne bouwkunst'};
+ IDS.forEach((t,ci)=>{ const T=TRACKS[t]; if(T.kgv) return; const L=T.rounds.length-1, old=T.rounds[L], nx=IDS[ci+1];
+  const mk=(x,k)=>{ const m=kgcMeta(x[0]); return {icon:null,name:'Werk '+(k+1),proef:1,in:m,question:'Bij welke stijl hoort dit werk?',opts:[x[1],...x[2]],c:0,exp:`${m.a}, <i>${m.t}</i>${m.y?' ('+m.y+')':''}: <b>${x[1]}</b>. ${x[3]||''}`,why:sw(x[1],x[2]),whyx:'',also:[]}; };
+  const P=KGV_PROEF[t]||[]; const sets=[0,1,2].map(s=>P.slice(s*10,s*10+10).map(mk)).filter(S=>S.length>=10);
+  const R={title:`Les ${L+1} — Meesterproef`, sub:`Tien werken, gebouwen en schilderijen door elkaar. Heb je er minstens 8 goed, dan gaat ${nx?'het volgende hoofdstuk':'je titel Bouwkenner'} de volgende ochtend om 8:00 open. Je krijgt 3 rondes, elke keer met andere werken.`, proefRound:1, q:sets[0], sets, big:{...old.big, intro:'Je kent nu de stijlen van dit hoofdstuk. Tijd voor de meesterproef.', details:[], story:''}};
+  Object.defineProperty(R,'q',{get(){ try{ return sets[kgcTry(t).n%sets.length]; }catch(e){ return sets[0]; } },configurable:true});
+  T.rounds[L]=R; FMT_T[t][L]={q:sets[0].map(()=>'abc'),b:[],qtap:{},btap:{}};
+  Object.assign(T,{kgc:true,kgv:true,daily:true,noGames:true,rank:RANK[t],grand:'Bouwkenner',
+   desc:String(T.desc||'').replace(/\s*<b>[^<]*hoofdstuktoets[^<]*<\/b>\s*$/i,'').replace(/\s*[^.]*hoofdstuktoets[^.]*\.\s*$/i,'')+` <b>${L} lessen en 1 meesterproef.</b> Haal je de meesterproef (8 van 10 goed), dan gaat ${nx?'het volgende hoofdstuk':'je titel Bouwkenner'} de volgende ochtend om 8:00 open.`});
+  const B=T.badges; if(B&&B[L]) B[L]={name:'Meesterproef '+(SHORT[t]||T.name),icon:B[L].icon||'owl',txt:'Je haalde de meesterproef van '+T.title.replace(/^.*—\s*/,'')+'.'};
+ });
+
+ /* verschilkaarten en films */
+ Object.assign(KGC_VK,KGV_VK);
+ if(!PRE_LIST.some(x=>x.id==='kgf_v1')) PRE_LIST.push(...KGV_FILMS);
+
+ /* motor: vorige/volgende hoofdstuk, pool voor oefenen, stijlkaart en stijluitleg bij gevorderden */
+ { const _kp=kgcPrev; kgcPrev=function(t){ if(TRACKS[t]&&TRACKS[t].kgv){ const i=IDS.indexOf(t); return i>0?IDS[i-1]:null; } return _kp(t); }; }
+ window.kgvPool=function(t){ const P={}; (KGV_PROEF[t]||[]).forEach(x=>{ (P[x[1]]=P[x[1]]||[]); if(!P[x[1]].includes(x[0])) P[x[1]].push(x[0]); }); return P; };
+ const CS={}; Object.values(KGV_CARDS).forEach(C=>{ if(!CS[C.sty]) CS[C.sty]=C; }); CS.Renaissance=KGV_CARDS['kgv2|0|2']; CS.Classicisme=KGV_CARDS['kgv3|1|2']; CS.Neobarok=KGV_CARDS['kgv4|1|2'];
+ window.KGV_CARDSTY=CS;
+ { const _cc=kgcCardOf; kgcCardOf=function(sty){ try{ if(TRACKS[st.t]&&TRACKS[st.t].kgv&&CS[sty]) return CS[sty]; }catch(e){} return _cc(sty); }; }
+ const withTell=f=>function(...a){ if(!(TRACKS[st.t]&&TRACKS[st.t].kgv)) return f.apply(this,a); const bak={}; Object.keys(KGV_TELL).forEach(k=>{ bak[k]=STYLE_TELL[k]; STYLE_TELL[k]=KGV_TELL[k]; }); try{ return f.apply(this,a); }finally{ Object.keys(bak).forEach(k=>{ if(bak[k]===undefined) delete STYLE_TELL[k]; else STYLE_TELL[k]=bak[k]; }); } };
+ kgcAnalysis=withTell(kgcAnalysis); drillRender=withTell(drillRender);
+ try{ SHORT.kgv1=SHORT.kgv1||'Gevorderden H1'; }catch(e){}
+ /* bestaande voortgang omzetten: antwoorden schuiven mee met de nieuwe vragen en details; oude hoofdstuktoets vervalt */
+ window.kgvMigrate=function(){ try{ if(st&&!st.kgvMig2){ const sh=(O,at,n)=>{ if(!O) return; Object.keys(O).map(Number).filter(i=>i>=at).sort((a,b)=>b-a).forEach(i=>{ O[i+n]=O[i]; delete O[i]; }); };
+   { const R=TRACKS.kgv1.rounds[2]; const at=R.q.findIndex(q=>q.in&&q.in.img==='av_luchtfig'); if(at>=0) sh((st.results||{})[K(2,'kgv1')],at,2); }
+   Object.keys(KGV_BIGX).forEach(k=>{ const [t,r]=k.split('|'); const Ds=TRACKS[t].rounds[+r].big.details; const at=Ds.findIndex(x=>x.d===KGV_BIGX[k].d); if(at>=0) sh((st.bigRes||{})[K(+r,t)],at,1); });
+   IDS.forEach(t=>{ const L=TRACKS[t].rounds.length-1; if(st.results) delete st.results[K(L,t)]; if(st.bigRes) delete st.bigRes[K(L,t)]; });
+   st.kgvMig2=1; save(); } }catch(e){ console.error('kgvmig',e); } };
+ kgvMigrate();
+ { const _sT=setTrack; setTrack=function(t,...a){ try{ if(/^kgv/.test(t)) kgvMigrate(); }catch(e){} return _sT.call(this,t,...a); }; }
+})(); }catch(e){ console.error('gevorderden2',e); }
 </script>
 </body>
 </html>
