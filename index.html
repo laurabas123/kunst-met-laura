@@ -20541,7 +20541,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612152160';
+const BUILD='202612152165';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -23595,6 +23595,11 @@ const L=[
  ['d3',1,1,GR,null,[['Maria is een mens die tot de hemel wordt opgenomen, dus ze draagt allebei.','Maria is een mens die tot de hemel behoort, dus ze draagt allebei.']]],
  ['pb3',0,3,GR,null,[['Maria is een mens die tot de hemel wordt opgenomen, dus ze draagt allebei.','Maria is een mens die tot de hemel behoort, dus ze draagt allebei.']]],
  ['d3',2,2,DAPH,null,[]],['pb6',2,0,DAPH,null,[]],
+ ['mix',0,0,I('it_bacchus','De triomf van Bacchus','Diego Velázquez','1628–1629','Prado, Madrid'),'Een halfnaakte jongeman met een krans van wijnranken zit tussen drinkers. Kijk naar zijn haar. Welke god is dit?',[],'CUT:Caravaggio||ADD:Velázquez zet hem tussen Spaanse boeren: de wijngod drinkt mee met gewone mensen.'],
+ ['pb2',0,2,I('it_bacchus','De triomf van Bacchus','Diego Velázquez','1628–1629','Prado, Madrid'),'Een halfnaakte jongeman met een krans van wijnranken zit tussen drinkers. Kijk naar zijn haar. Welke god is dit?',[],'CUT:Caravaggio||ADD:Velázquez zet hem tussen Spaanse boeren: de wijngod drinkt mee met gewone mensen.'],
+ ['pb2',0,6,I('it_bacchus','De triomf van Bacchus','Diego Velázquez','1628–1629','Prado, Madrid'),null,[]],
+ ['myth',1,2,I('it_pygm','Pygmalion en Galatea','Jean-Léon Gérôme','ca. 1890','Metropolitan Museum, New York'),'Een beeldhouwer omhelst een marmeren vrouwenbeeld dat van onder naar boven tot leven komt. Wie is hij?',[]],
+ ['heilig',5,1,I('it_pieta','De Piëta van Villeneuve-lès-Avignon','Enguerrand Quarton (toegeschreven)','ca. 1455','Louvre, Parijs'),'Een vrouw houdt het dode lichaam van haar zoon op haar schoot. Hoe heet dit type?',[],'CUT:Michelangelo||ADD:Deze Piëta werd rond 1455 in Zuid-Frankrijk geschilderd en hangt nu in het Louvre.'],
  ['n3',3,0,HEN,'Holbein en zijn werkplaats schilderden Hendrik VIII frontaal, met brede schouders, gespreide benen en handen bij zijn dolk. Wat wilde de koning dat we zagen?',[]],
  ['pb4',3,3,HEN,'Holbein en zijn werkplaats schilderden Hendrik VIII frontaal, met brede schouders, gespreide benen en handen bij zijn dolk. Wat wilde de koning dat we zagen?',[]],
 ];
@@ -23604,7 +23609,7 @@ try{ const B=FMT_T.bijbel; B[7].qtap[2]=Object.assign({},B[7].qtap[2],{x:39,y:72
 window.itSwapApply=function(){ L.forEach(([t,r,i,inn,qn,reps,cut])=>{ try{ const q=TRACKS[t].rounds[r].q[i]; if(!q) return;
   q.in=Object.assign({},inn); if(qn) q.question=qn;
   (reps||[]).forEach(([a,b])=>{ let hit=false; ['question','exp'].forEach(f=>{ if(typeof q[f]==='string'&&q[f].includes(a)){ q[f]=q[f].split(a).join(b); hit=true; } }); if(Array.isArray(q.opts)) q.opts=q.opts.map(o=>{ if(typeof o==='string'&&o.includes(a)){ hit=true; return o.split(a).join(b);} return o; }); if(!hit&&!(q.exp||'').includes(b)&&!(q.opts||[]).includes(b)) itMiss.push(t+r+i+': '+a.slice(0,40)); });
-  if(cut&&typeof q.exp==='string'){ const k=q.exp.indexOf(cut.slice(4)); if(k>0) q.exp=q.exp.slice(0,k).replace(/\s+$/,''); }
+  if(cut&&typeof q.exp==='string'){ const [cc,ad]=cut.slice(4).split('||ADD:'); const k=q.exp.indexOf(cc); if(k>0) q.exp=q.exp.slice(0,k).replace(/\s+$/,'')+(ad?' '+ad:''); }
   if(Array.isArray(q.also)) q.also=q.also.filter(a=>a&&a.img!==inn.img);
  }catch(e){ itMiss.push('ERR '+t+r+i+' '+e.message); } }); };
 const IT_RE=/Ital|Rome\b|Florence|Venetië|Milaan|Napels|Uffizi|Vaticaan|Borghese|Bargello|Pitti|Accademia|Brera|Siena|Padua|Assisi|Ravenna|Mantua|Urbino|Parma|Bologna|Bergamo|Pisa|Perugia|Capodimonte|Sixtijnse|Doria|Barberini|Capitolin|Fontanellato|Genua|Turijn/;
