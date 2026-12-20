@@ -6960,6 +6960,8 @@ function soundPanel(re){ let m=document.querySelector('.snd-lb'); if(!m){ if(re)
     <h3 style="margin:16px 0 8px">Leesgemak</h3>
     <div class="fs-row">${[['-1','Klein'],['0','Normaal'],['1','Groot'],['2','Extra groot']].map(([v,t])=>`<button class="fs-b ${String(st.fs??-1)===v?'on':''}" onclick="fsSet(${v})" style="font-size:${1+v*.12}rem">${t}</button>`).join('')}</div>
     <button class="snd-row ${st.tts?'on':''}" onclick="ttsSet()" role="switch" aria-checked="${!!st.tts}"><span class="snd-ic">📖</span><span class="snd-tx"><b>Vragen voorlezen</b><small>Elke vraag en de antwoorden worden hardop voorgelezen</small></span><span class="snd-sw"><i></i></span></button>
+    <button class="snd-row ${st.txt200?'on':''}" onclick="txt200Toggle();soundPanel(1)" role="switch" aria-checked="${!!st.txt200}"><span class="snd-ic">🔎</span><span class="snd-tx"><b>Alles twee keer zo groot</b><small>Tekst op 200%, voor wie slecht ziet</small></span><span class="snd-sw"><i></i></span></button>
+    <button class="snd-row ${st.simpleHub?'on':''}" onclick="st.simpleHub=st.simpleHub?0:1;save();soundPanel(1);if(st.view==='start')hub()" role="switch" aria-checked="${!!st.simpleHub}"><span class="snd-ic">🎯</span><span class="snd-tx"><b>Eenvoudige startpagina</b><small>Eén grote knop en twee kleine ingangen</small></span><span class="snd-sw"><i></i></span></button>
     <button class="btn primary big" style="margin-top:12px" onclick="this.closest('.lb').remove()">Klaar</button></div>`; }
 function fsApply(){ document.documentElement.classList.toggle('fs-k',(st.fs??-1)===-1); document.documentElement.classList.toggle('fs-1',st.fs===1); document.documentElement.classList.toggle('fs-2',st.fs===2); }
 function fsSet(v){ st.fs=v; save(); fsApply(); soundPanel(true); }
@@ -20535,7 +20537,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612152115';
+const BUILD='202612152120';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -23184,17 +23186,17 @@ const ING={
   next:[['Meer over het Rijksmuseum',"chooseTrack('rijks')"],['Ontdek het licht bij Rembrandt',"ingOpen('nachtwacht')"]]},
  nachtwacht:{t:'Waar kijk je als eerste naar op De Nachtwacht?',dur:'2 minuten',img:'gB',steps:[
   {img:'gB',q:'Rembrandt zet één figuur in vol licht, tussen de donkere schutters. Wie is het?',o:['Een meisje in een goudgele jurk','Een trommelaar met een rode muts','Een jongen die met een kruithoorn rent'],c:0,e:'Het <b>meisje in goudgeel</b> vangt het licht. Aan haar riem hangt een <b>kip met klauwen</b>: de klauw was het teken van de Kloveniers, de schutterij op dit schilderij. Rembrandt stuurt je blik met licht, als een regisseur.'},
-  {img:'k9a',q:'Ook Caravaggio stuurt je blik met licht. Waar valt de bundel?',o:['Op de groep mannen aan tafel','Op het raam boven de mannen','Op de vloer bij de deur'],c:0,e:'De bundel volgt de wijzende hand van Christus naar de groep aan tafel, waar <b>Mattheüs</b> zit. Welke van de mannen Mattheüs is, daarover zijn kenners het nog altijd niet eens.'}],
+  {img:'hc2',q:'Ook Ter Brugghen stuurt je blik met licht. Waar valt het licht?',o:['Op de groep mannen aan tafel','Op het raam boven de mannen','Op de vloer bij de deur'],c:0,e:'Het licht valt op de groep aan tafel, waar Christus naar wijst: daar zit <b>Mattheüs</b>. Ter Brugghen zag dit onderwerp bij Caravaggio in Rome en schilderde het daarna in Utrecht.'}],
   next:[['Meer over de Hollandse meesters',"chooseTrack('hg')"],['Doe de kunstsmaaktest',"smaakStart()"]]},
  vangogh:{t:'Onderzoek de penseelstreek van Van Gogh',dur:'1 minuut',img:'hg1',steps:[
   {img:'hg1',q:'Kijk naar de harten van de zonnebloemen. Hoe heeft Van Gogh de verf aangebracht?',o:['Dik, met streken die als reliëf uitsteken','Glad en dun, zonder zichtbare streken','Met kleine puntjes pure kleur naast elkaar'],c:0,e:'Van Gogh zette de verf er <b>dik</b> op, soms rechtstreeks uit de tube. Zo’n dikke laag heet <b>impasto</b>. Kleine puntjes naast elkaar horen bij het pointillisme van Seurat.'}],
   next:[['De museumles Van Gogh Museum',"chooseTrack('vgm')"],['Herken het impressionisme',"chooseTrack('stijl')"]]},
- primavera:{t:'Cupido boven Venus in de Primavera',dur:'2 minuten',img:'mB',steps:[
-  {img:'mB',q:'Boven de vrouw in het midden zweeft een kleine figuur met een boog. Wie is het?',o:['Cupido, met een brandende pijl','Een engel die een kroon brengt','Mercurius met zijn gevleugelde staf'],c:0,e:'Het is <b>Cupido</b>, geblinddoekt, met een brandende pijl. Hij hoort altijd bij zijn moeder.'},
-  {img:'mB',q:'Zoek nu zelf de tweede aanwijzing. Wie is de vrouw recht onder Cupido?',o:['Venus, de godin van de liefde','Flora, de godin van de bloemen','Maria, in een rode mantel'],c:0,e:'Cupido boven haar verraadt het: dit is <b>Venus</b>. Flora staat rechts, in een jurk vol bloemen. Maria zou je herkennen aan een blauwe mantel en een kind, niet aan Cupido.'}],
+ primavera:{t:'Cupido bij Venus voor de spiegel',dur:'2 minuten',img:'q15a',steps:[
+  {img:'q15a',q:'Een jongetje met vleugels houdt een spiegel vast voor een liggende vrouw. Wie is het jongetje?',o:['Cupido, de zoon van de liefdesgodin','Een engel die een boodschap brengt','Mercurius met zijn gevleugelde helm'],c:0,e:'Het is <b>Cupido</b>. Zijn boog heeft hij hier niet bij zich, maar zijn vleugels verraden hem. Hij hoort altijd bij zijn moeder.'},
+  {img:'q15a',q:'Zoek nu zelf de tweede aanwijzing. Wie is de vrouw voor de spiegel?',o:['Venus, de godin van de liefde','Psyche, de geliefde van Cupido','Danaë, die op Jupiter wacht'],c:0,e:'Cupido naast haar verraadt het: dit is <b>Venus</b>. Velázquez schilderde haar van achteren; haar gezicht zie je alleen vaag in de spiegel. Het hangt in de National Gallery in Londen.'}],
   next:[['Meer mythologie',"chooseTrack('myth')"],['Volg de opleiding Symboliek',"chooseTrack('pb')"]]},
- licht:{t:'Licht stuurt je blik',dur:'2 minuten',img:'k9a',steps:[
-  {img:'k9a',q:'Tik in gedachten aan waar je het eerst keek. Waar valt het licht het felst?',o:['Op de gezichten van de mannen aan tafel','Op de muur boven de hoofden van de mannen','Op Christus en zijn wijzende hand'],c:0,e:'Caravaggio zet de gezichten aan tafel in fel licht en laat de rest in het donker. Je blik gaat vanzelf naar wie <b>geroepen</b> wordt.'},
+ licht:{t:'Licht stuurt je blik',dur:'2 minuten',img:'hc2',steps:[
+  {img:'hc2',q:'Tik in gedachten aan waar je het eerst keek. Waar valt het licht het felst?',o:['Op de gezichten van de mannen aan tafel','Op de muur boven de hoofden van de mannen','Op Christus en zijn wijzende hand'],c:0,e:'Ter Brugghen zet de gezichten aan tafel in fel licht en laat de rest in het donker. Je blik gaat vanzelf naar wie <b>geroepen</b> wordt.'},
   {img:'hm_linnen',q:'Bij Pieter de Hooch is het licht rustig. Waar komt het vandaan?',o:['Van buiten: door het raam en de open deur','Van een kaars die op de linnenkast staat','Van een open haardvuur links in de kamer'],c:0,e:'Daglicht valt door het <b>raam</b> en de <b>open deur</b> naar binnen. Geen drama, maar rust: het Hollandse interieur.'}],
   next:[['Doe de kunstsmaaktest',"smaakStart()"]]},
  verf:{t:'Fijn of los geschilderd?',dur:'2 minuten',img:'kh09',steps:[
@@ -23203,7 +23205,7 @@ const ING={
   next:[['Onderzoek Van Gogh',"ingOpen('vangogh')"]]},
  beweging:{t:'Rust en beweging',dur:'2 minuten',img:'e6med',steps:[
   {img:'e6med',q:'Volg met je ogen de lijn van de lichamen. Waar loopt die naartoe?',o:['Schuin omhoog naar de man die zwaait','Recht naar beneden, naar het water','In een cirkel rond de mast in het midden'],c:0,e:'Géricault bouwt een <b>diagonaal</b> van de doden linksonder naar de zwaaiende man rechtsboven: van wanhoop naar hoop. Een diagonaal geeft beweging.'},
-  {img:'kg7a',q:'Vergelijk met Rafaël. Hoe is deze groep opgebouwd?',o:['Symmetrisch, rond twee figuren in het midden','In één grote diagonaal van links naar rechts','Als een drukke menigte zonder duidelijk midden'],c:0,e:'Plato en Aristoteles staan in het <b>midden</b>, onder de bogen. Alles is in evenwicht: renaissance-rust tegenover romantische beweging.'}],
+  {img:'xB',q:'Vergelijk met Van Eyck. Hoe is deze groep opgebouwd?',o:['Symmetrisch, rond het lam in het midden','In één grote diagonaal van links naar rechts','Als een drukke menigte zonder duidelijk midden'],c:0,e:'Het <b>lam</b> staat precies in het <b>midden</b>, met groepen links en rechts. Alles is in evenwicht: rust tegenover de beweging bij Géricault.'}],
   next:[['Doe de kunstsmaaktest',"smaakStart()"]]},
  lucas:{t:'Welke evangelist is dit?',dur:'1 minuut',img:'x5',steps:[
   {img:'x5',q:'De man in rood tekent Maria. Volgens de legende maakte één evangelist het eerste portret van Maria. Wie is hij?',o:['Lucas','Marcus','Johannes'],c:0,e:'Het is <b>Lucas</b>, de beschermheilige van de schilders. Elke evangelist heeft een eigen teken: bij Lucas een gevleugelde <b>os</b>, bij Marcus een <b>leeuw</b>, bij Johannes een <b>adelaar</b> en bij Mattheüs een gevleugelde <b>mens</b>.'}],
@@ -23238,7 +23240,7 @@ window.ingEnd=function(){ const D=ING[IG.id]; st.ing=st.ing||{}; const first=!st
   <div class="col" style="display:grid;gap:8px;margin-top:10px">${D.next.map(([l,f],k)=>`<button class="btn ${k?'':'primary'} big" onclick="${f}">${l}</button>`).join('')}<button class="btn" onclick="hub()">Naar Vandaag</button></div></div>`); };
 
 /* ---------- 2. Kunstsmaaktest: zes paren, eenvoudige beslisregels ---------- */
-const SM=[ {d:'licht',L:['hm_linnen','rustig'],R:['k9a','contrast']}, {d:'toets',L:['l3','detail'],R:['kh09','los']}, {d:'rust',L:['kg7a','rust'],R:['e6med','beweging']},
+const SM=[ {d:'licht',L:['hm_linnen','rustig'],R:['hc2','contrast']}, {d:'toets',L:['l3','detail'],R:['kh09','los']}, {d:'rust',L:['xB','rust'],R:['e6med','beweging']},
            {d:'licht',L:['mb5','contrast'],R:['ra1','rustig']}, {d:'toets',L:['kh53','los'],R:['lB','detail']}, {d:'rust',L:['kh39','beweging'],R:['w1','rust']} ];
 const SMOUT={contrast:['sterk lichtcontrast','Ontdek hoe een schilder je blik door een donker vertrek stuurt.','Probeer de lichtles','nachtwacht'],rustig:['rustig daglicht','Ontdek hoe Vermeer en De Hooch met daglicht vertellen.','Probeer de daglichtles','melkmeisje'],
  detail:['fijne details','Zoek het kleine detail dat het hele verhaal vertelt.','Probeer de detailles','melkmeisje'],los:['losse penseelstreken','Onderzoek hoe dikke verf licht en beweging maakt.','Probeer de verfles','vangogh'],
@@ -23405,6 +23407,55 @@ window.itAlsoFilter=function(){ try{ const W=(typeof ALSO_WHERE!=='undefined')?A
 const itAll=()=>{ itSwapApply(); itAlsoFilter(); };
 window.addEventListener('load',()=>{ itAll(); setTimeout(itAll,1500); setTimeout(itAll,5000); });
 try{ itAll(); const _s2=setTrack; setTrack=function(){ const r=_s2.apply(this,arguments); itAll(); return r; }; }catch(e){}
+})();
+</script>
+<script>/* ================= OPEN LIJST (20-12) ================= */
+(function(){
+/* --- Draak: Michaël of Joris (twee werken, twee doorslaggevende details) --- */
+try{ ING.draak={t:'Michaël of Joris?',dur:'1 minuut',img:'o3',steps:[
+  {img:'o3',q:'Een jonge held in harnas doodt een draak. Kijk naar twee details: zijn rug en waar hij zit. Wie is het?',o:['Joris: hij rijdt te paard en heeft geen vleugels','Michaël: hij draagt een harnas en vecht met een draak','Michaël: de draak is altijd de duivel zelf'],c:0,e:'Het is <b>Sint-Joris</b>. Twee details beslissen: hij zit <b>te paard</b> en hij heeft <b>geen vleugels</b>. Joris is een ridder, een mens, die met een lans een prinses redt.'},
+  {img:'hl2',q:'En deze held? Ook een harnas, ook een draakachtig monster. Welk detail zegt nu genoeg?',o:['De vleugels op zijn rug: hij is een aartsengel','Het zwaard in zijn hand: dat heeft alleen Michaël','Het harnas: dat draagt alleen een aartsengel'],c:0,e:'De <b>vleugels</b> maken hem een engel: dit is <b>aartsengel Michaël</b>. Hij staat <b>te voet</b> op de duivel en heeft geen paard nodig. Joris en Michaël hebben allebei een harnas en een monster; vleugels en paard maken het verschil.'}],
+  next:[['Leer de heiligen herkennen',"chooseTrack('heilig')"],['Nog een korte opdracht',"weekView()"]]};
+  if(typeof ROUTES!=='undefined'){ ROUTES.draak='draak'; ROUTES.joris='draak'; ROUTES.michael='draak'; }
+}catch(e){}
+/* Draak als vijfde kaart bij Ontdek zelf */
+try{ const _p2=paths; paths=function(...a){ const r=_p2.apply(this,a); try{ const g=document.querySelector('.ozelf div[style*="grid-template-columns"]'); if(g&&!g.querySelector('[data-oz="draak"]')){ const b=document.createElement('button'); b.className='oz-c'; b.dataset.oz='draak'; b.setAttribute('onclick',"ingOpen('draak')"); b.style.cssText='text-align:left;border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden;background:var(--card,transparent);color:inherit'; b.innerHTML=`<img src="${imgOf('o3')}" alt="" style="width:100%;height:90px;object-fit:cover;display:block"><span style="display:block;padding:8px 10px"><b style="display:block">Heiligen</b><small class="muted">Michaël of Joris?</small></span>`; g.appendChild(b); } }catch(e){} return r; }; }catch(e){}
+
+/* --- Minder kistjes: eerste kistje pas na je eerste les, hooguit 2 per dag --- */
+try{ const _ca=chestAdd; const FREE=/welkom terug|nieuw level/;
+  chestAdd=function(n,why){ try{ const d=dqDay(); if(!st.lsTotal&&!(st.lsDay&&st.lsDay.n)&&!FREE.test(why||'')) return; if(!st.chDay||st.chDay.d!==d) st.chDay={d,n:0}; if(!FREE.test(why||'')){ if(st.chDay.n>=2) return; st.chDay.n+=n; } }catch(e){} return _ca(n,why); };
+  window.chestAdd=chestAdd;
+  const _gl=goalLesson; goalLesson=function(){ st.lsTotal=(st.lsTotal||0)+1; return _gl.apply(this,arguments); };
+  const _gr=goldRoll; goldRoll=function(k){ if(k in GOLD) return GOLD[k]; GOLD[k]=Math.random()<1/18; return GOLD[k]; };
+}catch(e){}
+
+/* --- Vereenvoudigde startpagina (testversie): één grote knop, twee kleine ingangen --- */
+try{ const qs=new URLSearchParams(location.search); if(qs.get('start')==='simpel'){ st.simpleHub=1; save(); } if(qs.get('start')==='volledig'){ st.simpleHub=0; save(); }
+  const _h=hub; hub=function(...a){ const r=_h.apply(this,a); try{ if(st.simpleHub){ const cta=document.querySelector('#app .hd-cta'); const fn=cta?cta.getAttribute('onclick'):"paths()"; const lbl=cta?cta.textContent:'Start mijn les'; const nm=st.name?', '+esc(st.name):'';
+    document.getElementById('app').innerHTML=`<div class="wrap simple-hub" style="max-width:560px;margin:0 auto;padding:28px 18px 120px;text-align:center"><p class="muted" style="margin:0">Hallo${nm}</p><h1 class="hx-h" style="font-size:2rem;margin:6px 0 18px">Klaar om te kijken?</h1>
+     <button class="btn primary big" style="width:100%;font-size:1.15rem;padding:18px" onclick="${fn}">${esc(lbl)}</button>
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px"><button class="btn" onclick="ingOpen('melkmeisje')">Eén detail · 1 min</button><button class="btn" onclick="dqStart&&dqStart()">Dagquiz</button></div>
+     <p style="margin-top:26px"><button class="btn small" onclick="st.simpleHub=0;save();hub()">Toon de volledige startpagina</button></p></div>`; } }catch(e){} return r; };
+}catch(e){}
+
+/* --- Toegankelijkheid: zichtbare focus, labels, toetsenbord, tekst tot 200% --- */
+try{ const css=document.createElement('style'); css.textContent=`:focus-visible{outline:3px solid var(--gold,#e0b450)!important;outline-offset:2px!important;border-radius:6px}
+ button:focus:not(:focus-visible){outline:none}
+ .skip-link{position:absolute;left:-999px;top:8px;z-index:100000;background:#fff;color:#000;padding:8px 12px;border-radius:8px}.skip-link:focus{left:8px}
+ html.txt200 body{font-size:200%!important} html.txt200 #app{overflow-wrap:anywhere} html.txt200 .opts button,html.txt200 .btn{white-space:normal!important;height:auto!important}
+ @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}`; document.head.appendChild(css);
+ const sk=document.createElement('a'); sk.href='#app'; sk.className='skip-link'; sk.textContent='Naar de inhoud'; document.body.prepend(sk);
+ const app=document.getElementById('app'); if(app){ app.setAttribute('role','main'); app.setAttribute('tabindex','-1'); }
+ const fix=()=>{ try{ document.querySelectorAll('#app img:not([alt])').forEach(i=>i.setAttribute('alt','')); document.querySelectorAll('#app img[alt=""]').forEach(i=>{ const f=i.closest('figure,.frame,.qimg,.ing-fr'); const cap=document.querySelector('#app .cap b,#app .qcap b,#app .art-cap b'); if(f&&cap&&!i.dataset.al){ i.alt=cap.textContent.trim(); i.dataset.al=1; } });
+   document.querySelectorAll('#app button').forEach(b=>{ if(!b.getAttribute('aria-label')&&!b.textContent.trim()){ const t=b.title||(b.querySelector('img')&&b.querySelector('img').alt)||''; b.setAttribute('aria-label',t||'Knop'); } });
+   document.querySelectorAll('#app [onclick]:not(button):not(a):not(input)').forEach(el=>{ if(!el.hasAttribute('tabindex')){ el.setAttribute('tabindex','0'); el.setAttribute('role',el.getAttribute('role')||'button'); } });
+ }catch(e){} };
+ new MutationObserver(()=>{ clearTimeout(fix.t); fix.t=setTimeout(fix,60); }).observe(app||document.body,{childList:true,subtree:true}); fix();
+ document.addEventListener('keydown',e=>{ const el=document.activeElement; if((e.key==='Enter'||e.key===' ')&&el&&el.getAttribute&&el.getAttribute('role')==='button'&&el.tagName!=='BUTTON'){ e.preventDefault(); el.click(); }
+   if(e.key==='Escape'){ const lb=[...document.querySelectorAll('.lb')].pop(); if(lb){ lb.remove(); } } });
+ if(st.txt200) document.documentElement.classList.add('txt200');
+ window.txt200Toggle=function(){ st.txt200=st.txt200?0:1; save(); document.documentElement.classList.toggle('txt200',!!st.txt200); };
+}catch(e){}
 })();
 </script>
 </body>
