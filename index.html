@@ -16941,6 +16941,14 @@ function finGateModal(t){ if(document.querySelector('.fin-gate')) return; if(doc
     <button class="btn primary big" onclick="this.closest('.lb').remove();finSel=null;finalView()">Start de eindtoets 🏁</button>`}
     <button class="btn small" style="margin-top:8px" onclick="this.closest('.lb').remove();hub()">Later</button></div>`;
   document.body.appendChild(m); try{ sfx(['bell','magic']); }catch(e){} }
+/* knoppen onder de uitslag: het volgende (of laatste) hoofdstuk van dezelfde cursus, of terug naar het hoofdmenu */
+function finNext(t){ try{ const T=lrTopics().find(x=>x.tr.includes(t)&&!x.single)||ROUTE_GROUPS.filter(g=>g.id==='mus'&&g.tr.includes(t)).map(g=>({id:'mus',tr:g.tr.filter(x=>TRACKS[x])}))[0]; if(!T) return null;
+  const i=T.tr.indexOf(t), chain=T.id==='symb'||T.id==='royal', L=[...T.tr.slice(i+1),...(chain?[]:T.tr.slice(0,i))].filter(x=>!trackDone(x)&&TRACKS[x].rounds.some(R=>!R.soon)), n=chain?L[0]:L.find(x=>isOpen(x)); if(!n) return null;
+  const last=chain&&T.tr.indexOf(n)===T.tr.length-1, w=last?'laatste':'volgende';
+  return {t:n, open:isOpen(n), name:SHORT[n]||TRACKS[n].title, lbl:'Door naar '+({symb:`het ${w} hoofdstuk`,royal:`de ${w} module`,mus:'het volgende museum'}[T.id]||'het volgende onderwerp')}; }catch(e){ console.warn('finNext',e); return null; } }
+function finNextGo(n){ if(!isOpen(n)) return chooseTrack(n); setTrack(n); const r=TRACKS[n].rounds.findIndex((R,i)=>!R.soon&&!roundComplete(i,n)); scrollTo(0,0); openRound(r<0?0:r); }
+function finNextHTML(t){ const N=finNext(t); let wait=''; if(N&&!N.open&&DEEL_CHAIN.includes(N.t)&&trackDone(t)) wait=` Gaat ${deelWaitTxt(t)} open.`;
+  return `${N?`<p class="muted fin-next" style="margin:14px 0 0">Hierna: <b>${N.name}</b>.${wait}</p>`:''}<div class="row" style="justify-content:center">${N?`<button class="btn primary" onclick="finNextGo('${N.t}')">${N.lbl} →</button>`:`<button class="btn primary" onclick="openCourse()">Kies je volgende cursus →</button>`}<button class="btn small" onclick="hub()">← Terug naar het hoofdmenu</button></div>`; }
 /* uitslag eindtoets: Laura in haar museum, schilderijen uit de cursus komen aan de muur */
 function finScene(t,pct){ const R=TRACKS[t].rounds.filter(x=>x&&!x.soon&&x.q&&x.q[0]&&x.q[0].in), pick=[0,1,2].map(k=>R[Math.min(R.length-1,Math.round(k*(R.length-1)/2))]).map((x,k)=>x.q[k%x.q.length].in||x.q[0].in);
   return `<div class="fsc" aria-hidden="true"><div class="fsc-wall">${pick.map((o,k)=>`<i class="fsc-spot" style="left:${15+k*29}%;animation-delay:${.2+k*.35}s"></i><div class="fsc-fr" style="left:${15+k*29}%;animation-delay:${.25+k*.35}s"><img src="${P(o.img)}" alt=""></div>`).join('')}
@@ -16998,7 +17006,7 @@ function finalView(){
       <p class="muted" style="font-size:.85rem;margin:6px 0 0">Persoonlijk record: <b>${F.best}%</b> · Laatste poging: <b>${F.last||pct}%</b> · Pogingen: <b>${F.tries||1}</b></p>
       ${F.qz&&!qOk?`<div class="row" style="justify-content:center;margin-top:10px"><button class="btn primary" onclick="finRetryQ()">Alleen de ${qn} vragen opnieuw</button></div>`:''}
       <p style="margin-top:10px">${passNow?(pct>=90?'Uitstekend! Je beheerst deze cursus.':'Gehaald! Een paar onderdelen kun je nog eens opfrissen.'):!qOk?'De vragen over de werken zijn het belangrijkste deel. Herkans alleen die vragen: je andere punten blijven staan.':'Kijk de lessen nog eens door en probeer het opnieuw.'}</p>
-      <div class="row" style="justify-content:center">${st.t==='basis'?`<button class="btn primary" onclick="chooseTrack('mix')">Door naar level 2: Deel 2 →</button><button class="btn" onclick="paths()">Of kies een specialisatie →</button>`:(()=>{ try{ const G=lrTopics().find(x=>(x.tr||[]).includes(st.t)); if(G){ const L=G.tr.filter(x=>TRACKS[x]&&!TRACKS[x].soon), k=L.indexOf(st.t); const nt=L[k+1]; if(nt){ const nm=SHORT[nt]||TRACKS[nt].name||TRACKS[nt].title; return `<button class="btn primary" onclick="chooseTrack('${nt}')">${k+2===L.length?'Door naar het laatste hoofdstuk':'Door naar het volgende hoofdstuk'}: ${nm} →</button>`; } } }catch(e){} return `<button class="btn primary" onclick="paths()">Kies je volgende cursus →</button>`; })()}<button class="btn small" onclick="hub()">← Terug naar het hoofdmenu</button></div></div>`;
+      ${finNextHTML(t)}</div>`;
   }
   $(h+'</div>');
   if((F.stage===0&&Object.keys(F.pairs).length===F.m.length)||(F.stage===1&&document.getElementById('fb'))) setTimeout(()=>{const c=document.getElementById('fb'); c&&c.scrollIntoView({behavior:'smooth',block:'center'});},60);
@@ -20624,7 +20632,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612152255';
+const BUILD='202612212105';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -20913,6 +20921,7 @@ function warmEnd(){ const W=SWQ; SWQ=null; if(!W) return; (st.warmDone||(st.warm
     if(TRACKS[t].kgc){ const p=lrSafe(()=>kgcPrev(t),null); return p?'Opent na de meesterproef van '+TRACKS[p].title:'Nog op slot'; }
     { const RT=['ra','rx','mj','mb'], i=RT.indexOf(t); if(i>0&&TRACKS[RT[i-1]]) return 'Opent na '+(TRACKS[RT[i-1]].short||TRACKS[RT[i-1]].title); }
     return 'Opent na Deel 1 · De basis'; };
+  window.lrTopics=lrTopics;
   function lrTopics(){ const G=id=>(ROUTE_GROUPS.find(g=>g.id===id)||{tr:[]}).tr.filter(t=>TRACKS[t]);
     let symb=G('symb'); if(st.proef){ const ex=['pb2','pb3'].filter(x=>TRACKS[x]&&!symb.includes(x)); if(ex.length) symb=[...symb.slice(0,symb.indexOf('pb')+1),...ex,...symb.slice(symb.indexOf('pb')+1)]; }
     const kgc=(typeof KGC_IDS!=='undefined'?KGC_IDS:[]).filter(t=>TRACKS[t]);
@@ -22914,7 +22923,7 @@ try{
    if(!st.localNote && !(typeof cloudState!=='undefined' && cloudState==='ok')){
      st.localNote=1; try{save()}catch(e){}
      const m=document.createElement('div'); m.className='lb'; m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:9999';
-     m.innerHTML='<div style="background:var(--card,#fff);color:inherit;max-width:420px;margin:16px;padding:22px;border-radius:14px"><h3 style="margin-top:0">Je voortgang</h3><p>Je voortgang wordt op dit apparaat bewaard. Gebruik je een ander apparaat of wis je je browsergegevens, dan begin je daar opnieuw.</p><button class="btn" id="lnOk">Begrepen</button></div>';
+     m.innerHTML='<div style="background:var(--panel,#1c2745);color:inherit;max-width:420px;margin:16px;padding:22px;border-radius:14px"><h3 style="margin-top:0">Je voortgang</h3><p>Je voortgang wordt op dit apparaat bewaard. Gebruik je een ander apparaat of wis je je browsergegevens, dan begin je daar opnieuw.</p><button class="btn" id="lnOk">Begrepen</button></div>';
      document.body.appendChild(m); m.querySelector('#lnOk').onclick=()=>{m.remove(); _or.apply(this,a);};
      return;
    }
