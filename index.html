@@ -5423,7 +5423,7 @@ function xpInfo(){ const x=st.xp||0, l=xpLevel(x), lo=l?lvNeed(l):0, hi=lvNeed(l
 function xpAdd(n,why){ if(!n) return; const before=xpLevel(st.xp||0); st.xp=(st.xp||0)+n; try{ goalTrack(n); }catch(e){} save(); try{ nearCheck(); compSync(); }catch(e){} xpFloat('+'+n+' XP'+(why?' · '+why:''));
   const after=xpLevel(st.xp); if(after>before) setTimeout(()=>xpLevelUp(after),700); }
 function xpFloat(t){ const d=document.createElement('div'); d.className='xpf'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),1500); }
-function xpLevelUp(l){ setTimeout(()=>{ try{ chestAdd(1,'nieuw level'); }catch(e){} },1200); const nm=st.name?`, ${st.name}`:''; const m=document.createElement('div'); m.className='lb gl-modal kcel'; m.dataset.vox='guides|'+'levelup';
+function xpLevelUp(l){ /* Laura 24-12: geen pop-up meer bij een nieuw level; alleen stil een kistje */ try{ st.chests=(st.chests||0)+1; save(); }catch(e){} return; const nm=st.name?`, ${st.name}`:''; const m=document.createElement('div'); m.className='lb gl-modal kcel'; m.dataset.vox='guides|'+'levelup';
   m.innerHTML=`${confHTML(34)}<div class="gl-box guide-box in-done" onclick="event.stopPropagation()"><div class="eyebrow center">Nieuw level</div>
    <div class="lv-ring"><b>${l+1}</b></div><h2 class="center" style="margin:6px 0 4px">${LEVELS[l]}</h2>
    <div class="ob-bubble">Gefeliciteerd${nm}! Door al je speurwerk ben je nu <b>${LEVELS[l]}</b>. ${l+1<LEVELS.length?`Op naar <b>${LEVELS[l+1]}</b>!`:'Hoger kan niet. Je bent een legende!'}</div>
@@ -20633,7 +20633,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212140';
+const BUILD='202612212145';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
