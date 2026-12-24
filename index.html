@@ -1271,6 +1271,7 @@ html:not(.fs-k) .pr-grid.prq{gap:8px!important}html:not(.fs-k) .pr-grid.prq .pr-
 @media (min-width:1000px){ #app.wrap:has(.tiles){max-width:min(1320px,94vw)!important} #app.wrap:has(.tiles) .tiles{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;gap:16px!important} }
 .fm-cell{position:relative}.fm-cell>.fm-pic{width:100%;display:block}.fm-cell>.fm-zm{position:absolute;top:6px;right:6px;z-index:3;cursor:pointer;padding:0}.fm-num{position:absolute;top:6px;left:6px;z-index:2;min-width:24px;height:24px;border-radius:12px;background:rgba(11,17,32,.78);color:#f2c75c;font-weight:700;font-size:.8rem;display:grid;place-items:center;padding:0 6px}
 .lcs-stage{position:relative}.lcs-cap{position:absolute;left:10px;bottom:10px;right:60px;background:rgba(10,14,30,.72);color:#f3e7c4;font-size:.78rem;line-height:1.25;padding:5px 9px;border-radius:8px;pointer-events:none}
+@media (min-width:900px){.hd>.oz-day{grid-area:oz;margin:34px 0 10px!important}.hd>.oz-day>button{min-height:120px}.hd>.oz-day>button img{width:160px!important;height:120px!important}.hd>.oz-day>div{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.hd>.hd-last{grid-area:last;margin-top:18px}}
 </style>
 <style id="tf-stack">@media (min-width:900px) and (min-aspect-ratio:1/1){
 .wrap:has(.fade .fm-tf){max-width:860px!important}
@@ -1382,7 +1383,7 @@ body.has-nav #nav button.on{background:rgba(210,174,98,.12)}
 body.has-nav .wrap{padding-top:96px!important;padding-bottom:48px!important}
 body.has-nav .wrap:has(.hd){max-width:1240px!important;padding-left:40px!important;padding-right:40px!important}
 .hd>.hx-top{grid-area:top;justify-self:end;align-self:start;margin:0;gap:10px}.hd .hx-top .hb-mark{display:none}
-.hd{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"head head top" "moment moment moment" "hero hero hero" "h2a h2a h2a" "list list list" "dx dx dx" "h2b h2b h2c" "tiles tiles comp" "tiles tiles ask";column-gap:28px;align-items:start;padding-bottom:48px}
+.hd{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"head head top" "moment moment moment" "hero hero hero" "last last last" "h2a h2a h2a" "list list list" "dx dx dx" "oz oz oz" "h2b h2b h2c" "tiles tiles comp" "tiles tiles ask";column-gap:28px;align-items:start;padding-bottom:48px}
 .hd>*{min-width:0;margin-top:0}
 .hd>.hd-head{grid-area:head;margin:0 0 20px!important;justify-content:flex-start!important;gap:24px!important;align-items:flex-end!important}.hd>.hd-hero{grid-area:hero}.hd>h2.hd-h2:nth-of-type(1){grid-area:h2a}.hd>.hd-list{grid-area:list}.hd>h2.hd-h2:nth-of-type(2){grid-area:h2b}.hd>.hd-tiles{grid-area:tiles}.hd>#top3{grid-area:comp;align-self:start}.hd>.hd-ask{grid-area:ask;align-self:start;margin:12px 0 0}
 .hd>.hx-inbox,.hd>.mom,.hd>[class*="moment"]{grid-column:1/-1}
@@ -20632,7 +20633,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212110';
+const BUILD='202612212115';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
