@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111827">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -225,7 +225,7 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 .ob-bubble::before{content:"";position:absolute;top:-10px;left:50%;margin-left:-10px;border:10px solid transparent;border-top:0;border-bottom-color:#f6efe2}
 .ob-bubble b{color:#7a2e22}
 .btn.big{display:flex;width:100%;justify-content:center;padding:14px;font-size:1.05rem}
-.ob-input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--gold);background:var(--panel);color:var(--ink);font-size:1.05rem;margin:4px 0 12px}
+.ob-input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--gold);background:var(--panel);color:var(--ink);font-size:max(16px,1.05rem);margin:4px 0 12px}
 .intro .top{display:flex;align-items:center;gap:10px}.in-dots{display:flex;gap:5px;margin-left:auto}.in-dot{width:9px;height:9px;border-radius:50%;background:var(--line)}.in-dot.done{background:var(--gold)}.in-dot.cur{background:var(--gold2);box-shadow:0 0 0 3px rgba(215,180,106,.25)}
 .in-uitleg{display:flex;gap:12px;align-items:flex-start}.in-uitleg p{margin:0;line-height:1.5}.in-lh svg{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#3b4e6e,#1f2a3c)}
 .in-done{position:relative;overflow:hidden}.confetti{position:absolute;inset:0;pointer-events:none;z-index:2}.confetti i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;opacity:.9;animation:cfall 3.2s linear 2 forwards}
@@ -1272,7 +1272,7 @@ html:not(.fs-k) .pr-grid.prq{gap:8px!important}html:not(.fs-k) .pr-grid.prq .pr-
 .fm-cell{position:relative}.fm-cell>.fm-pic{width:100%;display:block}.fm-cell>.fm-zm{position:absolute;top:6px;right:6px;z-index:3;cursor:pointer;padding:0}.fm-num{position:absolute;top:6px;left:6px;z-index:2;min-width:24px;height:24px;border-radius:12px;background:rgba(11,17,32,.78);color:#f2c75c;font-weight:700;font-size:.8rem;display:grid;place-items:center;padding:0 6px}
 .lcs-stage{position:relative}.lcs-cap{position:absolute;left:10px;bottom:10px;right:60px;background:rgba(10,14,30,.72);color:#f3e7c4;font-size:.78rem;line-height:1.25;padding:5px 9px;border-radius:8px;pointer-events:none}
 @media (min-width:900px){.hd>.oz-day{grid-area:oz;margin:34px 0 10px!important}.hd>.oz-day>button{min-height:120px}.hd>.oz-day>button img{width:160px!important;height:120px!important}.hd>.oz-day>div{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.hd>.hd-last{grid-area:last;margin-top:18px}}
-</style>
+input,textarea,select{font-size:max(16px,1em)}</style>
 <style id="tf-stack">@media (min-width:900px) and (min-aspect-ratio:1/1){
 .wrap:has(.fade .fm-tf){max-width:860px!important}
 .fade:has(>.photo):has(.fm-tf),.fade:has(>.mini>.photo):has(.fm-tf){display:block!important}
@@ -20633,7 +20633,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212130';
+const BUILD='202612212135';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -23724,7 +23724,7 @@ const I=(img,t,a,y,where)=>({img,t,a,y,where,s:''});
 const MER=I('q2b','Mérode-altaarstuk (middenpaneel)','Robert Campin (werkplaats)','ca. 1427–1432','The Cloisters (Met), New York');
 const ADAM=I('it_adam','Adam en Eva','Lucas Cranach de Oude','1526','Courtauld Gallery, Londen');
 const KEYS=I('it_keys','Christus geeft Petrus de sleutels','Peter Paul Rubens','ca. 1614','Wallace Collection, Londen');
-const LIT=I('q17a','Madonna Litta','Leonardo da Vinci (werkplaats)','ca. 1490','Hermitage, Sint-Petersburg');
+const LIT=I('q17cr','Madonna met kind','Carlo Crivelli','ca. 1480','The Metropolitan Museum of Art, New York');
 const MAS=I('x4b','De kruisiging van Petrus','Masaccio','1426','Gemäldegalerie, Berlijn');
 const JUS=I('dz2','De heilige Justina met de eenhoorn','Moretto da Brescia','ca. 1530','Kunsthistorisches Museum, Wenen');
 const GR=I('s4b2','Madonna in het groen','Rafaël','ca. 1505–1506','Kunsthistorisches Museum, Wenen');
@@ -24259,12 +24259,12 @@ try{ (function(){
 try{ (function(){
   const B=(k,t,a,y,where)=>({img:'ki_'+k,t,a,y,where,s:''});
   const I={
+    george:B('george','Sint-Joris en de draak','Bernat Martorell','1434–1435','Art Institute of Chicago'),
+    magda:B('magda','Magdalena van Saksen','Lucas Cranach de Oude','ca. 1529','Art Institute of Chicago'),
     hydria:B('hydria','Hydria (waterkruik)','Griekenland','ca. 300 v.Chr.','Art Institute of Chicago'),
     agnus:B('agnus','Ecce Agnus Dei','Giovanni di Paolo','1455–1460','Art Institute of Chicago'),
     lozenge:B('lozenge','Ruitcompositie met geel, zwart, blauw, rood en grijs','Piet Mondriaan','1921','Art Institute of Chicago'),
-    kand:B('kand','Improvisatie nr. 30 (Kanonnen)','Wassily Kandinsky','1913','Art Institute of Chicago'),
     kandg:B('kandg','Schilderij met groen midden','Wassily Kandinsky','1913','Art Institute of Chicago'),
-    boccioni:B('boccioni','Unieke vormen van continuïteit in de ruimte','Umberto Boccioni','1913 (gegoten 1950)','The Metropolitan Museum of Art, New York'),
     oldman:B('oldman','Oude man met een gouden ketting','Rembrandt van Rijn','1631','Art Institute of Chicago'),
     walking:B('walking','De wandelende man','Auguste Rodin','1877–1900','Art Institute of Chicago'),
     moulin:B('moulin','In de Moulin Rouge','Henri de Toulouse-Lautrec','1892–1895','Art Institute of Chicago'),
@@ -24293,21 +24293,20 @@ try{ (function(){
   const pair=(img,ids,L,R,P,exp)=>({icon:null,name:'Koppel',in:img,question:P,opts:['Alles goed gekoppeld','Nog niet'],c:0,pairIds:ids,pairL:L,pairR:R,pairP:P+' Tik eerst links en daarna rechts.',exp,also:[]});
   const L1=[
     q(I.hydria,'Een kruik','Deze Griekse kruik is zo’n 2300 jaar oud. Kijk naar de handvatten. Waar was hij voor?',['Om water te halen en te schenken','Om bloemen in te zetten op een altaar','Om de as van een overledene te bewaren'],T1+W+'Twee handvatten aan de zijkant om hem op te tillen, één aan de achterkant om te schenken. Zo’n kruik heet een <b>hydria</b>, van het Griekse woord voor water.<br><br>Kunst was eeuwenlang ook gewoon <b>iets om te gebruiken</b>. Mooi én handig.'),
-    q(I.agnus,'Een kerkpaneel','Dit paneel hing in een kerk. Wat betekenen de gouden ringen rond sommige hoofden?',['Zo zie je wie heilig is','Het is zonlicht dat op ze valt','Het zijn kronen: dit zijn koningen'],T1+W+'Alleen de belangrijkste figuren hebben zo’n gouden ring, een <b>stralenkrans</b>. De anderen niet. Licht op een hoofd valt nooit zo netjes rond.<br><br>Kunst kon dus ook helpen bij het <b>geloven</b>: wie niet kon lezen, zag het verhaal.'),
-    q(I.lozenge,'Een ruit','Piet Mondriaan, 1921. Geen mens, geen landschap. Wat is er bijzonder aan de vorm van dit doek?',['Het hangt op zijn punt, als een ruit','Het is perfect rond, als een bord','Het is heel smal, als een boekenlegger'],T1+W+'De hoeken wijzen naar boven, onder, links en rechts. De lijnen lopen gewoon door tot de rand, alsof het schilderij groter is dan het doek.<br><br>Hier is het kunstwerk <b>alleen om naar te kijken</b>: lijn, vlak en kleur.'),
-    q(I.kandg,'Muziek in verf','Wassily Kandinsky wilde schilderen zoals muziek klinkt. Wat zie je in dit schilderij?',['Kleuren en vormen die door elkaar wervelen','Een orkest dat op een podium speelt','Een rustig landschap met een rivier'],T1+W+'Je herkent geen ding: geen muzikant, geen boom. Alleen vlekken, lijnen en kleuren in beweging.<br><br>Dat heet <b>abstract</b>: kunst die niets nabootst. Kandinsky was een van de eersten, rond 1910.'),
-    q(I.boccioni,'Een beeld','Een beeld van brons uit 1913. Wat wilde de maker laten zien?',['Iemand die met kracht vooruit stormt','Een ridder die stilstaat in zijn harnas','Een boom die buigt in de wind'],T1+W+'Het figuur staat op één been naar voren, met wapperende vormen erachter: <b>snelheid</b>. Boccioni hoorde bij de futuristen, die dol waren op auto’s, treinen en vaart.<br><br>Ook een beeld kan dus bewegen, zonder te bewegen.'),
-    pair(I.hydria,[0,1,2,4],{0:'Griekse kruik',1:'Gouden kerkpaneel',2:'Ruit van Mondriaan',4:'Bronzen beeld'},{0:'Om te gebruiken',1:'Om te geloven',2:'Alleen lijn, vlak en kleur',4:'Om snelheid te vangen'},'Waarvoor is elk kunstwerk gemaakt?',T1+'Kunst heeft vele <b>doelen</b>: gebruiken, geloven, vertellen, of gewoon kijken. Dat is het eerste wat je kunt vragen bij elk werk: <b>waar was dit voor?</b>')];
+    q(I.agnus,'Een kerkpaneel','Dit paneel hing in een kerk. Wat betekenen de gouden ringen rond sommige hoofden?',['Zo zie je wie heilig is','Het is zonlicht dat op ze valt','Het zijn kronen: dit zijn koningen'],T1+W+'Alleen de belangrijkste figuren hebben zo’n gouden ring, een <b>stralenkrans</b>. De anderen niet. Licht op een hoofd valt nooit zo netjes rond.<br><br>Kunst hielp ook bij het <b>geloven</b>: wie niet kon lezen, zag het verhaal.'),
+    q(I.magda,'Een vorstin','Lucas Cranach schilderde deze Duitse vorstin rond 1529. Kijk naar haar kleren en sieraden. Wat wilde ze laten zien?',['Hoe rijk en machtig ze was','Dat ze net uit de kerk kwam','Dat ze het koud had in de winter'],T1+W+'Drie zware gouden kettingen, ringen aan haar vingers, bont en een enorme hoed met struisvogelveren. Dat droeg je niet zomaar.<br><br>Een portret was ook <b>reclame</b>: zo wil ik gezien worden, ook als ik er niet meer ben.'),
+    q(I.lozenge,'Een ruit','Piet Mondriaan, 1921, vier eeuwen later. Geen mens, geen landschap. Wat is er bijzonder aan de vorm van dit doek?',['Het hangt op zijn punt, als een ruit','Het is perfect rond, als een bord','Het is heel smal, als een boekenlegger'],T1+W+'De hoeken wijzen naar boven, onder, links en rechts. De lijnen lopen door tot de rand, alsof het schilderij groter is dan het doek.<br><br>Hier is het kunstwerk <b>alleen om naar te kijken</b>: lijn, vlak en kleur. Daarover meer in les 5.'),
+    pair(I.hydria,[0,1,2,3],{0:'Griekse kruik',1:'Gouden kerkpaneel',2:'Portret van een vorstin',3:'Ruit van Mondriaan'},{0:'Om te gebruiken',1:'Om te geloven',2:'Om te laten zien wie je bent',3:'Alleen lijn, vlak en kleur'},'Waarvoor is elk kunstwerk gemaakt?',T1+'Kunst heeft vele <b>doelen</b>: gebruiken, geloven, laten zien wie je bent, of gewoon kijken. Dat is de eerste vraag bij elk werk: <b>waar was dit voor?</b>')];
   L1[2].learn={t:'Wat is kunst eigenlijk?',lab:'🖼️ Kijkkaart',rows:[
     ['Gebruik','Een kruik, een stoel, een sieraad: veel kunst was eerst iets om te <b>gebruiken</b>.','ki_hydria'],
     ['Geloof','In kerken vertelde kunst de verhalen van het <b>geloof</b>, met goud en stralenkransen.','ki_agnus'],
-    ['Kijken','Moderne kunst laat soms alles weg, tot alleen <b>lijn, vlak en kleur</b> over zijn.','ki_lozenge'],
-    ['Jouw vraag','Bij elk werk vraag je eerst: <b>waar was dit voor?</b>','ki_boccioni']]};
-  const B1={...I.kand,intro:'Nog één van Kandinsky. Kijk goed: soms verstopt hij toch iets herkenbaars.',details:[
-    {d:'Kijk naar de rechterbenedenhoek: twee zwarte buizen op wielen.',q:'Wat zijn dat?',opts:['Kanonnen','Fietsen','Muziekinstrumenten'],c:0,e:'<b>Kanonnen</b>. Kandinsky gaf het schilderij zelf die bijnaam. Het werd geschilderd in 1913, vlak voor de Eerste Wereldoorlog.'},
-    {d:'Bovenin, iets links van het midden, staan scheve, rode vormen.',q:'Waar lijken die op?',opts:['Torens van een stad die wankelt','Bloemen in een vaas','Mensen die dansen'],c:0,e:'Je ziet <b>torens</b> die scheef staan, alsof de stad schudt. Bijna abstract, maar nog net herkenbaar.'},
-    {d:'Midden in het doek ligt een grote blauwe vorm.',q:'Wat doet al die kleur met jou als kijker?',opts:['Het voelt onrustig, alsof er iets ontploft','Het voelt rustig, als een stil meer','Er gebeurt niets: het is één kleur'],c:0,e:'Botsende kleuren en scheve lijnen maken het <b>onrustig</b>. Kandinsky geloofde dat kleuren klinken, net als muziek.'},
-    {d:'<b>Afsluiter:</b> je ziet een paar dingen, maar vooral kleur en vorm.',q:'Hoe noem je zulke kunst?',opts:['(Bijna) abstract','Een stilleven','Een portret'],c:0,e:'<b>Abstract</b>: kunst die niet nabootst wat je ziet. Hier nog met een paar herkenbare stukjes.'}]};
+    ['Wie ben ik?','Vorsten en rijke burgers lieten zich schilderen om te tonen <b>wie ze waren</b>.','ki_magda'],
+    ['Jouw vraag','Bij elk werk vraag je eerst: <b>waar was dit voor?</b>','ki_george']]};
+  const B1={...I.george,intro:'Een middeleeuws verhaal dat iedereen toen kende. Kijk goed: het hele verhaal staat erin.',details:[
+    {d:'Rechtsboven knielt een jonge vrouw in een lange roze jurk, met een kroontje.',q:'Wie is zij?',opts:['Een prinses die gered moet worden','Een non die bidt in het klooster','Een boerin die het vee hoedt'],c:0,e:'Een <b>prinses</b>: het kroontje verraadt het. Ze zou aan de draak worden geofferd.'},
+    {d:'Onderaan, onder het paard, ligt een groen beest met vleugels.',q:'Wat doet de ridder ermee?',opts:['Hij doorsteekt de draak met zijn lans','Hij geeft de draak te eten','Hij temt de draak als rijdier'],c:0,e:'De lans gaat dwars door de bek van de <b>draak</b>. Het is <b>Sint-Joris</b>, de drakendoder.'},
+    {d:'Op de grond liggen schedels en botten.',q:'Wat vertellen die?',opts:['De draak had al veel slachtoffers gemaakt','Hier lag vroeger een kerkhof','Ze waren versiering voor het feest'],c:0,e:'De <b>botten</b> laten zien hoe gevaarlijk de draak was. Zo wordt de redding nog groter.'},
+    {d:'Bovenin kijken mensen toe vanaf de muren van een stad.',q:'Waarom staan zij daar?',opts:['De hele stad kijkt hoe de prinses gered wordt','Ze verdedigen de stad met pijl en boog','Ze wachten op de markt'],c:0,e:'De <b>stad</b> kijkt toe vanaf de muren. Zo staat het hele verhaal op één paneel, en jij kijkt mee.'}]};
   const L2=[
     wu(I.lozenge,'Opwarmen: hoe hangt dit doek van Mondriaan?',['Op zijn punt, als een ruit','Plat op de grond, als een tapijt','Ondersteboven, met de bovenkant naar beneden'],'Op zijn punt: een <b>ruit</b>.'),
     q(I.oldman,'Het licht','Rembrandt, 1631. Waar valt het licht in dit portret?',['Op het gezicht en de gouden ketting','Overal even sterk, ook op de achtergrond','Alleen op de veer van de hoed'],T2+W+'De achtergrond en de mantel zijn donker. Alleen het <b>gezicht</b> en het <b>goud</b> glanzen.<br><br>Zo stuurt Rembrandt je blik: je kijkt eerst waar het licht is. Let daar voortaan op bij elk schilderij.'),
@@ -24364,11 +24363,11 @@ try{ (function(){
     {d:'<b>Afsluiter:</b> een houtsnede kon honderden keren worden gedrukt.',q:'Wat betekende dat?',opts:['Gewone mensen konden kunst kopen','Elke prent was uniek en peperduur','Alleen de keizer mocht ze hebben'],c:0,e:'Prenten waren <b>betaalbaar</b>. Ze reisden met schepen naar Europa en inspireerden Monet, Van Gogh en Toulouse-Lautrec.'}]};
   const L5=[
     wu(I.wave,'Opwarmen: wat staat er klein tussen de golven van Hokusai?',['De berg Fuji','Een vuurtoren','Een tempel'],'De besneeuwde top van de <b>Fuji</b>.'),
-    q(I.farm,'Mondriaan vóór de ruit','Ook dit is Piet Mondriaan, rond 1916. Wat zie je in het water?',['De boerderij en de bomen, gespiegeld','Zwanen die voorbij zwemmen','Een roeiboot met een visser'],T5+W+'Alles staat er twee keer: boven echt, onder <b>ondersteboven</b> in het water.<br><br>Vergelijk met zijn ruit uit les 1. In vijf jaar liet Mondriaan alles weg, tot alleen lijnen en vlakken over waren.'),
+    q(I.farm,'Mondriaan vóór de ruit','Ook dit is Piet Mondriaan, rond 1916. Wat zie je in het water?',['De boerderij en de bomen, gespiegeld','Zwanen die voorbij zwemmen','Een roeiboot met een visser'],T5+W+'Alles staat er twee keer: boven echt, onder <b>ondersteboven</b> in het water.<br><br>Kijk nog eens naar zijn ruit uit les 1. In vijf jaar liet Mondriaan alles weg, tot alleen lijnen en vlakken over waren.'),
     q(I.matisse,'Felle kleur','Henri Matisse, 1916. Hoe schilderde hij deze appels?',['Met felle, platte kleuren','Grijs en donker, als een oude foto','Met duizenden kleine stipjes'],T5+W+'Knalrood, geel en oranje op een donker vlak. Bijna geen schaduw, bijna geen diepte.<br><br>Voor Matisse was <b>kleur</b> het belangrijkst, niet of het echt leek.'),
     q(I.mill,'De betoverde molen','Franz Marc, 1913. Wat stroomt er door het midden van het schilderij?',['Een waterval langs een molenrad','Een weg met auto’s','Een rivier van lava'],T5+W+'Een witte, kronkelende <b>stroom</b> naast een rood rad: een watermolen. De rest breekt in kleurige vlakken.<br><br>Marc wilde de wereld laten zien zoals hij hem <b>voelde</b>, niet zoals hij eruitzag.'),
     q(I.aquarium,'Een aquarium','Matisse: een vrouw aan een tafel. Waar kijkt zij naar?',['Naar de goudvissen in de glazen kom','Naar een brief die op tafel ligt','Naar buiten door het raam'],T5+W+'Haar hoofd rust op haar armen en haar ogen zijn gericht op de <b>kom met goudvissen</b> links. De brief ligt de andere kant op.<br><br>Matisse vond zo’n stil moment net zo mooi als een groot verhaal.'),
-    q(I.kandg,'Abstract','Je zag dit doek al in les 1. Kandinsky zei: kleuren kun je horen. Welke kleur zou het hardst klinken?',['Het felle geel','Het donkergroen','Het grijs'],T5+W+'Geel springt eruit, steekt af tegen alles eromheen en trekt meteen je oog. Kandinsky vergeleek geel met een <b>trompet</b>.<br><br>Er is geen fout antwoord in hoe kunst voelt, maar kunstenaars denken er wel bewust over na.'),
+    q(I.kandg,'Abstract','Wassily Kandinsky wilde schilderen zoals muziek klinkt. Hij zei: kleuren kun je horen. Welke kleur zou het hardst klinken?',['Het felle geel','Het donkergroen','Het grijs'],T5+W+'Geel springt eruit, steekt af tegen alles eromheen en trekt meteen je oog. Kandinsky vergeleek geel met een <b>trompet</b>.<br><br>Er is geen fout antwoord in hoe kunst voelt, maar kunstenaars denken er wel bewust over na.'),
     pair(I.matisse,[1,2,3,4],{1:'Mondriaan',2:'Matisse',3:'Franz Marc',4:'Matisse'},{1:'Alles gespiegeld in het water',2:'Felle, platte kleur',3:'Een betoverde waterval',4:'Kijken naar goudvissen'},'Koppel het werk aan wat je zag.',T5+'Moderne kunst draait minder om <b>nabootsen</b> en meer om <b>kleur, vorm en gevoel</b>. Nu weet je hoe je ernaar kijkt.')];
   L5[2].learn={t:'Moderne kunst',lab:'🖼️ Kijkkaart',rows:[
     ['Kleur voorop','Matisse: kleur hoeft niet echt te zijn, als hij maar klopt.','ki_matisse'],
@@ -24382,9 +24381,9 @@ try{ (function(){
     {d:'<b>Afsluiter:</b> je hebt nu kunst van 2300 jaar geleden tot de 20e eeuw bekeken.',q:'Wat is de eerste stap bij elk kunstwerk?',opts:['Eerst goed kijken','Eerst de titel opzoeken','Eerst de prijs weten'],c:0,e:'<b>Eerst kijken.</b> Wat zie je, hoe is het gemaakt, wat valt op? De rest volgt vanzelf. Gefeliciteerd: je bent een <b>Kunstkijker</b>!'}]};
   const rounds=[{title:'Les 1 — Wat is kunst eigenlijk?',sub:'ca. 5 minuten',q:L1,big:B1},{title:'Les 2 — Kijk eerst',sub:'ca. 5 minuten',q:L2,big:B2},{title:'Les 3 — Wie is dit?',sub:'ca. 5 minuten',q:L3,big:B3},{title:'Les 4 — Stijl en tijd',sub:'ca. 5 minuten',q:L4,big:B4},{title:'Les 5 — Moderne kunst en jij',sub:'ca. 5 minuten',q:L5,big:B5}];
   const A=n=>Array(n).fill('abc');
-  FMT_T.ki={0:{q:[...A(5),'pair'],b:A(4),qtap:{},btap:{}},1:{q:[...A(6),'pair'],b:A(4),qtap:{},btap:{}},2:{q:[...A(6),'pair'],b:A(4),qtap:{},btap:{}},3:{q:[...A(6),'pair'],b:A(4),qtap:{},btap:{}},4:{q:[...A(6),'pair'],b:A(4),qtap:{},btap:{}}};
+  FMT_T.ki={0:{q:[...A(4),'pair'],b:A(4),qtap:{},btap:{}},1:{q:[...A(6),'pair'],b:A(4),qtap:{},btap:{}},2:{q:[...A(6),'pair'],b:A(4),qtap:{},btap:{}},3:{q:[...A(6),'pair'],b:A(4),qtap:{},btap:{}},4:{q:[...A(6),'pair'],b:A(4),qtap:{},btap:{}}};
   Object.assign(BIGPINS,{
-    'ki|ki_kand':{0:{x:88,y:80,l:''},1:{x:42,y:22,l:''},2:{x:45,y:50,l:''}},
+    'ki|ki_george':{0:{x:72,y:20,l:''},1:{x:58,y:82,l:''},2:{x:22,y:93,l:''},3:{x:42,y:4,l:''}},
     'ki|ki_moulin':{0:{x:93,y:52,l:''},1:{x:32,y:30,l:''},2:{x:14,y:82,l:''}},
     'ki|ki_martin':{0:{x:55,y:30,l:''},1:{x:28,y:50,l:''},2:{x:72,y:93,l:''}},
     'ki|ki_wave':{0:{x:62,y:66,l:''},1:{x:33,y:22,l:''},2:{x:6,y:15,l:''}},
