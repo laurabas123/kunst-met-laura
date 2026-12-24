@@ -20633,7 +20633,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212160';
+const BUILD='202612212175';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -24423,6 +24423,51 @@ try{ (function(){
   goNext=function(){ if(st.t==='ki'&&kiDone()) return kiRichting(); return _gn.apply(this,arguments); };
   const _nu=nextUp; nextUp=function(){ const x=_nu.apply(this,arguments); if(st.t==='ki'&&x&&x.t!=='ki'&&!x.open) return kiDone()?null:x; return x; };
 })(); }catch(e){ console.error('KI',e); }
+</script>
+<script>/* SB start: Symboliek deel 1 terug naar de oorspronkelijke basis, met begrippenles vooraf en slotopdracht (Laura 24-12) */
+try{ (function(){
+  const B=TRACKS.basis; if(!B||B._sb||typeof INTRO==='undefined') return; B._sb=1;
+  window.IMGO=Object.assign(window.IMGO||{},{bs_gheyn:'img/bs_gheyn.jpg?v=1'});
+  const CAP={attribuut:['De heilige Catharina van Alexandrië','Caravaggio','ca. 1598','Museo Thyssen-Bornemisza, Madrid'],allegorie:['De Tijd onthult de Waarheid','Theodoor van Thulden','ca. 1657',''],vanitas:['Vanitas met jongen en zeepbel','Gerrit Dou','ca. 1635–1636',''],genre:['Het gebed voor de maaltijd','Jan Steen','ca. 1660',''],embleem:['Embleem uit Maechden-plicht','Adriaen van de Venne','1618','prent']};
+  const TAG='<span class="pbtag">Begrippen</span>';
+  const L0=INTRO.map(it=>{ const o=it.o.slice(), c=it.c; const opts=[o[c],...o.filter((_,j)=>j!==c)]; const C=CAP[it.id]||[it.t,'','','']; return {icon:null,name:it.t,in:{img:it.img||it.pimg,t:C[0],a:C[1],y:C[2],where:C[3],s:''},question:it.q,opts,c:0,exp:TAG+it.e,also:[],introQ:1}; });
+  L0[0].learn={t:'Vijf begrippen om kunst te lezen',lab:'🧭 Begrippenkaart',rows:INTRO.map(it=>[it.t,it.u,it.img||it.pimg])};
+  const BG={...{img:'bs_gheyn',t:'Vanitasstilleven',a:'Jacques de Gheyn II',y:'1603',where:'The Metropolitan Museum of Art, New York',s:''},intro:'Een van de allereerste vanitasschilderijen. Pas toe wat je net leerde.',details:[
+    {d:'Boven de schedel zweeft een grote, doorzichtige bol.',q:'Wat is het, en wat betekent het?',opts:['Een zeepbel: het leven is net zo kort en breekbaar','Een glazen kogel: de aarde draait door','Een spiegel: kijk naar jezelf'],c:0,e:'Een reusachtige <b>zeepbel</b>. Al in de oudheid zei men: <i>homo bulla</i>, de mens is een zeepbel. Prachtig, en in een tel weg.'},
+    {d:'Links staat een vaasje met één gevlamde tulp.',q:'Waarom juist een tulp?',opts:['Peperduur, en toch binnen een week verwelkt','Het is de lievelingsbloem van de schilder','Tulpen staan voor de lente en nieuw leven'],c:0,e:'Een gevlamde <b>tulp</b> was een fortuin waard. Maar ook die verwelkt: rijkdom en schoonheid vergaan.'},
+    {d:'Onderaan ligt een rij munten en twee grote penningen.',q:'Wat vertellen die?',opts:['Geld en roem neem je niet mee als je sterft','De schilder was erg rijk','Dit was de prijs van het schilderij'],c:0,e:'<b>Munten</b> en <b>penningen</b>: rijkdom en eer. Naast de schedel zeggen ze: je kunt er niets mee als je dood bent.'},
+    {d:'<b>Afsluiter:</b> een schedel, een zeepbel, een tulp en geld, in een stenen nis.',q:'Welk begrip uit deze les past het best?',opts:['Vanitas','Genrestuk','Embleem'],c:0,e:'Een <b>vanitas</b>: alles is ijdelheid en vergaat. De schedel zegt het hardop: <i>memento mori</i>.'}]};
+  const R0={title:'Les 1 — Vijf begrippen',sub:'Attribuut, allegorie, vanitas, genrestuk en embleem',q:L0,big:BG};
+  let ET=null; try{ const P=TRACKS.pb&&TRACKS.pb.rounds[TRACKS.pb.rounds.length-1]; if(P&&P.big&&!(P.q||[]).length) ET={title:'Slotopdracht — Zie het zelf',sub:'Daarna de meesterproef',q:[],big:JSON.parse(JSON.stringify(P.big))}; }catch(e){}
+  const n0=B.rounds.length;
+  B.rounds.forEach((R,i)=>{ if(R.title) R.title=R.title.replace(/^Les \d+/,'Les '+(i+2)); });
+  B.rounds.unshift(R0); if(ET) B.rounds.push(ET);
+  if(B.badges){ B.badges.unshift({name:'Begrippen',icon:'keys',txt:'Je kent attribuut, allegorie, vanitas, genrestuk en embleem.'}); if(ET) B.badges.push({name:'Zelf gezien',icon:'eye',txt:'Je onderbouwt een lezing met twee details.'}); }
+  try{ const _mp=mpPool; window.mpPool=mpPool=function(){ return _mp.apply(this,arguments).filter(q=>!q.introQ); }; }catch(e){}
+  /* index-gebaseerde correcties blijven op de oude lesnummers werken */
+  try{ ['itSwapApply','easyFixApply','qfixApply'].forEach(fn=>{ const f=window[fn]; if(typeof f!=='function') return; window[fn]=function(){ const R=B.rounds; B.rounds=R.slice(1); try{ return f.apply(this,arguments); } finally{ B.rounds=R; } }; }); }catch(e){}
+  /* formats en tabellen een plek opschuiven */
+  try{ const old={}; for(let k=0;k<n0;k++) old[k]=FMT_PILOT[k]; for(let k=0;k<n0;k++) FMT_PILOT[k+1]=old[k];
+    FMT_PILOT[0]={q:L0.map(()=> 'abc'),b:['abc','abc','abc','abc'],qtap:{},btap:{}};
+    if(ET) FMT_PILOT[n0+1]=JSON.parse(JSON.stringify((FMT_T.pb||{})[TRACKS.pb.rounds.length-1]||{q:[],b:[],qtap:{},btap:{}})); }catch(e){ console.error('sb fmt',e); }
+  try{ const re=/^basis\|([qb])\|(\d+)\|(\d+)$/; const add={}; Object.keys(TFS).forEach(k=>{ const m=re.exec(k); if(m){ add['basis|'+m[1]+'|'+(+m[2]+1)+'|'+m[3]]=TFS[k]; delete TFS[k]; } }); Object.assign(TFS,add); }catch(e){}
+  try{ const add={}; Object.keys(GROUND).forEach(k=>{ const m=/^basis\|(\d+)$/.exec(k); if(m){ add['basis|'+(+m[1]+1)]=GROUND[k]; delete GROUND[k]; } }); Object.assign(GROUND,add); }catch(e){}
+  try{ if(ET) BIGPINS['basis|'+ET.big.img]=Object.assign({},BIGPINS['pb|'+ET.big.img]||{}); BIGPINS['basis|bs_gheyn']={0:{x:50,y:30,l:''},1:{x:9,y:52,l:''},2:{x:50,y:88,l:''}}; }catch(e){}
+  /* deel 1 van Symboliek = de basis */
+  try{ const sw=a=>{ const i=a.indexOf('pb'); if(i>=0){ if(a.includes('basis')) a.splice(a.indexOf('basis'),1); a[a.indexOf('pb')]='basis'; } };
+    sw(DEEL_CHAIN); const G=ROUTE_GROUPS.find(g=>g.id==='symb'); if(G) sw(G.tr); try{ sw(ROUTE[1].tr); }catch(e){} sw(TRACK_ORDER); const bi=TRACK_ORDER.indexOf('basis'); if(bi>=0){ TRACK_ORDER.splice(bi,1); TRACK_ORDER.splice(TRACK_ORDER.indexOf('ki')+1,0,'basis'); } }catch(e){ console.error('sb chain',e); }
+  Object.assign(B,{name:'Deel 1 — De basis',eyebrow:'Deel 1 · De basis',title:'Deel 1: De basis',
+    desc:'Eerst vijf begrippen: attribuut, allegorie, vanitas, genrestuk en embleem. Daarna vier lessen met <b>7 opdrachten en een meesterwerk</b>, en een slotopdracht. Tot slot de <b>meesterproef</b>: symbolen uit dit deel op schilderijen die je nog niet kent. Met 8 van de 10 goed open je Deel 2.'});
+  try{ SHORT.basis='Deel 1: De basis'; }catch(e){}
+  /* voortgang meeschuiven (eenmalig) */
+  window.sbMig=function(){ try{ if(typeof st==='undefined'||!st||st.migSb) return; const sh=O=>{ if(!O) return; const ks=Object.keys(O).filter(k=>/^\d+$/.test(k)).map(Number).sort((a,b)=>b-a); ks.forEach(k=>{ O[String(k+1)]=O[String(k)]; delete O[String(k)]; }); };
+    sh(st.results); sh(st.bigRes);
+    if(st.first){ const F={}; Object.keys(st.first).forEach(k=>{ const m=/^(\d+)\|(.*)$/.exec(k); if(m) F[(+m[1]+1)+'|'+m[2]]=st.first[k]; else F[k]=st.first[k]; }); st.first=F; }
+    if(st.t==='basis'&&Number.isInteger(st.r)) st.r++;
+    if(st.t==='pb') { st.t='basis'; st.r=0; } if(st.lastT==='pb') st.lastT='basis';
+    st.migSb=1; save(); }catch(e){ console.error('sbMig',e); } };
+  sbMig(); setTimeout(sbMig,1200);
+})(); }catch(e){ console.error('SB',e); }
 </script>
 </body>
 </html>
