@@ -9990,7 +9990,7 @@ function rtNextIn(P){ if(P.n===0) return st.introDone?{t:'pb',r:0}:{intro:1};
   if(P.n===2){ cand.sort((a,b)=>Math.floor(rtLessons(a).d/4)-Math.floor(rtLessons(b).d/4)||P.tr.indexOf(a)-P.tr.indexOf(b)); }
   const t=cand[0]; if(!t) return P.n===5&&!st.diploma?{exam:1}:null; const RS=TRACKS[t].rounds; const r=RS.findIndex((x,i)=>!x.soon&&!roundComplete(i,t)); return {t,r}; }
 function rtNextStep(){ const P=rtCurrent(); if(!P) return null; const x=rtNextIn(P); if(!x) return null;
-  if(x.intro) return {lbl:'Begin hier', t:'Kennismaking', s:'De startcursus: vijf minuten', img:'b1', fn:"startIntro('home')"};
+  if(x.intro) return {lbl:'Begin hier', t:'Kunst voor beginners', s:'5 korte lessen van 5 minuten', img:'ki_hydria', fn:"startIntro('home')"};
   if(x.exam) return {lbl:'Doe het eindexamen', t:'Fase 5 · Meesterschap', s:'10 vragen · 8 goed = diploma', img:'pB', fn:'dxStart()'};
   const T=TRACKS[x.t], R=T.rounds[x.r], started=Object.keys((st.results||{})).some(k=>k.startsWith(x.t==='basis'?'':x.t+':')); return {lbl:rtLessons(x.t).d||started?'Ga verder':'Begin', t:`Fase ${P.n} · ${SHORT[x.t]||T.title}`, s:`Les ${x.r+1}${R&&R.t?' · '+R.t:''}`, img:R&&R.big&&R.big.img, fn:`setTrack('${x.t}');openRound(${x.r})`}; }
 function rtGo(){ const N=rtNextStep(); if(!N) return routeView(); try{ (new Function(N.fn))(); }catch(e){ routeView(); } }
@@ -10006,7 +10006,7 @@ function routeView(){ try{ lauraTip('route'); }catch(e){} st.view='route'; save(
       <div class="rt-h"><b>${P.n===0?P.t:`Fase ${P.n} · ${P.t}`}</b><small>${P.when}</small></div>
       <div class="rt-bar"><i style="width:${ph.pct}%"></i></div>
       <p class="rt-can">${ph.done?'Je kunt nu: ':'Hierna kun je: '}${P.can}</p>
-      ${P.n===0?`<div class="rt-trs">${ph.done?'':`<button class="rt-tr" onclick="startIntro('home')"><span>Startcursus</span><small>5 min</small></button>`}<button class="rt-tr ${st.lauraStory?'done':''}" onclick="lsStart()"><span>Waarom ik deze app maakte</span><small>2 min</small></button></div>`:`<div class="rt-trs">${trs}${P.pick?`<small class="muted" style="display:block;margin-top:4px">Kies er ${P.pick} van de ${P.tr.length}</small>`:''}${P.opt&&P.opt.length?`<small class="muted" style="display:block;margin-top:4px">Extra opwarmer: ${P.opt.map(t=>`<a href="#" onclick="event.preventDefault();chooseTrack('${t}')">${SHORT[t]||TRACKS[t].title}</a>`).join(', ')}</small>`:''}</div>`}
+      ${P.n===0?`<div class="rt-trs">${ph.done?'':`<button class="rt-tr" onclick="startIntro('home')"><span>Kunst voor beginners</span><small>5 lessen</small></button>`}<button class="rt-tr ${st.lauraStory?'done':''}" onclick="lsStart()"><span>Waarom ik deze app maakte</span><small>2 min</small></button></div>`:`<div class="rt-trs">${trs}${P.pick?`<small class="muted" style="display:block;margin-top:4px">Kies er ${P.pick} van de ${P.tr.length}</small>`:''}${P.opt&&P.opt.length?`<small class="muted" style="display:block;margin-top:4px">Extra opwarmer: ${P.opt.map(t=>`<a href="#" onclick="event.preventDefault();chooseTrack('${t}')">${SHORT[t]||TRACKS[t].title}</a>`).join(', ')}</small>`:''}</div>`}
       ${ph.done&&P.n>0?`<div class="rt-extra"><div class="rt-m ${M.done?'ok':''}"><b>🏛 Museumopdracht</b> Zie ${M.need} werken in het echt met de museummodus <span>${M.seen}/${M.need}</span>${M.done?'':` <a href="#" onclick="event.preventDefault();mmView()">Open museummodus</a>`}</div>
         <button class="btn small" onclick="rtShare(${P.n})">📣 Deel met vrienden en daag ze uit</button></div>`:''}
     </div></div>`; };
@@ -10188,7 +10188,7 @@ function meView(){ st.view='me'; save(); const I=xpInfo(), alive=st.dqLast===dqD
       ${row('✉️','Stel Laura een vraag','Over kunst, de app of een idee','askLaura()')}
       ${row('🔐','Voortgang bewaren','Je persoonlijke link en herstelcode','keepView()')}
       ${row('🧹','Alle voortgang wissen','Opnieuw beginnen bij 0','resetAsk()')}${resetOld()?row('↩️','Vorige voortgang terugzetten','Van vóór het wissen, '+resetOld().d,'resetUndoAsk()'):''}
-      ${row('🎓','Startcursus','De 5 basisbegrippen',"introPrev='start';startIntro('paths')")}
+      ${row('🎓','Kunst voor beginners','5 korte lessen voor wie nieuw is',"introPrev='start';startIntro('paths')")}
       ${row('📖','Begrippenlijst','Alle termen op een rij','glossary()')}
       ${row('ℹ️','Over deze app','Bronnen, muziek en makers','creditsView()')}${(()=>{try{return localStorage.getItem('kml-statskey')}catch(e){return null}})()?row('📊','Statistieken','Waar haken gebruikers af?','statsView()'):''}
       ${DEV?row('✨','Opening opnieuw bekijken','De eerste minuut voor nieuwe gebruikers','wowStart()'):''}
@@ -10223,12 +10223,12 @@ function wowView(){ const S=WOW.step;
   if(S===2) return wowShell(`<p class="wow-q">Goed gezien! Die vreemde vlek is een geheim.</p>
       <div class="wow-skull" id="wows"><div class="wow-sk-in" id="wowsk"></div></div>
       <p class="wow-cap">Holbein schilderde hem zo dat je hem alleen ziet als je er schuin langs kijkt.</p>
-      <button class="btn primary big" id="wowbtn" onclick="wowReveal()">Kijk er schuin langs ↗</button>`,2);
+      <button class="btn primary big" id="wowbtn" onclick="wowReveal()">Laat het me zien!</button>`,2);
   if(S===3) return wowShell(`<figure class="wow-fig"><img src="img/hieronymus.jpg?v=2" alt="Albrecht Dürer, Hiëronymus in zijn studeerkamer"><figcaption>Albrecht Dürer, <i>Hiëronymus in zijn studeerkamer</i>, 1514 (detail)</figcaption></figure><p class="wow-q">Dan een makkelijke. Achter de geleerde hangt een <b>zandloper</b> aan de muur. Waar herinnert die hem aan?</p>
       <div class="wow-opts">${[['Dat zijn tijd kostbaar is',1],['Dat het bijna etenstijd is',0],['Dat hij moet gaan slapen',0]].map(([t,c])=>`<button class="btn" onclick="wowAns(this,${c})">${t}</button>`).join('')}</div>`,3);
   if(S===4) return wowShell(`<div class="wow-hero"><div class="frame wow-pic"><img src="${P('br9')}" data-pk="br9" alt="Maria van Oosterwijck, Vanitasstilleven met zonnebloem"></div><div class="wow-card"><small>Je eerste symbool</small><b>Memento mori</b><span>Gedenk dat je sterven zult</span></div>
       <h1>Er zitten nog bijna 200 geheimen in de kunst verstopt.</h1><p class="wow-cap">Zullen we meteen het volgende ontdekken?</p>
-      <button class="btn primary big" onclick="wowEnd(1)">Ja, ik wil meer! →</button><button class="btn" style="margin-top:10px" onclick="wowEnd(0)">Eerst rondkijken</button>
+      <button class="btn primary big" onclick="wowEnd(1)">Ja, ik wil meer! →</button><button class="btn" style="margin-top:10px" onclick="wowEnd(0)">Introductie overslaan</button>
       <p class="wow-cap" style="font-size:.78rem">En elke ochtend om 8:00 staat er een extra dagquiz voor je klaar.</p></div>`,4);
 }
 function wowTap(e){ const el=document.getElementById('wowp'), r=el.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width*1280, y=(e.clientY-r.top)/r.height*1261;
@@ -10257,14 +10257,14 @@ const obChoice = (ic,t,s,fn) => `<button class="round resume ob-choice" onclick=
 function onbView(){ st.view='onb'; const nm=st.name?`, ${st.name}`:'';
   let body='';
   if(ob.s===0) body = obBubble(st.wowDone?`Welkom, fijn dat je er bent! Mag ik je een paar dingen vragen? Dan stem ik de app op jou af.`:`Welkom bij de app <b>Kunst met Laura</b>! Voordat we gaan beginnen, heb ik een paar vragen aan je.`)+`<button class="btn primary big" onclick="obGo(1)">Laten we beginnen →</button><p class="center" style="margin-top:14px"><button class="btn small" onclick="keepAsk()">Ik heb al eerder gespeeld</button></p>`;
-  else if(ob.s===1) body = obBubble(`Hoe mag ik je noemen?`)+`<input id="obname" class="ob-input" maxlength="30" placeholder="Je voornaam" value="${(st.name||'').replace(/"/g,'&quot;')}" onkeydown="if(event.key==='Enter')obGo(st.introDone||st.introSkip?2:5)"><div class="bnav"><button class="btn" onclick="obGo(st.introDone||st.introSkip?2:5)">Sla over</button><button class="btn primary" onclick="obGo(st.introDone||st.introSkip?2:5)">Verder ›</button></div>`;
-  else if(ob.s===2) body = obBubble(st.introDone||st.introSkip?`Mooi${nm}! <b>Waar wil je mee beginnen?</b>`:`Leuk je te ontmoeten${nm}! <b>Wat wil je leren?</b>`)
+  else if(ob.s===1) body = obBubble(`Hoe mag ik je noemen?`)+`<input id="obname" class="ob-input" maxlength="30" placeholder="Je voornaam" value="${(st.name||'').replace(/"/g,'&quot;')}" onkeydown="if(event.key==='Enter')obGo(2)"><div class="bnav"><button class="btn" onclick="obGo(2)">Sla over</button><button class="btn primary" onclick="obGo(2)">Verder ›</button></div>`;
+  else if(ob.s===2) body = obBubble(st.introDone||st.introSkip?`Mooi${nm}! <b>Waar wil je mee beginnen?</b>`:`Leuk je te ontmoeten${nm}! <b>Wat wil je leren?</b> Nieuw in kunst? Kies dan de eerste.`)
     + `<div class="ob-picks">`
+    + obPick('ki_hydria','Kunst voor beginners','Nieuw in kunst? Begin hier: 5 korte lessen van 5 minuten','kiStart(\'onb\')')
     + obPick('q2','De basis van symboliek','Begin bij les 1: lelies, schedels en hondjes leren lezen','obFinish(\'basis\')')
     + obPick('kg1b','Kunstgeschiedenis','Van de middeleeuwen tot de moderne kunst: tien stijlen, elke dag één les','obFinish(\'kgA\')')
     + obPick('haB','Hollandse glorie','Acht eeuwen kunst en geschiedenis, van Bosch tot Mondriaan','obFinish(\'hg\')')
     + obPick('ma1','Kunst in Nederlandse musea','Bereid je bezoek voor aan het Rijksmuseum, het Mauritshuis en meer','obGo(3)')
-    + obPick('kb4','Verhalen van beroemde kunstenaars','Beleef het leven van Caravaggio, Rembrandt, Van Gogh en anderen','obStories()')
     + `</div>`;
   else if(ob.s===5) body = obBubble(`Leuk je te ontmoeten${nm}! <b>Ben je nieuw in de kunstgeschiedenis of de symboliek?</b>`)
     + `<div class="ob-picks">`
@@ -10351,7 +10351,7 @@ let introPrev='paths';
 function introAsk(){ if(!['introAsk','intro','introDone','onb'].includes(st.view)) introPrev=st.view||'paths'; st.view='introAsk'; const nm=st.name?` ${st.name}`:'';
   $(`<div class="onb"><div class="eyebrow center">Kunst met Laura</div><div class="ob-stage">${lauraSVG()}</div>
     ${obBubble(`Hoi${nm}! <b>Ben je nieuw in de kunstgeschiedenis of de symboliek?</b> Dan leren we eerst even vijf begrippen, zoals <i>allegorie</i> en <i>temperament</i>. Zo begrijp je de symboliek straks meteen beter.`)}
-    ${obChoice('🎓','Ja, leer me eerst de begrippen','Een korte startcursus van zes vragen','startIntro(\'paths\')')}
+    ${obChoice('🎓','Ja, begin met Kunst voor beginners','5 korte lessen van 5 minuten','startIntro(\'paths\')')}
     ${obChoice('🖼️','Nee, ik weet er al wat van','Ga meteen naar de cursuss','introNo()')}
     <p class="center"><button class="btn small" onclick="introLater()">Misschien later</button></p></div>`); }
 function introBack(){ const v=introPrev||'paths'; if(['paths','home','gloss','fav','start'].includes(v)||!resumeFrom) return hub(); st.view=v; render(); }
@@ -20633,7 +20633,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212125';
+const BUILD='202612212130';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -20928,6 +20928,7 @@ function warmEnd(){ const W=SWQ; SWQ=null; if(!W) return; (st.warmDone||(st.warm
     const kgc=(typeof KGC_IDS!=='undefined'?KGC_IDS:[]).filter(t=>TRACKS[t]);
     const kijk=G('kijk').filter(t=>!kgc.includes(t)&&t!=='kgv1'&&t!=='kgv2'&&t!=='kgv3'&&t!=='kgv4'&&t!=='kgv5');
     return [
+      {id:'ki', t:'Kunst voor beginners', img:'ki_hydria', s:'Nieuw in kunst? Begin hier: wat is kunst, hoe kijk je, wie is wie, stijl, en moderne kunst.', tr:['ki'].filter(t=>TRACKS[t]), unit:'lessen', single:true},
       {id:'symb', t:'Symboliek in de kunst', img:'b1', s:'Eén doorlopende cursus in zeven delen, van de basis tot de kennersblik.', tr:symb, unit:'delen'},
       {id:'kg', t:'Kunstgeschiedenis', img:'kg1b', s:'Tien hoofdstukken, van de middeleeuwen tot de moderne kunst. Elke dag één les; met de meesterproef ga je door naar het volgende hoofdstuk.', tr:kgc, unit:'hoofdstukken'},
       {id:'spec', t:'Specialisaties', img:'yB', s:'Duik dieper in één onderwerp: de Bijbel, mythologie, heiligen, deugden en meer.', tr:G('spec'), unit:'onderwerpen'},
@@ -20942,7 +20943,7 @@ function warmEnd(){ const W=SWQ; SWQ=null; if(!W) return; (st.warmDone||(st.warm
     return open.find(t=>t===st.t)||open.find(t=>lrStarted(t))||open[0]||null; }
   function lrSub(T){ const dn=T.tr.filter(lrTDone).length, c=lrCur(T);
     if(T.adv){ if(!lrSafe(()=>isOpen('kgv1'),false)) return 'Opent na Kunstgeschiedenis'; const a=['kgv1','kgv2','kgv3','kgv4','kgv5'].find(t=>TRACKS[t]&&!lrTDone(t))||'kgv5'; return TRACKS[a].title.replace(/^.*—\s*/,'')+(lrStarted(a)?' · '+lrDone(a)+' van '+lrRounds(a).length+' lessen':''); }
-    if(T.single){ const t=T.tr[0], d=lrDone(t), n=lrRounds(t).length; return lrTDone(t)?'Voltooid':d?d+' van '+n+' lessen klaar':n+' lessen · met Rembrandt'; }
+    if(T.single){ const t=T.tr[0], d=lrDone(t), n=lrRounds(t).length; return lrTDone(t)?'Voltooid':d?d+' van '+n+' lessen klaar':n+' lessen'+(t==='hg'?' · met Rembrandt':' · ca. 5 minuten per les'); }
     if(dn===T.tr.length) return 'Alles voltooid';
     if(T.id==='symb'&&c){ const i=DEEL_CHAIN.indexOf(c); return (i>=0?'Deel '+(i+1)+' van '+DEEL_CHAIN.length:lrName(c))+' · '+dn+' '+T.unit+' af'; }
     if(T.id==='kg'&&c) return TRACKS[c].title+' · '+dn+' van '+T.tr.length+' af';
@@ -24253,6 +24254,167 @@ try{ (function(){
  tapFixApply(); setTimeout(tapFixApply,1500); setTimeout(tapFixApply,5000);
  if(typeof setTrack==='function'){ const _s=setTrack; setTrack=function(){ const r=_s.apply(this,arguments); tapFixApply(); return r; }; window.setTrack=setTrack; }
 })(); }catch(e){ console.error('TAPFIX',e); }
+</script>
+<script>/* KI start: Kunst voor beginners */
+try{ (function(){
+  const B=(k,t,a,y,where)=>({img:'ki_'+k,t,a,y,where,s:''});
+  const I={
+    hydria:B('hydria','Hydria (waterkruik)','Griekenland','ca. 300 v.Chr.','Art Institute of Chicago'),
+    agnus:B('agnus','Ecce Agnus Dei','Giovanni di Paolo','1455–1460','Art Institute of Chicago'),
+    lozenge:B('lozenge','Ruitcompositie met geel, zwart, blauw, rood en grijs','Piet Mondriaan','1921','Art Institute of Chicago'),
+    kand:B('kand','Improvisatie nr. 30 (Kanonnen)','Wassily Kandinsky','1913','Art Institute of Chicago'),
+    kandg:B('kandg','Schilderij met groen midden','Wassily Kandinsky','1913','Art Institute of Chicago'),
+    boccioni:B('boccioni','Unieke vormen van continuïteit in de ruimte','Umberto Boccioni','1913 (gegoten 1950)','The Metropolitan Museum of Art, New York'),
+    oldman:B('oldman','Oude man met een gouden ketting','Rembrandt van Rijn','1631','Art Institute of Chicago'),
+    walking:B('walking','De wandelende man','Auguste Rodin','1877–1900','Art Institute of Chicago'),
+    moulin:B('moulin','In de Moulin Rouge','Henri de Toulouse-Lautrec','1892–1895','Art Institute of Chicago'),
+    morisot:B('morisot','Vrouw aan haar toilet','Berthe Morisot','1875–1880','Art Institute of Chicago'),
+    lion:B('lion','Leeuw','Rosa Bonheur','ca. 1880','Art Institute of Chicago'),
+    equestr:B('equestr','Circusrijdster (Cirque Fernando)','Henri de Toulouse-Lautrec','1887–1888','Art Institute of Chicago'),
+    martin:B('martin','Sint-Maarten en de bedelaar','El Greco','ca. 1597–1600','Art Institute of Chicago'),
+    francis:B('francis','Sint-Franciscus in gebed','El Greco','ca. 1595–1600','Art Institute of Chicago'),
+    assump:B('assump','De hemelvaart van Maria','El Greco','1577–1579','Art Institute of Chicago'),
+    eve:B('eve','Eva na de zondeval','Auguste Rodin','1883–1886','Art Institute of Chicago'),
+    skulls:B('skulls','De drie schedels','Paul Cézanne','1902–1906','Art Institute of Chicago'),
+    apples:B('apples','Mand met appels','Paul Cézanne','ca. 1893','Art Institute of Chicago'),
+    stacks:B('stacks','Hooibergen (zonsondergang, sneeuw)','Claude Monet','1890–1891','Art Institute of Chicago'),
+    lilies:B('lilies','Waterlelies','Claude Monet','1906','Art Institute of Chicago'),
+    wave:B('wave','Onder de golf bij Kanagawa (De grote golf)','Katsushika Hokusai','ca. 1831','Art Institute of Chicago'),
+    fuji:B('fuji','Onweer onder de top','Katsushika Hokusai','ca. 1831','Art Institute of Chicago'),
+    matisse:B('matisse','Appels','Henri Matisse','1916','Art Institute of Chicago'),
+    aquarium:B('aquarium','Vrouw voor een aquarium','Henri Matisse','1921–1923','Art Institute of Chicago'),
+    farm:B('farm','Boerderij bij Duivendrecht','Piet Mondriaan','ca. 1916','Art Institute of Chicago'),
+    mill:B('mill','De betoverde molen','Franz Marc','1913','Art Institute of Chicago')};
+  window.IMGO=Object.assign(window.IMGO||{},Object.fromEntries(Object.keys(I).map(k=>['ki_'+k,'img/ki_'+k+'.jpg?v=1'])));
+  const W='<b>Waaraan zie je dat?</b> ';
+  const T1='<span class="pbtag">Wat is kunst?</span>',T2='<span class="pbtag">Kijk eerst</span>',T3='<span class="pbtag">Wie is dit?</span>',T4='<span class="pbtag">Stijl en tijd</span>',T5='<span class="pbtag">Moderne kunst</span>',RV='<span class="pbtag rv">Opwarmen</span>';
+  const q=(img,name,question,opts,exp,extra)=>Object.assign({icon:null,name,in:img,question,opts,c:0,exp,also:[]},extra||{});
+  const wu=(img,question,opts,exp)=>q(img,'Opwarmen',question,opts,RV+exp,{warmUp:1});
+  const pair=(img,ids,L,R,P,exp)=>({icon:null,name:'Koppel',in:img,question:P,opts:['Alles goed gekoppeld','Nog niet'],c:0,pairIds:ids,pairL:L,pairR:R,pairP:P+' Tik eerst links en daarna rechts.',exp,also:[]});
+  const L1=[
+    q(I.hydria,'Een kruik','Deze Griekse kruik is zo’n 2300 jaar oud. Kijk naar de handvatten. Waar was hij voor?',['Om water te halen en te schenken','Om bloemen in te zetten op een altaar','Om de as van een overledene te bewaren'],T1+W+'Twee handvatten aan de zijkant om hem op te tillen, één aan de achterkant om te schenken. Zo’n kruik heet een <b>hydria</b>, van het Griekse woord voor water.<br><br>Kunst was eeuwenlang ook gewoon <b>iets om te gebruiken</b>. Mooi én handig.'),
+    q(I.agnus,'Een kerkpaneel','Dit paneel hing in een kerk. Wat betekenen de gouden ringen rond sommige hoofden?',['Zo zie je wie heilig is','Het is zonlicht dat op ze valt','Het zijn kronen: dit zijn koningen'],T1+W+'Alleen de belangrijkste figuren hebben zo’n gouden ring, een <b>stralenkrans</b>. De anderen niet. Licht op een hoofd valt nooit zo netjes rond.<br><br>Kunst kon dus ook helpen bij het <b>geloven</b>: wie niet kon lezen, zag het verhaal.'),
+    q(I.lozenge,'Een ruit','Piet Mondriaan, 1921. Geen mens, geen landschap. Wat is er bijzonder aan de vorm van dit doek?',['Het hangt op zijn punt, als een ruit','Het is perfect rond, als een bord','Het is heel smal, als een boekenlegger'],T1+W+'De hoeken wijzen naar boven, onder, links en rechts. De lijnen lopen gewoon door tot de rand, alsof het schilderij groter is dan het doek.<br><br>Hier is het kunstwerk <b>alleen om naar te kijken</b>: lijn, vlak en kleur.'),
+    q(I.kandg,'Muziek in verf','Wassily Kandinsky wilde schilderen zoals muziek klinkt. Wat zie je in dit schilderij?',['Kleuren en vormen die door elkaar wervelen','Een orkest dat op een podium speelt','Een rustig landschap met een rivier'],T1+W+'Je herkent geen ding: geen muzikant, geen boom. Alleen vlekken, lijnen en kleuren in beweging.<br><br>Dat heet <b>abstract</b>: kunst die niets nabootst. Kandinsky was een van de eersten, rond 1910.'),
+    q(I.boccioni,'Een beeld','Een beeld van brons uit 1913. Wat wilde de maker laten zien?',['Iemand die met kracht vooruit stormt','Een ridder die stilstaat in zijn harnas','Een boom die buigt in de wind'],T1+W+'Het figuur staat op één been naar voren, met wapperende vormen erachter: <b>snelheid</b>. Boccioni hoorde bij de futuristen, die dol waren op auto’s, treinen en vaart.<br><br>Ook een beeld kan dus bewegen, zonder te bewegen.'),
+    pair(I.hydria,[0,1,2,4],{0:'Griekse kruik',1:'Gouden kerkpaneel',2:'Ruit van Mondriaan',4:'Bronzen beeld'},{0:'Om te gebruiken',1:'Om te geloven',2:'Alleen lijn, vlak en kleur',4:'Om snelheid te vangen'},'Waarvoor is elk kunstwerk gemaakt?',T1+'Kunst heeft vele <b>doelen</b>: gebruiken, geloven, vertellen, of gewoon kijken. Dat is het eerste wat je kunt vragen bij elk werk: <b>waar was dit voor?</b>')];
+  L1[2].learn={t:'Wat is kunst eigenlijk?',lab:'🖼️ Kijkkaart',rows:[
+    ['Gebruik','Een kruik, een stoel, een sieraad: veel kunst was eerst iets om te <b>gebruiken</b>.','ki_hydria'],
+    ['Geloof','In kerken vertelde kunst de verhalen van het <b>geloof</b>, met goud en stralenkransen.','ki_agnus'],
+    ['Kijken','Moderne kunst laat soms alles weg, tot alleen <b>lijn, vlak en kleur</b> over zijn.','ki_lozenge'],
+    ['Jouw vraag','Bij elk werk vraag je eerst: <b>waar was dit voor?</b>','ki_boccioni']]};
+  const B1={...I.kand,intro:'Nog één van Kandinsky. Kijk goed: soms verstopt hij toch iets herkenbaars.',details:[
+    {d:'Kijk naar de rechterbenedenhoek: twee zwarte buizen op wielen.',q:'Wat zijn dat?',opts:['Kanonnen','Fietsen','Muziekinstrumenten'],c:0,e:'<b>Kanonnen</b>. Kandinsky gaf het schilderij zelf die bijnaam. Het werd geschilderd in 1913, vlak voor de Eerste Wereldoorlog.'},
+    {d:'Bovenin, iets links van het midden, staan scheve, rode vormen.',q:'Waar lijken die op?',opts:['Torens van een stad die wankelt','Bloemen in een vaas','Mensen die dansen'],c:0,e:'Je ziet <b>torens</b> die scheef staan, alsof de stad schudt. Bijna abstract, maar nog net herkenbaar.'},
+    {d:'Midden in het doek ligt een grote blauwe vorm.',q:'Wat doet al die kleur met jou als kijker?',opts:['Het voelt onrustig, alsof er iets ontploft','Het voelt rustig, als een stil meer','Er gebeurt niets: het is één kleur'],c:0,e:'Botsende kleuren en scheve lijnen maken het <b>onrustig</b>. Kandinsky geloofde dat kleuren klinken, net als muziek.'},
+    {d:'<b>Afsluiter:</b> je ziet een paar dingen, maar vooral kleur en vorm.',q:'Hoe noem je zulke kunst?',opts:['(Bijna) abstract','Een stilleven','Een portret'],c:0,e:'<b>Abstract</b>: kunst die niet nabootst wat je ziet. Hier nog met een paar herkenbare stukjes.'}]};
+  const L2=[
+    wu(I.lozenge,'Opwarmen: hoe hangt dit doek van Mondriaan?',['Op zijn punt, als een ruit','Plat op de grond, als een tapijt','Ondersteboven, met de bovenkant naar beneden'],'Op zijn punt: een <b>ruit</b>.'),
+    q(I.oldman,'Het licht','Rembrandt, 1631. Waar valt het licht in dit portret?',['Op het gezicht en de gouden ketting','Overal even sterk, ook op de achtergrond','Alleen op de veer van de hoed'],T2+W+'De achtergrond en de mantel zijn donker. Alleen het <b>gezicht</b> en het <b>goud</b> glanzen.<br><br>Zo stuurt Rembrandt je blik: je kijkt eerst waar het licht is. Let daar voortaan op bij elk schilderij.'),
+    q(I.walking,'Een raar beeld','Auguste Rodin noemde dit beeld <i>De wandelende man</i>. Wat ontbreekt er?',['Het hoofd en de armen','Het linkerbeen','De voeten'],T2+W+'Je ziet een romp en twee lange benen in een stevige pas. Meer niet.<br><br>Rodin vond dat genoeg: de <b>beweging</b> zit in de benen. Een kunstwerk hoeft niet af te zijn om te werken.'),
+    q(I.morisot,'Losse streken','Berthe Morisot was een van de eerste vrouwen bij de impressionisten. Hoe schilderde zij?',['Met snelle, losse streken','Glad en precies, als een foto','Met dikke zwarte lijnen rond alles'],T2+W+'Kijk naar de jurk en de spiegel: <b>losse vegen</b> wit, roze en blauw. Van dichtbij zijn het vlekken, van afstand wordt het zijde en glas.<br><br>Zo kijk je: eerst <b>wat</b> je ziet, dan <b>hoe</b> het geschilderd is.'),
+    q(I.lion,'Een leeuw','Rosa Bonheur werd beroemd met dieren, in een tijd dat dat voor vrouwen ongewoon was. Wat doet deze bronzen leeuw?',['Hij sluipt naar beneden, op jacht','Hij slaapt opgerold op een rots','Hij brult met zijn kop omhoog'],T2+W+'De poten stappen naar beneden, de kop is laag en naar voren, de staart zwiept: hij <b>sluipt</b>.<br><br>Bonheur bestudeerde echte dieren urenlang. Je ziet het aan de spieren onder de vacht.'),
+    q(I.equestr,'Het circus','Toulouse-Lautrec in het circus. Wie heeft hier de leiding?',['De man in het zwart met de zweep','De rijdster op het paard','De clowns aan de rand'],T2+W+'De man staat midden in de piste, met de <b>zweep</b> in zijn hand. Paard en rijdster draaien om hem heen.<br><br>Toulouse-Lautrec schilderde het nachtleven van Parijs: circus, cafés en danszalen.'),
+    pair(I.oldman,[1,2,3,4],{1:'Rembrandt',2:'Rodin',3:'Morisot',4:'Bonheur'},{1:'Licht in het donker',2:'Een beeld zonder hoofd',3:'Losse streken',4:'Een sluipend dier'},'Wat viel je op bij elk werk?',T2+'Goed kijken gaat in stappen: eerst <b>wat</b> zie je, dan <b>hoe</b> is het gemaakt. Pas daarna vraag je wat het betekent.')];
+  L2[2].learn={t:'Zo kijk je naar kunst',lab:'🖼️ Kijkkaart',rows:[
+    ['1. Wat zie je?','Noem eerst gewoon wat er is: een man, een ketting, een donkere achtergrond.','ki_oldman'],
+    ['2. Hoe is het gemaakt?','Glad of los? Licht of donker? Geschilderd of in brons?','ki_morisot'],
+    ['3. Wat valt op?','Waar valt het licht, wat ontbreekt, waar kijk je het eerst naar?','ki_walking'],
+    ['4. Pas dan: wat betekent het?','Eerst kijken, dan pas raden. Zo zie je meer dan de meeste museumbezoekers.','ki_lion']]};
+  const B2={...I.moulin,intro:'Een avond in de Moulin Rouge, de beroemde danszaal in Parijs. Kijk rustig rond.',details:[
+    {d:'Rechts wordt een vrouw half afgesneden door de rand van het doek.',q:'Wat is er vreemd aan haar gezicht?',opts:['Het is groen verlicht','Ze draagt een masker','Het is helemaal zwart'],c:0,e:'Het felle <b>groene</b> licht van de gaslampen maakt haar gezicht spookachtig. Toulouse-Lautrec overdreef het expres.'},
+    {d:'Aan de tafel zitten mannen met hoge zwarte hoeden.',q:'Wat vertellen die hoeden?',opts:['Het zijn heren uit de stad, op stap','Het zijn goochelaars van de show','Het zijn soldaten in uniform'],c:0,e:'De <b>hoge hoed</b> was het teken van een heer. Rijke Parijzenaars kwamen hier ’s avonds kijken en drinken.'},
+    {d:'Linksonder loopt een houten leuning schuin door het beeld.',q:'Wat doet die schuine leuning?',opts:['Het voelt alsof jij er zelf bij staat','Hij houdt het doek bij elkaar','Hij wijst naar de uitgang'],c:0,e:'Je staat als het ware <b>achter de leuning</b>, tussen de gasten. Zo’n afgesneden, schuine blik leerden Parijse schilders van Japanse prenten. Daarover meer in les 4.'},
+    {d:'<b>Afsluiter:</b> felle kleuren, kunstlicht, gewone mensen op een gewone avond.',q:'Waar ging dit schilderij over?',opts:['Het moderne leven in de stad','Een verhaal uit de Bijbel','Een oude Griekse god'],c:0,e:'Het <b>moderne leven</b>: rond 1890 wilden schilders laten zien hoe het nú was, niet hoe het vroeger was.'}]};
+  const L3=[
+    wu(I.moulin,'Opwarmen: hoe ziet het gezicht van de vrouw rechts eruit?',['Groen verlicht door de lampen','Wit gepoederd met rode wangen','Verborgen achter een waaier'],'Het groene licht van de <b>gaslampen</b>.'),
+    q(I.martin,'Een ruiter','Een ruiter in een harnas ontmoet een bedelaar. Wat doet de ruiter?',['Hij snijdt zijn mantel door om te delen','Hij jaagt de bedelaar weg met zijn zwaard','Hij geeft de bedelaar zijn paard'],T3+W+'Kijk naar de groene mantel: het <b>zwaard</b> gaat er dwars doorheen, en de bedelaar houdt de andere helft al vast.<br><br>Dit is <b>Sint-Maarten</b>. Op 11 november lopen kinderen in Nederland nog altijd met lampionnen voor hem.'),
+    q(I.francis,'Een man in een pij','Een man in een bruine pij knielt naast een schedel. Wat doet hij?',['Hij bidt en denkt na over de dood','Hij rust uit na een lange reis','Hij leest een brief van zijn familie'],T3+W+'Zijn handen liggen op zijn borst, zijn blik gaat omhoog, en voor hem ligt een <b>schedel</b>. De bruine pij met touw is van de franciscanen.<br><br>Het is <b>Sint-Franciscus</b>. De schedel is een <b>memento mori</b>: “gedenk dat je sterven zult”.'),
+    q(I.assump,'Een vrouw in de lucht','Bovenaan zweeft een vrouw tussen engelen, op een maansikkel. Kijk naar haar kleren. Wie is zij?',['Maria, de moeder van Jezus','Een Griekse godin van de maan','Een Spaanse koningin'],T3+W+'Een <b>rode jurk</b> en een <b>blauwe mantel</b>: zo werd Maria bijna altijd geschilderd. Blauw was de duurste verf, voor de belangrijkste vrouw.<br><br>Onder haar staan de apostelen bij haar lege graf: ze gaat naar de hemel.'),
+    q(I.eve,'Een vrouw van marmer','Auguste Rodin maakte deze vrouw van marmer. Hoe voelt zij zich?',['Ze schaamt zich en verbergt zich','Ze is blij en wil gaan dansen','Ze rekt zich uit na het slapen'],T3+W+'Haar armen voor haar gezicht, haar hoofd gebogen, haar lichaam ineengedoken.<br><br>Het is <b>Eva</b>, net nadat ze van de verboden vrucht at. Je hebt geen slang of appel nodig: haar <b>houding</b> vertelt het verhaal.'),
+    q(I.skulls,'Drie schedels','Paul Cézanne schilderde dit kort voor zijn dood. Wat betekent een schedel in de kunst bijna altijd?',['Denk eraan: ook jij gaat ooit dood','Hier woonde vroeger een dokter','Pas op: dit is giftig'],T3+W+'Drie schedels op een bloemetjeskleed: niets anders, geen verhaal eromheen. Dan blijft er maar één boodschap over.<br><br>Ook hier: <b>memento mori</b>. Je zag het al bij Franciscus.'),
+    pair(I.martin,[1,2,3,4],{1:'Sint-Maarten',2:'Sint-Franciscus',3:'Maria',4:'Eva'},{1:'Een gedeelde mantel',2:'Een bruine pij en een schedel',3:'Rood en blauw',4:'Ze verbergt haar gezicht'},'Waaraan herken je wie het is?',T3+'Een kunstenaar geeft elke figuur een <b>kenmerk</b> mee: een voorwerp, een kleur of een houding. Zo’n kenmerk heet een <b>attribuut</b>.')];
+  L3[2].learn={t:'Wie is dit?',lab:'🖼️ Kijkkaart',rows:[
+    ['Een voorwerp','Een zwaard en een mantel: Sint-Maarten. Zo’n voorwerp heet een <b>attribuut</b>.','ki_martin'],
+    ['Kleding','Een bruine pij met touw: een franciscaan. Rood en blauw: Maria.','ki_francis'],
+    ['Een houding','Ook hoe iemand staat vertelt wie het is: Eva verbergt zich.','ki_eve'],
+    ['Een symbool','Een schedel betekent bijna altijd: <b>memento mori</b>.','ki_skulls']]};
+  const B3={...I.martin,intro:'Kijk nog eens naar Sint-Maarten. El Greco verstopte er meer in.',details:[
+    {d:'Kijk naar de ruiter: zijn kleren glimmen.',q:'Wat draagt hij?',opts:['Een harnas met goud','Een monnikspij','Een eenvoudige boerenjas'],c:0,e:'Een glanzend <b>harnas</b>: Maarten was een Romeinse soldaat. Juist een rijke soldaat die deelt, maakt indruk.'},
+    {d:'Links staat de bedelaar, bijna naakt.',q:'Wat zegt zijn lichaam?',opts:['Hij heeft het koud en heeft niets','Hij is een atleet die traint','Hij is net gaan zwemmen'],c:0,e:'Hij heeft alleen een <b>doek</b> om zijn middel. Het was winter: daarom snijdt Maarten zijn mantel door.'},
+    {d:'Helemaal onderaan zie je een klein landschap met een rivier en een stad.',q:'Waarom zo klein?',opts:['Zo lijken de figuren groot en dichtbij','El Greco had geen ruimte meer','Het is een latere toevoeging'],c:0,e:'Doordat de stad zo <b>klein</b> is, lijken Maarten en de bedelaar reusachtig. Het is Toledo, waar El Greco woonde.'},
+    {d:'<b>Afsluiter:</b> een heilige, een goede daad, een herkenbaar verhaal.',q:'Waarom hing dit in een kerk?',opts:['Als voorbeeld: deel met wie niets heeft','Als reclame voor harnassen','Om de stad Toledo te tonen'],c:0,e:'Heiligen waren <b>voorbeelden</b>. Wie dit zag, wist wat hij moest doen.'}]};
+  const L4=[
+    wu(I.martin,'Opwarmen: waaraan herken je Sint-Maarten?',['Hij deelt zijn mantel met zijn zwaard','Hij draagt een sleutel in zijn hand','Hij staat op een draak'],'Zijn attribuut is de <b>gedeelde mantel</b>.'),
+    q(I.wave,'Een golf','Een Japanse houtsnede van Hokusai, rond 1831. Wat is het kleine bergje in het midden?',['De berg Fuji, heel ver weg','Een golf die net breekt','Een zeil van een vissersboot'],T4+W+'Het heeft een witte, besneeuwde top en staat stil tussen de bewegende golven. De reuzengolf maakt hem piepklein.<br><br>Het is de <b>Fuji</b>, de heilige berg van Japan. Hokusai maakte er een hele serie over.'),
+    q(I.fuji,'Nog een Fuji','Uit dezelfde serie van Hokusai. Wat gebeurt er onderaan de berg?',['Er slaat bliksem in','Er stroomt lava uit','Er bloeien kersenbomen'],T4+W+'Rechtsonder zie je rode <b>zigzaglijnen</b> in het donker. De top is helder en rustig, beneden onweert het.<br><br>Japanse prenten zijn plat, met heldere kleuren en sterke lijnen. In Parijs waren schilders er gek op.'),
+    q(I.stacks,'Hooibergen','Claude Monet schilderde dezelfde hooibergen wel dertig keer. Welk moment zie je hier?',['Zonsondergang in de winter','Middag in de zomer','Nacht met volle maan'],T4+W+'Sneeuw op de grond, een laag, roze en oranje licht, lange blauwe schaduwen.<br><br>Monet schilderde niet de hooiberg, maar het <b>licht</b> dat steeds verandert. Dat is <b>impressionisme</b>.'),
+    q(I.apples,'Een scheve tafel','Paul Cézanne, rond 1893. Kijk naar de tafelrand links en rechts van het kleed. Wat klopt er niet?',['De rand loopt niet recht door','De tafel heeft maar één poot','Er staat niets op de tafel'],T4+W+'Links zit de rand hoger dan rechts. En de fles staat scheef.<br><br>Cézanne liet je een tafel <b>van verschillende kanten tegelijk</b> zien. Daarmee opende hij de deur naar de moderne kunst.'),
+    q(I.lilies,'Waterlelies','Monet, Waterlelies, 1906. Waar is de lucht in dit schilderij?',['Alleen gespiegeld in het water','Bovenaan, boven een horizon','Nergens: het is een binnenruimte'],T4+W+'Er is geen horizon en geen oever. De lichte, blauwe vlekken tussen de bladeren zijn de <b>weerspiegeling</b> van de lucht.<br><br>Monet zoomde zo ver in, dat het bijna abstract wordt.'),
+    pair(I.wave,[1,2,3,4],{1:'Hokusai',2:'Hokusai',3:'Monet',4:'Cézanne'},{1:'Een berg achter een reuzengolf',2:'Bliksem onder de top',3:'Licht dat steeds verandert',4:'Een scheve tafelrand'},'Koppel het werk aan wat je zag.',T4+'Elke tijd en elke plek heeft zijn eigen <b>stijl</b>: een manier van kijken en maken. Die leer je herkennen in de cursus Kunstgeschiedenis.')];
+  L4[2].learn={t:'Stijl en tijd',lab:'🖼️ Kijkkaart',rows:[
+    ['Wat is stijl?','De manier waarop een tijd of een kunstenaar maakt. Rembrandt: licht in het donker.','ki_oldman'],
+    ['Japanse prent','Plat, heldere kleuren, sterke lijnen. Rond 1830.','ki_wave'],
+    ['Impressionisme','Losse streken, het licht van het moment. Rond 1870–1900.','ki_stacks'],
+    ['Op weg naar modern','Cézanne toont dingen van meerdere kanten tegelijk.','ki_apples']]};
+  const B4={...I.wave,intro:'De grote golf: waarschijnlijk de beroemdste Japanse prent ter wereld.',details:[
+    {d:'In de golven liggen lange, smalle boten met roeiers.',q:'Wat doen de roeiers?',opts:['Ze duiken weg voor de golf','Ze vissen rustig','Ze zwaaien naar de kust'],c:0,e:'Ze buigen <b>diep voorover</b> in hun boten. De golf staat op het punt over ze heen te slaan.'},
+    {d:'De top van de golf breekt in witte krullen.',q:'Waar lijken die krullen op?',opts:['Klauwen die naar de boten grijpen','Bloemen die opengaan','Wolken aan de hemel'],c:0,e:'Het schuim lijkt op <b>vingers of klauwen</b>. De zee wordt bijna een monster.'},
+    {d:'Linksboven staat een rechthoekje met Japanse tekens.',q:'Wat staat daar?',opts:['De titel en de naam van de maker','Een gedicht over liefde','De prijs van de prent'],c:0,e:'De <b>titel</b> van de serie en de <b>signatuur</b> van Hokusai. Zo’n prent werd vele keren afgedrukt en was niet duur.'},
+    {d:'<b>Afsluiter:</b> een houtsnede kon honderden keren worden gedrukt.',q:'Wat betekende dat?',opts:['Gewone mensen konden kunst kopen','Elke prent was uniek en peperduur','Alleen de keizer mocht ze hebben'],c:0,e:'Prenten waren <b>betaalbaar</b>. Ze reisden met schepen naar Europa en inspireerden Monet, Van Gogh en Toulouse-Lautrec.'}]};
+  const L5=[
+    wu(I.wave,'Opwarmen: wat staat er klein tussen de golven van Hokusai?',['De berg Fuji','Een vuurtoren','Een tempel'],'De besneeuwde top van de <b>Fuji</b>.'),
+    q(I.farm,'Mondriaan vóór de ruit','Ook dit is Piet Mondriaan, rond 1916. Wat zie je in het water?',['De boerderij en de bomen, gespiegeld','Zwanen die voorbij zwemmen','Een roeiboot met een visser'],T5+W+'Alles staat er twee keer: boven echt, onder <b>ondersteboven</b> in het water.<br><br>Vergelijk met zijn ruit uit les 1. In vijf jaar liet Mondriaan alles weg, tot alleen lijnen en vlakken over waren.'),
+    q(I.matisse,'Felle kleur','Henri Matisse, 1916. Hoe schilderde hij deze appels?',['Met felle, platte kleuren','Grijs en donker, als een oude foto','Met duizenden kleine stipjes'],T5+W+'Knalrood, geel en oranje op een donker vlak. Bijna geen schaduw, bijna geen diepte.<br><br>Voor Matisse was <b>kleur</b> het belangrijkst, niet of het echt leek.'),
+    q(I.mill,'De betoverde molen','Franz Marc, 1913. Wat stroomt er door het midden van het schilderij?',['Een waterval langs een molenrad','Een weg met auto’s','Een rivier van lava'],T5+W+'Een witte, kronkelende <b>stroom</b> naast een rood rad: een watermolen. De rest breekt in kleurige vlakken.<br><br>Marc wilde de wereld laten zien zoals hij hem <b>voelde</b>, niet zoals hij eruitzag.'),
+    q(I.aquarium,'Een aquarium','Matisse: een vrouw aan een tafel. Waar kijkt zij naar?',['Naar de goudvissen in de glazen kom','Naar een brief die op tafel ligt','Naar buiten door het raam'],T5+W+'Haar hoofd rust op haar armen en haar ogen zijn gericht op de <b>kom met goudvissen</b> links. De brief ligt de andere kant op.<br><br>Matisse vond zo’n stil moment net zo mooi als een groot verhaal.'),
+    q(I.kandg,'Abstract','Je zag dit doek al in les 1. Kandinsky zei: kleuren kun je horen. Welke kleur zou het hardst klinken?',['Het felle geel','Het donkergroen','Het grijs'],T5+W+'Geel springt eruit, steekt af tegen alles eromheen en trekt meteen je oog. Kandinsky vergeleek geel met een <b>trompet</b>.<br><br>Er is geen fout antwoord in hoe kunst voelt, maar kunstenaars denken er wel bewust over na.'),
+    pair(I.matisse,[1,2,3,4],{1:'Mondriaan',2:'Matisse',3:'Franz Marc',4:'Matisse'},{1:'Alles gespiegeld in het water',2:'Felle, platte kleur',3:'Een betoverde waterval',4:'Kijken naar goudvissen'},'Koppel het werk aan wat je zag.',T5+'Moderne kunst draait minder om <b>nabootsen</b> en meer om <b>kleur, vorm en gevoel</b>. Nu weet je hoe je ernaar kijkt.')];
+  L5[2].learn={t:'Moderne kunst',lab:'🖼️ Kijkkaart',rows:[
+    ['Kleur voorop','Matisse: kleur hoeft niet echt te zijn, als hij maar klopt.','ki_matisse'],
+    ['Gevoel','Franz Marc: schilder hoe het voelt, niet hoe het eruitziet.','ki_mill'],
+    ['Weglaten','Mondriaan: van boerderij naar lijnen en vlakken.','ki_farm'],
+    ['Abstract','Kandinsky: kleur en vorm, als muziek.','ki_kandg']]};
+  const B5={...I.aquarium,intro:'Nog één keer goed kijken, bij Matisse. Neem je tijd.',details:[
+    {d:'Achter de vrouw zit een blauw patroon met rondjes en lijnen.',q:'Wat doet dat patroon?',opts:['Het maakt de kamer vrolijk en vol','Het verbergt een geheime boodschap','Het is een kaart van de stad'],c:0,e:'Matisse hield van <b>patronen</b>: behang, stoffen, tapijten. Ze maken het doek levendig.'},
+    {d:'De glazen kom staat links, met goudvissen erin.',q:'Waarom zou Matisse goudvissen schilderen?',opts:['Ze brengen fel oranje in het blauw','Ze waren het symbool van zijn familie','Hij verkocht vissen'],c:0,e:'Oranje tegenover blauw: twee kleuren die elkaar <b>laten stralen</b>. Typisch Matisse.'},
+    {d:'Haar hoofd rust op haar armen.',q:'Welke stemming past daarbij?',opts:['Rustig en een beetje dromerig','Boos en gehaast','Bang en geschrokken'],c:0,e:'Een <b>rustig, dromerig</b> moment. Matisse wilde dat zijn kunst voelt als een gemakkelijke stoel.'},
+    {d:'<b>Afsluiter:</b> je hebt nu kunst van 2300 jaar geleden tot de 20e eeuw bekeken.',q:'Wat is de eerste stap bij elk kunstwerk?',opts:['Eerst goed kijken','Eerst de titel opzoeken','Eerst de prijs weten'],c:0,e:'<b>Eerst kijken.</b> Wat zie je, hoe is het gemaakt, wat valt op? De rest volgt vanzelf. Gefeliciteerd: je bent een <b>Kunstkijker</b>!'}]};
+  const rounds=[{title:'Les 1 — Wat is kunst eigenlijk?',sub:'ca. 5 minuten',q:L1,big:B1},{title:'Les 2 — Kijk eerst',sub:'ca. 5 minuten',q:L2,big:B2},{title:'Les 3 — Wie is dit?',sub:'ca. 5 minuten',q:L3,big:B3},{title:'Les 4 — Stijl en tijd',sub:'ca. 5 minuten',q:L4,big:B4},{title:'Les 5 — Moderne kunst en jij',sub:'ca. 5 minuten',q:L5,big:B5}];
+  const A=n=>Array(n).fill('abc');
+  FMT_T.ki={0:{q:[...A(5),'pair'],b:A(4),qtap:{},btap:{}},1:{q:[...A(6),'pair'],b:A(4),qtap:{},btap:{}},2:{q:[...A(6),'pair'],b:A(4),qtap:{},btap:{}},3:{q:[...A(6),'pair'],b:A(4),qtap:{},btap:{}},4:{q:[...A(6),'pair'],b:A(4),qtap:{},btap:{}}};
+  Object.assign(BIGPINS,{
+    'ki|ki_kand':{0:{x:88,y:80,l:''},1:{x:42,y:22,l:''},2:{x:45,y:50,l:''}},
+    'ki|ki_moulin':{0:{x:93,y:52,l:''},1:{x:32,y:30,l:''},2:{x:14,y:82,l:''}},
+    'ki|ki_martin':{0:{x:55,y:30,l:''},1:{x:28,y:50,l:''},2:{x:72,y:93,l:''}},
+    'ki|ki_wave':{0:{x:62,y:66,l:''},1:{x:33,y:22,l:''},2:{x:6,y:15,l:''}},
+    'ki|ki_aquarium':{0:{x:80,y:22,l:''},1:{x:24,y:32,l:''},2:{x:62,y:38,l:''}}});
+  Object.assign(KGV_CARDS,{'ki|0|2':L1[2].learn,'ki|1|2':L2[2].learn,'ki|2|2':L3[2].learn,'ki|3|2':L4[2].learn,'ki|4|2':L5[2].learn});
+  TRACKS.ki={id:'ki',name:'Kunst voor beginners',eyebrow:'Begin hier',title:'Kunst voor beginners',rank:'Kunstkijker',grand:'Kunstkijker',icon:'eye',noGames:true,
+    desc:'Nieuw in kunst? Begin hier. Wat is kunst, hoe kijk je, wie is wie, wat is stijl, en hoe kijk je naar moderne kunst. <b>5 korte lessen van ongeveer 5 minuten.</b>',
+    rounds,badges:[{name:'Kunstvrager',icon:'keys',txt:'Je vraagt: waar was dit voor?'},{name:'Kijker',icon:'eye',txt:'Je kijkt eerst, en raadt daarna.'},{name:'Herkenner',icon:'loupe',txt:'Je herkent een heilige aan zijn attribuut.'},{name:'Stijlzoeker',icon:'spot',txt:'Je ziet het verschil tussen stijlen.'},{name:'Kunstkijker',icon:'owl',txt:'Je kijkt met nieuwe ogen naar kunst.'}]};
+  try{ SHORT.ki='Kunst voor beginners'; THEMES.ki=THEMES.kgA||THEMES.basis; }catch(e){}
+  try{ if(!TRACK_ORDER.includes('ki')) TRACK_ORDER.unshift('ki'); }catch(e){}
+  /* starten: vervangt de oude startcursus */
+  window.kiStart=function(from){ try{ if(from==='onb') st.onb=true; st.unl=st.unl||{}; st.unl.ki=true; setTrack('ki'); resumeFrom=null; save();
+    const R=TRACKS.ki.rounds, r=R.findIndex((x,i)=>!roundComplete(i,'ki')); if(r<0) return kiRichting(); st.r=r; openRound(r); }catch(e){ console.error('kiStart',e); } };
+  window.startIntro=function(from){ kiStart(from); };
+  window.kiDone=()=>{ try{ return TRACKS.ki.rounds.every((x,r)=>roundComplete(r,'ki')); }catch(e){ return false; } };
+  window.kiRichting=function(){ st.introDone=true; save(); st.view='kiRichting'; const nm=st.name?`, ${st.name}`:'';
+    const card=(img,t,s,fn)=>`<button class="ob-pick" onclick="${fn}"><span class="ob-th"><img src="${P(img)}" alt=""></span><span class="ob-tx"><b>${t}</b><small>${s}</small></span><span class="ob-chev" aria-hidden="true">›</span></button>`;
+    $(`<div class="onb"><div class="eyebrow center">Kunst voor beginners · afgerond</div><div class="ob-stage">${lauraSVG(0,false,true)}</div>
+      ${obBubble(`<b>Gefeliciteerd${nm}, je bent een Kunstkijker!</b> Wat vond je het leukst? Kies je richting.`)}
+      <div class="ob-picks">
+      ${card('ki_martin','Heiligen, verhalen en symbolen','Leer schedels, lelies en attributen lezen','obFinish(\'basis\')')}
+      ${card('ki_wave','Stijlen en tijdperken','Kunstgeschiedenis: van de middeleeuwen tot modern','obFinish(\'kgA\')')}
+      ${card('ki_oldman','Rembrandt en de Hollandse kunst','Hollandse glorie: acht eeuwen kunst en geschiedenis','obFinish(\'hg\')')}
+      ${card('ki_matisse','Naar het museum','Bereid je bezoek voor aan een Nederlands museum','ob={s:3};onbView()')}
+      </div><p class="center" style="margin-top:14px"><button class="btn small" onclick="hub()">Eerst naar het startscherm</button></p></div>`); scrollTo(0,0); };
+  const _nl=nextLabel, _gn=goNext;
+  nextLabel=function(){ if(st.t==='ki'&&kiDone()) return 'Kies je richting →'; return _nl.apply(this,arguments); };
+  goNext=function(){ if(st.t==='ki'&&kiDone()) return kiRichting(); return _gn.apply(this,arguments); };
+  const _nu=nextUp; nextUp=function(){ const x=_nu.apply(this,arguments); if(st.t==='ki'&&x&&x.t!=='ki'&&!x.open) return kiDone()?null:x; return x; };
+})(); }catch(e){ console.error('KI',e); }
 </script>
 </body>
 </html>
