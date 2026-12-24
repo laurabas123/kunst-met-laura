@@ -20633,7 +20633,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212145';
+const BUILD='202612212150';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -24380,8 +24380,11 @@ try{ (function(){
     {d:'Haar hoofd rust op haar armen.',q:'Welke stemming past daarbij?',opts:['Rustig en een beetje dromerig','Boos en gehaast','Bang en geschrokken'],c:0,e:'Een <b>rustig, dromerig</b> moment. Matisse wilde dat zijn kunst voelt als een gemakkelijke stoel.'},
     {d:'<b>Afsluiter:</b> je hebt nu kunst van 2300 jaar geleden tot de 20e eeuw bekeken.',q:'Wat is de eerste stap bij elk kunstwerk?',opts:['Eerst goed kijken','Eerst de titel opzoeken','Eerst de prijs weten'],c:0,e:'<b>Eerst kijken.</b> Wat zie je, hoe is het gemaakt, wat valt op? De rest volgt vanzelf. Gefeliciteerd: je bent een <b>Kunstkijker</b>!'}]};
   const rounds=[{title:'Les 1 — Wat is kunst eigenlijk?',sub:'ca. 5 minuten',q:L1,big:B1},{title:'Les 2 — Kijk eerst',sub:'ca. 5 minuten',q:L2,big:B2},{title:'Les 3 — Wie is dit?',sub:'ca. 5 minuten',q:L3,big:B3},{title:'Les 4 — Stijl en tijd',sub:'ca. 5 minuten',q:L4,big:B4},{title:'Les 5 — Moderne kunst en jij',sub:'ca. 5 minuten',q:L5,big:B5}];
+  /* Laura 24-12: geen opwarmvragen in de beginnerscursus */
+  rounds.forEach(R=>{ const keep=R.q.map((x,i)=>i).filter(i=>!R.q[i].warmUp), map={}; keep.forEach((i,j)=>map[i]=j); R.q=keep.map(i=>R.q[i]);
+    R.q.forEach(x=>{ if(x.pairIds){ const rk=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[map[k],v])); x.pairIds=x.pairIds.map(i=>map[i]); x.pairL=rk(x.pairL); x.pairR=rk(x.pairR); } }); });
   const A=n=>Array(n).fill('abc');
-  FMT_T.ki={0:{q:[...A(4),'pair'],b:A(4),qtap:{},btap:{}},1:{q:[...A(6),'pair'],b:A(4),qtap:{},btap:{}},2:{q:[...A(6),'pair'],b:A(4),qtap:{},btap:{}},3:{q:[...A(6),'pair'],b:A(4),qtap:{},btap:{}},4:{q:[...A(6),'pair'],b:A(4),qtap:{},btap:{}}};
+  FMT_T.ki={0:{q:[...A(4),'pair'],b:A(4),qtap:{},btap:{}},1:{q:[...A(5),'pair'],b:A(4),qtap:{},btap:{}},2:{q:[...A(5),'pair'],b:A(4),qtap:{},btap:{}},3:{q:[...A(5),'pair'],b:A(4),qtap:{},btap:{}},4:{q:[...A(5),'pair'],b:A(4),qtap:{},btap:{}}};
   Object.assign(BIGPINS,{
     'ki|ki_george':{0:{x:72,y:20,l:''},1:{x:58,y:82,l:''},2:{x:22,y:93,l:''},3:{x:42,y:4,l:''}},
     'ki|ki_moulin':{0:{x:93,y:52,l:''},1:{x:32,y:30,l:''},2:{x:14,y:82,l:''}},
