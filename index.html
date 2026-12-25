@@ -20633,7 +20633,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212175';
+const BUILD='202612212180';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -24438,7 +24438,7 @@ try{ (function(){
     {d:'Onderaan ligt een rij munten en twee grote penningen.',q:'Wat vertellen die?',opts:['Geld en roem neem je niet mee als je sterft','De schilder was erg rijk','Dit was de prijs van het schilderij'],c:0,e:'<b>Munten</b> en <b>penningen</b>: rijkdom en eer. Naast de schedel zeggen ze: je kunt er niets mee als je dood bent.'},
     {d:'<b>Afsluiter:</b> een schedel, een zeepbel, een tulp en geld, in een stenen nis.',q:'Welk begrip uit deze les past het best?',opts:['Vanitas','Genrestuk','Embleem'],c:0,e:'Een <b>vanitas</b>: alles is ijdelheid en vergaat. De schedel zegt het hardop: <i>memento mori</i>.'}]};
   const R0={title:'Les 1 — Vijf begrippen',sub:'Attribuut, allegorie, vanitas, genrestuk en embleem',q:L0,big:BG};
-  let ET=null; try{ const P=TRACKS.pb&&TRACKS.pb.rounds[TRACKS.pb.rounds.length-1]; if(P&&P.big&&!(P.q||[]).length) ET={title:'Slotopdracht — Zie het zelf',sub:'Daarna de meesterproef',q:[],big:JSON.parse(JSON.stringify(P.big))}; }catch(e){}
+  let ET=null; try{ const P=TRACKS.pb&&TRACKS.pb.rounds[TRACKS.pb.rounds.length-1]; if(P&&P.big&&!(P.q||[]).length) ET={title:'Eindtoets — Zie het zelf',sub:'Deel 1 van de eindtoets; daarna symbolen op schilderijen die je nog niet kent',q:[],big:JSON.parse(JSON.stringify(P.big))}; }catch(e){}
   const n0=B.rounds.length;
   B.rounds.forEach((R,i)=>{ if(R.title) R.title=R.title.replace(/^Les \d+/,'Les '+(i+2)); });
   B.rounds.unshift(R0); if(ET) B.rounds.push(ET);
@@ -24457,7 +24457,7 @@ try{ (function(){
   try{ const sw=a=>{ const i=a.indexOf('pb'); if(i>=0){ if(a.includes('basis')) a.splice(a.indexOf('basis'),1); a[a.indexOf('pb')]='basis'; } };
     sw(DEEL_CHAIN); const G=ROUTE_GROUPS.find(g=>g.id==='symb'); if(G) sw(G.tr); try{ sw(ROUTE[1].tr); }catch(e){} sw(TRACK_ORDER); const bi=TRACK_ORDER.indexOf('basis'); if(bi>=0){ TRACK_ORDER.splice(bi,1); TRACK_ORDER.splice(TRACK_ORDER.indexOf('ki')+1,0,'basis'); } }catch(e){ console.error('sb chain',e); }
   Object.assign(B,{name:'Deel 1 — De basis',eyebrow:'Deel 1 · De basis',title:'Deel 1: De basis',
-    desc:'Eerst vijf begrippen: attribuut, allegorie, vanitas, genrestuk en embleem. Daarna vier lessen met <b>7 opdrachten en een meesterwerk</b>, en een slotopdracht. Tot slot de <b>meesterproef</b>: symbolen uit dit deel op schilderijen die je nog niet kent. Met 8 van de 10 goed open je Deel 2.'});
+    desc:'Eerst vijf begrippen: attribuut, allegorie, vanitas, genrestuk en embleem. Daarna de vier oorspronkelijke lessen met <b>7 opdrachten en een meesterwerk</b>. Tot slot de <b>eindtoets</b>: eerst zoek en tik je wat er misgaat in een schilderij van Jan Steen, daarna herken je de symbolen uit dit deel op schilderijen die je nog niet kent. Met 8 van de 10 goed open je Deel 2.'});
   try{ SHORT.basis='Deel 1: De basis'; }catch(e){}
   /* voortgang meeschuiven (eenmalig) */
   window.sbMig=function(){ try{ if(typeof st==='undefined'||!st||st.migSb) return; const sh=O=>{ if(!O) return; const ks=Object.keys(O).filter(k=>/^\d+$/.test(k)).map(Number).sort((a,b)=>b-a); ks.forEach(k=>{ O[String(k+1)]=O[String(k)]; delete O[String(k)]; }); };
