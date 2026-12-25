@@ -20634,7 +20634,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212270';
+const BUILD='202612212280';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -24575,7 +24575,7 @@ try{ (function(){
  function lesTitle(t,r){ const R=TRACKS[t]&&TRACKS[t].rounds[r]; if(!R) return ''; return String(R.title||'').replace(/^(Les \d+|Eindtoets)\s*—\s*/,'').replace(/^Eindtoets:\s*/,''); }
  const ico2={spot:'🖼️',ssp:'🔍',rv:'↻'};
  function newHub(){
-  let N=nextStep(); try{ if(TRACKS.ki){ const KR=TRACKS.ki.rounds, kr=KR.findIndex((x,i)=>!x.soon&&!roundComplete(i,'ki')); if(kr>=0){ const started=KR.some((x,i)=>Object.keys((st.results||{})[K(i,'ki')]||{}).length); N={lbl:started?'Ga verder':'Begin hier',t:'Kunst voor beginners',s:'Les '+(kr+1),img:(KR[kr].big&&KR[kr].big.img)||'ki_hydria',fn:"kiStart('home')"}; } } }catch(e){}
+  let N=nextStep(); try{ if(TRACKS.ki){ const KR=TRACKS.ki.rounds, kr=KR.findIndex((x,i)=>!x.soon&&!roundComplete(i,'ki')); const other=Object.keys(st.results||{}).some(k=>!/^ki:/.test(k)&&Object.keys(st.results[k]||{}).length); if(kr>=0&&((st.unl&&st.unl.ki)||!other)){ const started=KR.some((x,i)=>Object.keys((st.results||{})[K(i,'ki')]||{}).length); N={lbl:started?'Ga verder':'Begin hier',t:'Kunst voor beginners',s:'Les '+(kr+1),img:(KR[kr].big&&KR[kr].big.img)||'ki_hydria',fn:"kiStart('home')"}; } } }catch(e){}
   const W=where(N), t=W.t, r=W.r; const RS=(TRACKS[t]&&TRACKS[t].rounds)||[]; const vis=RS.filter(x=>!x.soon);
   const alive=st.dqLast===dqDay()||st.dqLast===dqPrevDay(dqDay()), streak=alive?(st.dqStreak||0):0;
   const lesDone=lessonsToday()>=1, dqd=dqDone(), S=!lesDone?1:!dqd?2:3;
@@ -24598,12 +24598,12 @@ try{ (function(){
     hero=`<div class="nh-hero"><div class="nh-done"><div class="nh-big">✓</div><h2 class="nh-h" style="margin-bottom:4px">Klaar voor vandaag</h2><p class="nh-next" style="margin:0 0 14px">Les en dagquiz gedaan${streak?` · 🔥 ${streak} ${streak===1?'dag':'dagen'} op rij`:''}</p>${r!=null?stepper(t,r):''}
      ${r!=null?`<p class="nh-meta" style="text-align:center">Morgen: ${isET?'de eindtoets':'les '+lesN+' · '+lt}</p>`:''}<button class="nh-sec" onclick="${N.fn}">Toch nog een les doen</button></div></div>`; }
   // Jouw reis
-  const chain=['ki',...DEEL_CHAIN].filter(x=>TRACKS[x]); let trip=[];
+  const kiAll=(TRACKS.ki?TRACKS.ki.rounds:[]).filter(y=>!y.soon); const kiDone=kiAll.length&&kiAll.every(y=>roundComplete(TRACKS.ki.rounds.indexOf(y),'ki')); const chain=[...((kiDone||t==='ki')?['ki']:[]),...DEEL_CHAIN].filter(x=>TRACKS[x]); let trip=[];
   const k=chain.indexOf(t); if(k>=0) trip=chain.slice(Math.max(0,k-1),k+2); else trip=[t];
   const tdone=x=>{ const R=(TRACKS[x].rounds||[]).filter(y=>!y.soon); return R.length&&R.every(y=>roundComplete(TRACKS[x].rounds.indexOf(y),x)); };
   const tripH=trip.map(x=>{ const cur=x===t, d=!cur&&tdone(x), Tx=TRACKS[x], R=(Tx.rounds||[]).filter(y=>!y.soon&&y.num!=='🏁'&&!/^Eindtoets/.test(y.title||'')), nd=R.filter(y=>roundComplete(Tx.rounds.indexOf(y),x)).length;
     const bi=(Tx.rounds.find(y=>y.big&&y.big.img)||{}).big; const ic=cur&&bi?`<img src="${P(bi.img)}" alt="">`:d?'✓':(chain.indexOf(x)<k?'○':'🔒');
-    const sub=cur?`Hier ben je nu · ${nd} van ${R.length} lessen`:d?'Afgerond':(chain.indexOf(x)>k?`Gaat open na ${esc(nm(t))}`:`${nd} van ${R.length} lessen`);
+    const sub=cur?`Hier ben je nu · ${nd} van ${R.length} lessen`:d?(x==='ki'?'Afgerond · badge Kunstkijker':'Afgerond'):(chain.indexOf(x)>k?`Gaat open na ${esc(nm(t))}`:`${nd} van ${R.length} lessen`);
     const fn=cur?N.fn:d||chain.indexOf(x)<k?`setTrack('${x}');paths&&paths()`:'openCourse()';
     return `<button class="nh-tr ${cur?'cur':''}" onclick="${fn}"><span class="nh-ti ${d?'d':''}">${ic}</span><span class="tx"><b>${esc(nm(x))}</b><small>${sub}</small></span><span class="go">›</span></button>`; }).join('');
   const kvImg=(()=>{ try{ const kk=T.im[0]; let n=0; const f=()=>{ const el=document.querySelector('.nh-dc.kv img'); if(!el) return; const u=symImg(kk); if(!isBlank(u)){ el.src=u; return; } if(n++<30) setTimeout(f,300); }; setTimeout(f,300); return symImg(kk); }catch(e){ return ''; } })();
