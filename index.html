@@ -20634,7 +20634,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212245';
+const BUILD='202612212255';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -24536,5 +24536,95 @@ try{ (function(){
  const _wa=warmAns; window.warmAns=warmAns=function(j){ const Q=SWQ&&SWQ.qs[SWQ.k]; if(!Q||!Q.cat) return _wa.apply(this,arguments); if(Q.a!==null) return; Q.a=j; try{ sfx(j===Q.c?'correct':'wrong'); }catch(e){} if(j===Q.c) try{ xpAdd(2,'opwarmen'); }catch(e){} warmView(); setTimeout(()=>{ const f=document.getElementById('fb'); f&&f.scrollIntoView({behavior:'smooth',block:'center'}); },60); };
 })(); }catch(e){ console.error('warmcat',e); }
 </script>
+<script>/* NIEUW STARTSCHERM (Mix 2, drie situaties door de dag) */
+try{ (function(){
+ const css=`.nh{max-width:560px;margin:0 auto;padding:14px 16px 120px}
+@media(min-width:900px){.nh-top .hb-mark{visibility:hidden}}.nh-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}.nh-top .hb-mark{flex:1}
+.nh-streak{font-size:.82rem;color:var(--gold);font-weight:600;white-space:nowrap}
+.nh-me{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--panel);padding:0;overflow:hidden;cursor:pointer}.nh-me svg{width:100%;height:100%}
+.nh-say{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px}.nh-av{width:44px;height:44px;flex:none;border-radius:50%;overflow:hidden;background:var(--panel2)}.nh-av svg{width:100%;height:100%}
+.nh-bub{background:#f4ecd8;color:#1d2238;border-radius:4px 16px 16px 16px;padding:10px 13px;font-size:.92rem;line-height:1.4}
+.nh-hero{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--panel);margin:0 0 22px}
+.nh-img{position:relative;display:block;width:100%;height:178px;padding:0;border:0;background:#000;cursor:pointer}.nh-img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.nh-tag{position:absolute;left:12px;top:12px;background:rgba(10,14,28,.78);backdrop-filter:blur(6px);color:var(--ink);border-radius:20px;padding:5px 11px;font-size:.78rem;font-weight:600}.nh-tag i{font-style:normal;color:var(--gold)}
+.nh-in{padding:12px 16px 16px}
+.nh-step{display:flex;align-items:center;margin:2px 0 12px}.nh-step span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:700;border:1.5px solid var(--line);color:var(--muted)}
+.nh-step span.d{background:var(--ok);border-color:var(--ok);color:#10261d}.nh-step span.c{background:var(--gold);border-color:var(--gold);color:#1a1d2a;width:30px;height:30px;font-size:.85rem;box-shadow:0 0 0 4px rgba(210,174,98,.18)}.nh-step span.f{border-radius:7px}
+.nh-step i{flex:1;height:2px;background:var(--line);min-width:6px}.nh-step i.d{background:var(--ok)}
+.nh-meta{font-size:.8rem;color:var(--gold);font-weight:600;margin:0 0 4px}.nh-ok{font-size:.85rem;color:var(--ok);font-weight:600;margin:0 0 6px;display:flex;align-items:center;gap:6px}
+.nh-h{font-family:var(--serif);font-size:1.6rem;line-height:1.15;margin:0 0 12px;color:var(--ink);font-weight:500}
+.nh-cta{display:block;width:100%;background:linear-gradient(180deg,#e6c681,#c9a24e);color:#1a1d2a;border:0;border-radius:24px;padding:13px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+.nh-next{text-align:center;font-size:.8rem;color:var(--muted);margin:9px 0 0}.nh-sec{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:.85rem;cursor:pointer;display:block;margin:10px auto 0}
+.nh-done{text-align:center;padding:20px 16px 18px}.nh-big{width:58px;height:58px;border-radius:50%;background:var(--ok);color:#10261d;display:grid;place-items:center;font-size:1.8rem;margin:0 auto 8px;font-weight:700}
+.nh-h2{font-family:var(--serif);font-size:1.35rem;font-weight:500;margin:0 0 10px;display:flex;align-items:baseline;justify-content:space-between}.nh-h2 small{font-family:inherit;font-size:.78rem;color:var(--muted)}
+.nh-trip{display:grid;gap:8px;margin:0 0 22px}
+.nh-tr{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:var(--panel);border:1px solid transparent;border-radius:14px;padding:9px 12px;color:inherit;font:inherit;cursor:pointer}
+.nh-tr.cur{border-color:var(--gold)}.nh-tr b{display:block;font-size:.92rem}.nh-tr small{color:var(--muted);font-size:.78rem}.nh-tr .tx{flex:1;min-width:0}.nh-tr .go{color:var(--muted)}
+.nh-ti{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;overflow:hidden;border:1.5px solid var(--line);color:var(--muted);font-size:.85rem}.nh-ti.d{background:var(--ok);border-color:var(--ok);color:#10261d}.nh-ti img{width:100%;height:100%;object-fit:cover}.nh-tr.cur .nh-ti{border-radius:8px;border:0}
+.nh-disc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 22px}
+.nh-dc{position:relative;height:128px;border-radius:14px;overflow:hidden;border:0;padding:0;cursor:pointer;background:#000;text-align:left;color:#fff;font:inherit}.nh-dc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nh-dc span{position:absolute;inset:auto 0 0 0;padding:28px 10px 9px;background:linear-gradient(transparent,rgba(5,8,18,.92))}.nh-dc b{display:block;font-size:.92rem;line-height:1.15}.nh-dc small{font-size:.74rem;opacity:.85;display:block;line-height:1.2;margin-top:2px}.nh-dc i{position:absolute;top:8px;right:8px;background:var(--ok);color:#10261d;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.8rem}
+.nh-pr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 22px}
+.nh-pt{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center;color:inherit;font:inherit;cursor:pointer}.nh-pt.done{opacity:.6}.nh-pt .ic{color:var(--gold);font-size:1.2rem;display:block;margin-bottom:4px}.nh-pt b{display:block;font-size:.82rem}.nh-pt small{display:block;color:var(--muted);font-size:.72rem;margin-top:2px}
+.nh-mini{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.nh-mini button{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:7px 13px;color:inherit;font:inherit;font-size:.82rem;cursor:pointer}`;
+ const se=document.createElement('style'); se.textContent=css; document.head.appendChild(se);
+ const nm=x=>{ const T=TRACKS[x]; return T?(SHORT[x]||T.title):x; };
+ function where(N){ let m=/setTrack\('([^']+)'\);openRound\((\d+)\)/.exec(N.fn||''); if(m) return {t:m[1],r:+m[2]}; m=/go\((\d+),.*'([^']+)'\)/.exec(N.fn||''); if(m) return {t:m[2],r:+m[1]}; if(/startIntro|kiStart/.test(N.fn||'')) return {t:'ki',r:0}; return {t:st.t,r:null}; }
+ function stepper(t,cur,allDone){ const RS=(TRACKS[t]&&TRACKS[t].rounds||[]).map((R,i)=>({R,i})).filter(x=>!x.R.soon); if(!RS.length||RS.length>12) return ''; let h='';
+   RS.forEach((x,j)=>{ const d=roundComplete(x.i,t), c=!allDone&&x.i===cur, fl=x.R.num==='🏁'||/^Eindtoets/.test(x.R.title||''); if(j) h+=`<i class="${d?'d':''}"></i>`; h+=`<span class="${d?'d':c?'c':''}${fl&&!d&&!c?' f':''}">${d?'✓':fl?'⚑':j+1}</span>`; }); return `<div class="nh-step">${h}</div>`; }
+ function lesTitle(t,r){ const R=TRACKS[t]&&TRACKS[t].rounds[r]; if(!R) return ''; return String(R.title||'').replace(/^(Les \d+|Eindtoets)\s*—\s*/,'').replace(/^Eindtoets:\s*/,''); }
+ const ico2={spot:'🖼️',ssp:'🔍',rv:'↻'};
+ function newHub(){
+  const N=nextStep(), W=where(N), t=W.t, r=W.r; const RS=(TRACKS[t]&&TRACKS[t].rounds)||[]; const vis=RS.filter(x=>!x.soon);
+  const alive=st.dqLast===dqDay()||st.dqLast===dqPrevDay(dqDay()), streak=alive?(st.dqStreak||0):0;
+  const lesDone=lessonsToday()>=1, dqd=dqDone(), S=!lesDone?1:!dqd?2:3;
+  const T=kvdToday(), kd=T.K.ans!==undefined; try{ symLoadChunk(T.chunk); }catch(e){}
+  const SP=spotDay(), SS=sspDay(), rvd=rvDone(), rvn=rvReady(), ch=st.chests||0;
+  const oz=(typeof ozToday==='function')?ozToday():null, I=oz&&ING[oz], ozd=!!(oz&&st.ing&&st.ing._d===dqDay()&&st.ing[oz]);
+  const isF=x=>x&&(x.num==='🏁'||/^Eindtoets/.test(x.title||'')); const nLes=vis.filter(x=>!isF(x)).length; const lesN=r!=null?vis.indexOf(RS[r])+1:0, lt=r!=null?lesTitle(t,r):(N.s||''); const isET=r!=null&&(RS[r].num==='🏁'||/^Eindtoets/.test(RS[r].title||''));
+  const name=st.name?', '+esc(st.name):'';
+  let say, hero;
+  const img=N.img?`<img src="${P(N.img)}" data-pk="${N.img}" alt="">`:'';
+  if(S===1){ const prev=r>0?lesTitle(t,r-1):''; say=prev?`Vorige keer: <b>${prev}</b>. Vandaag staat ${isET?'de <b>eindtoets</b>':'<b>les '+lesN+'</b>'} klaar. Klaar${name}?`:`Welkom${name}! Vandaag begin je met <b>${esc(nm(t))}</b>. Klaar?`;
+    hero=`<div class="nh-hero"><button class="nh-img" onclick="${N.fn}">${img}<span class="nh-tag">Je bent hier: <i>${esc(nm(t))}</i></span></button><div class="nh-in">${r!=null?stepper(t,r):''}
+     <p class="nh-meta">Stap 1 van vandaag${lesN?` · ${isET?'Eindtoets':'Les '+lesN+' van '+nLes}`:''} · ca. 5 min</p><h2 class="nh-h">${lt||esc(N.t||'')}</h2>
+     <button class="nh-cta" onclick="${N.fn}">${isET?'Start de eindtoets':lesN?'Start les '+lesN:esc(N.lbl||'Start')}</button>${dqd?'':`<p class="nh-next">Daarna: de dagquiz (${DQ_N} vragen)</p>`}</div></div>`; }
+  else if(S===2){ say=`Goed gedaan${name}! Je les is af. Nog één ding voor vandaag: kijk of je onthoudt wat je eerder leerde.`;
+    hero=`<div class="nh-hero"><button class="nh-img" onclick="dqStart()"><img src="img/ki_wave.jpg" alt="" style="object-position:50% 50%"><span class="nh-tag">Stap 2 van 2 vandaag</span></button><div class="nh-in">
+     <p class="nh-ok">✓ Les van vandaag afgerond</p><p class="nh-meta">Dagquiz · ${DQ_N} vragen · ca. 2 min</p><h2 class="nh-h">${DQ_N} vragen over wat je al weet</h2>
+     <button class="nh-cta" onclick="dqStart()">Start de dagquiz</button><p class="nh-next">Daarna is je dag compleet${streak?` en staat je reeks op ${streak+(st.dqLast===dqDay()?0:1)} dagen`:''}</p></div></div>`; }
+  else { say=`Klaar voor vandaag${name}! Morgen ${r!=null?(isET?'wacht de eindtoets':'wacht les '+lesN):'gaan we verder'}. Wil je nog iets doen? Kijk bij Oefenen.`;
+    hero=`<div class="nh-hero"><div class="nh-done"><div class="nh-big">✓</div><h2 class="nh-h" style="margin-bottom:4px">Klaar voor vandaag</h2><p class="nh-next" style="margin:0 0 14px">Les en dagquiz gedaan${streak?` · 🔥 ${streak} ${streak===1?'dag':'dagen'} op rij`:''}</p>${r!=null?stepper(t,r):''}
+     ${r!=null?`<p class="nh-meta" style="text-align:center">Morgen: ${isET?'de eindtoets':'les '+lesN+' · '+lt}</p>`:''}<button class="nh-sec" onclick="${N.fn}">Toch nog een les doen</button></div></div>`; }
+  // Jouw reis
+  const chain=['ki',...DEEL_CHAIN].filter(x=>TRACKS[x]); let trip=[];
+  const k=chain.indexOf(t); if(k>=0) trip=chain.slice(Math.max(0,k-1),k+2); else trip=[t];
+  const tdone=x=>{ const R=(TRACKS[x].rounds||[]).filter(y=>!y.soon); return R.length&&R.every(y=>roundComplete(TRACKS[x].rounds.indexOf(y),x)); };
+  const tripH=trip.map(x=>{ const cur=x===t, d=!cur&&tdone(x), Tx=TRACKS[x], R=(Tx.rounds||[]).filter(y=>!y.soon&&y.num!=='🏁'&&!/^Eindtoets/.test(y.title||'')), nd=R.filter(y=>roundComplete(Tx.rounds.indexOf(y),x)).length;
+    const bi=(Tx.rounds.find(y=>y.big&&y.big.img)||{}).big; const ic=cur&&bi?`<img src="${P(bi.img)}" alt="">`:d?'✓':(chain.indexOf(x)<k?'○':'🔒');
+    const sub=cur?`Hier ben je nu · ${nd} van ${R.length} lessen`:d?'Afgerond':(chain.indexOf(x)>k?`Gaat open na ${esc(nm(t))}`:`${nd} van ${R.length} lessen`);
+    const fn=cur?N.fn:d||chain.indexOf(x)<k?`setTrack('${x}');paths&&paths()`:'openCourse()';
+    return `<button class="nh-tr ${cur?'cur':''}" onclick="${fn}"><span class="nh-ti ${d?'d':''}">${ic}</span><span class="tx"><b>${esc(nm(x))}</b><small>${sub}</small></span><span class="go">›</span></button>`; }).join('');
+  const kvImg=(()=>{ try{ const kk=T.im[0]; let n=0; const f=()=>{ const el=document.querySelector('.nh-dc.kv img'); if(!el) return; const u=symImg(kk); if(!isBlank(u)){ el.src=u; return; } if(n++<30) setTimeout(f,300); }; setTimeout(f,300); return symImg(kk); }catch(e){ return ''; } })();
+  const disc=`<div class="nh-disc"><button class="nh-dc kv" onclick="kvdView()"><img src="${kvImg}" alt="">${kd?'<i>✓</i>':''}<span><b>Kunstwerk van de dag</b><small>${kd?'Bekeken':'Eén werk, één verhaal'}</small></span></button>${I?`<button class="nh-dc" onclick="ingOpen('${oz}')"><img src="${P(I.img)}" alt="">${ozd?'<i>✓</i>':''}<span><b>Ontdek</b><small>${esc(I.t)} · ${I.dur||'2 min'}</small></span></button>`:`<button class="nh-dc" onclick="storiesView()"><img src="${P('b3')}" alt=""><span><b>Verhalen</b><small>Achter de schilderijen</small></span></button>`}</div>`;
+  const pt=(ic,t1,sub,done,fn)=>`<button class="nh-pt ${done?'done':''}" onclick="${fn}"><span class="ic">${ic}</span><b>${t1}</b><small>${sub}</small></button>`;
+  const prac=`<div class="nh-pr">${pt(ico2.spot,'Stijlspotter',SP.done?`${SP.score}/${SPOT_N} vandaag`:'Welke stijl?',SP.done,'spotStart()')}${pt(ico2.ssp,'Symboolspotter',SS.done?`${SS.score}/${SSP_N} vandaag`:'Wat betekent het?',SS.done,'sspStart()')}${pt(ico2.rv,'Herhaalronde',rvd?'Klaar vandaag':rvn?rvn+' kaarten':'Na je eerste les',rvd,rvn||rvd?'rvStart()':'paths()')}</div>`;
+  const extra=[]; if(ch) extra.push(`<button onclick="chestOpen()">🎁 ${ch} ${ch===1?'kistje':'kistjes'} openen</button>`); if(LATER&&LATER.length) extra.push(`<button onclick="notiNext(this)">🔔 ${LATER.length} nieuw</button>`); extra.push(`<button onclick="oracleView()">Vraag het Laura</button>`);
+  const secTrip=`<h2 class="nh-h2">Jouw reis</h2><div class="nh-trip">${tripH}</div>`, secDisc=`<h2 class="nh-h2">Ontdekken</h2>${disc}`, secPrac=`<h2 class="nh-h2">Oefenen <small>wanneer je wilt</small></h2>${prac}`;
+  $(`<div class="nh">
+   <div class="nh-top"><div class="hb-mark">Kunst met <i>Laura</i></div>${streak?`<span class="nh-streak">🔥 ${streak} ${streak===1?'dag':'dagen'} op rij</span>`:''}<button class="hx-aa" onclick="soundPanel()" aria-label="Geluid en leesgemak">Aa</button></div>
+   <div class="nh-say"><span class="nh-av">${lauraSVG(0,true)}</span><div class="nh-bub">${say}</div></div>
+   ${(()=>{ try{ return momentCard(); }catch(e){ return ''; } })()}
+   ${hero}
+   ${S===3?secPrac+secDisc+secTrip:S===2?secTrip+secDisc+secPrac:secTrip+secDisc+secPrac}
+   <div class="nh-mini">${extra.join('')}</div>
+  </div>`);
+ }
+ const _hN=hub; window.hub=hub=function(...a){ try{ if(!st.oldHub&&!st.simpleHub){ st.goalHit=st.goalHit||{}; st.goalHit[dqDay()]=1; } }catch(e){} const r=_hN.apply(this,a); try{ if(st.simpleHub||st.oldHub) return r; document.querySelectorAll('.ht-wrap').forEach(x=>x.remove()); newHub(); }catch(e){ console.error('newHub',e); } return r; };
+ try{ const q=new URLSearchParams(location.search); if(q.get('start')==='oud'){ st.oldHub=1; save(); } if(q.get('start')==='nieuw'){ st.oldHub=0; save(); } }catch(e){}
+ window.newHub=newHub; { const _ht=hubTour; window.hubTour=hubTour=function(){ if(st.oldHub||st.simpleHub) return _ht.apply(this,arguments); }; }
+})(); }catch(e){ console.error('nh',e); }
+</script>
 </body>
+
 </html>
