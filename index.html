@@ -20634,7 +20634,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212225';
+const BUILD='202612212230';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -24394,7 +24394,7 @@ try{ (function(){
   FMT_T.ki={0:{q:[...A(4),'pair'],b:A(4),qtap:{},btap:{}},1:{q:[...A(4),'pair'],b:A(4),qtap:{},btap:{}},2:{q:[...A(4),'pair'],b:A(4),qtap:{},btap:{}},3:{q:[...A(4),'pair'],b:A(4),qtap:{},btap:{}},4:{q:[...A(6),'pair'],b:A(4),qtap:{},btap:{}}};
   Object.assign(BIGPINS,{
     'ki|ki_george':{0:{x:72,y:20,l:''},1:{x:58,y:82,l:''},2:{x:22,y:93,l:''},3:{x:42,y:4,l:''}},
-    'ki|ki_concert':{0:{x:7,y:22,l:''},1:{x:32,y:45,l:''},2:{x:85,y:62,l:''},3:{x:30,y:80,l:''}},
+    'ki|ki_concert':{0:{x:13,y:30,l:''},1:{x:32,y:45,l:''},2:{x:85,y:62,l:''},3:{x:30,y:80,l:''}},
     'ki|ki_collier':{0:{x:12,y:30,l:''},1:{x:93,y:35,l:''},2:{x:30,y:10,l:''}},
     'ki|ki_rubens':{0:{x:60,y:55,l:''},1:{x:20,y:70,l:''},2:{x:88,y:85,l:''}},
     'ki|ki_aquarium':{0:{x:80,y:22,l:''},1:{x:24,y:32,l:''}}});
@@ -24471,7 +24471,7 @@ try{ (function(){
   try{ const add={}; Object.keys(GROUND).forEach(k=>{ const m=/^basis\|(\d+)$/.exec(k); if(m){ add['basis|'+(+m[1]+1)]=GROUND[k]; delete GROUND[k]; } }); Object.assign(GROUND,add); }catch(e){}
   try{ BIGPINS['basis|b4']={0:{x:46,y:76,l:''},1:{x:19,y:80,l:''},2:{x:60,y:76,l:''},3:{x:5,y:41,l:''},4:{x:81,y:88,l:''}}; }catch(e){}
   try{ const SK=SYMB.find(x=>x.n==='Sleutels'); if(SK) SK.i=SK.i.filter(x=>!['s298','s299','s300'].includes(x[0])); Object.assign(SYMPIN,{s297:{x:43,y:76},s145:{x:18,y:22},s146:{x:97,y:52},s147:{x:86,y:82}}); }catch(e){ console.error('sym',e); }
-  try{ if(ET) BIGPINS['basis|'+ET.big.img]=Object.assign({},BIGPINS['pb|'+ET.big.img]||{}); BIGPINS['basis|bs_batoni']={0:{x:35,y:20,l:''},1:{x:52,y:24,l:''},2:{x:28,y:63,l:''}}; }catch(e){}
+  try{ if(ET) BIGPINS['basis|'+ET.big.img]=Object.assign({},BIGPINS['pb|'+ET.big.img]||{}); BIGPINS['basis|bs_batoni']={0:null,1:{x:52,y:24,l:''},2:{x:28,y:63,l:''}}; }catch(e){}
   /* deel 1 van Symboliek = de basis */
   try{ const sw=a=>{ const i=a.indexOf('pb'); if(i>=0){ if(a.includes('basis')) a.splice(a.indexOf('basis'),1); a[a.indexOf('pb')]='basis'; } };
     sw(DEEL_CHAIN); const G=ROUTE_GROUPS.find(g=>g.id==='symb'); if(G) sw(G.tr); try{ sw(ROUTE[1].tr); }catch(e){} sw(TRACK_ORDER); const bi=TRACK_ORDER.indexOf('basis'); if(bi>=0){ TRACK_ORDER.splice(bi,1); TRACK_ORDER.splice(TRACK_ORDER.indexOf('ki')+1,0,'basis'); } }catch(e){ console.error('sb chain',e); }
@@ -24492,6 +24492,13 @@ try{ (function(){
 <script>/* brede schilderijen: scroll automatisch naar het pijltje (Laura 25-12) */
 try{ (function(){ let T=null; const run=()=>{ document.querySelectorAll('.has-wide').forEach(b=>{ const p=b.querySelector('[class*="pin"]'); if(!p) return; const key=p.style.left+'|'+(b.querySelector('img')||{}).src; if(b.dataset.pinScr===key) return; const bx=b.getBoundingClientRect(), pr=p.getBoundingClientRect(); if(!bx.width) return; b.dataset.pinScr=key; b.scrollLeft+= (pr.left+pr.width/2)-(bx.left+bx.width/2); }); };
   new MutationObserver(()=>{ clearTimeout(T); T=setTimeout(run,250); }).observe(document.body,{childList:true,subtree:true}); })(); }catch(e){}
+</script>
+<script>/* pijlen opnieuw plaatsen als de afbeelding van maat verandert (lijst, iOS) */
+try{ (function(){ if(!window.ResizeObserver) return; const ro=new ResizeObserver(es=>{ es.forEach(e=>{ const w=e.target.closest('.ph-pinw'); if(w&&w.classList.contains('ld')) try{ pinPlace(w); }catch(_){} }); });
+ const seen=new WeakSet(); const scan=()=>document.querySelectorAll('.ph-pinw img').forEach(im=>{ if(seen.has(im)) return; seen.add(im); ro.observe(im); });
+ new MutationObserver(scan).observe(document.body,{childList:true,subtree:true}); scan();
+ window.addEventListener('resize',()=>document.querySelectorAll('.ph-pinw.ld').forEach(w=>{ try{ pinPlace(w); }catch(_){} }));
+})(); }catch(e){}
 </script>
 </body>
 </html>
