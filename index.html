@@ -20634,7 +20634,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212255';
+const BUILD='202612212260';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -24569,13 +24569,14 @@ try{ (function(){
 .nh-mini{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.nh-mini button{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:7px 13px;color:inherit;font:inherit;font-size:.82rem;cursor:pointer}`;
  const se=document.createElement('style'); se.textContent=css; document.head.appendChild(se);
  const nm=x=>{ const T=TRACKS[x]; return T?(SHORT[x]||T.title):x; };
- function where(N){ let m=/setTrack\('([^']+)'\);openRound\((\d+)\)/.exec(N.fn||''); if(m) return {t:m[1],r:+m[2]}; m=/go\((\d+),.*'([^']+)'\)/.exec(N.fn||''); if(m) return {t:m[2],r:+m[1]}; if(/startIntro|kiStart/.test(N.fn||'')) return {t:'ki',r:0}; return {t:st.t,r:null}; }
+ function where(N){ let m=/setTrack\('([^']+)'\);openRound\((\d+)\)/.exec(N.fn||''); if(m) return {t:m[1],r:+m[2]}; m=/go\((\d+),.*'([^']+)'\)/.exec(N.fn||''); if(m) return {t:m[2],r:+m[1]}; if(/startIntro|kiStart/.test(N.fn||'')){ const R=TRACKS.ki.rounds; const r=R.findIndex((x,i)=>!x.soon&&!roundComplete(i,'ki')); return {t:'ki',r:r<0?0:r}; } return {t:st.t,r:null}; }
  function stepper(t,cur,allDone){ const RS=(TRACKS[t]&&TRACKS[t].rounds||[]).map((R,i)=>({R,i})).filter(x=>!x.R.soon); if(!RS.length||RS.length>12) return ''; let h='';
    RS.forEach((x,j)=>{ const d=roundComplete(x.i,t), c=!allDone&&x.i===cur, fl=x.R.num==='🏁'||/^Eindtoets/.test(x.R.title||''); if(j) h+=`<i class="${d?'d':''}"></i>`; h+=`<span class="${d?'d':c?'c':''}${fl&&!d&&!c?' f':''}">${d?'✓':fl?'⚑':j+1}</span>`; }); return `<div class="nh-step">${h}</div>`; }
  function lesTitle(t,r){ const R=TRACKS[t]&&TRACKS[t].rounds[r]; if(!R) return ''; return String(R.title||'').replace(/^(Les \d+|Eindtoets)\s*—\s*/,'').replace(/^Eindtoets:\s*/,''); }
  const ico2={spot:'🖼️',ssp:'🔍',rv:'↻'};
  function newHub(){
-  const N=nextStep(), W=where(N), t=W.t, r=W.r; const RS=(TRACKS[t]&&TRACKS[t].rounds)||[]; const vis=RS.filter(x=>!x.soon);
+  let N=nextStep(); try{ if(TRACKS.ki){ const KR=TRACKS.ki.rounds, kr=KR.findIndex((x,i)=>!x.soon&&!roundComplete(i,'ki')); if(kr>=0){ const started=KR.some((x,i)=>Object.keys((st.results||{})[K(i,'ki')]||{}).length); N={lbl:started?'Ga verder':'Begin hier',t:'Kunst voor beginners',s:'Les '+(kr+1),img:(KR[kr].big&&KR[kr].big.img)||'ki_hydria',fn:"kiStart('home')"}; } } }catch(e){}
+  const W=where(N), t=W.t, r=W.r; const RS=(TRACKS[t]&&TRACKS[t].rounds)||[]; const vis=RS.filter(x=>!x.soon);
   const alive=st.dqLast===dqDay()||st.dqLast===dqPrevDay(dqDay()), streak=alive?(st.dqStreak||0):0;
   const lesDone=lessonsToday()>=1, dqd=dqDone(), S=!lesDone?1:!dqd?2:3;
   const T=kvdToday(), kd=T.K.ans!==undefined; try{ symLoadChunk(T.chunk); }catch(e){}
@@ -24622,7 +24623,7 @@ try{ (function(){
  }
  const _hN=hub; window.hub=hub=function(...a){ try{ if(!st.oldHub&&!st.simpleHub){ st.goalHit=st.goalHit||{}; st.goalHit[dqDay()]=1; } }catch(e){} const r=_hN.apply(this,a); try{ if(st.simpleHub||st.oldHub) return r; document.querySelectorAll('.ht-wrap').forEach(x=>x.remove()); newHub(); }catch(e){ console.error('newHub',e); } return r; };
  try{ const q=new URLSearchParams(location.search); if(q.get('start')==='oud'){ st.oldHub=1; save(); } if(q.get('start')==='nieuw'){ st.oldHub=0; save(); } }catch(e){}
- window.newHub=newHub; { const _ht=hubTour; window.hubTour=hubTour=function(){ if(st.oldHub||st.simpleHub) return _ht.apply(this,arguments); }; }
+ window.newHub=newHub; const kick=()=>{ try{ if(st.view==='start'&&!st.oldHub&&!st.simpleHub&&!document.querySelector('#app .nh')&&document.querySelector('#app .hd')) hub(); }catch(e){} }; kick(); setTimeout(kick,0); setTimeout(kick,600); document.addEventListener('DOMContentLoaded',kick); { const _ht=hubTour; window.hubTour=hubTour=function(){ if(st.oldHub||st.simpleHub) return _ht.apply(this,arguments); }; }
 })(); }catch(e){ console.error('nh',e); }
 </script>
 </body>
