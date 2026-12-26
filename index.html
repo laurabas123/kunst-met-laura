@@ -20640,7 +20640,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212395';
+const BUILD='202612212400';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -24806,6 +24806,40 @@ try{ (function(){
  setTimeout(guard,0); addEventListener('load',()=>setTimeout(guard,50));
  const _s=setTrack; setTrack=function(){ restore(); const r=_s.apply(this,arguments); try{ build(); guard(); }catch(e){ console.warn('wiw',e); } return r; }; window.setTrack=setTrack;
 }catch(e){ console.warn('wiw',e); } })();
+</script>
+<script>
+/* Openingsfilmpje: Laura neemt je mee door haar museum (ca. 30 sec), 26 dec */
+(function(){ try{
+ const OPEN={ id:'open_laura', mood:'renaissance', t:'Even mee door het museum', sub:'Laura neemt je mee', yrs:'', who:'laura', col:'#3a3050', secs:30, openFilm:1,
+  intro:'', outro:'',
+  chapters:[{ t:'Even mee door het museum', y:'Kunst met Laura', end:'', beats:[
+   {bg:'mus_hall', mus:'gavotte', wall:['P:b2','P:dy7','P:b3'], in:'laura', at:'c', s:'laura', x:'Hoi! Fijn dat je er bent. Kom, ik neem je even mee door mijn museum.'},
+   {art:'P:b2', t:'De Ambassadeurs', a:'Hans Holbein de Jonge', yr:'1533', x:'In bijna elk schilderij zit iets <b>verstopt</b>. Zie je die vreemde vlek op de vloer? Dat is een schedel.'},
+   {bg:'mus_ren', sfx:'steps', move:'laura', to:'l', wall:['P:dy7','P:s4b2','P:kg7a'], s:'laura', x:'Hier hangen de heiligen. Wie twee ogen op een steeltje draagt, is <b>Lucia</b>.'},
+   {bg:'mus_bar', sfx:'steps', move:'laura', to:'r', wall:['P:b3','P:gB','P:s4c3'], s:'laura', x:'En bij Jan Steen lach je eerst. Pas daarna snap je de <b>les</b>.'},
+   {s:'laura', x:'Elke dag een paar minuten kijken. Zo zie jij straks in het museum <b>wat anderen missen</b>.'},
+   {s:'laura', x:'Kom, we gaan verder waar je gebleven was!'}
+  ]}]};
+ window.OPENFILM=OPEN;
+ OPEN.pre='__open'; if(!PRE_LIST.some(x=>x.id==='open_laura')) PRE_LIST.push(OPEN);
+ { const _i=storyIntro; storyIntro=function(){ const r=_i.apply(this,arguments); try{ if(STQ&&STQ.id==='open_laura'){ const e=document.querySelector('.ch-card .eyebrow'); if(e) e.textContent='Openingsfilmpje · 30 seconden'; const b=document.querySelector('.s-ctrl .btn.primary'); if(b) b.textContent='Start ▶'; } }catch(e){} return r; }; }
+ let after=null;
+ { const _d=storyChapterDone; storyChapterDone=function(){ if(STQ&&STQ.id==='open_laura'){ st.openFilm=Date.now(); save(); try{ speakStop(); }catch(e){} try{ auLeave(); }catch(e){} const f=after; after=null; home(); if(f) setTimeout(f,600); return; } return _d.apply(this,arguments); }; }
+ /* loopt vanzelf door, als een filmpje */
+ let ofT=null; function ofAuto(){ clearInterval(ofT); let b=-1,t0=0,heard=false,endAt=0; ofT=setInterval(()=>{ try{ if(!STQ||STQ.id!=='open_laura'||st.view!=='story'){ clearInterval(ofT); return; } if(STQ.intro) return; const now=Date.now(); if(STQ.b!==b){ b=STQ.b; t0=now; heard=false; endAt=0; }
+   if(VOXSRC){ heard=true; endAt=0; return; } if(heard&&!endAt) endAt=now;
+   const words=String(cur_line()).replace(/<[^>]+>/g,'').split(/\s+/).length, need=heard?(now-endAt>900):(now-t0>1500+words*360);
+   if(need&&now-t0>1800){ b=-2; storyNext(); } }catch(e){} },300); }
+ window.openFilmPlay=function(){ document.querySelectorAll('.lb.of-ask').forEach(x=>x.remove()); storyPlay('open_laura',0); ofAuto(); };
+ window.openFilmAsk=function(then){ after=then||null; if(document.querySelector('.lb.of-ask')) return; const G=GUIDES.laura; const m=document.createElement('div'); m.className='lb gl-modal of-ask';
+  m.innerHTML=`<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${G.svg(0,false,true)}</div><div class="ob-bubble"><b>${st.name?'Hoi '+esc(st.name)+'!':'Hoi!'}</b> Loop je even mee door mijn museum? Het duurt maar 30 seconden.</div><div class="row" style="justify-content:center;gap:8px;margin-top:12px"><button class="btn primary big" onclick="openFilmPlay()">Kijk mee ▶</button><button class="btn" onclick="this.closest('.lb').remove();st.openFilm=Date.now();save();(window._ofAfter||function(){})()">Overslaan</button></div></div>`;
+  window._ofAfter=()=>{ const f=after; after=null; if(f) f(); };
+  m.onclick=()=>{}; document.body.appendChild(m); };
+ /* na lang wegblijven: eerst het filmpje, dan de welkom-terug-kist */
+ { const _w=welcomeChest; welcomeChest=function(away){ if(away>=7&&!document.querySelector('.lb.of-ask')){ return openFilmAsk(()=>_w(away)); } return _w.apply(this,arguments); }; }
+ /* iedereen krijgt het filmpje één keer aangeboden */
+ setTimeout(()=>{ try{ if(!st.openFilm&&st.onb&&['home','start','hub'].includes(st.view)&&!document.querySelector('.lb')) openFilmAsk(); }catch(e){} },5200);
+}catch(e){ console.warn('openfilm',e); } })();
 </script>
 </body>
 
