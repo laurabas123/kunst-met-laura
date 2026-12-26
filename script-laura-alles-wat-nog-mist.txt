@@ -3,7 +3,7 @@ Stem: Laura (je eigen gekloonde stem in ElevenLabs)
 
 Dit zijn alle zinnen die Laura in de app zegt, maar waar nog geen opname van is.
 Spreek de tekst precies in zoals hij hier staat. Namen en getallen die per speler wisselen, staan alleen in beeld en hoef je niet in te spreken.
-Bestandsnaam staat boven elke zin. Stuur me de mp3’s, dan zet ik ze in de app.
+Bestandsnaam staat boven elke zin. Bijgewerkt op 26 december 2026: zinnen bij onderdelen die uit de app zijn gehaald (niveau omhoog, halverwege-beloning, reeks-beloning en Jullie band groeit) zijn geschrapt. Stuur me de mp3’s, dan zet ik ze in de app.
 
 ==================================================
 A. VOORKENNISCURSUS STIJLEN HERKENNEN  (nieuw, 32 zinnen)
@@ -138,118 +138,116 @@ C. POP-UPS
 40. fingate.mp3   (alle lessen af, voor de eindtoets)
 Gefeliciteerd! Je hebt alle lessen van deze cursus afgerond. Nu volgt het laatste stuk: de eindtoets. Daarna ontvang je je badge.
 
-41. levelup.mp3   (een niveau hoger)
-Gefeliciteerd! Door al je speurwerk ben je een niveau hoger. Op naar het volgende!
 
-42. chestset.mp3   (een set van vier geheimen compleet)
+41. chestset.mp3   (een set van vier geheimen compleet)
 Je hebt alle vier de geheimen van deze set verzameld! Als beloning krijg je tweehonderd XP, een setbadge en een gegarandeerd episch kistje.
 
-43. weekchest.mp3   (alle weekopdrachten gehaald)
+42. weekchest.mp3   (alle weekopdrachten gehaald)
 Alle drie de weekopdrachten gehaald! Je krijgt de weekkist, met gegarandeerd minstens iets zeldzaams erin.
 
-44. askunlock.mp3   (verhaal helemaal uitgespeeld)
+43. askunlock.mp3   (verhaal helemaal uitgespeeld)
 Gefeliciteerd! Je hebt het hele verhaal uitgespeeld. Als beloning mag je nu al je vragen stellen: over het eten, de kunst, de roddels en meer.
 
-45. kennercel.mp3   (les van de basis af, extra les vrijgespeeld)
+44. kennercel.mp3   (les van de basis af, extra les vrijgespeeld)
 Gefeliciteerd! Je hebt weer een les van de basis afgerond. Om dit te vieren heb je een les Echte kunst kennen vrijgespeeld. Je leert er hoe je een echt meesterwerk herkent. Wil je die les nu spelen?
 
-46. kennerunlock.mp3   (basis en eindtoets af)
+45. kennerunlock.mp3   (basis en eindtoets af)
 Wat ben ik trots op je! Je hebt de basis én de eindtoets afgerond. Daarom krijg je van mij een cadeau: de hele module Goede kunst herkennen is vrijgespeeld. In vier lessen leer je wat een meesterwerk een meesterwerk maakt, en hoe je een echte Rembrandt onderscheidt van een kopie.
 
-47. symlocked.mp3   (symbolen oefenen nog op slot)
+46. symlocked.mp3   (symbolen oefenen nog op slot)
 Symbolen raden kan zodra je Deel 1, de basis, hebt afgerond. Dan ken je genoeg symbolen om het zelf te proberen!
 
-48. symintro.mp3   (eerste keer vrij oefenen)
+47. symintro.mp3   (eerste keer vrij oefenen)
 Zo werkt vrij oefenen. Je oefent in levels van tien symbolen. Level 1 heeft de symbolen die je het vaakst in schilderijen tegenkomt, zoals de schedel, de lelie en de duif. Hoe hoger het level, hoe zeldzamer de symbolen. Heb je er een fout, dan komt dat symbool later in het level terug, tot je ze allemaal goed hebt. Je speelt maximaal drie levels achter elkaar. Daarna is het vier uur pauze, zodat je hersenen het kunnen laten bezinken.
 
-49. sympause.mp3   (pauze bij vrij oefenen)
+48. sympause.mp3   (pauze bij vrij oefenen)
 Even pauze! Je hersenen onthouden het beter als je het laat bezinken. Straks kun je het volgende level spelen.
 
-50. partlock_first.mp3   (Deel 2 nog op slot)
+49. partlock_first.mp3   (Deel 2 nog op slot)
 Eerst deel 1. Rond les 1 tot en met 4 af. Dan verdien je je oorkonde, en gaat deel 2 de volgende ochtend open.
 
-51. partlock_tomorrow.mp3   (Deel 2 gaat morgen open)
+50. partlock_tomorrow.mp3   (Deel 2 gaat morgen open)
 Deel 2 gaat morgen om acht uur open. Een nachtje slapen helpt je hersenen om alles van deel 1 vast te houden. Tot morgen!
 
-52. goal.mp3   (afspraak met jezelf – staat nu nog uit)
+51. goal.mp3   (afspraak met jezelf – staat nu nog uit)
 Maak een afspraak met jezelf! Wie een vast moment kiest, houdt het veel makkelijker vol.
 
 ==================================================
 D. BELONINGEN EN FELICITATIES
 ==================================================
 
-53. half_laura.mp3   (halverwege een cursus)
-Je bent al halverwege deze cursus! Als beloning krijg je een meesterwerk voor je eigen museum.
 
-54. done_laura.mp3   (cursus voltooid)
+52. done_laura.mp3   (cursus voltooid)
 Wat een prestatie! Je hebt deze cursus helemaal afgerond. Dit verdient een plek aan de muur.
 
-55. done_basis.mp3   (De basis voltooid)
+53. done_basis.mp3   (De basis voltooid)
 Wat een prestatie! Je hebt de basis helemaal afgerond. Dit verdient een plek aan de muur. Maak nu de eindtoets: daarna wacht er nog een speciale beloning op je.
 
-56. strike_laura.mp3   (een lange reeks goede antwoorden)
-Zoveel symbolen op een rij! Daar hoort een echte prijs bij.
 
-57. unlock_story2_laura.mp3   (nieuw verhaal vrijgespeeld)
+54. unlock_story2_laura.mp3   (nieuw verhaal vrijgespeeld)
 Er staat een nieuw levensverhaal voor je klaar. Veel plezier!
 
-58. half_gala.mp3   (Laura in galajurk)
-Je bent al halverwege deze cursus! Als beloning krijg je een meesterwerk voor je eigen museum.
 
-59. done_gala.mp3   (Laura in galajurk)
+55. done_gala.mp3   (Laura in galajurk)
 Wat een prestatie! Je hebt deze cursus helemaal afgerond. Dit verdient een plek aan de muur.
 
-60. cheer_laura_0.mp3   (na een les)
+56. cheer_laura_0.mp3   (na een les)
 Applaus! Wat goed van je. Op naar de volgende les!
 
-61. cheer_laura_1.mp3   (na een les)
+57. cheer_laura_1.mp3   (na een les)
 Klap klap klap! Je begint echt als een kenner te kijken.
 
-62. cheer_laura_2.mp3   (na een les)
+58. cheer_laura_2.mp3   (na een les)
 Bravo! Weer een stap dichter bij de grote badge.
 
-63. cheer_laura_3.mp3   (na een les)
+59. cheer_laura_3.mp3   (na een les)
 Geweldig! Deze symbolen ontgaan je nooit meer.
 
-64. cheer_gala_0.mp3   (na een les, Laura in galajurk bij de museummodules)
+60. cheer_gala_0.mp3   (na een les, Laura in galajurk bij de museummodules)
 Applaus! Deze zalen ken je nu als je broekzak.
 
-65. cheer_gala_1.mp3   (na een les, Laura in galajurk bij de museummodules)
+61. cheer_gala_1.mp3   (na een les, Laura in galajurk bij de museummodules)
 Bravo! Je bent klaar voor een echt museumbezoek.
 
-66. cheer_gala_2.mp3   (na een les, Laura in galajurk bij de museummodules)
+62. cheer_gala_2.mp3   (na een les, Laura in galajurk bij de museummodules)
 Prachtig gedaan! Neem deze kennis mee naar het museum.
 
 ==================================================
 E. VERHALEN
 ==================================================
 
-67. slot_rubens.mp3   (einde verhaal Rubens)
+63. slot_rubens.mp3   (einde verhaal Rubens)
 Zijn huis in Antwerpen kun je nog bezoeken: het Rubenshuis. En zijn leerling Anthony van Dyck werd hofschilder in Engeland. Rubens’ invloed reikt dus tot ver over de grenzen.
 
-68. laura_graham_1.mp3   (De kinderen Graham: opening)
+64. laura_graham_1.mp3   (De kinderen Graham: opening)
 Mag ik je iets vertellen? Er is één schilderij dat alles voor mij veranderde. Ik laat het je zien, en dan mag jij eerst raden.
 
-69. laura_graham_2.mp3   (De kinderen Graham: de vraag)
+65. laura_graham_2.mp3   (De kinderen Graham: de vraag)
 Kijk naar de baby links: Thomas. Zijn grote zus houdt kersen boven hem, en hij reikt ernaar. Wat denk je dat de kersen betekenen?
 
-70. laura_graham_3.mp3   (De kinderen Graham: de uitleg na het antwoord)
+66. laura_graham_3.mp3   (De kinderen Graham: de uitleg na het antwoord)
 Kersen golden als de vrucht van het paradijs. En dat is precies het verdrietige geheim van dit schilderij: baby Thomas was al overleden toen Hogarth eraan werkte. Zijn ouders wilden hem toch op het portret, bij zijn broer en zussen. Kijk ook eens naar de klok linksboven: daarop staat een engeltje met een zeis en een zandloper, symbolen van de dood. Naast Thomas liggen anjers, bloemen voor een begrafenis.
 
-71. laura_graham_4.mp3   (De kinderen Graham: jouw verhaal)
+67. laura_graham_4.mp3   (De kinderen Graham: jouw verhaal)
 Ik was zestien en op schoolreis in Londen. In de National Gallery kregen we een rondleiding. Bij dit schilderij bleef de gids staan en vertelde het hele verhaal: dat het jongetje naar de kersen reikt, en dat hij nooit is opgegroeid. Dat is me altijd bijgebleven. Ik vond het zo mooi dat zijn ouders hem tóch op het portret lieten zetten. Een schilderij kon dus een verhaal vertellen dat je niet ziet, tot iemand je leert kijken. Vanaf dat moment wilde ik alle schilderijen kunnen lezen. Precies dat wil ik jou leren, met deze app.
 
 ==================================================
-J. JULLIE BAND GROEIT  (nieuw, 2 zinnen; vervangen de oude opnames bond_laura_1 en bond_laura_2)
-Laura deelt een geheim als je band met haar groeit. De naam van de speler staat alleen in beeld.
+F. NIEUW SINDS 19 DECEMBER
 ==================================================
 
-72. bond2_laura_1.mp3   (band: Leerling)
-Nu ik je onder mijn hoede heb, wil ik graag iets met je delen. Mijn kijktruc: begin bij de handen. Wat iemand vasthoudt of aanwijst, verraadt bijna altijd wie het is of wat het betekent.
+68. ki_welkom.mp3   (begin van Kunst voor beginners, Laura in galajurk)
+Welkom bij Kunst voor beginners! Ik heb mijn mooiste jurk aangetrokken. In vijf korte lessen leer je kijken: je hebt geen voorkennis nodig.
 
-73. bond2_laura_2.mp3   (band: Vertrouweling)
-Hoe langer we samen kijken, hoe meer ik je ga vertrouwen. Daarom vertel ik je nu iets wat niet iedereen weet. Mijn grootste geheim: lees een schilderij als een zin. Wie staat er, wat doet die, waarmee en waar? Met die vier vragen ontcijfer je bijna alles. En omdat je zo trouw met me meekijkt, geef ik je iets moois voor je museum.
+69. ki_klaar.mp3   (Kunst voor beginners uitgespeeld)
+Gefeliciteerd, je bent een Kunstkijker! Wat vond je het leukst? Kies je richting.
 
-Totaal: 73 zinnen.
+70. home_dagquiz.mp3   (startscherm, nadat je de les van vandaag hebt gedaan)
+Goed gedaan! Je les is af. Nog één ding voor vandaag: kijk of je onthoudt wat je eerder leerde.
 
-Niet in deze lijst: de stemmen van Catharina, Rembrandt en Zeus, en je verhaal over Thora van Loon-Egidius (dat staat nog niet in de app).
+71. home_klaar.mp3   (startscherm, les en dagquiz gedaan)
+Klaar voor vandaag! Wil je nog iets doen? Kijk dan bij Oefenen.
+
+72. opwarmen.mp3   (begin van het opwarmen voor een les)
+Even opwarmen! Twee korte vragen: eerst een symbool, dan de vraag wat voor soort kunstwerk je ziet.
+
+Totaal: 72 zinnen.
