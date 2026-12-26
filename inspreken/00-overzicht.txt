@@ -1,54 +1,125 @@
-Stemmen die nog ingesproken moeten worden
-Laura: 237 teksten (01-laura.txt)
-Verteller: 75 teksten (02-verteller.txt)
-Rembrandt: 29 teksten (03-rembrandt.txt)
-Catharina de’ Medici: 20 teksten (04-catharina-de-medici.txt)
-Leonardo da Vinci: 14 teksten (05-leonardo-da-vinci.txt)
-Caravaggio: 13 teksten (06-caravaggio.txt)
-Sandro Botticelli: 12 teksten (07-sandro-botticelli.txt)
-Zeus: 10 teksten (08-zeus.txt)
-Hildegard van Bingen: 8 teksten (09-hildegard-van-bingen.txt)
-Artemisia Gentileschi: 8 teksten (10-artemisia-gentileschi.txt)
-Judith Leyster: 8 teksten (11-judith-leyster.txt)
-Lodewijk XIV: 7 teksten (12-lodewijk-xiv.txt)
-Berthe Morisot: 7 teksten (13-berthe-morisot.txt)
-Christine de Pizan: 7 teksten (14-christine-de-pizan.txt)
-Vincent van Gogh: 6 teksten (15-vincent-van-gogh.txt)
-Galileo Galilei: 5 teksten (16-galileo-galilei.txt)
-Peter Paul Rubens: 5 teksten (17-peter-paul-rubens.txt)
-Cosimo de’ Medici: 4 teksten (18-cosimo-de-medici.txt)
-Hoveling: 3 teksten (19-hoveling.txt)
-Constantijn Huygens: 3 teksten (20-constantijn-huygens.txt)
-Theo van Gogh: 3 teksten (21-theo-van-gogh.txt)
-Girolamo Savonarola: 3 teksten (22-girolamo-savonarola.txt)
-Édouard Manet: 3 teksten (23-douard-manet.txt)
-Eugène Manet: 3 teksten (24-eug-ne-manet.txt)
-Frans Hals: 3 teksten (25-frans-hals.txt)
-Kardinaal Del Monte: 2 teksten (26-kardinaal-del-monte.txt)
-Grootmeester Wignacourt: 2 teksten (27-grootmeester-wignacourt.txt)
-Lorenzo de’ Medici: 2 teksten (28-lorenzo-de-medici.txt)
-Koning Karel I: 2 teksten (29-koning-karel-i.txt)
-Hera: 2 teksten (30-hera.txt)
-Broeder Volmar: 2 teksten (31-broeder-volmar.txt)
-Orazio Gentileschi: 2 teksten (32-orazio-gentileschi.txt)
-Edma Morisot: 2 teksten (33-edma-morisot.txt)
-Vrouwe Rede: 2 teksten (34-vrouwe-rede.txt)
-Jan Miense Molenaer: 2 teksten (35-jan-miense-molenaer.txt)
-Cesare Ripa: 2 teksten (36-cesare-ripa.txt)
-Michelangelo: 1 teksten (37-michelangelo.txt)
-Koning Frans I: 1 teksten (38-koning-frans-i.txt)
-Anna Maria Luisa de’ Medici: 1 teksten (39-anna-maria-luisa-de-medici.txt)
-Andrea del Verrocchio: 1 teksten (40-andrea-del-verrocchio.txt)
-Leonardo (20 jaar): 1 teksten (41-leonardo-20-jaar.txt)
-Ludovico Sforza: 1 teksten (42-ludovico-sforza.txt)
-Isabella Brant: 1 teksten (43-isabella-brant.txt)
-Hildegard (8 jaar): 1 teksten (44-hildegard-8-jaar.txt)
-Jutta van Sponheim: 1 teksten (45-jutta-van-sponheim.txt)
-Paus Eugenius III: 1 teksten (46-paus-eugenius-iii.txt)
-Richardis van Stade: 1 teksten (47-richardis-van-stade.txt)
-Fra Filippo Lippi: 1 teksten (48-fra-filippo-lippi.txt)
-Giuliano de’ Medici: 1 teksten (49-giuliano-de-medici.txt)
-Julie Manet: 1 teksten (50-julie-manet.txt)
-Tommaso da Pizzano: 1 teksten (51-tommaso-da-pizzano.txt)
-Koning Karel V: 1 teksten (52-koning-karel-v.txt)
-Lodewijk XIV (als de Zon): 1 teksten (53-lodewijk-xiv-als-de-zon.txt)
+STEMMEN DIE NOG INGESPROKEN MOETEN WORDEN – KUNST MET LAURA
+Bijgewerkt: 26 december 2026
+
+Zo werkt het in ElevenLabs:
+1. Open per personage het bestand hieronder.
+2. Kies in ElevenLabs eerst de stem (of via "Spreker toevoegen"). ElevenLabs kiest de stem niet zelf uit de tekst.
+   Neem de stem die je eerder voor dat personage gebruikte. Weet je niet meer welke? Kijk bij een oude opname in je Geschiedenis, of zoek in de Voice Library met de beschrijving hieronder.
+3. Plak de tekst van het bestand en genereer. Audiotags zoals [curious] staan er al in.
+4. Stuur me per personage één mp3, dan knip ik hem en zet ik hem in de app.
+
+01-laura.txt  –  Laura (213 teksten)
+   Stem: Gebruik je eigen stem "Laura Bas" (Mijn stemmen).
+
+02-verteller.txt  –  Verteller (75 teksten)
+   Stem: Nederlandse vertelstem, man, 40-55 jaar, warm, rustig en helder, zoals een documentaire. Zoekwoorden Voice Library: "Dutch male narrator warm calm documentary".
+
+03-rembrandt.txt  –  Rembrandt (52 teksten)
+   Stem: Nederlandse man, 50-60 jaar, wat schor en doorleefd, Hollands, nuchter met een glimlach. Zoekwoorden: "Dutch male old raspy storyteller".
+
+04-catharina-de-medici.txt  –  Catharina de’ Medici (51 teksten)
+   Stem: Vrouw, 40-50 jaar, statig, koel en gezaghebbend, licht Italiaans/Frans accent. Zoekwoorden: "female mature regal accent".
+
+05-caravaggio.txt  –  Caravaggio (30 teksten)
+   Stem: Man, 30-35 jaar, fel en ruw, snel en gepassioneerd, Italiaans accent. Zoekwoorden: "male young intense italian accent".
+
+06-leonardo-da-vinci.txt  –  Leonardo da Vinci (26 teksten)
+   Stem: Man, 60 jaar, wijs, nieuwsgierig en zacht, Italiaans accent. Zoekwoorden: "male old wise gentle italian accent".
+
+07-zeus.txt  –  Zeus (24 teksten)
+   Stem: Man, diepe, galmende godenstem, krachtig en een beetje speels. Zoekwoorden: "deep male powerful epic".
+
+08-sandro-botticelli.txt  –  Sandro Botticelli (19 teksten)
+   Stem: Man, 35-45 jaar, dromerig en poëtisch, Italiaans accent.
+
+09-lodewijk-xiv.txt  –  Lodewijk XIV (17 teksten)
+   Stem: Man, 40 jaar, trots, plechtig en theatraal, Frans accent. Zoekwoorden: "male regal confident french accent".
+
+10-hildegard-van-bingen.txt  –  Hildegard van Bingen (16 teksten)
+   Stem: Vrouw, 60 jaar, sereen, wijs en zacht. Zoekwoorden: "female old calm wise".
+
+11-judith-leyster.txt  –  Judith Leyster (16 teksten)
+   Stem: Nederlandse vrouw, 25-35 jaar, opgewekt, zelfbewust en geestig.
+
+12-vincent-van-gogh.txt  –  Vincent van Gogh (15 teksten)
+   Stem: Nederlandse man, 30-35 jaar, gevoelig en intens, licht Brabants. Zoekwoorden: "Dutch male young soft intense".
+
+13-artemisia-gentileschi.txt  –  Artemisia Gentileschi (15 teksten)
+   Stem: Vrouw, 30 jaar, sterk, vastberaden en warm, Italiaans accent.
+
+14-berthe-morisot.txt  –  Berthe Morisot (15 teksten)
+   Stem: Vrouw, 30-40 jaar, elegant en zacht, Frans accent.
+
+15-peter-paul-rubens.txt  –  Peter Paul Rubens (13 teksten)
+   Stem: Vlaamse man, 45-55 jaar, hartelijk, zelfverzekerd en levendig, Vlaams accent. Zoekwoorden: "Flemish male warm confident".
+
+16-christine-de-pizan.txt  –  Christine de Pizan (12 teksten)
+   Stem: Vrouw, 40 jaar, beschaafd, helder en welbespraakt, licht Frans accent.
+
+17-cesare-ripa.txt  –  Cesare Ripa (6 teksten)
+   Stem: Man, volwassen stem. Gebruik dezelfde stem als eerder voor Cesare Ripa.
+
+18-orazio-gentileschi.txt  –  Orazio Gentileschi (2 teksten)
+   Stem: Man, volwassen stem. Gebruik dezelfde stem als eerder voor Orazio Gentileschi.
+
+19-edma-morisot.txt  –  Edma Morisot (2 teksten)
+   Stem: Vrouw, volwassen stem. Gebruik dezelfde stem als eerder voor Edma Morisot.
+
+20-hildegard-8-jaar.txt  –  Hildegard (8 jaar) (1 tekst)
+   Stem: Vrouw, kind, 8-12 jaar. Gebruik dezelfde stem als eerder voor Hildegard (8 jaar).
+
+21-jutta-van-sponheim.txt  –  Jutta van Sponheim (1 tekst)
+   Stem: Vrouw, volwassen stem. Gebruik dezelfde stem als eerder voor Jutta van Sponheim.
+
+22-broeder-volmar.txt  –  Broeder Volmar (1 tekst)
+   Stem: Man, volwassen stem. Gebruik dezelfde stem als eerder voor Broeder Volmar.
+
+23-paus-eugenius-iii.txt  –  Paus Eugenius III (1 tekst)
+   Stem: Man, volwassen stem. Gebruik dezelfde stem als eerder voor Paus Eugenius III.
+
+24-richardis-van-stade.txt  –  Richardis van Stade (1 tekst)
+   Stem: Vrouw, volwassen stem. Gebruik dezelfde stem als eerder voor Richardis van Stade.
+
+25-fra-filippo-lippi.txt  –  Fra Filippo Lippi (1 tekst)
+   Stem: Man, volwassen stem. Gebruik dezelfde stem als eerder voor Fra Filippo Lippi.
+
+26-giuliano-de-medici.txt  –  Giuliano de’ Medici (1 tekst)
+   Stem: Man, volwassen stem. Gebruik dezelfde stem als eerder voor Giuliano de’ Medici.
+
+27-lorenzo-de-medici.txt  –  Lorenzo de’ Medici (1 tekst)
+   Stem: Man, volwassen stem. Gebruik dezelfde stem als eerder voor Lorenzo de’ Medici.
+
+28-girolamo-savonarola.txt  –  Girolamo Savonarola (1 tekst)
+   Stem: Man, volwassen stem. Gebruik dezelfde stem als eerder voor Girolamo Savonarola.
+
+29-galileo-galilei.txt  –  Galileo Galilei (1 tekst)
+   Stem: Man, volwassen stem. Gebruik dezelfde stem als eerder voor Galileo Galilei.
+
+30-edouard-manet.txt  –  Édouard Manet (1 tekst)
+   Stem: Man, volwassen stem. Gebruik dezelfde stem als eerder voor Édouard Manet.
+
+31-eugene-manet.txt  –  Eugène Manet (1 tekst)
+   Stem: Man, volwassen stem. Gebruik dezelfde stem als eerder voor Eugène Manet.
+
+32-julie-manet.txt  –  Julie Manet (1 tekst)
+   Stem: Vrouw, volwassen stem. Gebruik dezelfde stem als eerder voor Julie Manet.
+
+33-tommaso-da-pizzano.txt  –  Tommaso da Pizzano (1 tekst)
+   Stem: Man, volwassen stem. Gebruik dezelfde stem als eerder voor Tommaso da Pizzano.
+
+34-koning-karel-v.txt  –  Koning Karel V (1 tekst)
+   Stem: Man, volwassen stem. Gebruik dezelfde stem als eerder voor Koning Karel V.
+
+35-vrouwe-rede.txt  –  Vrouwe Rede (1 tekst)
+   Stem: Vrouw, volwassen stem. Gebruik dezelfde stem als eerder voor Vrouwe Rede.
+
+36-frans-hals.txt  –  Frans Hals (1 tekst)
+   Stem: Man, volwassen stem. Gebruik dezelfde stem als eerder voor Frans Hals.
+
+37-jan-miense-molenaer.txt  –  Jan Miense Molenaer (1 tekst)
+   Stem: Man, volwassen stem. Gebruik dezelfde stem als eerder voor Jan Miense Molenaer.
+
+38-lodewijk-als-de-zon.txt  –  Lodewijk als de Zon (1 tekst)
+   Stem: Man, volwassen stem. Gebruik dezelfde stem als eerder voor Lodewijk als de Zon.
+
+Totaal: 638 teksten.
