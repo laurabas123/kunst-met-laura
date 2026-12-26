@@ -2220,7 +2220,7 @@ function mpDone(){ const t=MPQ.t, C=MPCFG[t], n=MPQ.qs.length, ok=MPQ.ok, need=M
   const wrong=MPQ.qs.filter(q=>q.a!==q.c).map(q=>q.kind==='sym'?`<small><b>${SYMB[q.i].n}</b>: ${SYMB[q.i].m}</small>`:`<small><b>${q.q.name||''}</b>: ${q.q.opts[q.q.c]}</small>`);
   MPQ=null; window.__mpStopOk=false;
   const btns = pr ? `<button class="btn primary" onclick="mpStart('${t}',true)">Nog een oefenronde</button>${mpPassed(t)||left<=0?'':`<button class="btn" style="margin-top:8px" onclick="mpStart('${t}')">Start de meesterproef</button>`}`
-    : pass ? (isOpen(nx)?`<button class="btn primary" onclick="setTrack('${nx}');openRound(0)">Door naar ${SHORT[nx]||nxT.title} →</button>`:`<p style="margin:0 0 6px"><b>${SHORT[nx]||nxT.title}</b> gaat ${deelWaitTxt(t)} open.</p>${DEEL_PROMO}<button class="btn primary" style="margin-top:10px" onclick="hub()">Naar hoofdmenu</button>`)
+    : pass ? (isOpen(nx)?`<button class="btn primary" onclick="deelFeest('${t}')">Naar het hoofdmenu 🎉</button>`:`<p style="margin:0 0 6px"><b>${SHORT[nx]||nxT.title}</b> gaat ${deelWaitTxt(t)} open.</p>${DEEL_PROMO}<button class="btn primary" style="margin-top:10px" onclick="hub()">Naar hoofdmenu</button>`)
     : left>0 ? `${SVK[t]?`<button class="btn" style="margin-bottom:8px" onclick="svkStart('${t}')">Bekijk de verschilkaarten</button>`:''}<button class="btn primary" onclick="mpStart('${t}',true)">Eerst een oefenronde</button><button class="btn" style="margin-top:8px" onclick="mpStart('${t}')">Nog een poging (${left} over vandaag)</button>`
     : `<p class="muted">Je drie pogingen van vandaag zitten erop. Morgen om 8:00 krijg je er weer drie. Een oefenronde kan altijd.</p><button class="btn primary" onclick="mpStart('${t}',true)">Oefenronde</button>`;
   $(`<div><div class="hdr"><button class="chip" onclick="mpExit()">‹ Terug</button></div>
@@ -20604,7 +20604,7 @@ function splitDeel3(){ if(TRACKS.d3) return; const B=TRACKS.basis, M=TRACKS.mix;
   try{ ROUNDS=TRACKS[st.t].rounds; BADGES=TRACKS[st.t].badges; }catch(e){}
 }
 function deelOpen(t){ const i=DEEL_CHAIN.indexOf(t); if(i<=0) return true; if(st.beta||st.devAll) return true;
-  if(TRACKS[t].rounds.some((x,r)=>roundDone(r,t)>0)) return true; const p=DEEL_CHAIN[i-1]; if(!trackDone(p)) return false; if(mpOn(p)&&!mpPassed(p)) return false; if(i<=2) return true;
+  if(TRACKS[t].rounds.some((x,r)=>roundDone(r,t)>0)) return true; const p=DEEL_CHAIN[i-1]; if(!trackDone(p)) return false; if(mpOn(p)&&!mpPassed(p)) return false;
   const pa=(st.mpPassAt||{})[p]; if(pa) return Date.now()-pa>=864e5; const d=(st.deelDone||{})[p]; return !d||dqDay()>d; }
 function deelWaitTxt(p){ const pa=(st.mpPassAt||{})[p]; if(!pa) return 'morgen om 8:00'; const h=Math.max(1,Math.ceil((pa+864e5-Date.now())/36e5)); return h>=20?'morgen':'over '+h+' uur'; }
 const DEEL_PROMO=`<div class="dp-box"><b>Kom morgen terug!</b> Na een nachtje slapen onthoud je het veel beter. In de tussentijd kun je verder met:<ul><li>een <b>specialisatie</b>, zoals Mythologie of de Bijbel</li><li><b>Kunstgeschiedenis</b>, elke dag één stijl</li><li>een <b>verhaal</b> over een beroemde kunstenaar</li></ul></div>`;
@@ -20636,7 +20636,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212315';
+const BUILD='202612212325';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -24640,6 +24640,34 @@ try{ (function(){
  if(typeof kiRichting==='function'){ const _kr=kiRichting; window.kiRichting=kiRichting=function(){ const r=_kr.apply(this,arguments); try{ voxPlay('guides','ki_klaar'); }catch(e){} return r; }; }
  { const _nh=hub; window.hub=hub=function(){ const r=_nh.apply(this,arguments); if(!document.querySelector('#app .nh')) return r; try{ const lesDone=lessonsToday()>=1, dqd=dqDone(); if(lesDone&&!dqd&&once('home_dagquiz')) voxPlay('guides','home_dagquiz'); else if(lesDone&&dqd&&once('home_klaar')) voxPlay('guides','home_klaar'); }catch(e){} return r; }; }
  if(typeof warmStart==='function'){ const _w=warmStart; window.warmStart=warmStart=function(){ const r=_w.apply(this,arguments); try{ if(r&&once('opwarmen')) voxPlay('guides','opwarmen'); }catch(e){} return r; }; }
+})(); }catch(e){}
+</script>
+<script>/* DEEL AFGEROND: Laura + confetti op het hoofdmenu */
+try{ (function(){
+ const css=`.df-wrap{position:fixed;inset:0;z-index:9999;background:rgba(6,9,20,.78);display:grid;place-items:center;padding:20px;animation:dfIn .35s ease}
+ @keyframes dfIn{from{opacity:0}to{opacity:1}}
+ .df-card{position:relative;max-width:440px;width:100%;background:linear-gradient(180deg,#22305a,#17203d);border:1px solid #d9b56a;border-radius:24px;padding:22px 20px 20px;text-align:center;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+ .df-card .confetti i{animation-iteration-count:3}.df-fig{width:150px;margin:6px auto 0}.df-fig svg{width:100%;height:auto}
+ .df-badge{display:inline-block;background:#d9b56a;color:#1a1d2a;border-radius:20px;padding:4px 12px;font-weight:700;font-size:.8rem;margin:4px 0 10px}
+ .df-h{font-family:var(--serif);font-size:1.7rem;line-height:1.15;margin:0 0 10px;color:var(--ink)}
+ .df-b{background:#f4ecd8;color:#1d2238;border-radius:16px;padding:12px 14px;font-size:.95rem;line-height:1.45;text-align:left;margin:0 0 14px}
+ .df-big{font-size:3rem;line-height:1;margin:0}`;
+ const se=document.createElement('style'); se.textContent=css; document.head.appendChild(se);
+ const TXT={basis:{t:'Deel 1: De basis',can:'Je kent nu de vijf begrippen: attribuut, allegorie, vanitas, genrestuk en embleem. Daarmee lees je al een groot deel van de schilderijen in elk museum.'}};
+ window.deelFeest=function(t){ try{ hub(); }catch(e){}
+  const i=DEEL_CHAIN.indexOf(t), nx=DEEL_CHAIN[i+1], nm=st.name?', '+esc(st.name):'', T=TXT[t]||{t:SHORT[t]||TRACKS[t].title,can:'Je hebt weer een stap gezet naar de kennersblik.'};
+  const nxT=nx&&TRACKS[nx], nxName=nxT?(SHORT[nx]||nxT.title):'';
+  let open=false; try{ open=nx&&isOpen(nx)&&!partLocked(nx,0); }catch(e){}
+  const next=nx?(open?`<b>${nxName}</b> staat voor je klaar. Zin in meer? Je kunt meteen verder.`:`Morgen gaat <b>${nxName}</b> open. Slaap er een nachtje over: dan onthoud je het extra goed.`):'Je hebt de hele cursus afgerond!';
+  const conf=Array.from({length:60},(_,k)=>`<i style="left:${(k*37)%100}%;animation-delay:${(k%10)*.15}s;background:${['#d7b46a','#c0645a','#3e63b0','#7fae7a','#efe4cf'][k%5]}"></i>`).join('');
+  const w=document.createElement('div'); w.className='df-wrap'; w.innerHTML=`<div class="df-card"><div class="confetti">${conf}</div>
+   <div class="df-badge">🏅 ${esc(T.t)} voltooid</div>
+   <div class="df-fig">${lauraSVG(0,false,true)}</div>
+   <h2 class="df-h">Gefeliciteerd${nm}!</h2>
+   <div class="df-b"><b>Laura:</b> Je hebt <b>Symboliek in de kunst, ${esc(T.t)}</b> afgerond. ${T.can}<br><br>${next}</div>
+   <button class="btn primary" onclick="this.closest('.df-wrap').remove()">${open?'Top, verder!':'Tot morgen!'}</button></div>`;
+  document.body.appendChild(w); try{ sfx('fanfare'); }catch(e){ try{ sfx('correct'); }catch(_){} }
+  setTimeout(()=>{ const c=w.querySelector('.confetti'); if(c){ const c2=c.cloneNode(true); c.after(c2); } },1600); };
 })(); }catch(e){}
 </script>
 </body>
