@@ -8,11 +8,8 @@ Zo werkt het in ElevenLabs:
 3. Plak de tekst van het bestand en genereer. Audiotags zoals [curious] staan er al in.
 4. Stuur me per personage één mp3, dan knip ik hem en zet ik hem in de app.
 
-01-laura.txt  –  Laura (213 teksten)
+01-laura.txt  –  Laura, ook als verteller (288 teksten)
    Stem: Gebruik je eigen stem "Laura Bas" (Mijn stemmen).
-
-02-verteller.txt  –  Verteller (75 teksten)
-   Stem: Nederlandse vertelstem, man, 40-55 jaar, warm, rustig en helder, zoals een documentaire. Zoekwoorden Voice Library: "Dutch male narrator warm calm documentary".
 
 03-rembrandt.txt  –  Rembrandt (52 teksten)
    Stem: Nederlandse man, 50-60 jaar, wat schor en doorleefd, Hollands, nuchter met een glimlach. Zoekwoorden: "Dutch male old raspy storyteller".
