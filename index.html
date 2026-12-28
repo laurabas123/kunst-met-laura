@@ -20644,7 +20644,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212460';
+const BUILD='202612212465';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -24765,6 +24765,7 @@ try{ (function(){
 /* Wie is wie? — heiligenles (Symboliek les 4), 26 dec */
 (function(){ try{
  const R=TRACKS.basis.rounds[3]; if(!R||R._wiw) return; R._wiw=1;
+ const SEB=(TRACKS.basis.rounds[4].q||[]).find(q=>q.name==='De pijlen'); window.__wiwSEB=SEB;
  const OLDQ=R.q.slice(), OLDBIG=R.big, F=FMT_PILOT[3], OLDF=JSON.parse(JSON.stringify(F));
  const OLDTF={}; Object.keys(TFS).filter(k=>/^basis\|[qb]\|3\|/.test(k)).forEach(k=>OLDTF[k]=TFS[k]);
  const W='<b>Waaraan zie je dat?</b> ';
@@ -24796,18 +24797,19 @@ try{ (function(){
   rad.exp='<b>Zichtbaar:</b> links het hout van een gebroken rad met spijkers, en een zwaard.'+'<br><b>Lezing:</b> Daaraan herken je <b>Catharina van Alexandrië</b>. Volgens het verhaal brak het rad; daarna werd ze onthoofd. Een zwaard dragen meer heiligen, het rad niet.'+'<br><b>Zekerheid:</b> Heel zeker.';
   sl.exp='<b>Zichtbaar:</b> Christus geeft een knielende man twee sleutels.'+'<br><b>Lezing:</b> De sleutels zijn het vaste attribuut van <b>Petrus</b>: Christus belooft hem “de sleutels van het koninkrijk der hemelen”.'+'<br><b>Zekerheid:</b> Heel zeker: het Bijbelvers en het attribuut zijn vast.';
   lam.exp='<b>Zichtbaar:</b> een lam op een altaar dat bloed in een kelk laat stromen.'+'<br><b>Lezing:</b> Het <b>Lam Gods</b> staat voor Christus, die zich opoffert. Het bloed in de kelk verwijst naar de mis.'+'<br><b>Zekerheid:</b> Heel zeker: het Lam Gods komt uit het evangelie.';
-  R.q=[luc,palm,duo,aga,sl,lam].concat(px?[px]:[]);
-  if(px) Object.assign(px,{pairIds:[0,3,4,5],pairL:{0:'Lucia',3:'Agatha',4:'Petrus',5:'Christus'},pairR:{0:'Twee ogen',3:'Borsten op een schaal',4:'De sleutels',5:'Het lam met vaandel'}});
-  F.q=['abc','abc','tap','abc','tf','cmp'];
+  R.q=[luc,palm,duo,aga].concat(SEB?[SEB]:[lam],[sl],px?[px]:[]);
+  if(SEB){ SEB.cmpOther=['dy7','it_keys','bs_s321']; SEB.cmpP='Eén van deze vier is <b>Sint-Sebastiaan</b>. Volgens het verhaal werd hij met pijlen beschoten, en overleefde hij dat. Welke is hij?'; }
+  if(px) Object.assign(px,{pairIds:[0,3,4,5],pairL:{0:'Lucia',3:'Agatha',4:'Sebastiaan',5:'Petrus'},pairR:{0:'Twee ogen',3:'Borsten op een schaal',4:'Pijlen',5:'De sleutels'}});
+  F.q=['abc','abc','tap','abc','cmp','tf'];
   F.qtap={2:{x:87,y:52,r:7,boxes:[[80,43,96,63]],p:'Uitgezoomd: rechts staat de vrouw met de palmtak, links een andere heilige. Beide dragen een schaal. Tik op het detail dat bewijst wie <b>Lucia</b> is.'}};
-  Object.keys(TFS).filter(k=>/^basis\|[qb]\|3\|/.test(k)).forEach(k=>delete TFS[k]); if(tf0) TFS['basis|q|3|4']=tf0;
+  Object.keys(TFS).filter(k=>/^basis\|[qb]\|3\|/.test(k)).forEach(k=>delete TFS[k]); if(tf0) TFS['basis|q|3|5']=tf0;
   R.bigSteen=OLDBIG; R.big=BIG; F.b=['abc','abc','tap','abc'];
   F.btap={2:{x:17,y:58,r:12,boxes:[[9,35,26,82]],p:'De linker vrouw houdt een groot werktuig vast, met iets kleins ertussen. Tik op dat werktuig.'}};
  }
  const LIN=JSON.stringify(luc.in);
  function guard(){ try{ if(R.q[0]===luc&&luc.in.img!=='dy7') luc.in=JSON.parse(LIN); [palm,duo,aga].forEach(q=>{ if(q.in.img!==(q===palm?'wiw_palm':'wiw_2')) q.in=JSON.parse(JSON.stringify(q===palm?VL:DUO)); }); }catch(e){} }
- build(); const EXS=R.q.slice(0,6).map(q=>q.exp);
- const _g0=guard; guard=function(){ _g0(); try{ R.q.slice(0,6).forEach((q,i)=>{ if(q.exp!==EXS[i]) q.exp=EXS[i]; }); }catch(e){} };
+ build(); const EXS=new Map(R.q.slice(0,6).map(q=>[q,q.exp]));
+ const _g0=guard; guard=function(){ _g0(); try{ R.q.slice(0,6).forEach(q=>{ if(EXS.has(q)&&q.exp!==EXS.get(q)) q.exp=EXS.get(q); }); }catch(e){} };
  { const _q=question; question=function(){ guard(); return _q.apply(this,arguments); }; window.question=question; }
  setTimeout(guard,0); addEventListener('load',()=>{ setTimeout(guard,50); setTimeout(guard,400); });
  const _s=setTrack; setTrack=function(){ restore(); const r=_s.apply(this,arguments); try{ build(); guard(); }catch(e){ console.warn('wiw',e); } return r; }; window.setTrack=setTrack;
@@ -24972,7 +24974,41 @@ window.qRedo=function(){ try{ delete res(st.r,curT())[st.i]; delete res(st.r)[st
 </script><script>
 /* les 4: rad-vraag eruit, opgeslagen antwoorden eenmalig meeschuiven */
 try{ if(st.wiwMig&&!st.wiwMig2){ const o=st.results&&st.results['3']; if(o){ const n={}; [0,1,2,3].forEach(k=>{ if(k in o) n[k]=o[k]; }); if(5 in o) n[4]=o[5]; if(6 in o) n[5]=o[6]; if(7 in o) n[6]=o[7]; st.results['3']=n; } st.wiwMig2=1; save(); } else if(!st.wiwMig2){ st.wiwMig2=1; } }catch(e){}
-</script></body>
+</script><script>
+/* Les 5 Dubbele bodems: Sebastiaan naar les 4, minder Christus achter elkaar (28 dec) */
+(function(){ try{
+ const R=TRACKS.basis.rounds[4]; if(!R||R._l5) return; R._l5=1;
+ const OLDQ=R.q.slice(), F=FMT_PILOT[4], OLDF=JSON.parse(JSON.stringify(F)); const OLDTF={}; Object.keys(TFS).filter(k=>/^basis\|[qb]\|4\|/.test(k)).forEach(k=>OLDTF[k]=TFS[k]);
+ const by=n=>OLDQ.find(q=>q.name===n&&!q.pairX);
+ function restore(){ R.q=OLDQ.slice(); Object.keys(F).forEach(k=>delete F[k]); Object.assign(F,JSON.parse(JSON.stringify(OLDF))); Object.keys(TFS).filter(k=>/^basis\|[qb]\|4\|/.test(k)).forEach(k=>delete TFS[k]); Object.assign(TFS,OLDTF); }
+ function build(){ const zp=by('De zeepbel'), pt=by('Het puttertje (distelvink)'), ul=by('De uil'), br=by('De brief'), vg=by('Het dode vogeltje'), px=OLDQ.find(q=>q.pairX);
+  if(!zp||!pt||!ul||!br||!vg) return; const t2=OLDF.qtap&&OLDF.qtap[OLDQ.indexOf(zp)], t4=OLDF.qtap&&OLDF.qtap[OLDQ.indexOf(br)];
+  R.q=[ul,zp,br,pt,vg].concat(px?[px]:[]);
+  F.q=['cmp','tap','tap','abc','abc']; F.qtap={}; if(t2) F.qtap[1]=t2; if(t4) F.qtap[2]=t4;
+  Object.keys(TFS).filter(k=>/^basis\|q\|4\|/.test(k)).forEach(k=>delete TFS[k]);
+  try{ FMT_SEQ_RESET(); }catch(e){} }
+ const wrapFn=n=>{ const f=window[n]; if(typeof f!=='function') return; window[n]=function(){ restore(); try{ return f.apply(this,arguments); }finally{ build(); } }; };
+ ['exp3All','qfixApply','itSwapApply','easyFixApply'].forEach(wrapFn);
+ try{ window.exp3All&&window.exp3All(); }catch(e){}
+ build(); const EXS=new Map(R.q.map(q=>[q,q.exp]));
+ const guard=()=>{ try{ if(R.q[0]!==by('De uil')) build(); R.q.forEach(q=>{ if(EXS.has(q)&&q.exp!==EXS.get(q)) q.exp=EXS.get(q); }); }catch(e){} };
+ addEventListener('load',()=>{ setTimeout(guard,120); setTimeout(guard,500); });
+ { const _s=setTrack; setTrack=function(){ restore(); let r; try{ r=_s.apply(this,arguments); }finally{ build(); guard(); } return r; }; window.setTrack=setTrack; }
+ { const _q=question; question=function(){ guard(); return _q.apply(this,arguments); }; window.question=question; }
+ /* opgeslagen antwoorden eenmalig meeschuiven: oud [seb,putt,zeep,uil,brief,vogel,pair] -> nieuw [uil,zeep,brief,putt,vogel,pair] */
+ try{ if(!st.l5Mig){ const o=st.results&&st.results['4']; if(o){ const m={3:0,2:1,4:2,1:3,5:4,6:5}, n={}; Object.entries(m).forEach(([a,b])=>{ if(a in o) n[b]=o[a]; }); st.results['4']=n; } st.l5Mig=1; save(); } }catch(e){}
+}catch(e){ console.warn('les5',e); } })();
+</script><script>
+/* Opwarmen: niet steeds vanitas of Christus; wissel van thema */
+(function(){ try{
+ const V=new Set(['vergankelijkheid','kort','einde','memento','tijd','dood','dood_s','ijdelheid','rook','graf','leven']);
+ const C=new Set(['christus','lijden','kruisiging','eucharistie','bloed','verrezen','kelk','redding','offer','smarten','verraad','verraad_j','wederopstanding','god','godsliefde']);
+ const th=si=>{ const g=(SYMB[si]||{}).g||''; return V.has(g)?'vanitas':C.has(g)?'christus':g; };
+ const _wp=window.warmPool; window.warmPool=warmPool=function(t,r){ const o=_wp.apply(this,arguments)||[]; try{ const rec=st.warmTh||[]; const f=o.filter(w=>!rec.includes(th(w.si))); const seen=new Set(), one=f.filter(w=>{ const k=th(w.si); if(k==='vanitas'||k==='christus'){ if(seen.has(k)) return false; seen.add(k); } return true; }); return one.length>=2?one:(f.length>=2?f:o); }catch(e){ return o; } };
+ const _wb=window.warmBuild; window.warmBuild=warmBuild=function(t,r){ const out=_wb.apply(this,arguments); try{ const WS=st.warmSeen; if(out&&WS&&WS.s){ const last=WS.s.slice(-out.length); st.warmTh=[...(st.warmTh||[]),...last.map(th)].slice(-6); } }catch(e){} return out; };
+}catch(e){ console.warn('warmth',e); } })();
+</script>
+</body>
 
 
 </html>
