@@ -20646,7 +20646,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212555';
+const BUILD='202612212560';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -25073,14 +25073,19 @@ try{ if(st.wiwMig&&!st.wiwMig2){ const o=st.results&&st.results['3']; if(o){ con
 }catch(e){ console.warn('gn28',e); } })();
 </script><script>
 /* Noodoverzicht voor Leren: altijd alle cursussen met percentage, nooit de oude pagina (28 dec) */
-window.lrSimple=function(){ st.view='paths';
- const pct=tr=>{ let d=0,n=0; tr.forEach(t=>{ try{ (TRACKS[t].rounds||[]).forEach((R,i)=>{ if(!R||R.soon) return; n++; try{ if(roundComplete(i,t)) d++; }catch(e){} }); }catch(e){} }); return n?Math.round(d/n*100):0; };
- const G=id=>((ROUTE_GROUPS.find(g=>g.id===id)||{tr:[]}).tr||[]).filter(t=>TRACKS[t]);
+window.lrSimple=function(topic){ st.view='paths';
+ const rdone=(t,i)=>{ try{ return !!roundComplete(i,t); }catch(e){} try{ const R=TRACKS[t].rounds[i], A=res(i,t)||{}; return !!(R&&R.q&&R.q.length&&Object.keys(A).length>=R.q.length); }catch(e){ return false; } };
+ const tp=t=>{ let d=0,n=0; try{ (TRACKS[t].rounds||[]).forEach((R,i)=>{ if(!R||R.soon) return; n++; if(rdone(t,i)) d++; }); }catch(e){} return [d,n]; };
+ const pct=tr=>{ let d=0,n=0; tr.forEach(t=>{ const [a,b]=tp(t); d+=a; n+=b; }); return n?Math.round(d/n*100):0; };
+ const G=id=>{ try{ return ((ROUTE_GROUPS.find(g=>g.id===id)||{tr:[]}).tr||[]).filter(t=>TRACKS[t]); }catch(e){ return []; } };
  const L=[['ki','Kunst voor beginners',['ki'].filter(t=>TRACKS[t]),'ki_hydria'],['symb','Symboliek in de kunst',G('symb'),'b1'],['kg','Kunstgeschiedenis',(typeof KGC_IDS!=='undefined'?KGC_IDS:[]).filter(t=>TRACKS[t]),'kg1b'],['spec','Specialisaties',G('spec'),'yB'],['hg','Hollandse glorie',G('hg'),'k11a'],['kijk','Kunst herkennen',G('kijk'),'nB']].filter(x=>x[2].length);
  const err=(()=>{ try{ return localStorage.getItem('kml_lrerr')||''; }catch(e){ return ''; } })();
- $(`<div class="lr"><div class="hdr" style="margin-top:4px"><button class="chip" onclick="hub()">‹ Vandaag</button></div><h1 class="lr-h1">Leren</h1><h2 class="lr-h2">Onderwerpen</h2>
-  <div class="lr-list">${L.map(([id,t,tr,img])=>{ const p=pct(tr), fn=tr.length===1?`chooseTrack('${tr[0]}')`:`leerTopicSet('${id}');paths();window.scrollTo(0,0)`; return `<button class="lr-li" onclick="${fn}"><span class="lr-ic"><img src="${P(img)}" alt=""></span><span class="lr-tx"><b>${t}</b><span>${tr.length===1?'Cursus':tr.length+' delen'}</span></span><span class="lr-ring" style="display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;color:var(--gold2)">${p}%</span><span class="lr-chev">›</span></button>`; }).join('')}</div>
-  ${err?`<p class="muted" style="font-size:.62rem;opacity:.5;margin-top:24px;word-break:break-all">code: ${esc(err.slice(0,160))}</p>`:''}</div>`); };
+ const img=k=>{ try{ return P(k); }catch(e){ return 'img/'+k+'.jpg'; } };
+ const ttl=t=>{ try{ return TRACKS[t].title||t; }catch(e){ return t; } };
+ const code=err?`<p class="muted" style="font-size:.7rem;opacity:.7;margin:6px 0 14px;word-break:break-all">code: ${esc(err.slice(0,220))}</p>`:'';
+ if(topic){ const T=L.find(x=>x[0]===topic); if(T){ $(`<div class="lr"><div class="hdr" style="margin-top:4px"><button class="chip" onclick="lrSimple()">‹ Leren</button></div><h1 class="lr-h1">${T[1]}</h1>${code}<div class="lr-list">${T[2].map(t=>{ const [d,n]=tp(t); const p=n?Math.round(d/n*100):0; return `<button class="lr-li" onclick="chooseTrack('${t}')"><span class="lr-tx"><b>${ttl(t)}</b><span>${d} van ${n} lessen</span></span><span class="lr-ring" style="display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;color:var(--gold2)">${p}%</span><span class="lr-chev">›</span></button>`; }).join('')}</div></div>`); window.scrollTo(0,0); return; } }
+ $(`<div class="lr"><div class="hdr" style="margin-top:4px"><button class="chip" onclick="hub()">‹ Vandaag</button></div><h1 class="lr-h1">Leren</h1>${code}<h2 class="lr-h2">Onderwerpen</h2>
+  <div class="lr-list">${L.map(([id,t,tr,im])=>{ const p=pct(tr), fn=tr.length===1?`chooseTrack('${tr[0]}')`:`lrSimple('${id}')`; return `<button class="lr-li" onclick="${fn}"><span class="lr-ic"><img src="${img(im)}" alt=""></span><span class="lr-tx"><b>${t}</b><span>${tr.length===1?'Cursus':tr.length+' delen'}</span></span><span class="lr-ring" style="display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;color:var(--gold2)">${p}%</span><span class="lr-chev">›</span></button>`; }).join('')}</div></div>`); };
 </script><script>
 /* Kunstwerk van de dag: vaste keuzes van Laura (28 dec) */
 (function(){ try{
