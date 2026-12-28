@@ -8010,7 +8010,11 @@ function tapHTML(img,T,a,fn,item){ const BX=T.prog&&T.boxes&&!T.final?[T.boxes[(
   return `<div class="fm-tap"><div class="fm-tapimg done" onclick="lb('${img}','')"><img src="${P(img)}" alt="">${mk}${window._tapXY?`<span class="fm-dot ${a===item.c?'ok':'bad'}" style="left:${window._tapXY[0]}%;top:${window._tapXY[1]}%"></span>`:''}</div></div>`; }
 window.fmZoom=function(b){ const t=b.closest('.fm-tap'); const on=!t.classList.contains('fm-zoom'); t.classList.toggle('fm-zoom',on); b.textContent=on?'Heel werk tonen':'🔍 Groter bekijken'; if(on){ const sc=t.querySelector('.fm-scroll'); requestAnimationFrame(()=>{ sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2; sc.scrollTop=(sc.scrollHeight-sc.clientHeight)/2; }); } };
 window.fmAutoZoom=function(im){ try{ if(im.dataset.az) return; im.dataset.az=1; if(innerWidth<760&&im.naturalWidth/im.naturalHeight>1.15&&im.naturalWidth>=1000){ const b=im.closest('.fm-tap').querySelector('.fm-zbtn'); if(b) fmZoom(b); const t=im.closest('.fm-tap'); if(!t.querySelector('.fm-swipe')){ const h=document.createElement('p'); h.className='muted small fm-swipe'; h.style.margin='6px 0 0'; h.textContent='Veeg om het hele werk te zien, en tik dan.'; t.querySelector('.fm-scroll').insertAdjacentElement('afterend',h); } } }catch(e){} };
-function tapAt(e,x,y,r,fn,c){ const _im=e.currentTarget.querySelector('img'), b=(_im||e.currentTarget).getBoundingClientRect(); const px=(e.clientX-b.left)/b.width*100, py=(e.clientY-b.top)/b.height*100; window._tapXY=[px,py];
+function imgContentRect(im){ const R=im.getBoundingClientRect(); try{ const cs=getComputedStyle(im), fit=cs.objectFit, nw=im.naturalWidth, nh=im.naturalHeight; if(nw&&nh&&(fit==='contain'||fit==='scale-down'||fit==='cover')){ const sc=fit==='cover'?Math.max(R.width/nw,R.height/nh):Math.min(R.width/nw,R.height/nh,fit==='scale-down'?1:1e9); const cw=nw*sc, ch=nh*sc, pos=(cs.objectPosition||'50% 50%').split(' '), fx=parseFloat(pos[0]), fy=parseFloat(pos[1]===undefined?pos[0]:pos[1]); return {left:R.left+(R.width-cw)*((isNaN(fx)?50:fx)/100), top:R.top+(R.height-ch)*((isNaN(fy)?50:fy)/100), width:cw, height:ch}; } }catch(e){} return R; }
+function tapPct(e,im){ /* werkt ook met CSS-zoom (Safari): reken in de eigen coördinaten van de afbeelding */
+  if(im&&e.target===im&&typeof e.offsetX==='number'&&im.clientWidth){ let W=im.clientWidth, H=im.clientHeight, ox=0, oy=0; try{ const cs=getComputedStyle(im), fit=cs.objectFit, nw=im.naturalWidth, nh=im.naturalHeight; if(nw&&nh&&(fit==='contain'||fit==='scale-down'||fit==='cover')){ const sc=fit==='cover'?Math.max(W/nw,H/nh):Math.min(W/nw,H/nh,fit==='scale-down'?1:1e9), cw=nw*sc, ch=nh*sc; ox=(W-cw)/2; oy=(H-ch)/2; W=cw; H=ch; } }catch(_){} return [(e.offsetX-ox)/W*100,(e.offsetY-oy)/H*100]; }
+  const b=im?imgContentRect(im):e.currentTarget.getBoundingClientRect(); return [(e.clientX-b.left)/b.width*100,(e.clientY-b.top)/b.height*100]; }
+function tapAt(e,x,y,r,fn,c){ const _im=e.currentTarget.querySelector('img'), b=_im?imgContentRect(_im):e.currentTarget.getBoundingClientRect(); const [px,py]=tapPct(e,_im); window._tapXY=[px,py];
   const ar=b.width/b.height, T=window._tapT||{}; if(T.prog&&T.boxes){ const hit=T.boxes.findIndex(B=>px>=B[0]-8&&px<=B[2]+8&&py>=B[1]-7&&py<=B[3]+7); st.tapShown=st.tapShown||{}; const prev=st.tapShown[T.img]; let okp=hit>=0; if(T.final&&hit===prev) okp=false; if(!T.final){ st.tapShown[T.img]=hit>=0?hit:0; try{ save(); }catch(e){} } return window[fn](okp?c:(c===0?1:0)); } const pts=[{x,y,r},...(T.alt||[])]; const ok=pts.some(q=>Math.hypot(px-q.x,(py-q.y)/ar)<=q.r*1.8)||(T.boxes||[]).some(B=>px>=B[0]-8&&px<=B[2]+8&&py>=B[1]-7&&py<=B[3]+7); window[fn](ok?c:(c===0?1:0)); }
 /* vergelijk twee schilderijen */
 function imgMeta(k){ if(!window._IMGM){ const M={}; for(const t in TRACKS)(TRACKS[t].rounds||[]).forEach(R=>{ if(!R) return; (R.q||[]).forEach(q=>{ [q.in,...(q.also||[])].forEach(o=>{ if(o&&o.img&&o.t&&!M[o.img]) M[o.img]=o; }); }); if(R.big&&R.big.img&&!M[R.big.img]) M[R.big.img]=R.big; }); window._IMGM=M; } return window._IMGM[k]||{img:k,t:'',a:''}; }
@@ -8073,8 +8077,8 @@ function fbVar(){ return curT()==='kenner'?null:'A1'; }
 function fbView(Q,a){ const V=fbVar(), good=a===Q.c, f=fmtOf('q',st.r,st.i); const vd=fmtVerdict(f,good,Q,qKey()); const used=new Set();
   const W=artWhere(Q.in)||''; const SY=/^kg/.test(st.t||'')?'':styleOf(Q.in); const cap=`<b>${Q.in.a||''}</b> · <i>${Q.in.t||''}</i>${W?' · '+String(W).split(',')[0]:''}${SY?`<div class="fv-sty">Stijl: <b>${SY}</b></div>`:''}`;
   const head=V==='A3'?`<div class="fv-h ${good?'ok':'bad'}">${good?'✓':'✗'} ${vd}</div>`:`<div class="fv-h ${good?'ok':'bad'}${String(vd).replace(/<[^>]+>/g,'').length<=34?' short':''}"><span class="fv-ic">${good?'✓':'✗'}</span>${vd}</div>`;
-  let _tq=null; try{ const _F=FMT_T[curT()]&&FMT_T[curT()][st.r]; _tq=f==='tap'&&_F&&_F.qtap&&_F.qtap[st.i]; }catch(e){}
-  const _bx=_tq&&_tq.boxes?_tq.boxes.map(b=>`<span class="fv-box" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]-b[0]}%;height:${b[3]-b[1]}%"></span>`).join(''):'';
+  let _tq=null; try{ const _F=fmtP(curT(),st.r); _tq=f==='tap'&&_F&&_F.qtap&&_F.qtap[st.i]; }catch(e){}
+  if(_tq&&!_tq.boxes&&_tq.x!=null){ const rr=_tq.r||8; _tq=Object.assign({},_tq,{boxes:[[_tq.x-rr,_tq.y-rr,_tq.x+rr,_tq.y+rr]]}); } const _bx=_tq&&_tq.boxes?_tq.boxes.map(b=>`<span class="fv-box" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]-b[0]}%;height:${b[3]-b[1]}%"></span>`).join(''):'';
   const pic=`<div class="fv-pic ${V==='A3'?'wide':''}" onclick="lb('${Q.in.img}','${artLbCap(Q.in)}')"><span class="fv-vd ${good?'ok':'bad'}">${good?'✓ Goed':'✗ Fout'}</span>${_bx?`<span class="ph-pinw"><img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt="">${_bx}</span>`:Q.pin?`<span class="ph-pinw"><img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt="">${[].concat(Q.pin).map(q=>`<span class="sa-pin" style="left:${q.x}%;top:${q.y}%"><i>${q.l||''}</i><b></b></span>`).join('')}</span>`:`<img src="${P(Q.in.img)}" data-pk="${Q.in.img}" alt="">`}</div>`;
   const AL=Q.also||[];
   const also=!AL.length?'':V==='A3'?`<div class="fv-tag">Ook te zien in</div><div class="fv-mos n${Math.min(3,AL.length)}">${AL.slice(0,3).map(w=>`<button onclick="lb('${w.img}','${artLbCap(w)}')"><img src="${P(w.img)}" data-pk="${w.img}" alt="${esc(w.t)}"></button>`).join('')}</div>`
@@ -18584,7 +18588,7 @@ function question(){ window.ROUND_END=false;
     <h2>${a===null?`Vraag ${st.i+1}`:FM&&FM.solo?`${st.i+1}. Koppelpuzzel`:`${st.i+1}. ${Q.name}`}</h2>${FM?FM.head:''}
     ${!showPh?'':Q.learn&&a!==null?`<div class="mini qmix">${photo(Q.in,Q.icon,Q.pin)}${learnCard(Q.learn,true)}</div>`:photo(a===null?{...Q.in,t:'Titel volgt na je antwoord'}:Q.in,Q.icon,a!==null&&Q.pin)}
     ${((!showPh||fmtOf('q',st.r,st.i)==='tf')&&a===null)||(FM&&FM.solo)?'':`<div class="context"><div>${a===null&&(diffOf()==='g'||Q.warm||Q.proef)?'<b class="muted">🔒 Maker, titel en museum zie je na je antwoord</b>':a===null?`<b>${Q.in.a}</b><div class="meta muted">🔒 Titel volgt na je antwoord</div><div class="meta mus">${Q.in.where}</div><div class="cap1"><b>${Q.in.a}</b>${Q.in.where?` · ${String(Q.in.where).split(',')[0]}`:''}</div>`:artCapHTML(Q.in)}</div></div>`}
-    ${FM&&!FM.q&&(a===null||FM.solo)?'':(FM&&FM.tfs&&a===null)?(tfCtx(Q.question)?`<p style="margin-top:14px;font-size:1.05rem">${tfCtx(Q.question)}</p>`:''):`<p style="margin-top:14px;font-size:1.05rem">${Q.question}</p>`}
+    ${FM&&!FM.q&&(a===null||FM.solo)?'':(FM&&FM.tfs&&a===null)?(tfCtx(Q.question)?`<p style="margin-top:14px;font-size:1.05rem">${tfCtx(Q.question)}</p>`:''):`<p style="margin-top:14px;font-size:1.05rem">${linkTerms(Q.question)}</p>`}
     ${FM?FM.body:optsHtml(Q,qKey(),a,'answer')}`;
   if(a!==null){
     const good = a===Q.c;
@@ -20640,7 +20644,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212420';
+const BUILD='202612212440';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -20978,9 +20982,9 @@ function warmEnd(){ const W=SWQ; SWQ=null; if(!W) return; (st.warmDone||(st.warm
       <h1 class="lr-h1">Leren</h1>
 
       <h2 class="lr-h2">Onderwerpen</h2>
-      <div class="lr-list">${L.map(T=>{ const lockAdv=T.adv&&!lrSafe(()=>isOpen('kgv1'),false), p=lrPct(T), isNew=T.adv&&!lockAdv&&!lrStarted('kgv1');
+      <div class="lr-list">${L.map(T=>{ try{ const lockAdv=T.adv&&!lrSafe(()=>isOpen('kgv1'),false), p=lrPct(T), isNew=T.adv&&!lockAdv&&!lrStarted('kgv1');
         const fn=T.single?`chooseTrack('${T.tr[0]}')`:`leerTopicSet('${T.id}');paths();window.scrollTo(0,0)`;
-        return `<button class="lr-li ${lockAdv?'lk':''}" onclick="${fn}"><span class="lr-ic"><img src="${tImg(T.img)}" alt=""></span><span class="lr-tx"><b>${T.t}</b><span>${lrSub(T)}</span></span>${isNew?'<span class="lr-tag">Nieuw</span>':lockAdv?'<span class="lr-lock">🔒</span>':ring(p)}<span class="lr-chev">›</span></button>`; }).join('')}</div>
+        return `<button class="lr-li ${lockAdv?'lk':''}" onclick="${fn}"><span class="lr-ic"><img src="${tImg(T.img)}" alt=""></span><span class="lr-tx"><b>${T.t}</b><span>${lrSub(T)}</span></span>${isNew?'<span class="lr-tag">Nieuw</span>':lockAdv?'<span class="lr-lock">🔒</span>':ring(p)}<span class="lr-chev">›</span></button>`; }catch(e){ console.warn('lr row',T&&T.id,e); return ''; } }).join('')}</div>
       <div class="row" style="margin-top:18px;justify-content:center"><button class="chip gold" onclick="openFav('paths')">♥ Mijn museum${favCount()?' ('+favCount()+')':''}</button><button class="chip" onclick="glossary()">📖 Begrippenlijst</button><button class="chip" onclick="startIntro('paths')">🎓 Startcursus</button></div>
       ${lrSafe(()=>betaToggle(),'')}</div>`; }
   function lrDetail(T){ const c=lrCur(T), p=lrPct(T);
@@ -21020,7 +21024,7 @@ function warmEnd(){ const W=SWQ; SWQ=null; if(!W) return; (st.warmDone||(st.warm
   paths=function(){ if(pathMode==='mus') return musView();
     if(!pathMode) pathMode=groupOf(st.t||'basis')==='mus'?'mus':'course'; if(pathMode==='mus') return musView();
     st.view='paths'; const T=leerTopic&&lrTopics().find(x=>x.id===leerTopic);
-    try{ $(T?lrDetail(T):lrOverview()); }catch(e){ console.error('leren',e); leerTopic=null; return _oldPaths.apply(this,arguments); } };
+    try{ $(T?lrDetail(T):lrOverview()); }catch(e){ console.error('leren',e); leerTopic=null; try{ $(lrOverview()); return; }catch(e2){ console.error('leren2',e2); } return _oldPaths.apply(this,arguments); } };
   const _oc=openCourse; openCourse=function(){ leerTopic=null; return _oc.apply(this,arguments); };
   const _ct=chooseTrack; chooseTrack=function(t){ try{ const tp=lrTopics().find(x=>x.tr.includes(t)&&!x.single); if(tp) leerTopic=tp.id; }catch(e){} return _ct.apply(this,arguments); };
   const css=document.createElement('style'); css.textContent=`
@@ -23506,7 +23510,7 @@ try{ Object.assign(BIGPINS,{"maur|maB": {"0": {"x": 51.5, "y": 67, "l": ""}, "1"
 window.pinPlace=function(w){ try{ const im=w.querySelector('img'); if(!im||!im.naturalWidth) return; const W=w.getBoundingClientRect(), R=im.getBoundingClientRect(); const cs=getComputedStyle(im), fit=cs.objectFit; const nw=im.naturalWidth, nh=im.naturalHeight; let cw=R.width, ch=R.height, ox=0, oy=0;
   if(fit==='contain'||fit==='scale-down'||fit==='cover'){ const sc=fit==='cover'?Math.max(R.width/nw,R.height/nh):Math.min(R.width/nw,R.height/nh,fit==='scale-down'?1:1e9); cw=nw*sc; ch=nh*sc; const pos=(cs.objectPosition||'50% 50%').split(' '); const fx=parseFloat(pos[0]); const fy=parseFloat(pos[1]===undefined?pos[0]:pos[1]); ox=(R.width-cw)*((isNaN(fx)?50:fx)/100); oy=(R.height-ch)*((isNaN(fy)?50:fy)/100); }
   const bx=R.left-W.left+ox, by=R.top-W.top+oy;
-  w.querySelectorAll('.sa-pin').forEach(p=>{ if(p.dataset.px===undefined){ p.dataset.px=parseFloat(p.style.left); p.dataset.py=parseFloat(p.style.top); } p.style.left=(bx+cw*p.dataset.px/100)+'px'; p.style.top=(by+ch*p.dataset.py/100)+'px'; });
+  w.querySelectorAll('.sa-pin').forEach(p=>{ if(p.dataset.px===undefined){ p.dataset.px=parseFloat(p.style.left); p.dataset.py=parseFloat(p.style.top); } p.style.left=(bx+cw*p.dataset.px/100)+'px'; p.style.top=(by+ch*p.dataset.py/100)+'px'; }); w.querySelectorAll('.fv-box').forEach(p=>{ if(p.dataset.px===undefined){ p.dataset.px=parseFloat(p.style.left); p.dataset.py=parseFloat(p.style.top); p.dataset.pw=parseFloat(p.style.width); p.dataset.ph=parseFloat(p.style.height); } p.style.left=(bx+cw*p.dataset.px/100)+'px'; p.style.top=(by+ch*p.dataset.py/100)+'px'; p.style.width=(cw*p.dataset.pw/100)+'px'; p.style.height=(ch*p.dataset.ph/100)+'px'; });
   if(!w.classList.contains('ld')){ [250,600,1100,2000].forEach(t=>setTimeout(()=>{ if(w.isConnected) pinPlace(w); },t)); } w.classList.add('ld'); }catch(e){} };
 ['animationend','transitionend'].forEach(ev=>document.addEventListener(ev,e=>{ try{ const t=e.target; if(!t||!t.querySelectorAll) return; const ws=t.classList&&t.classList.contains('ph-pinw')?[t]:[...t.querySelectorAll('.ph-pinw.ld')]; ws.forEach(w=>pinPlace(w)); const up=t.closest&&t.closest('.ph-pinw.ld'); if(up) pinPlace(up); }catch(_){} },true));
 document.addEventListener('load',e=>{ const im=e.target; if(im&&im.tagName==='IMG'&&im.parentElement&&im.parentElement.classList.contains('ph-pinw')) requestAnimationFrame(()=>pinPlace(im.parentElement)); },true);
@@ -24743,7 +24747,7 @@ try{ (function(){
  setb("basis",5,2,{q:"Welke lezing wordt het best ondersteund door de hond bij de taart én de slapende vrouw?",opts:["Het huishouden rust uit na de maaltijd", "De gastvrijheid geldt ook voor dieren", "Het ontbreekt aan toezicht in huis"],c:2,e:"Het slapen en het eten van de taart versterken elkaar. Van gastvrijheid of een afgelopen maaltijd zie je hier minder bewijs."});
  // Meesterproef: vragen die het antwoord niet in de naam verraden
  try{ const _nv=nav; window.nav=nav=function(d){ try{ if(d===1&&st.view==='q'&&ROUNDS[st.r]&&st.i>=ROUNDS[st.r].q.length-1){ const R=ROUNDS[st.r], rs=res(st.r)||{}; const open=R.q.map((q,i)=>i).filter(i=>!(i in rs)); if(open.length) setTimeout(()=>{ try{ toast('Let op: '+(open.length===1?'opdracht '+(open[0]+1)+' staat':'opdrachten '+open.map(i=>i+1).join(', ')+' staan')+' nog open. Je badge krijg je pas als alles af is.'); }catch(e){} },400); } }catch(e){} return _nv.apply(this,arguments); }; }catch(e){}
- try{ const ap=SYMB.find(x=>x.n==='Appel'); if(ap&&ap.i.length>1) ap.i=ap.i.filter(x=>!['s212','s213'].includes(x[0])); }catch(e){}
+ try{ const ap=SYMB.find(x=>x.n==='Appel'); if(ap&&ap.i.length>1) ap.i=ap.i.filter(x=>!['s212','s213','s215'].includes(x[0])); }catch(e){}
  window.MPO={ 'Doornenkroon':['Waar verwijst het voorwerp op het hoofd hier naar?',['De bespotting van Christus','De kroning van een aardse koning','De overwinning van een martelaar']],
   'Kelk':['Welke betekenis past bij de beker in deze scène?',['De wijn als onderdeel van de eucharistie','De bruiloft in Kana als eerste wonder','De maaltijd in Emmaüs als plaats van herkenning']],
   'Lam':['Naar wie verwijst het dier in deze voorstelling?',['Christus als offerlam','De gelovigen als kudde','Johannes als herder']],
@@ -24769,7 +24773,7 @@ try{ (function(){
  const luc={name:'De ogen op een schaal',icon:null,sym4:1,in:{img:'dy7',t:'De heilige Lucia',a:'Francesco del Cossa',y:'ca. 1473–1474',where:'National Gallery of Art, Washington',s:'Francesco del Cossa Saint Lucy'},also:[],
   question:'Wat zie je aan het eind van het steeltje?',opts:['Twee knoppen met een kelk','Twee bessen met een pit','Twee ogen met een pupil'],c:2,
   exp:'<b>Zichtbaar:</b> een vrouw met een dun steeltje, met aan het eind twee ogen.'+'<br><b>Lezing:</b> Zie je de donkere pupillen? De ogen zijn het herkenningsteken van <b>Lucia</b>, beschermheilige van mensen met oogproblemen. Haar naam lijkt op <i>lux</i>, licht. Zie je voortaan een vrouw met twee ogen, op een schaal of aan een steeltje? Dan heb je waarschijnlijk Lucia gevonden.'+'<br><b>Zekerheid:</b> Heel zeker: de ogen zijn haar vaste attribuut.'};
- const palm={name:'De palmtak',icon:null,in:VL,also:[],question:'Je ziet alleen een palmtak. Wat kun je nu al zeggen?',opts:['Ze is met een rad gemarteld.','Ze beschermt mensen met oogproblemen.','Ze is als martelares afgebeeld.'],c:2,
+ const palm={name:'De palmtak',icon:null,in:VL,also:[],question:'Op dit schilderij zie je een palmtak. Wat betekent een palmtak bij een heilige meestal?',opts:['Dat de heilige uit een warm land komt.','Dat er een martelaar is afgebeeld.','Dat het verhaal zich op Palmzondag afspeelt.'],c:1,
   exp:'<b>Zichtbaar:</b> een hand met een groene palmtak, verder niets.'+'<br><b>Lezing:</b> De palm delen veel martelaren: hij zegt dat iemand voor het geloof stierf, niet wíé. Voor Lucia zoek je ogen, voor Catharina een rad. In de volgende vraag zoom je uit.'+'<br><b>Zekerheid:</b> Zeker dat ze martelares is. Haar naam kun je nog niet weten.'};
  const duo={name:'Twee vrouwen met een schaal',icon:null,in:DUO,also:[],question:'Uitgezoomd: rechts zie je de vrouw met de palmtak, naast een andere heilige. Beide dragen een schaal. Welke van de twee is Lucia?',opts:['De rechter vrouw','De linker vrouw','Dat kun je niet zien'],c:0,
   exp:'<b>Zichtbaar:</b> twee vrouwen met een schaal. Op de rechter schaal liggen twee ogen.'+'<br><b>Lezing:</b> De ogen maken de rechter vrouw tot <b>Lucia</b>. De palmtak hielp niet, de schaal met ogen gaf de doorslag.'+'<br><b>Zekerheid:</b> Heel zeker.'};
@@ -24925,7 +24929,48 @@ window.qRedo=function(){ try{ delete res(st.r,curT())[st.i]; delete res(st.r)[st
  { const _s=setTrack; setTrack=function(){ const r=_s.apply(this,arguments); apply(); return r; }; window.setTrack=setTrack; }
 }catch(e){ console.warn('kivar',e); } })();
 </script>
-</body>
+<script>
+/* Redactie 28 dec: Catharina met context, Vrede en Oorlog, maskers, openingsfilmpje bij cursusstart */
+(function(){ try{
+ const Z='<b>Zichtbaar:</b> ', L='<br><b>Lezing:</b> ', K='<br><b>Zekerheid:</b> ';
+ function apply(){ try{ const R=TRACKS.basis.rounds[0]; if(!R) return;
+  const cat=R.q.find(q=>/Catharina/.test(q.in.t||''));
+  if(cat){ cat.question='Dit is een portret van een martelares: een vrouw die volgens het verhaal stierf omdat ze haar geloof niet wilde opgeven. Welk voorwerp onderscheidt haar van andere martelaressen?';
+   cat.opts=['Het gebroken rad','De kostbare jurk','De palmtak']; cat.c=0;
+   cat.exp='<b>Wie is ze?</b> <b>Catharina van Alexandrië</b>, volgens de legende een slimme prinses uit Egypte, rond het jaar 300. Ze weigerde haar christelijke geloof op te geven.<br><b>Waarom het rad?</b> Ze zou gemarteld worden op een rad met spijkers, maar dat brak. Daarna werd ze met een zwaard onthoofd. Daarom ligt het rad hier, en houdt ze een zwaard vast.<br><b>Waaraan herken je haar?</b> Aan het gebroken rad, vaak samen met een zwaard. De palmtak krijgen alle martelaren mee: die zegt <i>martelaar</i>, niet wie.'+K+'Heel zeker als herkenning. Het verhaal zelf is legende.'; }
+  const vt=R.q.find(q=>/Tijd onthult/.test(q.in.t||''));
+  if(vt&&!/maskers/.test(vt.exp)) vt.exp+='<br>Op de grond liggen <b>maskers</b>. Ze wijzen erop dat mensen hun ware gezicht kunnen verbergen. Zo vertelt het schilderij niet alleen wat je ziet, maar laat het je ook nadenken over wat erachter schuilgaat.';
+  try{ const F1=fmtP('basis',1); if(F1&&F1.btap&&F1.btap[2]){ F1.btap[2].boxes=[[3,39,18,49],[1,48,17,59]]; F1.btap[2].x=10; F1.btap[2].y=49; } }catch(e){}
+  try{ const A=TRACKS.basis.rounds[1].big.details[1]; if(A){ A.d='Linksonder staan <b>houten klompen</b> (trippen). Achterin staat nog een paar rode schoentjes. Het echtpaar draagt zelf geen schoenen.';
+   A.q='Stel dat dit een heilig moment is. Wat vertellen de uitgetrokken schoenen dan?';
+   A.opts=['Ze rusten uit na een lange reis.','Ze staan op gewijde grond.','Ze pronken met hun dure schoenen.']; A.c=1; } }catch(e){}
+  try{ const AB=TRACKS.basis.rounds[2].big, F2=fmtP('basis',2);
+   const L1=AB.details[1]; if(L1){ L1.q='Waar staat de luit met de gebroken snaar waarschijnlijk voor?';
+    L1.opts=['Een verbroken vriendschap tussen de twee mannen','Onenigheid in de kerk','De oorlog tussen Frankrijk en Engeland']; L1.c=1;
+    L1.e=Z+'een luit met één gebroken snaar, met ernaast een opengeslagen gezangboek.'+L+'Een luit klinkt pas mooi als alle snaren goed gestemd zijn. Een gebroken snaar betekent: de <b>harmonie is verstoord</b>. In 1533 brak Hendrik VIII met de paus, en de Reformatie verdeelde de kerk. Het gezangboek ernaast legt de link met het geloof. Frankrijk en Engeland waren toen juist bondgenoten, en de twee mannen waren bevriend.'+K+'Zeker dat de snaar gebroken is. De koppeling aan de kerk is een gangbare lezing.'; }
+   if(F2&&F2.b){ F2.b[2]='abc'; if(F2.btap) delete F2.btap[2]; }
+   const T4=AB.details[4]; if(T4){ T4.d='Holbein verdeelde de spullen bewust over <b>twee planken</b>. Vergelijk wat boven staat met wat eronder ligt.'; T4.q='Welke tweedeling maakte Holbein met de twee planken?'; }
+   try{ FMT_SEQ_RESET(); }catch(e){} }catch(e){}
+  const D=R.big&&R.big.details&&R.big.details[3];
+  if(D){ D.d='<b>Afsluiter:</b> kijk naar de soldaat met helm, zwaard en schild, en naar de vrouw met de olijftak.';
+   D.q='Wat maakt dit schilderij een allegorie?';
+   D.opts=['De man en de vrouw dragen kleding uit de oudheid.','De man en de vrouw staan voor oorlog en vrede.','De man en de vrouw zijn een bekend paar uit de geschiedenis.']; D.c=1;
+   D.e=Z+'een soldaat met helm, zwaard en schild; een vrouw met een olijftak die zijn zwaard aanraakt.'+L+'De soldaat is <b>Mars</b>, de god van de oorlog. De vrouw lijkt op <b>Venus</b>, de godin van de liefde, en draagt de olijftak van de <b>Vrede</b>. Ze zijn geen echte mensen, maar begrippen met een lichaam: dat is een <b>allegorie</b>. Zie hoe ze zijn zwaard opzij duwt: liefde en vrede ontwapenen de oorlog. Antieke kleding alleen maakt nog geen allegorie.'+K+'Zeker dat het een allegorie is; Mars en Venus zijn een bekend koppel in de kunst.'; }
+ }catch(e){ console.warn('red28',e); } }
+ apply(); addEventListener('load',()=>{ setTimeout(apply,150); setTimeout(apply,600); });
+ { const _s=setTrack; setTrack=function(){ const r=_s.apply(this,arguments); apply(); return r; }; window.setTrack=setTrack; }
+ { const _q=question; question=function(){ apply(); return _q.apply(this,arguments); }; window.question=question; }
+ { const _b=big; big=function(){ apply(); return _b.apply(this,arguments); }; window.big=big; }
+ /* openingsfilmpje voordat je aan een cursus begint (één keer per onderwerp) */
+ const topicOf=t=>{ try{ const T=(window.lrTopicsPub||(()=>[]))().find(x=>x.tr.includes(t)); if(T) return T.id; }catch(e){} return DEEL_CHAIN.includes(t)?'symb':t; };
+ const fresh=t=>{ try{ return (TRACKS[t].rounds||[]).every((R,r)=>!R||R.soon||!Object.keys(res(r,t)||{}).length); }catch(e){ return false; } };
+ const _or=window.openRound; window.openRound=function(r,...a){ try{ const t=st.t, T=TRACKS[t], tp=topicOf(t); st.ofTopic=st.ofTopic||{};
+   if(T&&(tp==='symb'||t==='ki')&&!window._ofGo&&!st.ofTopic[tp]&&fresh(t)&&window.OPENFILM&&window.openFilmAsk){ st.ofTopic[tp]=1; try{ save(); }catch(e){}
+    const B=OPENFILM.chapters[0].beats, last=B[B.length-1]; last._orig=last._orig||last.x; last.x='Kom, we beginnen! Ik loop met je mee.';
+    const self=this; return openFilmAsk(()=>{ last.x=last._orig; window._ofGo=1; try{ window.openRound.call(self,r,...a); }finally{ window._ofGo=0; } }); } }catch(e){ console.warn('ofc',e); }
+  return _or.call(this,r,...a); };
+}catch(e){ console.warn('red28',e); } })();
+</script></body>
 
 
 </html>
