@@ -2172,13 +2172,13 @@ function mpBuild(t){ const C=MPCFG[t], k=DEEL_CHAIN.indexOf(t);
   const fam=[...new Set(DEEL_CHAIN.slice(0,k+1).flatMap(mpSet))];
   const ANS=new Set([...ownN,...prv].map(i=>SYMB[i].m)), USED=new Set();
   let seeN=0; const mk=(si,from)=>{ const Sy=SYMB[si], f=(seeN<6&&Math.random()<0.7)?(seeN++,'see'):C.fm[Math.floor(Math.random()*C.fm.length)], key=f==='which'?'n':'m';
-    let cand=(C.deel>=3?mpSh(fam):[]).filter(j=>j!==si&&SYMB[j].m!==Sy.m&&SYMB[j].g!==Sy.g&&mKind(SYMB[j].m)===mKind(Sy.m));
+    let cand=mpSh(fam).filter(j=>j!==si&&SYMB[j].m!==Sy.m&&SYMB[j].g!==Sy.g&&mKind(SYMB[j].m)===mKind(Sy.m));
     cand=cand.concat(mpSh(SYMB.map((_,j)=>j)).filter(j=>j!==si&&SYMB[j].i&&SYMB[j].i.length&&SYMB[j].m!==Sy.m&&SYMB[j].g!==Sy.g&&!cand.includes(j)&&mKind(SYMB[j].m)===mKind(Sy.m)));
     { const TH=[/onschuld|kuis|maagd|zuiver|liefde|trouw|huwelijk|verleid|wellust|lust|vrucht|begeer|verliefd|ontrouw|deugd|eerbaar|zinnelijk/i,/dood|sterfelijk|vergank|tijd|leven|ijdel|vanitas|kort|eindig/i,/christus|maria|god|heilig|verlos|opstand|zonde|kerk|ziel|hemel|geloof|paradijs|duivel|kwaad/i,/koning|macht|rijk|heerser|overwinning|roem|status|adel|luxe|weelde/i,/wijs|kennis|geleerd|waarheid|voorzichtig|matig|hoop|naastenliefde|gerechtig|moed|kracht/i,/vrede|oorlog|strijd|twist/i];
       const th=m=>TH.findIndex(r=>r.test(m||'')), t0=th(Sy.m); if(t0>=0){ const same=cand.filter(j=>th(SYMB[j].m)===t0), rest=cand.filter(j=>th(SYMB[j].m)!==t0); cand=[...mpSh(same),...rest]; } }
     const MS=mpSplit(Sy).mp, imgs2=symGood(Sy).filter(x=>!lesImgs.has(x[0])), pool=MS.length?MS:(imgs2.length?imgs2:symGood(Sy)), img=pool[Math.floor(Math.random()*pool.length)];
     const seen=new Set(), c2=cand.filter(j=>{ const v=SYMB[j][key]; if(seen.has(v)) return false; seen.add(v); return true; }); const fresh=c2.filter(j=>!USED.has(SYMB[j][key])&&!ANS.has(SYMB[j][key])); const pick=(fresh.length>=C.opt-1?fresh:c2).slice(0,C.opt-1).map(j=>SYMB[j][key]); pick.forEach(v=>USED.add(v));
-    if(f==='see'){ const lab=j=>SYMB[j].n+' — '+SYMB[j].m; const dn=c2.filter(j=>!USED.has('n:'+SYMB[j].n)).slice(0,C.opt-1); dn.forEach(j=>USED.add('n:'+SYMB[j].n)); const right=lab(si), opts=mpSh([right,...dn.map(lab)]); return {kind:'sym',f,i:si,img,opts,c:opts.indexOf(right),a:null,from}; }
+    if(f==='see'){ const lab=j=>{ const m=SYMB[j].m, low=/^(De|Het|Een|[A-Z][a-zë]+)(\s|$)/.test(m)&&!/^(Sint|Maria|Christus|God|Venus|Jupiter|Apollo|Mars|Diana|Minerva|Fortuna|Cupido|Bacchus|Mercurius|Neptunus|Vulcanus|Hercules|Medusa|Danaë|Pan|Tobias|Johannes|Petrus|Mozes|Eva|Adam|Jona|Diogenes|Paris|Oranje)/.test(m)?m.charAt(0).toLowerCase()+m.slice(1):m; return SYMB[j].n+' staat voor '+low.replace(/^IJ/,'ij'); }; const fam2=mpSh(fam).filter(j=>j!==si&&SYMB[j].m!==Sy.m&&SYMB[j].n!==Sy.n), dn=[...fam2,...c2.filter(j=>!fam2.includes(j))].filter(j=>!USED.has('n:'+SYMB[j].n)).slice(0,C.opt-1); dn.forEach(j=>USED.add('n:'+SYMB[j].n)); const right=lab(si), opts=mpSh([right,...dn.map(lab)]); return {kind:'sym',f,i:si,img,opts,c:opts.indexOf(right),a:null,from}; }
     const opts=mpSh([Sy[key],...pick]);
     return {kind:'sym',f,i:si,img,opts,c:opts.indexOf(Sy[key]),a:null,from}; };
   return mpSh([...ownN.map(i=>mk(i,t)),...prv.map(i=>mk(i,'prev'))]); }
@@ -16940,7 +16940,7 @@ function finBadgeModal(t,lab){ const last=TRACKS[t].rounds.length-1, B=TRACKS[t]
     <button class="btn primary big" onclick="this.closest('.lb').remove();try{roundMilestones(${last});}catch(e){}">Ophalen</button></div>`;
   qModal(m); try{ sfx(['bell','magic']); }catch(e){} }
 function finGateModal(t){ if(document.querySelector('.fin-gate')) return; if(document.querySelector('.gl-modal')||(window._finWait&&Date.now()<window._finWait)){ setTimeout(()=>finGateModal(t),700); return; } const nm=st.name?`, ${st.name}`:''; const last=TRACKS[t].rounds.length-1, B=TRACKS[t].badges[last];
-  const m=document.createElement('div'); m.className='lb gl-modal kcel fin-gate'; if(!mpOn(t)) m.dataset.vox='guides|'+'fingate';
+  const m=document.createElement('div'); m.className='lb gl-modal kcel fin-gate'; m.dataset.vox='guides|'+(mpOn(t)?'fingate_mp':'fingate');
   m.innerHTML=`${confHTML(30)}<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig kc-fig">${lauraSVG(0,false,true)}</div>
     <h3 class="center" style="margin:6px 0 4px">Gefeliciteerd${nm}!</h3>
     ${mpOn(t)?`<div class="ob-bubble">Je hebt alle lessen van <b>${TRACKS[t].title}</b> afgerond. Nu volgt de <b>meesterproef</b>: ${MPCFG[t].n} vragen, je hebt er ${MPCFG[t].need} goed nodig. Haal je hem, dan krijg je je badge <b>${B.name}</b> en gaat het volgende deel open.</div>
@@ -20644,7 +20644,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212465';
+const BUILD='202612212490';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -25008,7 +25008,24 @@ try{ if(st.wiwMig&&!st.wiwMig2){ const o=st.results&&st.results['3']; if(o){ con
  const _wb=window.warmBuild; window.warmBuild=warmBuild=function(t,r){ const out=_wb.apply(this,arguments); try{ const WS=st.warmSeen; if(out&&WS&&WS.s){ const last=WS.s.slice(-out.length); st.warmTh=[...(st.warmTh||[]),...last.map(th)].slice(-6); } }catch(e){} return out; };
 }catch(e){ console.warn('warmth',e); } })();
 </script>
-</body>
+<script>
+/* Meesterproef: alleen symbolen die in de lessen echt aangeleerd zijn; geen streepjes in antwoordopties (28 dec) */
+(function(){ try{
+ const nz=x=>String(x||'').toLowerCase().replace(/<[^>]+>/g,' ').replace(/[^a-zà-ÿ ]/g,' ');
+ const bold=h=>(String(h||'').match(/<b>(.*?)<\/b>/g)||[]).join(' ');
+ const C={};
+ window.mpSet=mpSet=function(t){ if(C[t]) return C[t]; const parts=[]; (TRACKS[t]?TRACKS[t].rounds:[]).filter(R=>R&&!R.soon).forEach(R=>{ (R.q||[]).forEach(q=>{ parts.push(q.name, q.opts&&q.opts[q.c], bold(q.exp), bold(q.question)); }); if(R.big) (R.big.details||[]).forEach(d=>{ parts.push(bold(d.d), d.opts&&d.opts[d.c], bold(d.e)); }); });
+  const txt=' '+nz(parts.join(' '))+' ', out=new Set();
+  SYMB.forEach((S,i)=>{ if(MP_SKIP.has(S.n)||!S.i||!S.i.length) return; const n=nz(S.n).trim().replace(/ +/g,' +'); if(n.length<3) return; if(new RegExp(' '+n+'s? ').test(txt)) out.add(i); });
+  try{ mpPool(t).forEach(q=>{ const i=mpSymIdx(q); if(i>=0) out.add(i); }); }catch(e){}
+  const EX={basis:['Rad met spijkers','Toren met drie ramen','Ogen op een schaal of stengel','Tang met tand','Borsten op een schaal','Palmtak','Pijlen','Sleutels','Hond']}; (EX[t]||[]).forEach(n=>{ const i=SYMB.findIndex(S=>S.n===n&&S.i&&S.i.length); if(i>=0) out.add(i); }); out.forEach(i=>{ if(/cecilia/i.test(SYMB[i].g||'')) out.delete(i); });
+  return C[t]=[...out]; };
+ const fix=o=>Array.isArray(o)?o.map(x=>typeof x==='string'?x.replace(/\s+—\s+/g,': '):x):o;
+ function apply(){ try{ Object.values(TRACKS).forEach(T=>(T.rounds||[]).forEach(R=>{ if(!R) return; (R.q||[]).forEach(q=>{ if(q&&q.opts) q.opts=fix(q.opts); }); if(R.big&&R.big.details) R.big.details.forEach(d=>{ if(d.opts) d.opts=fix(d.opts); }); })); }catch(e){} }
+ apply(); addEventListener('load',()=>setTimeout(apply,700));
+ { const _s=setTrack; setTrack=function(){ const r=_s.apply(this,arguments); apply(); return r; }; window.setTrack=setTrack; }
+}catch(e){ console.warn('mp28',e); } })();
+</script></body>
 
 
 </html>
