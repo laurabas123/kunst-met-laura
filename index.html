@@ -20652,7 +20652,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212630';
+const BUILD='202612212635';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -25392,6 +25392,32 @@ try{ (function(){ const H={
  'Zo herken je de eerste wolkenkrabbers':'Twee uitvindingen maakten de wolkenkrabber mogelijk: de veilige lift en het stalen skelet. De eerste torens verrezen na 1880 in Chicago en New York.',
  'Zo kijk je naar ornament rond 1900':'Rond 1900 zochten ontwerpers een nieuwe stijl. Sommigen lieten ornament groeien als planten, anderen kozen strakke geometrie.'};
  Object.keys(H).forEach(k=>{ const o=LEARN_X[k]||[]; if(!o[0]) LEARN_X[k]=[H[k],o[1]]; }); })(); }catch(e){}
+</script>
+
+<script>
+/* HOLLANDSE GLORIE 28-12 (Laura): plausibele en gelijkwaardige afleiders, antwoordposities gespreid */
+(function(){ try{
+ const REP={ /* beeld (of beeld#detail): {oud:nieuw} */
+  'ha5':{'Hij was de leermeester van Rembrandt':'Het is het oudste olieverfschilderij van Holland','Het is het oudste schilderij van Nederland':'Het is het eerste schilderij met een Hollands landschap'},
+  'hd3':{'Een betere brandspuit en de microscoop':'De microscoop en de telescoop'},
+  'hf1':{'België':'Het huidige België','Oost-Friesland en het Duitse land rond Emden':'Oost-Friesland rond Emden','Kleef':'Het hertogdom Kleef'},
+  'hfB#4':{'Het moest de troonzaal van Napoleon vervangen':'Om de nederlaag van Napoleon te bespotten','Om in het panorama van Waterloo te passen':'Om de hele veldslag levensgroot te tonen'},
+  'hg1':{'Voor de verkoop':'Voor een tentoonstelling in Parijs'},
+  'hgB#2':{'Rouw':'Ze rouwden om een overleden kind'},
+  'hh2':{'Een beeld van de orde':'Een eerbetoon aan glas-in-loodramen'},
+  'hh4':{'Charley Toorop, dochter van Jan':'Charley Toorop','Lou Loeber, uit Amsterdam':'Lou Loeber'}
+ };
+ function h(s){ let x=2166136261; for(const ch of s){ x^=ch.charCodeAt(0); x=Math.imul(x,16777619); } return x>>>0; }
+ function fix(o,key){ const m=REP[key]; if(!m||!Array.isArray(o.opts)) return; o.opts=o.opts.map(t=>m[t]||t); }
+ function shuf(o,key){ if(!o||!Array.isArray(o.opts)||o.opts.length<2||o.pairIds||o.opts[0]==='Gevonden'||/^Alles goed/.test(o.opts[0])||typeof o.c!=='number'||!o.opts[o.c]) return; const good=o.opts[o.c]; const s=o.opts.slice().sort((a,b)=>h(key+'|'+a)-h(key+'|'+b)); o.opts=s; o.c=s.indexOf(good); }
+ function apply(){ try{ const T=TRACKS.hg; if(!T) return;
+  T.rounds.forEach(R=>{ if(!R) return; (R.q||[]).forEach(q=>{ if(!q||!q.in) return; fix(q,q.in.img); shuf(q,String(q.question||'')); });
+   if(R.big) (R.big.details||[]).forEach((d,i)=>{ fix(d,R.big.img+'#'+i); shuf(d,String(d.q||'')+String(d.d||'')); }); });
+  try{ FMT_SEQ_RESET(); }catch(e){}
+ }catch(e){ console.warn('hg28',e); } }
+ apply(); addEventListener('load',()=>setTimeout(apply,1000));
+ { const _s=setTrack; setTrack=function(){ const r=_s.apply(this,arguments); apply(); return r; }; window.setTrack=setTrack; }
+}catch(e){ console.warn('hg28 init',e); } })();
 </script>
 
 </body>
