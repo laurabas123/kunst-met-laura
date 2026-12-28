@@ -2014,7 +2014,7 @@ async function keepLoad(code){ try{ const r=await fetch(SB.url+'/rest/v1/rpc/loa
 function keepApply(json){ KEEP.ready=false; try{ localStorage.setItem('symb-quiz2',json); }catch(e){} idbSet('st',json); setTimeout(()=>location.reload(),120); }
 /* Bij het opstarten: haal de nieuwste versie terug als de browser iets vergeten is */
 async function keepRestore(){
-  try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){}
+  /* geen browsermelding meer om opslag te bewaren (Laura 28-12) */
   const m=(location.search.match(/[?&]code=([A-Za-z0-9-]{10,20})/)||[])[1]; const code=m?m.replace(/-/g,'').toUpperCase():null;
   const mine=st.saved||0;
   if(code){ const R=await keepLoad(code); let o=null; try{ o=R&&R.state?JSON.parse(R.state):null; }catch(e){}
@@ -20646,7 +20646,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212560';
+const BUILD='202612212570';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -24959,8 +24959,8 @@ window.qRedo=function(){ try{ delete res(st.r,curT())[st.i]; delete res(st.r)[st
   if(vt&&!/Op de grond liggen/.test(vt.exp)) vt.exp+='<br>Op de grond liggen <b>maskers</b>. Ze wijzen erop dat mensen hun ware gezicht kunnen verbergen. Zo vertelt het schilderij niet alleen wat je ziet, maar laat het je ook nadenken over wat erachter schuilgaat.';
   try{ const F1=fmtP('basis',1); if(F1&&F1.btap&&F1.btap[2]){ F1.btap[2].boxes=[[3,39,18,49],[1,48,17,59]]; F1.btap[2].x=10; F1.btap[2].y=49; } }catch(e){}
   try{ const A=TRACKS.basis.rounds[1].big.details[1]; if(A){ A.d='Linksonder staan <b>houten klompen</b> (trippen). Achterin staat nog een paar rode schoentjes. Het echtpaar draagt zelf geen schoenen.';
-   A.q='Stel dat dit een heilig moment is. Wat vertellen de uitgetrokken schoenen dan?';
-   A.opts=['Ze rusten uit na een lange reis.','Ze staan op gewijde grond.','Ze pronken met hun dure schoenen.']; A.c=1; } }catch(e){}
+   A.q='Waarom staan ze zonder schoenen?';
+   A.opts=['Ze willen de dure vloer en het tapijt schoonhouden.','Ze staan op gewijde grond: het is een heilig moment.','Binnenshuis liep je in die tijd altijd zonder schoenen.']; A.c=1; } }catch(e){}
   try{ const AB=TRACKS.basis.rounds[2].big, F2=fmtP('basis',2);
    const L1=AB.details[1]; if(L1){ L1.q='Waar staat de luit met de gebroken snaar waarschijnlijk voor?';
     L1.opts=['Een verbroken vriendschap tussen de twee mannen','Onenigheid in de kerk','De oorlog tussen Frankrijk en Engeland']; L1.c=1;
