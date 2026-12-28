@@ -20646,7 +20646,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212525';
+const BUILD='202612212535';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -20948,7 +20948,7 @@ function warmEnd(){ const W=SWQ; SWQ=null; if(!W) return; (st.warmDone||(st.warm
       {id:'spec', t:'Specialisaties', img:'yB', s:'Duik dieper in één onderwerp: de Bijbel, mythologie, heiligen, deugden en meer.', tr:G('spec'), unit:'onderwerpen'},
       {id:'hg', t:'Hollandse glorie', img:'k11a', s:'Kunst- en vaderlandse geschiedenis in acht lessen. Rembrandt is je gids.', tr:G('hg'), unit:'lessen', single:true},
       {id:'kijk', t:'Kunst herkennen', img:'nB', s:'Stijlen uit elkaar houden, goede kunst herkennen en zien hoe een kunstwerk gemaakt is.', tr:kijk, unit:'onderwerpen'},
-      {id:'royal', t:'Royal Route', img:'ra_eugenie', s:'Laura’s eigen favoriete kunst: koningen en koopmansvrouwen, rococo, mode en juwelen en de mooiste meubels. De modules gaan één voor één open.', tr:(typeof royalOpen==='function'&&royalOpen())?['ra','rx','mj','mb'].filter(t=>TRACKS[t]):[], unit:['ra','rx','mj','mb'].filter(t=>TRACKS[t]).length===1?'module':'modules'},
+      {id:'royal', t:'Royal Route', img:'ra_eugenie', s:'Laura’s eigen favoriete kunst: koningen en koopmansvrouwen, rococo, mode en juwelen en de mooiste meubels. De modules gaan één voor één open.', tr:lrSafe(()=>typeof royalOpen==='function'&&royalOpen(),false)?['ra','rx','mj','mb'].filter(t=>TRACKS[t]):[], unit:['ra','rx','mj','mb'].filter(t=>TRACKS[t]).length===1?'module':'modules'},
       {id:'adv', t:'Gevorderden', img:'av_notredame', s:'Kunstgeschiedenis voor gevorderden, nu met gebouwen erbij. Hoofdstuk voor hoofdstuk.', tr:['kgv1','kgv2','kgv3','kgv4','kgv5'].filter(t=>TRACKS[t]), unit:'hoofdstukken', adv:true}
     ].filter(x=>x.tr.length); }
   const tImg=k=>lrSafe(()=>P(k),'img/'+k+'.jpg');
@@ -21026,7 +21026,7 @@ function warmEnd(){ const W=SWQ; SWQ=null; if(!W) return; (st.warmDone||(st.warm
   paths=function(){ if(pathMode==='mus') return musView();
     if(!pathMode) pathMode=groupOf(st.t||'basis')==='mus'?'mus':'course'; if(pathMode==='mus') return musView();
     st.view='paths'; const T=leerTopic&&lrTopics().find(x=>x.id===leerTopic);
-    try{ $(T?lrDetail(T):lrOverview()); }catch(e){ console.error('leren',e); leerTopic=null; try{ $(lrOverview()); return; }catch(e2){ console.error('leren2',e2); } return _oldPaths.apply(this,arguments); } };
+    try{ $(T?lrDetail(T):lrOverview()); }catch(e){ console.error('leren',e); leerTopic=null; try{ $(lrOverview()); return; }catch(e2){ console.error('leren2',e2); try{ localStorage.setItem('kml_lrerr',String((e2&&e2.stack)||e2).slice(0,600)+' || '+String((e&&e.stack)||e).slice(0,600)); }catch(_){} try{ return window.lrSimple(); }catch(e3){} } return _oldPaths.apply(this,arguments); } };
   const _oc=openCourse; openCourse=function(){ leerTopic=null; return _oc.apply(this,arguments); };
   const _ct=chooseTrack; chooseTrack=function(t){ try{ const tp=lrTopics().find(x=>x.tr.includes(t)&&!x.single); if(tp) leerTopic=tp.id; }catch(e){} return _ct.apply(this,arguments); };
   const css=document.createElement('style'); css.textContent=`
@@ -24841,8 +24841,8 @@ try{ (function(){
    const words=String(cur_line()).replace(/<[^>]+>/g,'').split(/\s+/).length, need=heard?(now-endAt>900):(now-t0>1500+words*360);
    if(need&&now-t0>1800){ b=-2; storyNext(); } }catch(e){} },300); }
  window.openFilmPlay=function(){ document.querySelectorAll('.lb.of-ask').forEach(x=>x.remove()); storyPlay('open_laura',0); ofAuto(); };
- window.openFilmAsk=function(then){ after=then||null; if(document.querySelector('.lb.of-ask')) return; const G=GUIDES.laura; const m=document.createElement('div'); m.className='lb gl-modal of-ask';
-  m.innerHTML=`<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${G.svg(0,false,true)}</div><div class="ob-bubble"><b>${st.name?'Hoi '+esc(st.name)+'!':'Hoi!'}</b> Loop je even mee door mijn museum? Het duurt maar 30 seconden.</div><div class="row" style="justify-content:center;gap:8px;margin-top:12px"><button class="btn primary big" onclick="openFilmPlay()">Kijk mee ▶</button><button class="btn" onclick="this.closest('.lb').remove();st.openFilm=Date.now();save();(window._ofAfter||function(){})()">Overslaan</button></div></div>`;
+ window.openFilmAsk=function(then,O){ O=O||{}; after=then||null; if(document.querySelector('.lb.of-ask')) return; const G=GUIDES.laura; const m=document.createElement('div'); m.className='lb gl-modal of-ask';
+  m.innerHTML=`<div class="gl-box guide-box" onclick="event.stopPropagation()"><div class="gb-fig">${G.svg(0,false,true)}</div><div class="ob-bubble">${O.txt||`<b>${st.name?'Hoi '+esc(st.name)+'!':'Hoi!'}</b> Loop je even mee door mijn museum? Het duurt maar 30 seconden.`}</div><div class="row" style="justify-content:center;gap:8px;margin-top:12px"><button class="btn primary big" onclick="openFilmPlay()">${O.btn||'Kijk mee ▶'}</button><button class="btn" onclick="this.closest('.lb').remove();st.openFilm=Date.now();save();(window._ofAfter||function(){})()">Overslaan</button></div></div>`;
   window._ofAfter=()=>{ const f=after; after=null; if(f) f(); };
   m.onclick=()=>{}; document.body.appendChild(m); };
  /* na lang wegblijven: eerst het filmpje, dan de welkom-terug-kist */
@@ -24971,7 +24971,7 @@ window.qRedo=function(){ try{ delete res(st.r,curT())[st.i]; delete res(st.r)[st
  const _or=window.openRound; window.openRound=function(r,...a){ try{ const t=st.t, T=TRACKS[t], tp=topicOf(t); st.ofTopic=st.ofTopic||{};
    if(T&&(tp==='symb'||t==='ki')&&!window._ofGo&&!st.ofTopic[tp]&&fresh(t)&&window.OPENFILM&&window.openFilmAsk){ st.ofTopic[tp]=1; try{ save(); }catch(e){}
     const B=OPENFILM.chapters[0].beats, last=B[B.length-1]; last._orig=last._orig||last.x; last.x='Kom, we beginnen! Ik loop met je mee.';
-    const self=this; return openFilmAsk(()=>{ last.x=last._orig; window._ofGo=1; try{ window.openRound.call(self,r,...a); }finally{ window._ofGo=0; } }); } }catch(e){ console.warn('ofc',e); }
+    const self=this; return openFilmAsk(()=>{ last.x=last._orig; window._ofGo=1; try{ window.openRound.call(self,r,...a); }finally{ window._ofGo=0; } },{txt:`Welkom bij de introductie van <b>${t==='ki'?'Kunst voor beginners':'Symboliek, '+String(TRACKS[t].title).replace(/^Deel (\d+): /,'deel $1: ')}</b>. Ben je klaar om te beginnen?`,btn:'Starten ▶'}); } }catch(e){ console.warn('ofc',e); }
   return _or.call(this,r,...a); };
 }catch(e){ console.warn('red28',e); } })();
 </script><script>
@@ -25042,7 +25042,7 @@ try{ if(st.wiwMig&&!st.wiwMig2){ const o=st.results&&st.results['3']; if(o){ con
 (function(){ try{
  const tpOf=t=>DEEL_CHAIN.includes(t)?'symb':t==='ki'?'ki':null;
  const _ct=window.chooseTrack; window.chooseTrack=chooseTrack=function(t){ const r=_ct.apply(this,arguments); try{ const tp=tpOf(t); if(tp&&window.openFilmAsk){
-   setTimeout(()=>{ try{ const h=document.querySelector('.hdr'); if(h&&!document.getElementById('ofBtn')){ const b=document.createElement('button'); b.id='ofBtn'; b.className='chip gold'; b.textContent='▶ Introfilmpje'; b.onclick=()=>{ const B=OPENFILM.chapters[0].beats, last=B[B.length-1]; last._orig=last._orig||last.x; last.x='Kom, we beginnen! Ik loop met je mee.'; openFilmAsk(()=>{ last.x=last._orig; chooseTrack(t); }); }; const w=h.lastElementChild; h.insertBefore(b,w); }
+   setTimeout(()=>{ try{ const h=document.querySelector('.hdr'); if(h&&!document.getElementById('ofBtn')){ const b=document.createElement('button'); b.id='ofBtn'; b.className='chip gold'; b.textContent='▶ Introfilmpje'; b.onclick=()=>{ const B=OPENFILM.chapters[0].beats, last=B[B.length-1]; last._orig=last._orig||last.x; last.x='Kom, we beginnen! Ik loop met je mee.'; openFilmAsk(()=>{ last.x=last._orig; chooseTrack(t); },{txt:`Welkom bij de introductie van <b>${t==='ki'?'Kunst voor beginners':'Symboliek, '+String(TRACKS[t].title).replace(/^Deel (\d+): /,'deel $1: ')}</b>. Ben je klaar om te beginnen?`,btn:'Starten ▶'}); }; const w=h.lastElementChild; h.insertBefore(b,w); }
     st.ofTopic=st.ofTopic||{}; if(!st.ofTopic[tp]&&!document.querySelector('.lb')){ st.ofTopic[tp]=1; save(); document.getElementById('ofBtn')&&document.getElementById('ofBtn').click(); } }catch(e){} },350); } }catch(e){} return r; };
 }catch(e){ console.warn('ofc2',e); } })();
 </script><script>
@@ -25058,6 +25058,16 @@ try{ if(st.wiwMig&&!st.wiwMig2){ const o=st.results&&st.results['3']; if(o){ con
     const h=m.querySelector('#gnHome'); if(h) h.onclick=()=>{ m.remove(); hub(); };
     return; } } }catch(e){ console.warn('gn',e); } return _gn.apply(this,arguments); };
 }catch(e){ console.warn('gn28',e); } })();
+</script><script>
+/* Noodoverzicht voor Leren: altijd alle cursussen met percentage, nooit de oude pagina (28 dec) */
+window.lrSimple=function(){ st.view='paths';
+ const pct=tr=>{ let d=0,n=0; tr.forEach(t=>{ try{ (TRACKS[t].rounds||[]).forEach((R,i)=>{ if(!R||R.soon) return; n++; try{ if(roundComplete(i,t)) d++; }catch(e){} }); }catch(e){} }); return n?Math.round(d/n*100):0; };
+ const G=id=>((ROUTE_GROUPS.find(g=>g.id===id)||{tr:[]}).tr||[]).filter(t=>TRACKS[t]);
+ const L=[['ki','Kunst voor beginners',['ki'].filter(t=>TRACKS[t]),'ki_hydria'],['symb','Symboliek in de kunst',G('symb'),'b1'],['kg','Kunstgeschiedenis',(typeof KGC_IDS!=='undefined'?KGC_IDS:[]).filter(t=>TRACKS[t]),'kg1b'],['spec','Specialisaties',G('spec'),'yB'],['hg','Hollandse glorie',G('hg'),'k11a'],['kijk','Kunst herkennen',G('kijk'),'nB']].filter(x=>x[2].length);
+ const err=(()=>{ try{ return localStorage.getItem('kml_lrerr')||''; }catch(e){ return ''; } })();
+ $(`<div class="lr"><div class="hdr" style="margin-top:4px"><button class="chip" onclick="hub()">‹ Vandaag</button></div><h1 class="lr-h1">Leren</h1><h2 class="lr-h2">Onderwerpen</h2>
+  <div class="lr-list">${L.map(([id,t,tr,img])=>{ const p=pct(tr), fn=tr.length===1?`chooseTrack('${tr[0]}')`:`leerTopicSet('${id}');paths();window.scrollTo(0,0)`; return `<button class="lr-li" onclick="${fn}"><span class="lr-ic"><img src="${P(img)}" alt=""></span><span class="lr-tx"><b>${t}</b><span>${tr.length===1?'Cursus':tr.length+' delen'}</span></span><span class="lr-ring" style="display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;color:var(--gold2)">${p}%</span><span class="lr-chev">›</span></button>`; }).join('')}</div>
+  ${err?`<p class="muted" style="font-size:.62rem;opacity:.5;margin-top:24px;word-break:break-all">code: ${esc(err.slice(0,160))}</p>`:''}</div>`); };
 </script></body>
 
 
