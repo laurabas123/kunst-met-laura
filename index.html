@@ -5362,7 +5362,7 @@ const GCHEER = {
   catharina:['Bravissima! Aan het hof van Florence was je welkom geweest.','Applaus! Kennis is macht, en jij hebt er weer wat bij.','Magnifico! Mijn overgrootvader Lorenzo il Magnifico zou trots zijn.'],
   durer:['Wunderbar! Je kijkt net zo nauwkeurig als ik.','Applaus! Geen detail ontsnapt nog aan jouw blik.','Sehr gut! Daar maak ik meteen een gravure van.']
 };
-function guideCheer(r){ const g=guideOf(), G=GUIDES[g]||GUIDES.laura, arr=GCHEER[g]||GCHEER.laura||['Goed gedaan!'], nm=st.name?`, ${st.name}`:''; try{ const ck='cheer_'+g+'_'+(r%arr.length), tag=st.t+'|'+r; if(window._cheerTag!==tag){ window._cheerTag=tag; voxLoad('guides'); setTimeout(()=>{ if(window.VOX&&VOX.guides&&VOX.guides[ck]){ try{ auResume(); }catch(e){} speak('guides',ck,true); } },700); } }catch(e){}
+function guideCheer(r){ const g=guideOf(), G=GUIDES[g]||GUIDES.laura, KE=(st.t==='ki'||curT()==='ki')&&TRACKS.ki&&r===TRACKS.ki.rounds.length-1, arr=KE?['Bravo! Je bent klaar om de app te verkennen.']:(GCHEER[g]||GCHEER.laura||['Goed gedaan!']), nm=st.name?`, ${st.name}`:''; try{ const ck=KE?'cheer_ki_end':'cheer_'+g+'_'+(r%arr.length), tag=st.t+'|'+r; if(window._cheerTag!==tag){ window._cheerTag=tag; voxLoad('guides'); setTimeout(()=>{ if(window.VOX&&VOX.guides&&VOX.guides[ck]){ try{ auResume(); }catch(e){} speak('guides',ck,true); } },700); } }catch(e){}
   const conf=Array.from({length:22},(_,k)=>`<i style="left:${(k*41)%100}%;animation-delay:${(k%6)*.2}s;background:${['#d7b46a','#c0645a','#3e63b0','#7fae7a','#efe4cf'][k%5]}"></i>`).join('');
   return `<div class="guide-cheer"><div class="confetti">${conf}</div><div class="gc-fig">${G.svg(0,false,true)}</div>
     <div class="ob-bubble gc-b"><b>${G.name}:</b> ${arr[r%arr.length].replace('!',nm+'!')}</div></div>`; }
@@ -5805,7 +5805,7 @@ let NAPSRC=null;
 function napSpeak(k){ try{ if(NAPSRC){ NAPSRC.onended=null; NAPSRC.stop(); } }catch(e){} NAPSRC=null; if(!vxOn()||!auInit()||!window.NAPVOX||!NAPVOX[k]) return;
   const bin=atob(NAPVOX[k]), arr=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
   AU.ctx.decodeAudioData(arr.buffer,buf=>{ const s=AU.ctx.createBufferSource(); s.buffer=buf; s.connect(AU.ctx.destination); musDuck(true); s.onended=()=>{ if(NAPSRC===s){ NAPSRC=null; musDuck(false); } }; NAPSRC=s; s.start(); },()=>{}); }
-var VOXV='20261228v';
+var VOXV='20261228w';
 function napLoad(){ if(window.NAPVOX||window._napL) return; window._napL=1; const s=document.createElement('script'); s.src='vox/napoleon.js?v='+VOXV; s.async=true; s.onerror=()=>{window._napL=0;}; document.head.appendChild(s); }
 const NAPL={
  n1:'<b>Bonjour, lieve testers!</b> Ik ben Napoleon Bonaparte. Laura heeft mij gevraagd of ik leuk nieuws met jullie wilde delen.',
@@ -8017,7 +8017,7 @@ function tapHTML(img,T,a,fn,item){ const BX=T.prog&&T.boxes&&!T.final?[T.boxes[(
   if(a===null) return `<div class="fm-tap"><p class="fm-p">${T.p}</p><div class="fm-scroll"><div class="fm-tapimg" onclick="window._tapT=${esc(JSON.stringify(T)).replace(/"/g,'&quot;')};tapAt(event,${T.x},${T.y},${T.r},'${fn}',${item.c})"><img src="${P(img)}" alt="" onload="fmAutoZoom(this)"></div></div><button class="fm-zbtn" type="button" onclick="fmZoom(this)">🔍 Groter bekijken</button></div>`;
   return `<div class="fm-tap"><div class="fm-tapimg done" onclick="lb('${img}','')"><img src="${P(img)}" alt="">${mk}${window._tapXY?`<span class="fm-dot ${a===item.c?'ok':'bad'}" style="left:${window._tapXY[0]}%;top:${window._tapXY[1]}%"></span>`:''}</div></div>`; }
 window.fmZoom=function(b){ const t=b.closest('.fm-tap'); const on=!t.classList.contains('fm-zoom'); t.classList.toggle('fm-zoom',on); b.textContent=on?'Heel werk tonen':'🔍 Groter bekijken'; if(on){ const sc=t.querySelector('.fm-scroll'); requestAnimationFrame(()=>{ sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2; sc.scrollTop=(sc.scrollHeight-sc.clientHeight)/2; }); } };
-window.fmAutoZoom=function(im){ try{ if(im.dataset.az) return; im.dataset.az=1; if(/wiw_/.test(im.currentSrc||im.src||'')) return; /* Laura 28-12: samengestelde panelen heel tonen */ if(innerWidth<760&&im.naturalWidth/im.naturalHeight>1.15&&im.naturalWidth>=1000){ const b=im.closest('.fm-tap').querySelector('.fm-zbtn'); if(b) fmZoom(b); const t=im.closest('.fm-tap'); if(!t.querySelector('.fm-swipe')){ const h=document.createElement('p'); h.className='muted small fm-swipe'; h.style.margin='6px 0 0'; h.textContent='Veeg om het hele werk te zien, en tik dan.'; t.querySelector('.fm-scroll').insertAdjacentElement('afterend',h); } } }catch(e){} };
+window.fmAutoZoom=function(im){ try{ if(im.dataset.az) return; im.dataset.az=1; return; /* Laura 28-12: altijd meteen het hele werk tonen, niet automatisch inzoomen */ /* Laura 28-12: samengestelde panelen heel tonen */ if(innerWidth<760&&im.naturalWidth/im.naturalHeight>1.15&&im.naturalWidth>=1000){ const b=im.closest('.fm-tap').querySelector('.fm-zbtn'); if(b) fmZoom(b); const t=im.closest('.fm-tap'); if(!t.querySelector('.fm-swipe')){ const h=document.createElement('p'); h.className='muted small fm-swipe'; h.style.margin='6px 0 0'; h.textContent='Veeg om het hele werk te zien, en tik dan.'; t.querySelector('.fm-scroll').insertAdjacentElement('afterend',h); } } }catch(e){} };
 function imgContentRect(im){ const R=im.getBoundingClientRect(); try{ const cs=getComputedStyle(im), fit=cs.objectFit, nw=im.naturalWidth, nh=im.naturalHeight; if(nw&&nh&&(fit==='contain'||fit==='scale-down'||fit==='cover')){ const sc=fit==='cover'?Math.max(R.width/nw,R.height/nh):Math.min(R.width/nw,R.height/nh,fit==='scale-down'?1:1e9); const cw=nw*sc, ch=nh*sc, pos=(cs.objectPosition||'50% 50%').split(' '), fx=parseFloat(pos[0]), fy=parseFloat(pos[1]===undefined?pos[0]:pos[1]); return {left:R.left+(R.width-cw)*((isNaN(fx)?50:fx)/100), top:R.top+(R.height-ch)*((isNaN(fy)?50:fy)/100), width:cw, height:ch}; } }catch(e){} return R; }
 function tapPct(e,im){ /* werkt ook met CSS-zoom (Safari): reken in de eigen coördinaten van de afbeelding */
   if(im&&e.target===im&&typeof e.offsetX==='number'&&im.clientWidth){ let W=im.clientWidth, H=im.clientHeight, ox=0, oy=0; try{ const cs=getComputedStyle(im), fit=cs.objectFit, nw=im.naturalWidth, nh=im.naturalHeight; if(nw&&nh&&(fit==='contain'||fit==='scale-down'||fit==='cover')){ const sc=fit==='cover'?Math.max(W/nw,H/nh):Math.min(W/nw,H/nh,fit==='scale-down'?1:1e9), cw=nw*sc, ch=nh*sc; ox=(W-cw)/2; oy=(H-ch)/2; W=cw; H=ch; } }catch(_){} return [(e.offsetX-ox)/W*100,(e.offsetY-oy)/H*100]; }
@@ -20652,7 +20652,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212620';
+const BUILD='202612212630';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -23517,8 +23517,8 @@ try{ Object.assign(BIGPINS,{"maur|maB": {"0": {"x": 51.5, "y": 67, "l": ""}, "1"
 /* punt rekenen vanaf de zichtbare afbeelding, zonder randen (object-fit contain/cover) */
 window.pinPlace=function(w){ try{ const im=w.querySelector('img'); if(!im||!im.naturalWidth) return; const W=w.getBoundingClientRect(), R=im.getBoundingClientRect(); const cs=getComputedStyle(im), fit=cs.objectFit; const nw=im.naturalWidth, nh=im.naturalHeight; let cw=R.width, ch=R.height, ox=0, oy=0;
   if(fit==='contain'||fit==='scale-down'||fit==='cover'){ const sc=fit==='cover'?Math.max(R.width/nw,R.height/nh):Math.min(R.width/nw,R.height/nh,fit==='scale-down'?1:1e9); cw=nw*sc; ch=nh*sc; const pos=(cs.objectPosition||'50% 50%').split(' '); const fx=parseFloat(pos[0]); const fy=parseFloat(pos[1]===undefined?pos[0]:pos[1]); ox=(R.width-cw)*((isNaN(fx)?50:fx)/100); oy=(R.height-ch)*((isNaN(fy)?50:fy)/100); }
-  const bx=R.left-W.left+ox, by=R.top-W.top+oy;
-  w.querySelectorAll('.sa-pin').forEach(p=>{ if(p.dataset.px===undefined){ p.dataset.px=parseFloat(p.style.left); p.dataset.py=parseFloat(p.style.top); } p.style.left=(bx+cw*p.dataset.px/100)+'px'; p.style.top=(by+ch*p.dataset.py/100)+'px'; }); w.querySelectorAll('.fv-box').forEach(p=>{ if(p.dataset.px===undefined){ p.dataset.px=parseFloat(p.style.left); p.dataset.py=parseFloat(p.style.top); p.dataset.pw=parseFloat(p.style.width); p.dataset.ph=parseFloat(p.style.height); } p.style.left=(bx+cw*p.dataset.px/100)+'px'; p.style.top=(by+ch*p.dataset.py/100)+'px'; p.style.width=(cw*p.dataset.pw/100)+'px'; p.style.height=(ch*p.dataset.ph/100)+'px'; });
+  const bx=R.left-W.left+ox, by=R.top-W.top+oy; /* Laura 28-12: kader kan geschaald zijn (zoom-animatie): reken terug naar echte pixels */ const kx=(w.offsetWidth&&W.width)?w.offsetWidth/W.width:1, ky=(w.offsetHeight&&W.height)?w.offsetHeight/W.height:1;
+  w.querySelectorAll('.sa-pin').forEach(p=>{ if(p.dataset.px===undefined){ p.dataset.px=parseFloat(p.style.left); p.dataset.py=parseFloat(p.style.top); } p.style.left=((bx+cw*p.dataset.px/100)*kx)+'px'; p.style.top=((by+ch*p.dataset.py/100)*ky)+'px'; }); w.querySelectorAll('.fv-box').forEach(p=>{ if(p.dataset.px===undefined){ p.dataset.px=parseFloat(p.style.left); p.dataset.py=parseFloat(p.style.top); p.dataset.pw=parseFloat(p.style.width); p.dataset.ph=parseFloat(p.style.height); } p.style.left=((bx+cw*p.dataset.px/100)*kx)+'px'; p.style.top=((by+ch*p.dataset.py/100)*ky)+'px'; p.style.width=(cw*p.dataset.pw/100*kx)+'px'; p.style.height=(ch*p.dataset.ph/100*ky)+'px'; });
   if(!w.classList.contains('ld')){ [250,600,1100,2000].forEach(t=>setTimeout(()=>{ if(w.isConnected) pinPlace(w); },t)); } w.classList.add('ld'); }catch(e){} };
 ['animationend','transitionend'].forEach(ev=>document.addEventListener(ev,e=>{ try{ const t=e.target; if(!t||!t.querySelectorAll) return; const ws=t.classList&&t.classList.contains('ph-pinw')?[t]:[...t.querySelectorAll('.ph-pinw.ld')]; ws.forEach(w=>pinPlace(w)); const up=t.closest&&t.closest('.ph-pinw.ld'); if(up) pinPlace(up); }catch(_){} },true));
 document.addEventListener('load',e=>{ const im=e.target; if(im&&im.tagName==='IMG'&&im.parentElement&&im.parentElement.classList.contains('ph-pinw')) requestAnimationFrame(()=>pinPlace(im.parentElement)); },true);
@@ -25336,6 +25336,62 @@ window.lrSimple=function(topic){ st.view='paths';
  apply(); addEventListener('load',()=>setTimeout(apply,950));
  { const _s=setTrack; setTrack=function(){ const r=_s.apply(this,arguments); apply(); return r; }; window.setTrack=setTrack; }
 }catch(e){ console.warn('ki28 init',e); } })();
+</script>
+
+<script>
+/* KUNST VOOR BEGINNERS 28-12 avond (Laura): oorspronkelijke vragen terug, Hals klopt, Eva-vraag, ring-tik, zandloper-pijl */
+(function(){ try{
+ const W='<br><b>Waaraan zie je dat?</b> ';
+ const T1='<span class="pbtag">Wat is kunst?</span>', T2='<span class="pbtag">Kijk eerst</span>', T3='<span class="pbtag">Wie is dit?</span>';
+ const FIX={
+  '0|ki_hydria':{question:'Deze Griekse kruik is zo’n 2300 jaar oud. Kijk naar de handvatten. Waar was hij voor?',opts:['Om water te halen en te schenken','Om bloemen in te zetten op een altaar','Om de as van een overledene te bewaren'],c:0,fmt:'abc',
+    exp:T1+W+'Twee handvatten aan de zijkant om hem op te tillen, één aan de achterkant om te schenken. Zo’n kruik heet een <b>hydria</b>, van het Griekse woord voor water.<br><br>Kunst was eeuwenlang ook gewoon <b>iets om te gebruiken</b>. Mooi én handig.'},
+  '0|ki_agnus':{question:'Dit paneel hing in een kerk. Wat betekenen de gouden ringen rond sommige hoofden?',opts:['Zo zie je wie heilig is','Het is zonlicht dat op ze valt','Het zijn kronen: dit zijn koningen'],c:0,fmt:'abc',
+    exp:T1+W+'Alleen de belangrijkste figuren hebben zo’n gouden ring, een <b>stralenkrans</b>. De anderen niet. Licht op een hoofd valt nooit zo netjes rond.<br><br>Kunst hielp ook bij het <b>geloven</b>: wie niet kon lezen, zag het verhaal.'},
+  '2|ki_martin':{question:'Een ruiter in een harnas ontmoet een bedelaar. Wat doet de ruiter?',opts:['Hij snijdt zijn mantel door om te delen','Hij jaagt de bedelaar weg met zijn zwaard','Hij geeft de bedelaar zijn paard'],c:0,fmt:'abc',
+    exp:T3+W+'Kijk naar de groene mantel: het <b>zwaard</b> gaat er dwars doorheen, en de bedelaar houdt de andere helft al vast.<br><br>Dit is <b>Sint-Maarten</b>. Op 11 november lopen kinderen in Nederland nog altijd met lampionnen voor hem.'},
+  '1|ki_hals':{question:'Frans Hals, 1627. Linksboven, naast haar hoofd, staan een paar Latijnse woorden en cijfers. Wat vertellen die?',opts:['Haar leeftijd en het jaar van het portret','Haar naam en haar woonplaats','Een spreuk over de dood'],c:0,fmt:'abc',pairR:'Tekst in het schilderij',
+    exp:T2+W+'Zoom in op de achtergrond: <i>Aetatis suae</i> betekent “op haar leeftijd van”, gevolgd door een getal en een jaartal. Zo’n opschrift staat op veel portretten uit de Gouden Eeuw.<br><br>Goed kijken betekent ook: de kleine tekst in de hoek lezen.'},
+  '2|ki_evec':{question:'Waaraan zie je dat het hier om Eva gaat en niet om Venus?',qtapP:'Waaraan zie je dat het hier om Eva gaat en niet om Venus? Tik erop.'}
+ };
+ function apply(){ try{ const T=TRACKS.ki; if(!T) return;
+  T.rounds.forEach((R,r)=>(R&&R.q||[]).forEach((q,i)=>{ if(!q||!q.in||q.pairIds) return; const f=FIX[r+'|'+q.in.img]; if(!f) return;
+   ['question','opts','c','exp'].forEach(k=>{ if(f[k]!==undefined) q[k]=Array.isArray(f[k])?f[k].slice():f[k]; }); if(f.opts){ const hh=x=>{ let v=2166136261; for(const ch of x){ v^=ch.charCodeAt(0); v=Math.imul(v,16777619); } return v>>>0; }; const good=q.opts[q.c], key=String(q.question); q.opts.sort((a,b)=>hh(key+'|'+a)-hh(key+'|'+b)); q.c=q.opts.indexOf(good); }
+   try{ const F=fmtP('ki',r); if(F){ if(f.fmt){ F.q[i]=f.fmt; if(F.qtap) delete F.qtap[i]; } if(f.qtapP&&F.qtap&&F.qtap[i]) F.qtap[i].p=f.qtapP; } delete TFS['ki|q|'+r+'|'+i]; }catch(e){}
+   if(f.pairR){ const pq=R.q.find(x=>x&&x.pairIds); if(pq&&pq.pairIds.includes(i)) pq.pairR[i]=f.pairR; } }));
+  /* Gossart verwees naar 'losse toetsen van Frans Hals' */
+  try{ T.rounds.forEach(R=>(R.q||[]).forEach(q=>{ if(q&&typeof q.exp==='string') q.exp=q.exp.replace(/\s*Vergelijk het met de losse toetsen van Frans Hals\./,''); })); }catch(e){}
+  /* Magdalena: ruimer tikvlak rond de ringen */
+  try{ const F=fmtP('ki',0); if(F&&F.qtap&&F.qtap[2]) F.qtap[2].boxes=[[13,66,52,91]]; }catch(e){}
+  /* zandloper: pijl net boven de zandloper */
+  try{ const P=BIGPINS['ki|ki_collier']; if(P&&P[1]){ P[1].x=93; P[1].y=28; } }catch(e){}
+  try{ FMT_SEQ_RESET(); }catch(e){}
+ }catch(e){ console.warn('ki29',e); } }
+ apply(); addEventListener('load',()=>setTimeout(apply,1000));
+ { const _s=setTrack; setTrack=function(){ const r=_s.apply(this,arguments); apply(); return r; }; window.setTrack=setTrack; }
+}catch(e){ console.warn('ki29 init',e); } })();
+</script>
+
+<script>
+/* Laura 28-12: geen lege eerste kijkkaart meer: één of twee waardevolle zinnen */
+try{ (function(){ const H={
+ 'Wat is kunst eigenlijk?':'Een kruik, een kerkpaneel, een portret en een vierkant op zijn punt: allemaal kunst. Bij elk werk stel je eerst één vraag: waarvoor is het gemaakt?',
+ 'Zo kijk je naar kunst':'Wie meteen vraagt wat iets betekent, mist de helft. Wie eerst rustig beschrijft wat er te zien is, vindt de details die het verhaal vertellen.',
+ 'Wie is dit?':'Heiligen, goden en koningen herken je niet aan hun gezicht: niemand wist hoe ze eruitzagen. Je herkent ze aan wat ze bij zich hebben.',
+ 'Stijl en tijd':'Elke tijd schildert anders: fijn en precies, of los en snel. Wie let op de manier van schilderen, kan een werk vaak tot op een halve eeuw dateren.',
+ 'Moderne kunst':'Toen de fotografie kwam, hoefden schilders de werkelijkheid niet meer na te bootsen. Ze zochten wat alleen schilderkunst kan: kleur, vorm en gevoel.',
+ 'Zo kijk je naar een middeleeuws klooster':'Een middeleeuws klooster was een stad in het klein, gebouwd rond één stille binnenplaats. In de kloostergang zie je hoe bogen van rond naar spits gingen.',
+ 'Zo zie je de gotiek in beeld':'De gotiek zie je niet alleen in kathedralen. Schilders, prentmakers en later fotografen legden de spitsbogen en het licht ervan vast.',
+ 'Zo herken je Venetië en Palladio':'Venetië was rijk, kleurrijk en gebouwd op het water. Palladio gaf kerken en villa’s strakke tempelfronten en vaste maten uit de oudheid.',
+ 'Zo herken je de renaissance in het noorden':'Ten noorden van de Alpen kregen huizen en stadhuizen een Italiaans jasje, maar ze hielden hun eigen vorm: steile daken en trapgevels.',
+ 'Zo reisde de renaissance door Europa':'De nieuwe stijl reisde vooral op papier. Gedrukte bouwboeken brachten zuilen en tempelfronten naar heel Europa.',
+ 'Zo herken je laatbarok en rococo':'Na 1700 werd de barok nog beweeglijker en lichter. Plafonds lijken open te gaan naar de hemel, en in de rococo krult alles in wit en goud.',
+ 'Zo zie je de barok in schilderijen en prenten':'In de barok werden kerken en steden een toneel. Schilders en prentmakers maakten er vedute van: stadsgezichten om te verzamelen.',
+ 'Zo herken je het Parijs van Haussmann':'Tussen 1853 en 1870 liet baron Haussmann half Parijs slopen voor brede boulevards. Strenge gevelregels gaven de stad haar eenvormige gezicht.',
+ 'Zo herken je de bouwkunst van ijzer en glas':'In de 19de eeuw kwamen bouwdelen uit de fabriek. Met ijzer en glas bouwde je stations, markthallen en kassen vol licht, sneller dan ooit.',
+ 'Zo herken je de eerste wolkenkrabbers':'Twee uitvindingen maakten de wolkenkrabber mogelijk: de veilige lift en het stalen skelet. De eerste torens verrezen na 1880 in Chicago en New York.',
+ 'Zo kijk je naar ornament rond 1900':'Rond 1900 zochten ontwerpers een nieuwe stijl. Sommigen lieten ornament groeien als planten, anderen kozen strakke geometrie.'};
+ Object.keys(H).forEach(k=>{ const o=LEARN_X[k]||[]; if(!o[0]) LEARN_X[k]=[H[k],o[1]]; }); })(); }catch(e){}
 </script>
 
 </body>
