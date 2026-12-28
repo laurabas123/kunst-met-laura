@@ -20646,7 +20646,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212500';
+const BUILD='202612212510';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -20990,12 +20990,12 @@ function warmEnd(){ const W=SWQ; SWQ=null; if(!W) return; (st.warmDone||(st.warm
       <div class="row" style="margin-top:18px;justify-content:center"><button class="chip gold" onclick="openFav('paths')">♥ Mijn museum${favCount()?' ('+favCount()+')':''}</button><button class="chip" onclick="glossary()">📖 Begrippenlijst</button><button class="chip" onclick="startIntro('paths')">🎓 Startcursus</button></div>
       ${lrSafe(()=>betaToggle(),'')}</div>`; }
   function lrDetail(T){ const c=lrCur(T), p=lrPct(T);
-    const rows=T.tr.map((t,i)=>{ const dn=lrTDone(t), open=lrSafe(()=>isOpen(t),false), cur=t===c, d=lrDone(t), n=lrRounds(t).length, nx=lrNext(t);
+    const rows=T.tr.map((t,i)=>{ try{ const dn=lrTDone(t), open=lrSafe(()=>isOpen(t),false), cur=t===c, d=lrDone(t), n=lrRounds(t).length, nx=lrNext(t);
       const di=DEEL_CHAIN.indexOf(t), lab=di>=0?di+1:(T.tr.filter(x=>x!=='pb'&&x!=='pb2').indexOf(t)+1);
       const nm=T.id==='kg'?TRACKS[t].title:T.adv?TRACKS[t].title.replace(/^Gevorderden · /,'').replace(/ — /,' · '):lrName(t);
       const fin=lrRounds(t).filter(x=>x.R.num==='🏁'||!(x.R.q||[]).length&&/Eindtoets/.test(x.R.title||'')), nL=n-fin.length, dL=lrRounds(t).filter(x=>!fin.includes(x)&&lrSafe(()=>roundComplete(x.r,t),false)).length, plus=fin.length?' + eindtoets':'';
       const sub=dn?'Voltooid'+lrSafe(()=>' · '+trackTier(t),''):!open?lrLock(t):d||cur?dL+' van '+nL+' lessen'+plus+(nx>=0?' · volgende: '+lrLes(t,nx):''):nL+' lessen'+plus;
-      return `<button class="lr-dl ${!open&&!dn?'lk':''}" onclick="${open||dn?`chooseTrack('${t}')`:`chooseTrack('${t}')`}"><span class="lr-dot ${dn?'done':cur?'cur':''}">${dn?'✓':lab}</span><span class="lr-tx"><b>${nm}</b><span>${sub}</span>${open||dn?`<span class="nh-pb"><i style="width:${dn?100:(n?Math.round(d/n*100):0)}%"></i></span>`:''}</span>${cur&&!dn?'<span class="lr-tag">Nu</span>':''}${open||dn?`<span class="lr-pct">${dn?100:(n?Math.round(d/n*100):0)}%</span>`:''}</button>`; }).join('');
+      return `<button class="lr-dl ${!open&&!dn?'lk':''}" onclick="${open||dn?`chooseTrack('${t}')`:`chooseTrack('${t}')`}"><span class="lr-dot ${dn?'done':cur?'cur':''}">${dn?'✓':lab}</span><span class="lr-tx"><b>${nm}</b><span>${sub}</span>${open||dn?`<span class="nh-pb"><i style="width:${dn?100:(n?Math.round(d/n*100):0)}%"></i></span>`:''}</span>${cur&&!dn?'<span class="lr-tag">Nu</span>':''}${open||dn?`<span class="lr-pct">${dn?100:(n?Math.round(d/n*100):0)}%</span>`:''}</button>`; }catch(e){ console.warn('lr detail',t,e); return ''; } }).join('');
     const cnx=c?lrNext(c):-1;
     const extra=T.id==='royal'?`<div class="rg-head"><div class="rg-hl">${lauraSVG(62,true,false,true)}</div><div><b>Laura’s favoriete kunst</b><small>Rond een module af en de volgende gaat meteen open.</small><div class="rg-hb"><button class="chip" onclick="royalCertsModal()">🏅 Eregalerij</button><button class="chip" onclick="royalGala(true)">▶ Laura’s felicitatie</button><button class="chip" onclick="preStart('ra')">🎬 Intro Royal Art</button></div></div></div>`:T.id==='kg'?lrSafe(()=>(window.kgFinCard?kgFinCard():'')+(window.oefCard?oefCard():''),''):'';
     const intro=T.id==='symb'&&c&&DEEL_CHAIN.includes(c)?' Je bent bij deel '+(DEEL_CHAIN.indexOf(c)+1)+'.':T.id==='kg'&&c?' Je bent bij '+TRACKS[c].title.toLowerCase()+'.':'';
@@ -24768,7 +24768,7 @@ try{ (function(){
 (function(){ try{
  const R=TRACKS.basis.rounds[3]; if(!R||R._wiw) return; R._wiw=1;
  const SEB=(TRACKS.basis.rounds[4].q||[]).find(q=>q.name==='De pijlen'); window.__wiwSEB=SEB;
- const OLDQ=R.q.slice(), OLDBIG=R.big, F=FMT_PILOT[3], OLDF=JSON.parse(JSON.stringify(F));
+ const OLDQ=R.q.slice(); window.__wiwOLD=OLDQ; const OLDBIG=R.big, F=FMT_PILOT[3], OLDF=JSON.parse(JSON.stringify(F));
  const OLDTF={}; Object.keys(TFS).filter(k=>/^basis\|[qb]\|3\|/.test(k)).forEach(k=>OLDTF[k]=TFS[k]);
  const W='<b>Waaraan zie je dat?</b> ';
  const VL={img:'wiw_palm',t:'De heilige Lucia (detail)',a:'Werkplaats van de Vergós',y:'ca. 1500',where:'Art Institute of Chicago',s:'Vergos Saint Lucy Art Institute'};
@@ -24989,8 +24989,9 @@ try{ if(st.wiwMig&&!st.wiwMig2){ const o=st.results&&st.results['3']; if(o){ con
  function restore(){ R.q=OLDQ.slice(); Object.keys(F).forEach(k=>delete F[k]); Object.assign(F,JSON.parse(JSON.stringify(OLDF))); Object.keys(TFS).filter(k=>/^basis\|[qb]\|4\|/.test(k)).forEach(k=>delete TFS[k]); Object.assign(TFS,OLDTF); }
  function build(){ const zp=by('De zeepbel'), pt=by('Het puttertje (distelvink)'), ul=by('De uil'), br=by('De brief'), vg=by('Het dode vogeltje'), px=OLDQ.find(q=>q.pairX);
   if(!zp||!pt||!ul||!br||!vg) return; const t2=OLDF.qtap&&OLDF.qtap[OLDQ.indexOf(zp)], t4=OLDF.qtap&&OLDF.qtap[OLDQ.indexOf(br)];
-  R.q=[ul,zp,br,pt,KOOI,vg].concat(px?[px]:[]);
-  F.q=['cmp','tap','tap','abc','abc','abc']; F.qtap={}; if(t2) F.qtap[1]=t2; if(t4) F.qtap[2]=t4;
+  const W3=window.__wiwOLD||[], du=W3.find(q=>/duif/i.test(q.name||'')), sp=W3.find(q=>q.name==='De spiegel');
+  R.q=[ul].concat(du?[du]:[],sp?[sp]:[zp],[br,pt,KOOI,vg],px?[px]:[]);
+  F.q=['cmp','abc','abc','tap','abc','abc','abc']; F.qtap={}; if(t4) F.qtap[3]=t4; if(!du){ F.q.splice(1,1); F.qtap={}; if(t4) F.qtap[2]=t4; }
   Object.keys(TFS).filter(k=>/^basis\|q\|4\|/.test(k)).forEach(k=>delete TFS[k]);
   try{ FMT_SEQ_RESET(); }catch(e){} }
  const wrapFn=n=>{ const f=window[n]; if(typeof f!=='function') return; window[n]=function(){ restore(); try{ return f.apply(this,arguments); }finally{ build(); } }; };
@@ -25002,8 +25003,11 @@ try{ if(st.wiwMig&&!st.wiwMig2){ const o=st.results&&st.results['3']; if(o){ con
  { const _s=setTrack; setTrack=function(){ restore(); let r; try{ r=_s.apply(this,arguments); }finally{ build(); guard(); } return r; }; window.setTrack=setTrack; }
  { const _q=question; question=function(){ guard(); return _q.apply(this,arguments); }; window.question=question; }
  /* opgeslagen antwoorden eenmalig meeschuiven: oud [seb,putt,zeep,uil,brief,vogel,pair] -> nieuw [uil,zeep,brief,putt,vogel,pair] */
- try{ if(st.l5Mig&&!st.l5Mig2){ const o=st.results&&st.results['4']; if(o){ const n={}; Object.entries(o).forEach(([k,v])=>{ k=+k; n[k>=4?k+1:k]=v; }); st.results['4']=n; } st.l5Mig2=1; save(); } else if(!st.l5Mig) st.l5Mig2=1; }catch(e){}
- try{ if(!st.l5Mig){ const o=st.results&&st.results['4']; if(o){ const m={3:0,2:1,4:2,1:3,5:5,6:6}, n={}; Object.entries(m).forEach(([a,b])=>{ if(a in o) n[b]=o[a]; }); st.results['4']=n; } st.l5Mig=1; save(); } }catch(e){}
+ try{ const o=st.results&&st.results['4'];
+  if(o&&!st.l5Mig){ const m={3:0,4:3,1:4,5:6,6:7}, n={}; Object.entries(m).forEach(([x,y])=>{ if(x in o) n[y]=o[x]; }); st.results['4']=n; }
+  else if(o&&st.l5Mig&&!st.l5Mig2){ const m={0:0,2:3,3:4,4:6,5:7}, n={}; Object.entries(m).forEach(([x,y])=>{ if(x in o) n[y]=o[x]; }); st.results['4']=n; }
+  else if(o&&st.l5Mig2&&!st.l5Mig3){ const m={0:0,2:3,3:4,4:5,5:6,6:7}, n={}; Object.entries(m).forEach(([x,y])=>{ if(x in o) n[y]=o[x]; }); st.results['4']=n; }
+  if(!st.l5Mig3){ st.l5Mig=st.l5Mig2=st.l5Mig3=1; save(); } }catch(e){}
 }catch(e){ console.warn('les5',e); } })();
 </script><script>
 /* Opwarmen: niet steeds vanitas of Christus; wissel van thema */
@@ -25032,6 +25036,14 @@ try{ if(st.wiwMig&&!st.wiwMig2){ const o=st.results&&st.results['3']; if(o){ con
  apply(); addEventListener('load',()=>setTimeout(apply,700));
  { const _s=setTrack; setTrack=function(){ const r=_s.apply(this,arguments); apply(); return r; }; window.setTrack=setTrack; }
 }catch(e){ console.warn('mp28',e); } })();
+</script><script>
+/* Introductiefilmpje bij de cursuspagina: één keer vanzelf, daarna via de knop (28 dec) */
+(function(){ try{
+ const tpOf=t=>DEEL_CHAIN.includes(t)?'symb':t==='ki'?'ki':null;
+ const _ct=window.chooseTrack; window.chooseTrack=chooseTrack=function(t){ const r=_ct.apply(this,arguments); try{ const tp=tpOf(t); if(tp&&window.openFilmAsk){
+   setTimeout(()=>{ try{ const h=document.querySelector('.hdr'); if(h&&!document.getElementById('ofBtn')){ const b=document.createElement('button'); b.id='ofBtn'; b.className='chip gold'; b.textContent='▶ Introfilmpje'; b.onclick=()=>{ const B=OPENFILM.chapters[0].beats, last=B[B.length-1]; last._orig=last._orig||last.x; last.x='Kom, we beginnen! Ik loop met je mee.'; openFilmAsk(()=>{ last.x=last._orig; chooseTrack(t); }); }; const w=h.lastElementChild; h.insertBefore(b,w); }
+    st.ofTopic=st.ofTopic||{}; if(!st.ofTopic[tp]&&!document.querySelector('.lb')){ st.ofTopic[tp]=1; save(); document.getElementById('ofBtn')&&document.getElementById('ofBtn').click(); } }catch(e){} },350); } }catch(e){} return r; };
+}catch(e){ console.warn('ofc2',e); } })();
 </script></body>
 
 
