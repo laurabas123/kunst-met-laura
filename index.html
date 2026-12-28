@@ -20649,7 +20649,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212595';
+const BUILD='202612212600';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -25117,7 +25117,181 @@ window.lrSimple=function(topic){ st.view='paths';
      exp:'In een annunciatie staat de witte duif voor de <b>Heilige Geest</b>. Volgens de Bijbel raakt Maria zwanger door de Heilige Geest; zo komt <b>Jezus Christus</b> ter wereld. Daarom zweeft de duif vaak in een stralenkrans boven Maria. Dezelfde duif zag je in les 5 bij de doop van Christus. Een duif met een olijftak in zijn snavel hoort juist bij Noach en de vrede.'} };
    const i=qs.findIndex(q=>q.kind==='sym'&&/duif/i.test((SYMB[q.i]||{}).n||'')); const at=i>=0?i:Math.min(6,qs.length-1); qs[at]=D; } }catch(e){ console.warn('mpduif',e); } return qs; };
 }catch(e){ console.warn('mpduif',e); } })();
-</script></body>
+</script><script>
+/* ALLE DELEN 28-12 (Laura): geen herhaalde schilderijen, nieuwe zoekplaten, weggevers eruit, antwoordposities gespreid */
+(function(){ try{
+ const NEWIMG=['zp2','zp3','zp4','wm_claesz','wm_diana','wm_john','pb3den','pb5ann','pb5dav','pb6egg','n5tie','n5soc','n5maid'];
+ try{ IMGO=Object.assign(window.IMGO||{}, Object.fromEntries(NEWIMG.map(k=>[k,'img/'+k+'.jpg?v=1']))); window.IMGO=IMGO; }catch(e){}
+ const CL=o=>JSON.parse(JSON.stringify(o));
+ const RV='<span class="pbtag rv">Opwarmen</span>';
+ const X=(z,l,k)=>`<b>Zichtbaar:</b> ${z}<br><b>Lezing:</b> ${l}<br><b>Zekerheid:</b> ${k}`;
+ const MET='Metropolitan Museum of Art, New York';
+ const IN=(img,t,a,y,where)=>({img,t,a,y,where,s:a+' '+t});
+ const G=['Gevonden','Iets anders'];
+
+ /* ---- vervangingen van losse vragen: [track, oud beeld, regex op vraag, nieuw] ---- */
+ const QR=[
+  ['pb2','q15a',/spiegel/i,{name:'Opwarmen', warmUp:1, also:[], in:IN('wm_claesz','Stilleven met een schedel en een schrijfveer','Pieter Claesz','1628',MET),
+    question:'Opwarmen uit deel 1: een schedel, een omgevallen glas en een olielampje waar nog een sliertje rook uit komt. Welk van de vijf begrippen past hier?',
+    opts:['Vanitas','Genrestuk','Allegorie'], c:0,
+    exp:RV+X('een schedel, een omgevallen roemer, een ganzenveer op een boek en een olielampje dat net is uitgegaan.','Alles wijst op het einde: de schedel, het lege glas, de gedoofde vlam. Dit is een <b>vanitas</b>: een stilleven dat zegt dat het leven kort is. Een genrestuk toont een tafereel uit het dagelijks leven, een allegorie een idee in de vorm van een persoon.','Heel zeker: schedel en gedoofde lamp zijn vaste vanitassymbolen.')}],
+  ['pb2','yy74',null,{name:'Opwarmen', warmUp:1, also:[], in:IN('wm_diana','Diana de jageres','Giampietrino','ca. 1526',MET),
+    question:'Opwarmen uit les 1: een naakte vrouw in het bos pakt een pijl uit haar koker. Naast haar ligt een hert. Wie is zij?',
+    opts:['Diana','Atalanta','Venus'], c:0,
+    exp:RV+X('een naakte vrouw met pijl, boog en koker, en een hert aan haar voeten.','Pijl, boog en hert horen bij <b>Diana</b>, godin van de jacht. Atalanta was een sterfelijke jageres; je herkent haar meestal aan de gouden appels uit haar hardloopwedstrijd. Venus jaagt niet: haar attributen zijn Cupido, duiven en rozen.','Heel zeker: jachtwapens en een hert zijn vaste attributen van Diana.')}],
+  ['pb3','sim1',null,{name:'Het licht als verklikker', also:[], in:IN('pb3den','De verloochening van Petrus','Caravaggio','1610',MET),
+    question:'Een vrouw wijst naar een oude man, een soldaat kijkt toe. De man wijst naar zichzelf. Het licht valt fel op zijn gezicht en handen. Wat doet Caravaggio met dat licht?',
+    opts:['Hij zet Petrus in de schijnwerper op het moment dat hij liegt','Hij laat zien dat Petrus al een heilige is','Hij laat het licht zien van het vuur op de binnenplaats'], c:0,
+    exp:X('een oude man die naar zichzelf wijst, een vrouw die naar hem wijst en een soldaat met helm; alleen gezichten en handen zijn verlicht.','Dit is <b>Petrus</b>, die drie keer ontkent dat hij Jezus kent. Het licht is hier geen sfeerlicht: het legt zijn leugen bloot. Zijn gebaar zegt “ik?”, zijn gezicht laat schuld zien. In het verhaal warmt Petrus zich wel bij een vuur, maar dat vuur zie je hier niet.','Gangbaar: dat Caravaggio licht gebruikt om innerlijke strijd te tonen, is de vaste lezing van zijn late werk.')}, 'Het legt zijn leugen bloot'],
+  ['pb4','n3_6c',null,{name:'Opwarmen', warmUp:1, also:[], in:IN('wm_john','Johannes op Patmos','Hans Baldung Grien','ca. 1511',MET),
+    question:'Opwarmen uit deel 2: een jonge man schrijft in een boek, op een eiland. Kijk naar de vogel linksonder. Wie is hij?',
+    opts:['Johannes de evangelist','Johannes de Doper','De evangelist Lucas'], c:0,
+    exp:RV+X('een jonge man in rood die schrijft, een adelaar op een boek, en Maria met kind in de hemel, staand op een maansikkel.','De adelaar is het teken van de evangelist <b>Johannes</b>, die op het eiland Patmos het boek Openbaring schreef. Daarin ziet hij een vrouw met de maan onder haar voeten: precies wat Baldung linksboven schilderde. Lucas heeft een stier als teken, Johannes de Doper een lam.','Heel zeker: adelaar, boek en eiland horen bij Johannes.')}],
+  ['pb4','n3_2b',null,{name:'Opwarmen', warmUp:1, also:[], in:IN('pb5dav','Rust op de vlucht naar Egypte','Gerard David','ca. 1512–1515',MET),
+    question:'Opwarmen uit deel 2: kijk goed in de achtergrond, rechts tussen de bomen. Daar loopt een man met een ezel. Welk verhaal hoort bij dit schilderij?',
+    opts:['De vlucht naar Egypte','De tocht naar Bethlehem','De intocht in Jeruzalem'], c:0,
+    exp:RV+X('Maria geeft haar kind de borst op een rots; achterin loopt klein een man in het blauw met een ezel.','Dat is <b>Jozef</b>. Het gezin vlucht naar Egypte, weg van koning Herodes, en Maria rust even uit. Bij de tocht naar Bethlehem is het kind nog niet geboren; bij de intocht in Jeruzalem rijdt Jezus als volwassene zelf op de ezel.','Heel zeker: dit onderwerp heet de rust op de vlucht naar Egypte.')}],
+  ['pb5','q12',null,{name:'Opwarmen', warmUp:1, also:[], in:IN('pb5ann','De Annunciatie','Petrus Christus','ca. 1445',MET),
+    question:'Opwarmen: boven Maria straalt, in een krans van licht, een kleine witte duif. Wat stelt die duif voor?',
+    opts:['De Heilige Geest','De vrede na de zondvloed','De ziel van Maria'], c:0,
+    exp:RV+X('een engel met een staf, Maria in een blauwe mantel in een poort, en boven haar een witte duif in een krans van gouden stralen.','De witte duif is de <b>Heilige Geest</b>. Bij de Annunciatie daalt hij neer op Maria. Met een olijftakje in de snavel is een duif juist het teken van vrede na de zondvloed.','Heel zeker: een duif in een stralenkrans is altijd de Heilige Geest.')}],
+  ['pb6','q19',null,{name:'Opwarmen', warmUp:1, also:[], in:IN('pb6egg','De gebroken eieren','Jean-Baptiste Greuze','1756',MET),
+    question:'Opwarmen uit deel 1: een meisje zit beschaamd op de grond. Voor haar ligt een mand met eieren, één ei is kapot. Een oude vrouw spreekt een jongeman aan. Waar staan die gebroken eieren voor?',
+    opts:['Verloren onschuld','Armoede in het gezin','Een mislukte maaltijd'], c:0,
+    exp:RV+X('een meisje met neergeslagen ogen, een omgevallen mand met eieren, een gebroken ei op de vloer, een boze oude vrouw en een jongeman.','Net als de gebroken kruik uit deel 1 staan de gebroken eieren voor <b>verloren onschuld</b>: het meisje is verleid. De moeder spreekt de jongeman erop aan. Het jongetje rechts probeert een ei te repareren: wat kapot is, maak je niet meer heel.','Vrij zeker: Greuze gebruikte zulke beelden vaker, net als de gebroken kruik.')}],
+  ['n5','h4c',/1533/,{also:[], in:IN('n5soc','De dood van Socrates','Jacques-Louis David','1787',MET),
+    question:'Vraag vier is: waarom en voor wie? Socrates drinkt liever de gifbeker dan zijn ideeën op te geven. Waarom raakte dat in 1787 in Parijs een snaar?',
+    opts:['Het eerde trouw aan je principes, vlak voor de Revolutie','Het vierde de nieuwe grondwet van de Verenigde Staten','Het rouwde om de dood van koning Lodewijk XV'], c:0,
+    exp:X('een oude man op een bed die naar de beker reikt, met leerlingen die wanhopig om hem heen staan.','David schilderde dit twee jaar voor de Franse Revolutie. Socrates, die liever sterft dan zijn principes verraadt, werd een voorbeeld voor burgers die vonden dat deugd boven gehoorzaamheid ging. De Amerikaanse grondwet is ook van 1787, maar daar gaat dit schilderij niet over; Lodewijk XV stierf al in 1774.','Vrij zeker: het werk werd meteen gelezen als een oproep tot burgerdeugd.')}],
+  ['n5','rB',null,{also:[], in:IN('n5tie','Allegorie van de planeten en de werelddelen','Giovanni Battista Tiepolo','1752',MET),
+    question:'Een plafond in vogelvlucht: in het midden Apollo in de hemel, langs de randen vier groepen met mensen en dieren uit verre landen. Welke bron gebruikte de schilder voor die vier werelddelen?',
+    opts:['Ripa’s Iconologia','De Gulden Legende','De Metamorfosen'], c:0,
+    exp:X('Apollo met zijn zonnewagen in het midden, en langs de randen vier volle groepen met exotische figuren en dieren.','De vier werelddelen, Europa, Azië, Afrika en Amerika, als personen met hun eigen dieren: dat staat in <b>Ripa’s Iconologia</b>. Tiepolo maakte dit ontwerp voor het trappenhuis van de residentie in Würzburg. Vraag twee, de bron, geeft de sleutel.','Heel zeker: de werelddelen volgen Ripa’s beschrijvingen.')}]
+ ];
+ /* ---- kleine tekstfixes: [track, beeld, functie] ---- */
+ const TX=[
+  ['pb2','q16a',q=>{ q.question='Opwarmen uit deel 1: wie is deze jonge man?'; }],
+  ['pb2','dy8',q=>{ const k=q.opts.findIndex(o=>/je wint of je verliest/.test(o)); if(k>=0) q.opts[k]='Cupido kiest zijn slachtoffers op goed geluk'; }],
+  ['pb2','y3',q=>{ q.question='Een naakte godin rust uit na het baden, met jachtbuit, pijlenkoker en honden naast zich. Eén klein detail in haar haar verraadt wie ze is. Wie is zij?'; }],
+  ['pb3','n3_20',q=>{ const good='Rolin knielt op ooghoogte, zonder heilige naast zich'; q.opts=['Rolin knielt, maar is groter geschilderd dan Maria','Rolin knielt terwijl een engel hém kroont',good]; q.c=2; }],
+  ['pb4','n3_15',q=>{ const k=q.opts.findIndex(o=>/uien en vogelkooi/.test(o)); if(k>=0) q.opts[k]='Een erotische knipoog naar verleiding'; }],
+  ['pb6','z1c',q=>{ q.question='Een jonge vrouw plukt witte bloemen aan de waterkant. Die bloem is genoemd naar een jongen uit de mythe die verliefd werd op zijn eigen spiegelbeeld. Hoe heet hij?'; const good='Narcissus'; q.opts=['Hyacinthus',good,'Adonis']; q.c=1; }]
+ ];
+
+ /* ---- nieuwe zoekplaten ---- */
+ const STIJL=(q,opts,e)=>({d:'<b>Afsluiter:</b> uit welke stijl komt dit meesterwerk?', q, opts, c:0, e});
+ const ZP={
+  pb2:{title:'Zoekplaat — Allegorie op het geloof', sub:'Eén schilderij, drie bronnen', fmt:['tap','tap','abc','abc','tf','abc','abc','abc','abc','abc'],
+   big:{img:'zp2', t:'Allegorie op het geloof', a:'Johannes Vermeer', y:'ca. 1670–1672', where:MET, s:'Vermeer Allegory of the Catholic Faith',
+    intro:'Een vrouw in wit en blauw, één voet op een wereldbol. Vermeer haalde bijna alles in deze kamer uit boeken. Zoek de symbolen.',
+    details:[
+     {d:'Vermeer haalde de meeste voorwerpen uit een boek. Zoek een eerste <b>symbool</b> in deze kamer.', q:'Eerste vondst', opts:G, c:0, e:'Het gouden kader laat er één zien. Maar er is meer.'},
+     {d:'Er is meer! Zoek een <b>ander</b> symbool.', q:'Tweede vondst', opts:G, c:0, e:'Alle gouden kaders: de <b>wereldbol</b> onder haar voet, de <b>appel</b>, de verpletterde <b>slang</b>, de hangende <b>glazen bol</b>, de <b>kelk</b> en het <b>crucifix</b>. Nu bekijken we ze één voor één.'},
+     {d:'De vrouw in wit en blauw legt haar hand op haar hart, zet één voet op een wereldbol en kijkt omhoog.', q:'Wie of wat stelt zij voor?', opts:['Het katholieke geloof','De Wijsheid','De Kerk als bruid van Christus'], c:0,
+      e:X('een vrouw in wit en blauw, hand op het hart, voet op een aardbol, blik naar boven.','Ze is geen echte persoon maar een <b>personificatie</b>: het <b>Geloof</b>. Vermeer volgde bijna woord voor woord de beschrijving van het Geloof in Ripa’s Iconologia, die in 1644 in het Nederlands verscheen.','Heel zeker: de kenmerken komen één voor één overeen met Ripa’s tekst.')},
+     {d:'Vermeer schilderde haar precies zoals een boek het voorschreef: wit en blauw, de hand op het hart, de wereld onder haar voet.', q:'Wat voor soort boek was dat?', opts:['Een handboek met personificaties','Een embleemboek met spreuken','Een verzameling heiligenlevens'], c:0,
+      e:X('een figuur die tot in details aan een vaste beschrijving voldoet.','Ripa’s <b>Iconologia</b> is een handboek: per begrip staat erin hoe je het als persoon schildert. Een embleemboek koppelt een plaatje aan een spreuk en een gedichtje; een heiligenleven vertelt een verhaal.','Heel zeker: dit is een van de bekendste voorbeelden van Ripa in de schilderkunst.')},
+     {d:'Haar voet rust op een grote aardglobe.', q:'Wat betekent die voet op de wereld?', opts:['Het geloof staat boven alles wat aards is','Ze is een ontdekkingsreiziger','De wereld is vergankelijk'], c:0,
+      e:X('een echte globe uit die tijd, onder de voet van de vrouw.','Ripa schrijft dat het Geloof <b>de wereld onder haar voet</b> heeft: het geloof staat boven alles wat aards is. Vermeer schilderde een bestaande globe van de kaartenmaker Hondius.','Heel zeker: dit staat letterlijk in Ripa.')},
+     {d:'Op de vloer ligt een <b>appel</b>. Vooraan ligt een <b>slang</b>, verpletterd onder een steen.', q:'Uit welk verhaal komen appel en slang?', opts:['De zondeval van Adam en Eva','De verzoeking van Christus in de woestijn','Mozes en de koperen slang'], c:0,
+      e:X('een appel op de tegels en een bloedende slang onder een zwaar blok steen.','Appel en slang komen uit de <b>Bijbel</b>: de zondeval. De slang is de duivel. De steen staat voor Christus, de “hoeksteen”: het geloof verplettert het kwaad. Zo combineert Vermeer Ripa met de Bijbel.','Heel zeker: appel en slang zijn vaste symbolen van de zondeval.')},
+     {d:'Aan een blauw lint hangt een <b>glazen bol</b> die de hele kamer weerspiegelt.', q:'Waar staat die glazen bol voor?', opts:['De menselijke geest, die God kan bevatten','De ijdelheid: alles breekt als glas','De hemel waar de heiligen wonen'], c:0,
+      e:X('een spiegelende glazen bol aan een lint, boven het hoofd van de vrouw.','Deze bol staat niet in Ripa. Vermeer vond hem in een <b>embleemboek</b> van de jezuïet Willem Hesius (1636): zoals een kleine bol de hele wereld weerkaatst, zo kan de menselijke geest door te geloven het oneindige bevatten. IJdelheid is een goede gok, maar hier niet de bedoeling.','Waarschijnlijk: het embleem past precies, maar Vermeer schreef het nergens op.')},
+     {d:'Op tafel staan een gouden <b>kelk</b>, een opengeslagen <b>boek</b> en een <b>crucifix</b>.', q:'Wat vertellen die drie samen?', opts:['Dit is een altaar: hier wordt de mis gevierd','Dit is de studeertafel van een geleerde','Dit is een kerkschat die verborgen moet blijven'], c:0,
+      e:X('een kelk, een groot boek en een kruis op een tafel met een kleed.','Kelk, missaal en kruis horen bij het <b>altaar</b>: in de mis wordt de wijn het bloed van Christus. In de protestantse Republiek kerkten katholieken in verborgen schuilkerken; dit schilderij was voor een katholieke opdrachtgever.','Vrij zeker: de voorwerpen zijn duidelijk; voor wie het precies was, weten we niet.')},
+     {d:'Je vond een personificatie, een appel en een slang, een glazen bol en een altaar.', q:'Welke bronnen gebruikte Vermeer?', opts:['Ripa, de Bijbel én een embleemboek','De Bijbel en de Gulden Legende','Ovidius en de Griekse mythen'], c:0,
+      e:X('voorwerpen uit drie verschillende werelden in één kamer.','De vrouw komt uit <b>Ripa</b>, appel en slang uit de <b>Bijbel</b>, de glazen bol uit een <b>embleemboek</b>. Eén schilderij kan dus meerdere bronnen combineren: precies waar dit deel over ging.','Heel zeker.')},
+     STIJL('Uit welke tijd komt dit werk?',['Hollandse Gouden Eeuw','Vlaamse barok','Rococo'],'Vermeer schilderde dit rond 1670–1672 in Delft. Het is een van zijn weinige allegorieën. <b>Hollandse Gouden Eeuw.</b>')]},
+   btap:(B=>({0:{img:'zp2',prog:1,x:71,y:89,r:6,boxes:B,p:'Vermeer haalde de meeste voorwerpen uit een boek. Zoek een eerste <b>symbool</b> in deze kamer. Tik erop.'},1:{img:'zp2',prog:1,final:1,x:71,y:89,r:6,boxes:B,p:'<b>Er is meer!</b> Zoek een <b>ander</b> symbool. Tik erop.'}}))([[47,69,58,78],[68,86,75,92],[33,85,60,98],[72,24,83,33],[79,50,85,57],[85,38,95,55]])},
+  pb3:{title:'Zoekplaat — De tenhemelopneming van Maria', sub:'Kleur, gebaar, plaats en licht in één werk', fmt:['tap','tap','abc','tf','abc','abc','abc','abc'],
+   big:{img:'zp3', t:'De tenhemelopneming van Maria', a:'El Greco', y:'1577', where:'Art Institute of Chicago', s:'El Greco Assumption of the Virgin',
+    intro:'Beneden staan mannen rond een leeg graf, boven zweeft een vrouw de hemel in. El Greco vertelt het verhaal met kleur, gebaar, plaats en licht. Zoek het.',
+    details:[
+     {d:'Wie is hier het belangrijkst? Zoek de figuur die El Greco het <b>grootst en het hoogst</b> plaatste.', q:'De belangrijkste figuur', opts:G, c:0,
+      e:X('boven de wolken zweeft een vrouw in rood en blauw, veel groter dan de engelen om haar heen.','Het is <b>Maria</b>. Wie het hoogst en het grootst staat, is het belangrijkst: dat leerde je in les 3. Beneden staan de apostelen, op aarde.','Heel zeker: Maria is het onderwerp van dit altaarstuk.')},
+     {d:'Onder haar voeten zit een klein maar belangrijk detail. Zoek het.', q:'Onder haar voeten', opts:G, c:0,
+      e:X('onder Maria’s voeten een smalle, zilveren maansikkel.','De maansikkel komt uit het boek Openbaring: een vrouw bekleed met de zon, met de maan onder haar voeten. Pas op: bij Diana zit de maansikkel juist op haar hoofd.','Heel zeker: een vast attribuut van Maria.')},
+     {d:'Achter Maria straalt een gouden licht. Beneden staan de apostelen in gewoon daglicht.', q:'Wat vertelt dat verschil in licht?', opts:['Boven is de hemel, beneden de aarde','Boven is het ochtend, beneden al avond','Het goud laat zien hoe rijk de opdrachtgever was'], c:0,
+      e:X('een gouden gloed boven, koeler licht beneden, en een band van wolken ertussen.','El Greco verdeelt het schilderij in twee werelden: boven de <b>hemel</b> met goddelijk licht, beneden de <b>aarde</b>. De wolkenband is de grens. Licht en plaats vertellen samen het verhaal.','Heel zeker: deze tweedeling hoort vast bij dit onderwerp.')},
+     {d:'Beneden staat een stenen graf. Het is leeg.', q:'Waarom is het graf leeg?', opts:['Maria is met lichaam en ziel in de hemel opgenomen','Maria is op een andere plek begraven','De apostelen hebben haar lichaam weggedragen'], c:0,
+      e:X('een geopende stenen sarcofaag midden tussen de apostelen.','Volgens de traditie werd Maria na haar dood met lichaam én ziel in de hemel opgenomen. Daarom vinden de apostelen een leeg graf. Dit heet de <b>tenhemelopneming</b>.','Heel zeker: het lege graf hoort vast bij dit onderwerp.')},
+     {d:'Links spreidt een apostel in geel zijn armen. Rechts kijken anderen omhoog of buigen zich over het graf.', q:'Wat drukken die gebaren uit?', opts:['Verbazing over het wonder','Rouw om Maria’s dood','Ruzie over het lege graf'], c:0,
+      e:X('opengespreide armen, opgeheven handen en gezichten die omhoog kijken.','Dit zijn gebaren van <b>verbazing</b>: de apostelen zien iets wat ze niet begrijpen. Rouw ziet er anders uit: gebogen hoofden, handen voor het gezicht.','Vrij zeker: zo verbeeldden schilders vaker het moment van ontdekking.')},
+     {d:'Maria spreidt haar armen wijd en kijkt omhoog.', q:'Wat zegt haar houding?', opts:['Overgave: ze geeft zich helemaal aan God','Angst: ze probeert in evenwicht te blijven','Zegen: ze zegent de apostelen beneden'], c:0,
+      e:X('Maria met gespreide armen en haar blik naar boven.','Open armen en een blik omhoog: dat is <b>overgave</b>. Een zegen geef je met een opgeheven hand naar de mensen toe; Maria kijkt juist weg van de aarde.','Gangbaar: dit gebaar komt vaak terug bij heiligen in vervoering.')},
+     {d:'Rechtsonder ligt een klein papiertje met Griekse letters.', q:'Wat staat erop?', opts:['De naam van de schilder, die van Kreta kwam','Een gebed tot Maria in het Grieks','De naam van de kerk waarvoor het werd gemaakt'], c:0,
+      e:X('een wit papiertje in de hoek, met letters in het Grieks.','El Greco heette eigenlijk <b>Domenikos Theotokopoulos</b>. Hij kwam van Kreta en signeerde zijn werk in het Grieks. “El Greco” betekent gewoon: de Griek.','Heel zeker: het papiertje draagt zijn handtekening.')},
+     STIJL('Uit welke stijl komt dit werk?',['Maniërisme','Barok','Hoogrenaissance'],'El Greco schilderde dit in 1577 in Toledo: lange figuren, felle kleuren en een onrustige ruimte. <b>Maniërisme.</b>')]},
+   btap:{0:{img:'zp3',x:55,y:25,r:14,boxes:[[26,5,85,49]],p:'Wie is hier het belangrijkst? Tik op de figuur die El Greco het <b>grootst en het hoogst</b> plaatste.'},1:{img:'zp3',x:45,y:44,r:7,boxes:[[29,40,61,49]],p:'Onder haar voeten zit een klein maar belangrijk detail. Tik erop.'}}},
+  pb4:{title:'Zoekplaat — Het minnezieke meisje', sub:'Lees een heel schilderij', fmt:['tap','tap','abc','abc','abc','tf','abc','abc','abc'],
+   big:{img:'zp4', t:'Het minnezieke meisje', a:'Jan Steen', y:'ca. 1660', where:MET, s:'Jan Steen The Lovesick Maiden',
+    intro:'Een bleke jonge vrouw, een dokter en een lachende meid. Wat mankeert haar? Jan Steen verstopte het antwoord in de kamer. Zoek het.',
+    details:[
+     {d:'Wat mankeert deze jonge vrouw? Zoek een eerste <b>aanwijzing</b> in de kamer.', q:'Eerste aanwijzing', opts:G, c:0, e:'Het gouden kader laat er één zien. Maar er is meer.'},
+     {d:'Er is meer! Zoek een <b>andere</b> aanwijzing.', q:'Tweede aanwijzing', opts:G, c:0, e:'Alle gouden kaders: <b>Cupido</b> boven de deur, het pannetje met een smeulend <b>lint</b>, de <b>voetstoof</b> onder haar voet en het <b>bed</b>. Nu bekijken we ze één voor één.'},
+     {d:'Boven de deur staat een beeldje van <b>Cupido</b>, met zijn boog in de aanslag.', q:'Waar wijst dat beeldje op?', opts:['Verliefdheid: haar kwaal is minneziekte','Rouw: ze mist een overleden geliefde','Hoogmoed: ze is ijdel en verwend'], c:0,
+      e:X('linksboven, boven de deur, een klein beeld van een naakte jongen met een boog.','<b>Cupido</b> verraadt het antwoord: dit is <b>minneziekte</b>, ziek van verliefdheid. Jan Steen schilderde dit onderwerp tientallen keren, steeds met zo’n knipoog.','Heel zeker: Cupido is in Steens doktersbezoeken een vaste aanwijzing.')},
+     {d:'Op de vloer staat een pannetje met gloeiende kolen. Er ligt een stukje <b>lint</b> in te smeulen.', q:'Waarvoor diende dat smeulende lint?', opts:['Een zwangerschapstest uit die tijd','Een middel tegen besmetting met de pest','Wierook om de lucht te zuiveren'], c:0,
+      e:X('linksonder een koperen pannetje met kolen, met een stukje lint erin.','Dokters lieten een vrouw de rook van een brandend lint opsnuiven. Werd ze daar onwel van, dan dacht men dat ze <b>zwanger</b> was. Steen laat dus twee mogelijke diagnoses open: verliefd, of al verder.','Gangbaar: deze lintproef wordt in medische boeken uit de 17e eeuw beschreven.')},
+     {d:'De dokter voelt haar <b>pols</b>. Hij draagt ouderwetse kleren en grijnst.', q:'Hoe moest een 17e-eeuwse kijker deze dokter zien?', opts:['Als een kwakzalver uit het toneel','Als een bezorgde huisarts','Als haar vader, die meeleeft'], c:0,
+      e:X('een man met een hoge hoed en ouderwetse kleding die haar pols vasthoudt, met een grijns.','Zijn kostuum komt uit het <b>toneel</b>: de dokter als komisch type, een <b>kwakzalver</b> die doet alsof hij iets meet wat iedereen al weet. Alleen de meid achter het bed lacht mee.','Gangbaar: Steens dokters zijn bijna altijd spotfiguren.')},
+     {d:'De vrouw legt haar hand tegen haar hoofd en kijkt dof voor zich uit.', q:'Wat betekent dat gebaar in de kunst?', opts:['Melancholie: zwaarmoedig verdriet','Hoofdpijn door koorts','Gebed: ze vraagt God om hulp'], c:0,
+      e:X('een bleke jonge vrouw met haar hand tegen haar hoofd.','Het hoofd in de hand is het vaste gebaar van <b>melancholie</b>. Hier hoort het bij liefdesverdriet: wie verliefd is en niet kan krijgen wat hij wil, wordt zwaarmoedig.','Heel zeker: dit is een eeuwenoud gebaar voor zwaarmoedigheid.')},
+     {d:'Onder haar voet staat een <b>voetstoof</b>, en achter haar staat het <b>bed</b> met opengeschoven gordijnen.', q:'Wat suggereren voetstoof en bed samen?', opts:['Verlangen naar liefde','Luiheid: ze komt haar bed niet uit','Armoede: ze heeft het altijd koud'], c:0,
+      e:X('een houten voetstoof onder haar voet en een groot bed met open gordijnen.','Een voetstoof hield vrouwen warm onder hun rokken. In het embleemboek van Roemer Visscher heet de stoof “het liefje van de dames”. Samen met het open bed is de boodschap duidelijk: <b>verlangen</b>.','Vrij zeker: de stoof als erotisch symbool is bekend uit 17e-eeuwse emblemen.')},
+     {d:'Je vond Cupido, een smeulend lint, een spottende dokter, een voetstoof en een bed.', q:'Wat mankeert de jonge vrouw volgens Jan Steen?', opts:['Ze is verliefd, of misschien al zwanger','Ze heeft een besmettelijke koorts','Ze rouwt om de dood van haar man'], c:0,
+      e:X('allemaal aanwijzingen die met liefde te maken hebben, geen enkele met een echte ziekte.','Er is niets lichamelijks aan de hand: ze is <b>verliefd</b>, of het lint wijst op een <b>zwangerschap</b>. Steen laat het publiek lachen om een dokter die het niet ziet.','Vrij zeker: dit is de gangbare lezing van Steens doktersbezoeken.')},
+     STIJL('Uit welke tijd komt dit werk?',['Hollandse Gouden Eeuw','Noordelijke renaissance','Rococo'],'Jan Steen schilderde dit rond 1660: een genrestuk vol humor. <b>Hollandse Gouden Eeuw.</b>')]},
+   btap:(B=>({0:{img:'zp4',prog:1,x:8,y:10,r:7,boxes:B,p:'Wat mankeert deze jonge vrouw? Zoek een eerste <b>aanwijzing</b> in de kamer. Tik erop.'},1:{img:'zp4',prog:1,final:1,x:8,y:10,r:7,boxes:B,p:'<b>Er is meer!</b> Zoek een <b>andere</b> aanwijzing. Tik erop.'}}))([[3,1,12,20],[22,83,37,94],[61,79,74,91],[62,9,99,49]])}
+ };
+ const N5B={img:'n5maid', t:'Slapende jonge vrouw', a:'Johannes Vermeer', y:'ca. 1656–1657', where:MET, s:'Vermeer A Maid Asleep',
+  intro:'De laatste volledige analyse. Daarna wacht de eindtoets voor je diploma. Tik op het schilderij om het groter te zien.',
+  details:[
+   {d:'<b>1. Beschrijven.</b> Een jonge vrouw zit aan tafel met haar hoofd op haar hand en haar ogen dicht. Op tafel staan een kan en een schaal fruit. Rechts kijk je door een open deur een tweede kamer in.', q:'Welke beschrijving is zuiver?', opts:['Een vrouw met gesloten ogen aan een tafel met een kan en fruit','Een dronken dienstmeid die haar werk laat liggen','Een treurende weduwe die op haar man wacht'], c:0,
+    e:X('een vrouw met gesloten ogen, een kan, fruit, een kleed op tafel en een open deur.','Alleen de eerste beschrijving houdt het bij wat je ziet. “Dronken” en “weduwe” zijn al interpretaties: die komen pas bij stap 2 en 4.','Heel zeker: dit is de regel van stap 1.')},
+   {d:'<b>2. Herkennen.</b> Het hoofd op de hand kenden kijkers uit prenten van de zonde Luiheid.', q:'Welke boodschap kon een 17e-eeuwse kijker hierin lezen?', opts:['Een waarschuwing tegen luiheid en drank','Een lofzang op een rustig huishouden','Een allegorie van de nacht en de slaap'], c:0,
+    e:X('een dommelende vrouw naast een wijnkan.','Een slapende meid bij de wijn was een bekend beeld van <b>luiheid</b>. Vermeer maakt het stil en raadselachtig, maar de kijker kende de les.','Gangbaar: zo lezen de meeste kunsthistorici dit werk.')},
+   {d:'<b>3. Dateren.</b> Het werk is niet gedateerd. De doorkijk naar een tweede kamer en het warme licht passen bij Vermeers vroege jaren in Delft.', q:'In welke periode plaats je het?', opts:['Hollandse Gouden Eeuw, ca. 1657','Hollandse Gouden Eeuw, ca. 1675','Vlaamse barok, ca. 1630'], c:0,
+    e:X('een interieur met een doorkijk, zoals Delftse schilders dat in de jaren 1650 graag deden.','Vroeg werk van Vermeer, rond <b>1657</b>. Later worden zijn kamers lichter en strakker.','Vrij zeker: de datering berust op stijl, niet op een jaartal.')},
+   {d:'<b>4. Context.</b> Linksboven hangt een donker schilderij. Je ziet er met moeite een Cupido op, met een masker aan zijn voeten.', q:'Wat voegt dat schilderij-in-het-schilderij toe?', opts:['Het gaat over liefde, en misschien over bedrog','Het toont hoe rijk de eigenaar van het huis is','Het is een portret van de overleden man des huizes'], c:0,
+    e:X('linksboven een donker schilderij met een stukje van een Cupido en een masker.','Cupido staat voor de liefde, een masker voor bedrog. Misschien droomt de vrouw van een geliefde, of is er iets te verbergen. Vermeer geeft een hint, geen antwoord.','Een lezing: het schilderij is donker en maar deels zichtbaar.')},
+   {d:'<b>5. Kennersblik.</b> Röntgenfoto’s laten zien dat Vermeer iets heeft weggeschilderd: in de deuropening stond eerst een man, in de kamer erachter een hond.', q:'Wat zegt dat over Vermeer?', opts:['Hij maakte het verhaal bewust raadselachtiger','Een latere eigenaar liet de figuren weghalen','Hij had geen tijd om ze af te maken'], c:0,
+    e:X('een lege deuropening, waar onderzoek een weggeschilderde man en hond laat zien.','Door de man weg te halen, wordt het verhaal open: wij moeten zelf raden wat er gebeurde. Zulke veranderingen heten <b>pentimenti</b>. Gefeliciteerd: je hebt de laatste analyse af. Tijd voor de eindtoets.','Heel zeker: de wijzigingen zijn met technisch onderzoek vastgesteld.')}]};
+
+ const POS={}; let inited=false;
+ function init(){ if(inited) return; inited=true;
+  QR.forEach((s,n)=>{ const [t,old,rx]=s; const T=TRACKS[t]; if(!T) return; T.rounds.forEach((R,r)=>{ (R&&R.q||[]).forEach((q,i)=>{ if(POS[n]) return; if(q&&q.in&&q.in.img===old&&(!rx||rx.test(q.question||''))) POS[n]=[r,i]; }); }); });
+ }
+ function apply(){ try{ init();
+  QR.forEach((s,n)=>{ const p=POS[n]; if(!p) return; const [t,old,,nw,pr]=s; const R=TRACKS[t].rounds[p[0]]; const q=R&&R.q[p[1]]; if(!q||!q.in||(q.in.img!==old&&q.in.img!==nw.in.img)) return;
+   Object.assign(q, CL(nw)); try{ delete TFS[t+'|q|'+p[0]+'|'+p[1]]; }catch(e){}
+   const pq=R.q.find(x=>x&&x.pairIds); if(pq&&pq.pairIds.includes(p[1])){ pq.pairL[p[1]]=q.name; pq.pairR[p[1]]=pr||q.opts[q.c]; } });
+  TX.forEach(([t,img,f])=>{ const T=TRACKS[t]; if(!T) return; T.rounds.forEach(R=>(R&&R.q||[]).forEach(q=>{ if(q&&q.in&&q.in.img===img&&!q.pairIds) try{ f(q); }catch(e){} })); });
+  /* Wilton-diptiek: geen tweede ultramarijnvraag in dezelfde les */
+  try{ (TRACKS.pb3.rounds[0].big.details||[]).forEach((d,k,A)=>{ if(/al dat blauw/.test(d.d||'')) A[k]={d:'Koning Richard draagt een mantel van rood en goud brokaat, versierd met witte herten en bremtakjes.', q:'Wat laat die kostbare stof vooral zien?', opts:['Zijn koninklijke macht en rijkdom','Zijn berouw en boete','Zijn bloed als martelaar'], c:0,
+    e:X('de koning in een mantel van rood en goud, met witte herten en bremtakjes erop.','Goudbrokaat was de duurste stof die er was: alleen vorsten droegen dit. Tegenover het hemelse blauw van Maria en de engelen staat het aardse goud van de koning: <b>macht en rijkdom</b>.','Vrij zeker: dure stoffen waren een bekend teken van rang.')}; }); }catch(e){}
+  /* zoekplaten */
+  Object.keys(ZP).forEach(t=>{ const T=TRACKS[t]; if(!T||!T.rounds[4]) return; const Z=ZP[t], R=T.rounds[4]; R.title=Z.title; R.sub=Z.sub; R.q=[]; R.big=CL(Z.big);
+   try{ const F=fmtP(t,4)||(FMT_T[t]||(FMT_T[t]={}))[4]; if(F){ F.q=[]; F.b=Z.fmt.slice(); F.qtap={}; F.btap=CL(Z.btap); } }catch(e){}
+   try{ Object.keys(TFS).forEach(k=>{ if(k.startsWith(t+'|b|4|')) delete TFS[k]; }); }catch(e){} });
+  try{ const R=TRACKS.n5.rounds[4]; if(R){ R.big=CL(N5B); const F=fmtP('n5',4); if(F){ F.b=['abc','abc','tf','abc','tf']; F.btap={}; } Object.keys(TFS).forEach(k=>{ if(k.startsWith('n5|b|4|')) delete TFS[k]; }); } }catch(e){}
+  /* uitleg bij meesterwerk-details: ook hier eerst wat je ziet */
+  ['pb2','pb3','pb4','pb5','pb6'].forEach(t=>{ const T=TRACKS[t]; if(!T) return; T.rounds.forEach((R,r)=>{ if(r===4||!R||!R.big) return; (R.big.details||[]).forEach(d=>{ if(!d||!d.e||/Zichtbaar/.test(d.e)) return; const z=String(d.d||'').trim(); if(!z||/\?|Afsluiter|^Zoek|^Er is meer/i.test(z)||z.replace(/<[^>]+>/g,'').length<20) return; d.e='<b>Zichtbaar:</b> '+z+'<br><b>Lezing:</b> '+d.e; }); }); });
+  shuffleAll();
+  try{ FMT_SEQ_RESET(); }catch(e){}
+ }catch(e){ console.warn('all28',e); } }
+ /* antwoordposities spreiden: vast per vraag, onafhankelijk van de bronvolgorde */
+ function h(s){ let x=2166136261; for(const ch of s){ x^=ch.charCodeAt(0); x=Math.imul(x,16777619); } return x>>>0; }
+ function shuf(o,key){ if(!o||!Array.isArray(o.opts)||o.opts.length<2||o.pairIds||o.opts[0]==='Gevonden'||/^Alles goed/.test(o.opts[0])) return; if(typeof o.c!=='number'||!o.opts[o.c]) return;
+  const good=o.opts[o.c]; const s=o.opts.slice().sort((a,b)=>h(key+'|'+a)-h(key+'|'+b)); o.opts=s; o.c=s.indexOf(good); }
+ function shuffleAll(){ ['pb2','pb3','pb4','pb5','pb6','n5'].forEach(t=>{ const T=TRACKS[t]; if(!T) return; T.rounds.forEach(R=>{ if(!R) return; (R.q||[]).forEach(q=>shuf(q,String(q.question||q.name||''))); ((R.big||{}).details||[]).forEach(d=>shuf(d,String(d.q||'')+String(d.d||''))); }); }); }
+ apply(); addEventListener('load',()=>setTimeout(apply,900));
+ { const _s=setTrack; setTrack=function(){ const r=_s.apply(this,arguments); apply(); return r; }; window.setTrack=setTrack; }
+ window.__all28=apply;
+}catch(e){ console.warn('all28 init',e); } })();
+</script>
+
+</body>
 
 
 </html>
