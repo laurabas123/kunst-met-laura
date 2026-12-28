@@ -18545,8 +18545,8 @@ const LEARN_X={
 'Zo herken je De Stijl':['Waarom alleen rechte lijnen en rood, geel en blauw?','Kijk straks of alle lijnen recht en haaks zijn. Eén schuine lijn verraadt een andere kunstenaar.']};
 
 function lcsView(Q,L){ const k=qKey(); if(!window.LCS||LCS.k!==k) window.LCS={k,s:0};
-  const X=LEARN_X[L.t]||[], steps=[{t:'intro'}].concat(L.rows.map(r=>({t:'row',r})), X[1]?[{t:'task'}]:[]), n=steps.length; LCS.s=Math.max(0,Math.min(LCS.s,n-1)); const S=steps[LCS.s], last=LCS.s===n-1;
-  const bars=steps.map((_,i)=>`<i class="${i<LCS.s?'done':i===LCS.s?'on':''}" onclick="event.stopPropagation();LCS.s=${i};question()"></i>`).join('');
+  const X=LEARN_X[L.t]||[], steps=[{t:'intro'}].concat(L.rows.map(r=>({t:'row',r})), X[1]?[{t:'task'}]:[]), n=steps.length; const minS=/Begrippenkaart/.test(L.lab||'')?1:0; LCS.min=minS; /* Laura 28-12: meteen beginnen met attribuut */ LCS.s=Math.max(minS,Math.min(LCS.s,n-1)); const S=steps[LCS.s], last=LCS.s===n-1;
+  const bars=steps.map((_,i)=>i<minS?'':`<i class="${i<LCS.s?'done':i===LCS.s?'on':''}" onclick="event.stopPropagation();LCS.s=${i};question()"></i>`).join('');
   const lab=L.lab||(['stijl','kg'].includes(curT())||(TRACKS[curT()]&&TRACKS[curT()].kgc)?'🖼️ Stijlkaart':'📜 Bronkaart');
   const SI=(()=>{ try{ if(S.t!=='row') return Q.in; const ri=LCS.s-1;
       if(S.r[2]){ const k=S.r[2]; return typeof k==='string'?Object.assign({img:k},(()=>{try{const m=kgcMeta(k);return {t:m.t,a:m.a,y:m.y,where:m.where};}catch(e){return {};}})()):k; }
@@ -18557,13 +18557,13 @@ function lcsView(Q,L){ const k=qKey(); if(!window.LCS||LCS.k!==k) window.LCS={k,
       const T=TRACKS[curT()]; if(T&&pool.length<L.rows.length) (T.rounds||[]).forEach((R2,j)=>{ if(j===st.r) return; (R2.q||[]).forEach(q=>{ if(!q.warmUp&&!q.pairIds&&q.in&&(q.question||'').length) add(q.in); }); });
       return ri>=0&&pool.length?pool[ri%pool.length]:Q.in; }catch(e){ return Q.in; } })();
   const card=S.t==='intro'?`<div class="lcs-lab">${lab}</div><h2 class="serif">${L.t}</h2>${X[0]?`<p class="lcs-hook">${X[0]}</p>`:''}<p class="lcs-tip">Tik voor ${L.rows.length} kenmerken</p>`
-    :S.t==='row'?`<div class="lcs-num">${LCS.s} / ${L.rows.length}</div><b class="lcs-t">${S.r[0]}</b><p>${S.r[1]}</p>`
+    :S.t==='row'?`${minS?`<div class="lcs-lab" style="display:block;width:100%;margin-bottom:6px">${L.rows.length} begrippen om kunst te lezen</div>`:''}<div class="lcs-num">${LCS.s} / ${L.rows.length}</div><b class="lcs-t">${S.r[0]}</b><p>${S.r[1]}</p>`
     :`<div class="lcs-lab">🔍 Speuropdracht</div><p>${X[1]}</p>`;
   $(`<div>${topBar()}<div class="lcs"><div class="lcs-bars">${bars}</div>
     <div class="lcs-stage" onclick="lcsTap(event,${n})"><img src="${P(SI.img)}" data-pk="${SI.img}" alt="">${SI!==Q.in&&SI.t?`<span class="lcs-cap">${SI.t}${SI.a?' · '+SI.a:''}</span>`:''}<button class="lcs-zoom" aria-label="Vergroten" onclick="event.stopPropagation();lb('${SI.img}','${artLbCap(SI)}')">⤢</button></div>
     <div class="lcs-card ${S.t}" onclick="lcsTap(event,${n},1)">${card}</div></div>
-    ${nextBar(last?'Naar de vraag →':'Volgende kenmerk ›',last?"LREAD[qKey()]=1;LCS=null;question();scrollTo(0,0)":"LCS.s++;question()",null,LCS.s>0?'LCS.s--;question()':(st.i>0?'nav(-1)':null))}</div>`); scrollTo(0,0); }
-function lcsTap(e,n,fwd){ const back=!fwd&&e.clientX<innerWidth*.3; if(back){ if(LCS.s>0){ LCS.s--; question(); } return; } if(LCS.s<n-1){ LCS.s++; question(); } }
+    ${nextBar(last?'Naar de vraag →':'Volgende kenmerk ›',last?"LREAD[qKey()]=1;LCS=null;question();scrollTo(0,0)":"LCS.s++;question()",null,LCS.s>minS?'LCS.s--;question()':(st.i>0?'nav(-1)':null))}</div>`); scrollTo(0,0); }
+function lcsTap(e,n,fwd){ const back=!fwd&&e.clientX<innerWidth*.3; if(back){ if(LCS.s>(LCS.min||0)){ LCS.s--; question(); } return; } if(LCS.s<n-1){ LCS.s++; question(); } }
 function lc2Pack(){ const rail=document.querySelector('.lc2-rail'); if(!rail||innerWidth>=900) return;
   const cards=[...rail.querySelectorAll(':scope>.lc2-card')]; if(!cards.length) return;
   const bar=document.querySelector('.nxbar'), avail=Math.max(220, innerHeight-rail.getBoundingClientRect().top-(bar?bar.offsetHeight:0)-56);
@@ -20652,7 +20652,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212610';
+const BUILD='202612212615';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -24833,23 +24833,23 @@ try{ (function(){
  const OPEN={ id:'open_laura', mood:'renaissance', t:'Even mee door het museum', sub:'Laura neemt je mee', yrs:'', who:'laura', col:'#3a3050', secs:30, openFilm:1,
   intro:'', outro:'',
   chapters:[{ t:'Even mee door het museum', y:'Kunst met Laura', end:'', beats:[
-   {bg:'mus_hall', mus:'gavotte', wall:['P:b2','P:dy7','P:b3'], in:'laura', at:'c', s:'laura', x:'Hoi! Fijn dat je er bent. Kom, ik neem je even mee door mijn museum.'},
+   {bg:'mus_hall', mus:'gavotte', wall:['P:b2','P:dy7','P:b3','P:q15','P:dy2'], in:'laura', at:'c', s:'laura', x:'Hoi! Fijn dat je er bent. Kom, ik neem je even mee door mijn museum.'},
    {art:'P:b2', t:'De Ambassadeurs', a:'Hans Holbein de Jonge', yr:'1533', x:'In bijna elk schilderij zit iets <b>verstopt</b>. Zie je die vreemde vlek op de vloer? Dat is een schedel.'},
-   {bg:'mus_ren', sfx:'steps', move:'laura', to:'l', wall:['P:dy7','P:s4b2','P:kg7a'], s:'laura', x:'Hier hangen de heiligen. Wie twee ogen op een steeltje draagt, is <b>Lucia</b>.'},
-   {bg:'mus_bar', sfx:'steps', move:'laura', to:'r', wall:['P:b3','P:gB','P:s4c3'], s:'laura', x:'En bij Jan Steen lach je eerst. Pas daarna snap je de <b>les</b>.'},
+   {bg:'mus_ren', sfx:'steps', move:'laura', to:'l', wall:['P:dy7','P:s4b2','P:kg7a','P:q12','P:dy4'], s:'laura', x:'Hier hangen de heiligen. Wie twee ogen op een steeltje draagt, is <b>Lucia</b>.'},
+   {bg:'mus_bar', sfx:'steps', move:'laura', to:'r', wall:['P:b3','P:gB','P:s4c3','P:q19','P:dy8'], s:'laura', x:'En bij Jan Steen lach je eerst. Pas daarna snap je de <b>les</b>.'},
    {s:'laura', x:'Elke dag een paar minuten kijken. Zo zie jij straks in het museum <b>wat anderen missen</b>.'},
    {s:'laura', x:'Kom, we gaan verder waar je gebleven was!'}
   ]}]};
  window.OPENFILM=OPEN;
  const INTRO1={ id:'intro_symb1', pre:'__intro_symb1', mood:'renaissance', t:'Symboliek, deel 1: De basis', sub:'Laura neemt je mee', yrs:'', who:'laura', col:'#3a3050', secs:40, openFilm:1, intro:'', outro:'',
   chapters:[{ t:'Symboliek, deel 1: De basis', y:'Kunst met Laura', end:'', beats:[
-   {bg:'mus_hall', mus:'gavotte', wall:['P:b1','P:b2','P:b4'], in:'laura', at:'c', s:'laura', x:'Welkom! De volgende keer dat jij in een museum staat, zorg ik ervoor dat je begrijpt <b>wat anderen missen</b>.'},
+   {bg:'mus_hall', mus:'gavotte', wall:['P:b1','P:b2','P:b4','P:dy5','P:q17'], in:'laura', at:'c', s:'laura', x:'Welkom! De volgende keer dat jij in een museum staat, zorg ik ervoor dat je begrijpt <b>wat anderen missen</b>.'},
    {art:'P:bs_s246', t:'Vanitas met jongen en zeepbel', a:'Gerrit Dou', yr:'ca. 1636', x:'Eerst leer je de geheime taal van kunst: vijf begrippen, van <b>vanitas</b> tot <b>allegorie</b>.'},
-   {bg:'mus_ren', sfx:'steps', move:'laura', to:'l', wall:['P:b1','P:q2b','P:q3a'], s:'laura', x:'Daarna ontdek je waarom er een <b>hondje</b> aan de voeten van dit echtpaar staat.'},
+   {bg:'mus_ren', sfx:'steps', move:'laura', to:'l', wall:['P:b1','P:q2b','P:q3a','P:q16','P:dy3'], s:'laura', x:'Daarna ontdek je waarom er een <b>hondje</b> aan de voeten van dit echtpaar staat.'},
    {art:'P:b2', t:'De Ambassadeurs', a:'Hans Holbein de Jonge', yr:'1533', x:'Je vindt de <b>schedel</b> die Holbein op de vloer verstopte. Zie je hem al?'},
-   {bg:'mus_ren', sfx:'steps', move:'laura', to:'r', wall:['P:dy7','P:wiw_3','P:q16'], s:'laura', x:'Je herkent heiligen aan hun attributen. Twee ogen op een schaal? Dan weet jij: dat is <b>Lucia</b>.'},
+   {bg:'mus_ren', sfx:'steps', move:'laura', to:'r', wall:['P:dy7','P:wiw_3','P:q16','P:dy5','P:b4'], s:'laura', x:'Je herkent heiligen aan hun attributen. Twee ogen op een schaal? Dan weet jij: dat is <b>Lucia</b>.'},
    {art:'P:q19', t:'De slaap van de rede brengt monsters voort', a:'Francisco Goya', yr:'1799', x:'En je leert dat een <b>uil</b> niet altijd voor wijsheid staat.'},
-   {bg:'mus_bar', sfx:'steps', move:'laura', to:'c', wall:['P:sB','P:b3','P:s402'], s:'laura', x:'Tot slot pak je zelf een schilderij van <b>Jan Steen</b> aan, als een echte kenner.'},
+   {bg:'mus_bar', sfx:'steps', move:'laura', to:'c', wall:['P:sB','P:b3','P:s402','P:q17','P:b1'], s:'laura', x:'Tot slot pak je zelf een schilderij van <b>Jan Steen</b> aan, als een echte kenner.'},
    {s:'laura', x:'Ben je er klaar voor? Kom, we beginnen!'}
   ]}]};
  if(!PRE_LIST.some(x=>x.id==='intro_symb1')) PRE_LIST.push(INTRO1);
@@ -25058,7 +25058,7 @@ try{ if(st.wiwMig&&!st.wiwMig2){ const o=st.results&&st.results['3']; if(o){ con
   const txt=' '+nz(parts.join(' '))+' ', out=new Set();
   SYMB.forEach((S,i)=>{ if(MP_SKIP.has(S.n)||!S.i||!S.i.length) return; const n=nz(S.n).trim().replace(/ +/g,' +'); if(n.length<3) return; if(new RegExp(' '+n+'s? ').test(txt)) out.add(i); });
   try{ mpPool(t).forEach(q=>{ const i=mpSymIdx(q); if(i>=0) out.add(i); }); }catch(e){}
-  const EX={basis:['Rad met spijkers','Toren met drie ramen','Ogen op een schaal of stengel','Tang met tand','Borsten op een schaal','Palmtak','Pijlen','Sleutels','Hond']}; (EX[t]||[]).forEach(n=>{ const i=SYMB.findIndex(S=>S.n===n&&S.i&&S.i.length); if(i>=0) out.add(i); }); out.forEach(i=>{ if(/cecilia/i.test(SYMB[i].g||'')) out.delete(i); }); const NO={basis:/^(vlinder|luit)/i}; { const J=JSON.stringify(DEEL_CHAIN.map(p=>TRACKS[p]?TRACKS[p].rounds:[])); out.forEach(i=>{ if(!symGood(SYMB[i]).some(x=>!J.includes('"'+x[0]+'"'))) out.delete(i); }); } if(NO[t]) out.forEach(i=>{ if(NO[t].test(SYMB[i].n||'')) out.delete(i); });
+  const EX={basis:['Rad met spijkers','Toren met drie ramen','Ogen op een schaal of stengel','Tang met tand','Borsten op een schaal','Palmtak','Pijlen','Sleutels','Hond']}; (EX[t]||[]).forEach(n=>{ const i=SYMB.findIndex(S=>S.n===n&&S.i&&S.i.length); if(i>=0) out.add(i); }); out.forEach(i=>{ if(/cecilia/i.test(SYMB[i].g||'')) out.delete(i); }); const NO={basis:/^(vlinder|luit|draak|varken|wereldbol|parels|distel|sinaasappel)/i}; /* Laura 28-12: alleen wat echt als symbool is aangeleerd */ { const J=JSON.stringify(DEEL_CHAIN.map(p=>TRACKS[p]?TRACKS[p].rounds:[])); out.forEach(i=>{ if(!symGood(SYMB[i]).some(x=>!J.includes('"'+x[0]+'"'))) out.delete(i); }); } if(NO[t]) out.forEach(i=>{ if(NO[t].test(SYMB[i].n||'')) out.delete(i); });
   return C[t]=[...out]; };
  const fix=o=>Array.isArray(o)?o.map(x=>typeof x==='string'?x.replace(/\s+—\s+/g,': '):x):o;
  function apply(){ try{ Object.values(TRACKS).forEach(T=>(T.rounds||[]).forEach(R=>{ if(!R) return; (R.q||[]).forEach(q=>{ if(q&&q.opts) q.opts=fix(q.opts); }); if(R.big&&R.big.details) R.big.details.forEach(d=>{ if(d.opts) d.opts=fix(d.opts); }); })); }catch(e){} }
