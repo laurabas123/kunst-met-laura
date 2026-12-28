@@ -20644,7 +20644,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212440';
+const BUILD='202612212445';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -24796,19 +24796,18 @@ try{ (function(){
   rad.exp='<b>Zichtbaar:</b> links het hout van een gebroken rad met spijkers, en een zwaard.'+'<br><b>Lezing:</b> Daaraan herken je <b>Catharina van Alexandrië</b>. Volgens het verhaal brak het rad; daarna werd ze onthoofd. Een zwaard dragen meer heiligen, het rad niet.'+'<br><b>Zekerheid:</b> Heel zeker.';
   sl.exp='<b>Zichtbaar:</b> Christus geeft een knielende man twee sleutels.'+'<br><b>Lezing:</b> De sleutels zijn het vaste attribuut van <b>Petrus</b>: Christus belooft hem “de sleutels van het koninkrijk der hemelen”.'+'<br><b>Zekerheid:</b> Heel zeker: het Bijbelvers en het attribuut zijn vast.';
   lam.exp='<b>Zichtbaar:</b> een lam op een altaar dat bloed in een kelk laat stromen.'+'<br><b>Lezing:</b> Het <b>Lam Gods</b> staat voor Christus, die zich opoffert. Het bloed in de kelk verwijst naar de mis.'+'<br><b>Zekerheid:</b> Heel zeker: het Lam Gods komt uit het evangelie.';
-  R.q=[luc,palm,duo,aga,rad,sl,lam].concat(px?[px]:[]);
-  if(px) Object.assign(px,{pairIds:[0,3,4,5],pairL:{0:'Lucia',3:'Agatha',4:'Catharina',5:'Petrus'},pairR:{0:'Twee ogen',3:'Borsten op een schaal',4:'Een gebroken rad',5:'De sleutels'}});
-  F.q=['abc','abc','tap','abc','tap','tf','cmp'];
-  F.qtap={2:{x:87,y:52,r:7,boxes:[[80,43,96,63]],p:'Uitgezoomd: rechts staat de vrouw met de palmtak, links een andere heilige. Beide dragen een schaal. Tik op het detail dat bewijst wie <b>Lucia</b> is.'},
-   4:Object.assign({},oldTap||{},{p:'Zoek het <b>rad</b>. Volgens het verhaal brak het werktuig waarop deze heilige gemarteld zou worden. Tik erop.'})};
-  Object.keys(TFS).filter(k=>/^basis\|[qb]\|3\|/.test(k)).forEach(k=>delete TFS[k]); if(tf0) TFS['basis|q|3|5']=tf0;
+  R.q=[luc,palm,duo,aga,sl,lam].concat(px?[px]:[]);
+  if(px) Object.assign(px,{pairIds:[0,3,4,5],pairL:{0:'Lucia',3:'Agatha',4:'Petrus',5:'Christus'},pairR:{0:'Twee ogen',3:'Borsten op een schaal',4:'De sleutels',5:'Het lam met vaandel'}});
+  F.q=['abc','abc','tap','abc','tf','cmp'];
+  F.qtap={2:{x:87,y:52,r:7,boxes:[[80,43,96,63]],p:'Uitgezoomd: rechts staat de vrouw met de palmtak, links een andere heilige. Beide dragen een schaal. Tik op het detail dat bewijst wie <b>Lucia</b> is.'}};
+  Object.keys(TFS).filter(k=>/^basis\|[qb]\|3\|/.test(k)).forEach(k=>delete TFS[k]); if(tf0) TFS['basis|q|3|4']=tf0;
   R.bigSteen=OLDBIG; R.big=BIG; F.b=['abc','abc','tap','abc'];
   F.btap={2:{x:17,y:58,r:12,boxes:[[9,35,26,82]],p:'De linker vrouw houdt een groot werktuig vast, met iets kleins ertussen. Tik op dat werktuig.'}};
  }
  const LIN=JSON.stringify(luc.in);
  function guard(){ try{ if(R.q[0]===luc&&luc.in.img!=='dy7') luc.in=JSON.parse(LIN); [palm,duo,aga].forEach(q=>{ if(q.in.img!==(q===palm?'wiw_palm':'wiw_2')) q.in=JSON.parse(JSON.stringify(q===palm?VL:DUO)); }); }catch(e){} }
- build(); const EXS=R.q.slice(0,7).map(q=>q.exp);
- const _g0=guard; guard=function(){ _g0(); try{ R.q.slice(0,7).forEach((q,i)=>{ if(q.exp!==EXS[i]) q.exp=EXS[i]; }); }catch(e){} };
+ build(); const EXS=R.q.slice(0,6).map(q=>q.exp);
+ const _g0=guard; guard=function(){ _g0(); try{ R.q.slice(0,6).forEach((q,i)=>{ if(q.exp!==EXS[i]) q.exp=EXS[i]; }); }catch(e){} };
  { const _q=question; question=function(){ guard(); return _q.apply(this,arguments); }; window.question=question; }
  setTimeout(guard,0); addEventListener('load',()=>{ setTimeout(guard,50); setTimeout(guard,400); });
  const _s=setTrack; setTrack=function(){ restore(); const r=_s.apply(this,arguments); try{ build(); guard(); }catch(e){ console.warn('wiw',e); } return r; }; window.setTrack=setTrack;
@@ -24970,6 +24969,9 @@ window.qRedo=function(){ try{ delete res(st.r,curT())[st.i]; delete res(st.r)[st
     const self=this; return openFilmAsk(()=>{ last.x=last._orig; window._ofGo=1; try{ window.openRound.call(self,r,...a); }finally{ window._ofGo=0; } }); } }catch(e){ console.warn('ofc',e); }
   return _or.call(this,r,...a); };
 }catch(e){ console.warn('red28',e); } })();
+</script><script>
+/* les 4: rad-vraag eruit, opgeslagen antwoorden eenmalig meeschuiven */
+try{ if(st.wiwMig&&!st.wiwMig2){ const o=st.results&&st.results['3']; if(o){ const n={}; [0,1,2,3].forEach(k=>{ if(k in o) n[k]=o[k]; }); if(5 in o) n[4]=o[5]; if(6 in o) n[5]=o[6]; if(7 in o) n[6]=o[7]; st.results['3']=n; } st.wiwMig2=1; save(); } else if(!st.wiwMig2){ st.wiwMig2=1; } }catch(e){}
 </script></body>
 
 
