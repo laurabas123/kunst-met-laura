@@ -20646,7 +20646,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212570';
+const BUILD='202612212575';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -25001,9 +25001,14 @@ try{ if(st.wiwMig&&!st.wiwMig2){ const o=st.results&&st.results['3']; if(o){ con
   opts:['Rijkdom uit verre landen','Gevangen liefde','Huiselijke rust'],c:1,
   exp:'<b>Zichtbaar:</b> een papegaai in een kooi, boven een vrouw met een kan, kaartspelers en oesters op de vloer.<br><b>Lezing:</b> Een vogel in een kooi kan staan voor <b>gevangen liefde</b>: iemand die vastzit aan een geliefde. De oesters op de vloer wijzen ook op verleiding. Een lege kooi of een ontsnapt vogeltje betekent juist verloren onschuld; dat zie je in de volgende vraag.<br><b>Zekerheid:</b> Een gangbare lezing. Een papegaai was ook gewoon een duur huisdier.'};
  function restore(){ R.q=OLDQ.slice(); Object.keys(F).forEach(k=>delete F[k]); Object.assign(F,JSON.parse(JSON.stringify(OLDF))); Object.keys(TFS).filter(k=>/^basis\|[qb]\|4\|/.test(k)).forEach(k=>delete TFS[k]); Object.assign(TFS,OLDTF); }
+ const PT0={in:{img:'q17', t:'Madonna del Cardellino', a:'Rafaël', y:'ca. 1505–1506', where:'Uffizi, Florence', s:'Raphael Madonna del Cardellino'},
+  question:'De kleine Johannes de Doper geeft het kindje Jezus een vogeltje met een rood vlekje. Waar staat dat vogeltje voor?',
+  opts:['De vrolijkheid en onschuld van de kindertijd','Het lijden en de kruisdood van Christus','Vrijheid: de vogel mag zo meteen weer vliegen'], c:1,
+  exp:'<b>Zichtbaar:</b> Johannes geeft het kindje Jezus een puttertje met een rood kopje.<br><b>Lezing:</b> De distelvink eet tussen de <b>distels</b>, en die doen denken aan de doornenkroon. Volgens een legende kreeg hij zijn rode vlek toen hij een doorn uit Christus’ voorhoofd trok. In handen van het Christuskind voorspelt de vogel dus het <b>lijden</b>. Buiten religieuze kunst, zoals bij Fabritius’ beroemde <i>Puttertje</i>, is het vaak gewoon een geliefd huisdier.<br><b>Zekerheid:</b> Vrij zeker: de distelvink komt in honderden madonna’s terug met deze betekenis.'};
  function build(){ const zp=by('De zeepbel'), pt=by('Het puttertje (distelvink)'), ul=by('De uil'), br=by('De brief'), vg=by('Het dode vogeltje'), px=OLDQ.find(q=>q.pairX);
   if(!zp||!pt||!ul||!br||!vg) return; const t2=OLDF.qtap&&OLDF.qtap[OLDQ.indexOf(zp)], t4=OLDF.qtap&&OLDF.qtap[OLDQ.indexOf(br)];
   const W3=window.__wiwOLD||[], du=W3.find(q=>/duif/i.test(q.name||'')), sp=W3.find(q=>q.name==='De spiegel');
+  try{ pt.in=JSON.parse(JSON.stringify(PT0.in)); pt.question=PT0.question; pt.opts=PT0.opts.slice(); pt.c=PT0.c; pt.exp=PT0.exp; }catch(e){}
   R.q=[ul].concat(du?[du]:[],sp?[sp]:[zp],[br,pt,KOOI,vg],px?[px]:[]);
   F.q=['cmp','abc','abc','tap','abc','abc','abc']; F.qtap={}; if(t4) F.qtap[3]=t4; if(!du){ F.q.splice(1,1); F.qtap={}; if(t4) F.qtap[2]=t4; }
   Object.keys(TFS).filter(k=>/^basis\|q\|4\|/.test(k)).forEach(k=>delete TFS[k]);
