@@ -20646,7 +20646,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212550';
+const BUILD='202612212555';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -25090,6 +25090,16 @@ window.lrSimple=function(){ st.view='paths';
    Q:{opts:['Witte lelie: zuiverheid','Blauwe mantel: Maria, Koningin van de Hemel','Zandloper: de tijd die verstrijkt'],c:1} } };
  const _kb=window.kvdBank; window.kvdBank=kvdBank=function(day){ const F=FIX[day]; if(F) return {id:'fix|'+day, S:F.S, im:F.im, chunk:0, Q:F.Q}; return _kb.apply(this,arguments); };
 }catch(e){ console.warn('kvdfix',e); } })();
+</script><script>
+/* Meesterproef deel 1: vaste vraag over de witte duif in een annunciatie (28 dec) */
+(function(){ try{
+ const _mb=window.mpBuild; window.mpBuild=mpBuild=function(t){ const qs=_mb.apply(this,arguments); try{ if(t==='basis'&&Array.isArray(qs)&&qs.length){
+   const D={kind:'les', from:'basis', a:null, c:1,
+    opts:['Vrede na de zondvloed','De Heilige Geest','De ziel van Maria'],
+    q:{name:'De witte duif: de Heilige Geest', question:'Dit is een <b>annunciatie</b>: de engel Gabriël vertelt Maria dat ze de moeder van Jezus wordt. Wat betekent de witte duif boven haar hoofd?', in:{img:'mp_annunc',t:'De annunciatie',a:'Hans Memling',y:'1480–1489',where:'Metropolitan Museum of Art, New York'},
+     exp:'In een annunciatie staat de witte duif voor de <b>Heilige Geest</b>. Volgens de Bijbel raakt Maria zwanger door de Heilige Geest; zo komt <b>Jezus Christus</b> ter wereld. Daarom zweeft de duif vaak in een stralenkrans boven Maria. Dezelfde duif zag je in les 5 bij de doop van Christus. Een duif met een olijftak in zijn snavel hoort juist bij Noach en de vrede.'} };
+   const i=qs.findIndex(q=>q.kind==='sym'&&/duif/i.test((SYMB[q.i]||{}).n||'')); const at=i>=0?i:Math.min(6,qs.length-1); qs[at]=D; } }catch(e){ console.warn('mpduif',e); } return qs; };
+}catch(e){ console.warn('mpduif',e); } })();
 </script></body>
 
 
