@@ -6843,7 +6843,7 @@ Object.assign(SC,{
 const AU = { ctx:null, master:null, wet:null, mood:null, timer:null, step:0, next:0, loops:{} };
 function auOn(){ return st.sound!==0; }
 function musOn(){ return auOn()&&st.aMus!==0; } function vxOn(){ return auOn()&&st.aVx!==0; } function fxOn(){ return auOn()&&st.aFx!==0; }
-function voiceOn(){ return st.voice===1; } /* standaard uit; Laura: alleen voorlezen als je het zelf aanzet */
+function voiceOn(){ return st.voice!==0; } /* Laura 28-12: Laura spreekt standaard, uitzetten kan */ /* standaard uit; Laura: alleen voorlezen als je het zelf aanzet */
 const vcLabel=()=>voiceOn()?'🗣️ Voorlezen: aan':'🔇 Voorlezen: uit';
 function voiceToggle(){ st.vcHint=1; document.querySelectorAll('.vc-hint').forEach(e=>e.remove()); st.voice=voiceOn()?0:1; save(); if(!voiceOn()){ try{ introStop(); }catch(e){} toast('Voorlezen staat uit'); }
   else { toast('Laura leest weer voor'); try{ if(st.view==='intro') introSpeak(INTRO[IN.i].id); }catch(e){} }
@@ -6864,6 +6864,9 @@ function auUnlock(){ if(AU.unlocked) return; AU.unlocked=true;
   try{ const b=AU.ctx.createBuffer(1,1,22050), src=AU.ctx.createBufferSource(); src.buffer=b; src.connect(AU.ctx.destination); src.start(0); }catch(e){} }
 function auResume(){ if(!auOn()) return; if(!auInit()) return; auUnlock(); if(AU.ctx.state!=='running') AU.ctx.resume().catch(()=>{}); if(AU.el&&AU.el.paused) AU.el.play().catch(()=>{}); }
 document.addEventListener('touchend',()=>{ if(st.view==='story'||st.view==='storyc'||st.view==='stories') auResume(); },{passive:true});
+/* Laura 28-12: iPhone laat geluid pas toe na een tik. Ontgrendel bij elke tik, overal, zodat Laura's stem in pop-ups en intro speelt */
+{ let first=true; const un=()=>{ try{ if(!auOn()) return; auResume(); if(first){ first=false; setTimeout(()=>{ try{ if(st.view==='intro'&&!INSRC&&INTRO[IN.i]) introSpeak(INTRO[IN.i].id); }catch(e){} },120); } }catch(e){} };
+  document.addEventListener('touchend',un,{passive:true,capture:true}); document.addEventListener('pointerup',un,{passive:true,capture:true}); document.addEventListener('click',un,{capture:true}); }
 document.addEventListener('click',()=>{ if(st.view==='story'||st.view==='storyc'||st.view==='stories') auResume(); });
 const mtof = m => 440*Math.pow(2,(m-69)/12);
 function auOut(g,rev=.6){ g.connect(AU.master); const s=AU.ctx.createGain(); s.gain.value=rev; g.connect(s); s.connect(AU.rev); }
@@ -10236,7 +10239,7 @@ function wowView(){ const S=WOW.step;
   if(S===2) return wowShell(`<p class="wow-q">Goed gezien! Die vreemde vlek is een geheim.</p>
       <div class="wow-skull" id="wows"><div class="wow-sk-in" id="wowsk"></div></div>
       <p class="wow-cap">Holbein schilderde hem zo dat je hem alleen ziet als je er schuin langs kijkt.</p>
-      <button class="btn primary big" id="wowbtn" onclick="wowReveal()">Laat het me zien!</button>`,2);
+      <button class="btn primary big" id="wowbtn" onclick="wowReveal()">Laat het me zien! 👀</button>`,2);
   if(S===3) return wowShell(`<figure class="wow-fig"><img src="img/hieronymus.jpg?v=2" alt="Albrecht Dürer, Hiëronymus in zijn studeerkamer"><figcaption>Albrecht Dürer, <i>Hiëronymus in zijn studeerkamer</i>, 1514 (detail)</figcaption></figure><p class="wow-q">Dan een makkelijke. Achter de geleerde hangt een <b>zandloper</b> aan de muur. Waar herinnert die hem aan?</p>
       <div class="wow-opts">${[['Dat zijn tijd kostbaar is',1],['Dat het bijna etenstijd is',0],['Dat hij moet gaan slapen',0]].map(([t,c])=>`<button class="btn" onclick="wowAns(this,${c})">${t}</button>`).join('')}</div>`,3);
   if(S===4) return wowShell(`<div class="wow-hero"><div class="frame wow-pic"><img src="${P('br9')}" data-pk="br9" alt="Maria van Oosterwijck, Vanitasstilleven met zonnebloem"></div><div class="wow-card"><small>Je eerste symbool</small><b>Memento mori</b><span>Gedenk dat je sterven zult</span></div>
@@ -20649,7 +20652,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212605';
+const BUILD='202612212610';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
