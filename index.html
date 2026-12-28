@@ -20644,7 +20644,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212490';
+const BUILD='202612212495';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -24980,11 +24980,15 @@ try{ if(st.wiwMig&&!st.wiwMig2){ const o=st.results&&st.results['3']; if(o){ con
  const R=TRACKS.basis.rounds[4]; if(!R||R._l5) return; R._l5=1;
  const OLDQ=R.q.slice(), F=FMT_PILOT[4], OLDF=JSON.parse(JSON.stringify(F)); const OLDTF={}; Object.keys(TFS).filter(k=>/^basis\|[qb]\|4\|/.test(k)).forEach(k=>OLDTF[k]=TFS[k]);
  const by=n=>OLDQ.find(q=>q.name===n&&!q.pairX);
+ const KOOI={name:'De vogelkooi',icon:null,also:[],in:{img:'s402',t:'De papegaaienkooi',a:'Jan Steen',y:'ca. 1660–1670',where:'Rijksmuseum, Amsterdam',s:'Jan Steen papegaaienkooi'},
+  question:'Boven de vrouw hangt een vogelkooi met een papegaai. Jan Steen verstopt graag een tweede betekenis. Waar kan de kooi hier voor staan?',
+  opts:['Rijkdom uit verre landen','Gevangen liefde','Huiselijke rust'],c:1,
+  exp:'<b>Zichtbaar:</b> een papegaai in een kooi, boven een vrouw met een kan, kaartspelers en oesters op de vloer.<br><b>Lezing:</b> Een vogel in een kooi kan staan voor <b>gevangen liefde</b>: iemand die vastzit aan een geliefde. De oesters op de vloer wijzen ook op verleiding. Een lege kooi of een ontsnapt vogeltje betekent juist verloren onschuld; dat zie je in de volgende vraag.<br><b>Zekerheid:</b> Een gangbare lezing. Een papegaai was ook gewoon een duur huisdier.'};
  function restore(){ R.q=OLDQ.slice(); Object.keys(F).forEach(k=>delete F[k]); Object.assign(F,JSON.parse(JSON.stringify(OLDF))); Object.keys(TFS).filter(k=>/^basis\|[qb]\|4\|/.test(k)).forEach(k=>delete TFS[k]); Object.assign(TFS,OLDTF); }
  function build(){ const zp=by('De zeepbel'), pt=by('Het puttertje (distelvink)'), ul=by('De uil'), br=by('De brief'), vg=by('Het dode vogeltje'), px=OLDQ.find(q=>q.pairX);
   if(!zp||!pt||!ul||!br||!vg) return; const t2=OLDF.qtap&&OLDF.qtap[OLDQ.indexOf(zp)], t4=OLDF.qtap&&OLDF.qtap[OLDQ.indexOf(br)];
-  R.q=[ul,zp,br,pt,vg].concat(px?[px]:[]);
-  F.q=['cmp','tap','tap','abc','abc']; F.qtap={}; if(t2) F.qtap[1]=t2; if(t4) F.qtap[2]=t4;
+  R.q=[ul,zp,br,pt,KOOI,vg].concat(px?[px]:[]);
+  F.q=['cmp','tap','tap','abc','abc','abc']; F.qtap={}; if(t2) F.qtap[1]=t2; if(t4) F.qtap[2]=t4;
   Object.keys(TFS).filter(k=>/^basis\|q\|4\|/.test(k)).forEach(k=>delete TFS[k]);
   try{ FMT_SEQ_RESET(); }catch(e){} }
  const wrapFn=n=>{ const f=window[n]; if(typeof f!=='function') return; window[n]=function(){ restore(); try{ return f.apply(this,arguments); }finally{ build(); } }; };
@@ -24996,7 +25000,8 @@ try{ if(st.wiwMig&&!st.wiwMig2){ const o=st.results&&st.results['3']; if(o){ con
  { const _s=setTrack; setTrack=function(){ restore(); let r; try{ r=_s.apply(this,arguments); }finally{ build(); guard(); } return r; }; window.setTrack=setTrack; }
  { const _q=question; question=function(){ guard(); return _q.apply(this,arguments); }; window.question=question; }
  /* opgeslagen antwoorden eenmalig meeschuiven: oud [seb,putt,zeep,uil,brief,vogel,pair] -> nieuw [uil,zeep,brief,putt,vogel,pair] */
- try{ if(!st.l5Mig){ const o=st.results&&st.results['4']; if(o){ const m={3:0,2:1,4:2,1:3,5:4,6:5}, n={}; Object.entries(m).forEach(([a,b])=>{ if(a in o) n[b]=o[a]; }); st.results['4']=n; } st.l5Mig=1; save(); } }catch(e){}
+ try{ if(st.l5Mig&&!st.l5Mig2){ const o=st.results&&st.results['4']; if(o){ const n={}; Object.entries(o).forEach(([k,v])=>{ k=+k; n[k>=4?k+1:k]=v; }); st.results['4']=n; } st.l5Mig2=1; save(); } else if(!st.l5Mig) st.l5Mig2=1; }catch(e){}
+ try{ if(!st.l5Mig){ const o=st.results&&st.results['4']; if(o){ const m={3:0,2:1,4:2,1:3,5:5,6:6}, n={}; Object.entries(m).forEach(([a,b])=>{ if(a in o) n[b]=o[a]; }); st.results['4']=n; } st.l5Mig=1; save(); } }catch(e){}
 }catch(e){ console.warn('les5',e); } })();
 </script><script>
 /* Opwarmen: niet steeds vanitas of Christus; wissel van thema */
