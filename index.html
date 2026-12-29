@@ -17421,10 +17421,10 @@ try{ (function(){
         {img:'q19',s:'Rond een slapende man zwermen uilen en vleermuizen. Wat betekenen de uilen hier?',o:['Dwaasheid en onwetendheid','Wijsheid, zoals bij Athena','De komst van de lente'],c:0,e:'<b>Letterlijk:</b> uilen in het donker. <b>Betekenis:</b> bij Goya staan ze voor <b>dwaasheid</b>, niet voor wijsheid. <b>Hoe zeker?</b> Heel zeker: Goya schreef zelf de titel op de prent: <i>De slaap van de rede brengt monsters voort</i>.'}],
     o4:['','','']};
   const PARTS1=['① Kijk en wie','② Attribuut','③ Dubbele betekenis','④ Hoe zeker?'];
-  const EX2={p1:[{img:'y3',t:'Diana na het bad',a:'François Boucher',o:['Bijbel of heiligenlegende','Mythologie','Allegorie'],c:1,e:'Een godin met jachtbuit, pijlenkoker en honden: <b>Diana</b>, uit de <b>mythologie</b>. Uit les 1.'},
-      {img:'dz6',t:'Het feniksportret van Elizabeth I',a:'Nicholas Hilliard',o:['Mythologie','Allegorie','Natuur: een dier met een betekenis'],c:2,e:'De <b>feniks</b> die herrijst uit zijn as: een dier met een betekenis. Uit les 3.'},
-      {img:'o3',t:'Sint-Joris en de draak',a:'Paolo Uccello',o:['Mythologie','Heiligenlegende','Allegorie'],c:1,e:'Een ridder die een draak doorsteekt: de legende van <b>Sint-Joris</b>. Uit les 2.'},
-      {img:'p5',t:'Melancholie',a:'Lucas Cranach de Oudere',o:['Natuur','Allegorie','Heiligenlegende'],c:1,e:'Een gevleugelde vrouw die een idee uitbeeldt: het melancholische temperament. Een <b>allegorie</b>. Uit les 4.'}],
+  const EX2={p1:[{img:'y3',q:'Een godin rust uit met jachtbuit, pijlenkoker en honden. Uit welke bron komt dit verhaal?',t:'Diana na het bad',a:'François Boucher',o:['Bijbel of heiligenlegende','Mythologie','Allegorie'],c:1,e:'Een godin met jachtbuit, pijlenkoker en honden: <b>Diana</b>, uit de <b>mythologie</b>. Uit les 1.'},
+      {img:'dz6',q:'Dit is een portret van koningin Elizabeth. Op haar borst draagt ze een juweel met een feniks. Uit welke bron komt dat symbool?',t:'Het feniksportret van Elizabeth I',a:'Nicholas Hilliard',o:['Mythologie','Allegorie','Natuur: een dier met een betekenis'],c:2,e:'Het portret zelf is geen verhaal, maar het juweel wel: de <b>feniks</b>, de vogel die herrijst uit zijn as. Een dier met een betekenis uit de natuurboeken, uit les 3. Elizabeth zegt ermee: ik ben uniek en eeuwig.'},
+      {img:'o3',q:'Een ridder doorsteekt een draak, een prinses kijkt toe. Uit welke bron komt dit verhaal?',t:'Sint-Joris en de draak',a:'Paolo Uccello',o:['Mythologie','Heiligenlegende','Allegorie'],c:1,e:'Een ridder die een draak doorsteekt: de legende van <b>Sint-Joris</b>. Uit les 2.'},
+      {img:'p5',q:'Een gevleugelde vrouw zit in gedachten verzonken. Uit welke bron komt deze figuur?',t:'Melancholie',a:'Lucas Cranach de Oudere',o:['Natuur','Allegorie','Heiligenlegende'],c:1,e:'Een gevleugelde vrouw die een idee uitbeeldt: het melancholische temperament. Een <b>allegorie</b>. Uit les 4.'}],
     o1:['','',''],
     p2:[{img:'q11b',L:'Twee sleutels',R:'Petrus'},{img:'dy3',L:'Een adelaar bij de schrijver',R:'Johannes de evangelist'},{img:'n3',L:'Een kruisbeeld in een gewei',R:'Sint-Eustachius'},{img:'o1',L:'Lang haar als enige kleding',R:'Maria Magdalena'}],
     p3:[{img:'n2',L:'Een kat die wegschiet',R:'Het kwaad dat vlucht'},{img:'n5',L:'Een vlinder',R:'De jeugd is kort en vluchtig'},{img:'dy6',L:'Een ekster op de galg',R:'Roddel en kletspraat'},{img:'m3',L:'Twee geketende apen',R:'De mens gebonden door zonde'}],
@@ -17443,7 +17443,7 @@ try{ (function(){
     <div class="eyebrow">${TRACKS[st.t].eyebrow||'Proef'}</div><h2>🏁 De kijktoets</h2>
     <div class="fsteps">${PARTS.concat(['Uitslag']).map((x,k)=>`<span class="${X.part===k?'cur':X.part>k?'done':''}">${x}</span>`).join('')}</div>`; }
   function one(items,opts,intro,fn){ const it=items[X.i], a=X.ans; if(it.o) opts=it.o;
-    return `<p class="muted">${intro} <b>${X.i+1} van ${items.length}</b></p>
+    return `<p class="muted">${it.q||intro} <b>${X.i+1} van ${items.length}</b></p>
       <div class="pbx-pic" onclick="lb('${it.img}','')"><img src="${IMG(it.img)}" alt=""></div>
       ${it.s?`<p class="pbx-st">“${it.s}”</p>`:`<p class="pbx-cap">${it.a}, <i>${it.t}</i></p>`}
       <div class="pbx-opts">${opts.map((o,k)=>`<button class="btn ${a===null?'':k===it.c?'ok':k===a?'bad':''}" ${a!==null?'disabled':''} onclick="pbxAns(${k})">${o}</button>`).join('')}</div>
@@ -20654,7 +20654,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212680';
+const BUILD='202612212685';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
