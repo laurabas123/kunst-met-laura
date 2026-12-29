@@ -20654,7 +20654,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212880';
+const BUILD='202612212895';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -25920,6 +25920,112 @@ try{ (function(){ const H={
  function apply(){ try{ Object.keys(CX).forEach(key=>{ const [id,c,b]=key.split('|'); const S=storyById(id); const x=S&&S.chapters[+c]&&S.chapters[+c].beats[+b]; if(x&&!x.art&&!x.q) x.anim='cx:'+key; }); }catch(e){} }
  apply(); addEventListener('load',()=>setTimeout(apply,1800));
 }catch(e){ console.warn('cx init',e); } })();
+</script>
+
+<script>
+/* Laura 29-12: maatwerk-animaties stap 2, deel 2: Kunstkenner, Bijbel, Deugden, Mythologie, Stijlen, Kunstgeschiedenis */
+(function(){ try{
+ const T=window.CX_T, CX=window.CX_CFG; if(!T||!CX) return;
+ const css=`.s-stage:has(.an-cx) .wa-hint,.s-stage:has(.an-au) .wa-hint,*:has(> .an-cx) .wa-hint,*:has(> .an-au) .wa-hint{display:none!important}@keyframes cxPulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.15);opacity:1}}@keyframes cxGrind{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}
+@keyframes cxFill{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}@keyframes cxSlide{0%{transform:translateX(0);opacity:0}20%{opacity:1}100%{transform:translateX(var(--dx));opacity:1}}
+@keyframes cxSweep{0%{transform:translateX(0)}100%{transform:translateX(var(--dx))}}@keyframes cxBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes cxUnroll{from{transform:scaleY(.05)}to{transform:scaleY(1)}}@keyframes cxRise{from{transform:translateY(160px)}to{transform:translateY(0)}}
+@keyframes cxDoor{0%,25%{transform:scaleX(1)}100%{transform:scaleX(.05)}}@keyframes cxTilt{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes cxBoltK{0%,80%,100%{opacity:0}83%,88%{opacity:1}}@keyframes cxFly{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:1}}
+.cx-pulse{transform-box:fill-box;transform-origin:center;animation:cxPulse 1.6s ease-in-out infinite}.cx-grind{transform-box:fill-box;transform-origin:50% 100%;animation:cxGrind 1s ease-in-out infinite}
+.cx-fill{animation:cxFill 6s 1s ease-in-out both}.cx-slide{opacity:0;animation:cxSlide 1.6s ease-out forwards}.cx-sweep{animation:cxSweep 7s ease-in-out infinite alternate}
+.cx-bar{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:cxBar 1s ease-out forwards}.cx-unroll{transform-box:fill-box;transform-origin:center top;animation:cxUnroll 2s ease-out both}
+.cx-rise{animation:cxRise 3s ease-out both}.cx-doorA{transform-box:fill-box;transform-origin:left center;animation:cxDoor 3.4s ease-in-out forwards}.cx-doorB{transform-box:fill-box;transform-origin:right center;animation:cxDoor 3.4s ease-in-out forwards}
+.cx-tilt{transform-box:fill-box;transform-origin:center top;animation:cxTilt 3.5s ease-in-out infinite}.cx-boltk{animation:cxBoltK 4s linear infinite}.cx-fly{opacity:0;animation:cxFly 1.6s ease-out forwards}`;
+ try{ const s=document.createElement('style'); s.textContent=css; document.head.appendChild(s); }catch(e){}
+ const src=k=>{ try{ return P(k); }catch(e){ return ''; } };
+ const ch=k=>{ try{ return charSVG(SC[k],0,false,false,'stand'); }catch(e){ return ''; } };
+ const fig=(k,cx,y,h,d)=>`<g class="cx-in" style="animation-delay:${d||0}s"><foreignObject x="${cx-h*.31}" y="${y}" width="${h*.62}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" class="cx-ch" style="width:100%;height:100%">${ch(k)}</div></foreignObject></g>`;
+ const lbl=(t,x,y,d,fs)=>{ const w=Math.max(80,t.length*(fs||13)*.62+26); return `<g transform="translate(${x-w/2} ${y})"><g class="cx-in" style="animation-delay:${d}s"><rect width="${w}" height="${(fs||13)+15}" rx="${((fs||13)+15)/2}" fill="#2a1f18" stroke="url(#cxG)" stroke-width="1.5" opacity=".95"/><text x="${w/2}" y="${(fs||13)+9}" text-anchor="middle" style="font:700 ${fs||13}px Georgia,serif;fill:#f2d58a">${t}</text></g></g>`; };
+ const pic=(k,x,y,w,h,d,zoom,extra)=>`<g transform="translate(${x} ${y})"><g class="cx-in" style="animation-delay:${d}s"><rect x="-7" y="-7" width="${w+14}" height="${h+14}" fill="url(#cxG)"/><rect x="-2" y="-2" width="${w+4}" height="${h+4}" fill="#3a2a14"/><clipPath id="cy${x}_${y}_${w}"><rect width="${w}" height="${h}"/></clipPath><g clip-path="url(#cy${x}_${y}_${w})"><g class="${zoom?'cx-zoom':''}" ${extra||''}><image href="${src(k)}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/></g></g></g></g>`;
+ const hall=(c)=>`<rect width="400" height="390" fill="${c||'#7a1f22'}"/><rect width="400" height="36" fill="#efe3c6"/><path d="M0 36 H400" stroke="url(#cxG)" stroke-width="8"/><path d="M0 330 H400" stroke="url(#cxG)" stroke-width="4"/><rect y="390" width="400" height="110" fill="#c9a77a"/>${[...Array(9)].map((_,i)=>`<path d="M${i*50} 390 l-30 110" stroke="#a8875a" stroke-width="2"/>`).join('')}`;
+ const sky=()=>`<rect width="400" height="500" fill="#bcd0e6"/>${[0,1,2].map(i=>`<g class="au-cl" style="animation-delay:-${i*12}s"><ellipse cx="${60+i*120}" cy="${110+i*40}" rx="60" ry="20" fill="#fff" opacity=".9"/></g>`).join('')}`;
+ Object.assign(T,{
+  qmark:o=>`${hall()}${pic(o.k,70,150,260,200,.2,true)}<text x="200" y="300" text-anchor="middle" class="cx-pulse" style="font:700 150px Georgia,serif;fill:#f2d58a;opacity:.9">?</text>${o.label?lbl(o.label,200,372,1.5,14):''}`,
+  workshop:o=>`<rect width="400" height="500" fill="#6b5236"/><path class="au-ray" d="M250 90 L370 90 L250 420 L90 420Z" fill="url(#cxRay)"/><rect x="250" y="80" width="120" height="150" fill="#cfe0ea" stroke="#4a3622" stroke-width="8"/><rect y="390" width="400" height="110" fill="#5a4028"/>
+   <g transform="translate(150 170)"><path d="M10 230 L50 0 M90 230 L50 0" stroke="#3a2614" stroke-width="6"/><rect x="-10" y="20" width="120" height="96" fill="#efe4cc" stroke="#3a2614" stroke-width="3"/><g class="cx-fill"><image href="${src(o.k)}" x="-6" y="24" width="112" height="88" preserveAspectRatio="xMidYMid slice"/></g></g>
+   <g transform="translate(300 380)"><path d="M-22 0 h44 l-6 20 h-32z" fill="#8a7a6a"/><g class="cx-grind"><path d="M0 4 L10 -40" stroke="#5a4a3a" stroke-width="7" stroke-linecap="round"/></g></g>${(o.figs||[]).map((k,i)=>fig(k,[40,360][i],330,160,.4+i*.6)).join('')}${lbl('pigment malen',290,410,1)}${lbl('achtergrond schilderen',200,300,2.2)}`,
+  steps3:o=>`<rect width="400" height="500" fill="#5a4028"/>${o.items.map(([k,l],i)=>`${pic(k,22+i*126,170,104,140,.6+i*1.6,true)}${lbl(l,74+i*126,326,1+i*1.6,12)}`).join('')}<text x="200" y="400" text-anchor="middle" class="cx-in" style="font:700 18px Georgia,serif;fill:#f2d58a;animation-delay:5.5s">${o.foot||''}</text>`,
+  copies:o=>`${hall('#3a4a5a')}${[0,1,2].map(i=>`<g class="cx-slide" style="--dx:${[-120,0,120][i]}px;animation-delay:${.4+i*1.2}s"><g transform="translate(150 160)" ${i?`opacity="${1-i*.15}" style="filter:sepia(${i*.4})"`:''}><rect x="-6" y="-6" width="112" height="146" fill="url(#cxG)"/><image href="${src(o.k)}" width="100" height="134" preserveAspectRatio="xMidYMid slice"/></g></g>`).join('')}${o.labels.map((l,i)=>lbl(l,[80,200,320][i],318,1.5+i*1.2,12)).join('')}`,
+  labels:o=>`${hall('#24384a')}${o.items.map(([t,c],i)=>`<g transform="translate(40 ${150+i*58})"><g class="cx-in" style="animation-delay:${.5+i*1.3}s"><rect width="320" height="48" rx="4" fill="#f6f1e6" stroke="#b8a37a"/><text x="14" y="21" style="font:700 15px Georgia,serif;fill:#2a1f18">${t}</text><rect x="14" y="30" width="200" height="8" rx="4" fill="#e2d8c4"/><rect x="14" y="30" width="${200*c}" height="8" rx="4" fill="${c>.7?'#4f8a3a':c>.4?'#c9a24e':'#b5532e'}" class="cx-bar" style="animation-delay:${1+i*1.3}s"/><text x="230" y="38" style="font:600 11px system-ui;fill:#6b5a3a">${c>.9?'zeker':c>.6?'waarschijnlijk':c>.3?'atelier':'kopie'}</text></g></g>`).join('')}`,
+  compare:o=>`${hall(o.c)}${pic(o.a,18,160,172,210,.4,true)}${pic(o.b,210,160,172,210,1.8,true)}${lbl(o.la,104,384,.9,12)}${lbl(o.lb,296,384,2.3,12)}${o.mid?`<text x="200" y="280" text-anchor="middle" class="cx-pulse" style="font:700 34px Georgia,serif;fill:#f2d58a">${o.mid}</text>`:''}`,
+  strip:o=>`${hall('#3a2a1c')}${pic(o.k,20,160,360,230,.2)}<g class="cx-sweep" style="--dx:240px"><rect x="22" y="160" width="116" height="230" fill="none" stroke="#ffe08a" stroke-width="5"/><rect x="22" y="160" width="116" height="230" fill="#ffe08a" opacity=".12"/></g>${lbl(o.label||'',200,404,1,13)}`,
+  keys5:o=>`<rect width="400" height="500" fill="#3a2f2a"/>${[0,1,2,3].map(i=>`<path class="au-ray" style="animation-delay:${i}s" d="M${40+i*100} 0 L${80+i*100} 0 L${120+i*100} 500 L${i*100} 500Z" fill="url(#cxRay)" opacity=".5"/>`).join('')}${[0,1,2,3,4].map(i=>`<g transform="translate(${50+i*75} 260)"><g class="cx-in" style="animation-delay:${.5+i*.9}s"><g class="cx-tilt" style="animation-delay:${i*.3}s"><circle cy="-30" r="18" fill="none" stroke="url(#cxG)" stroke-width="7"/><rect x="-4" y="-12" width="8" height="70" fill="url(#cxG)"/><rect x="4" y="38" width="14" height="7" fill="url(#cxG)"/><rect x="4" y="50" width="10" height="6" fill="url(#cxG)"/><text y="-24" text-anchor="middle" style="font:700 14px Georgia,serif;fill:#f2d58a">${i+1}</text></g></g></g>`).join('')}${o.label?lbl(o.label,200,380,5,15):''}`,
+  olympus:o=>`${sky()}<path class="cx-boltk" d="M300 60 l-26 60 h20 l-22 64 l52 -86 h-22 l20 -38z" fill="#fff3a0"/>${[50,130,270,350].map(x=>`<g><rect x="${x-14}" y="190" width="28" height="200" fill="#f1ece2"/><path d="M${x-8} 195 V385 M${x} 195 V385 M${x+8} 195 V385" stroke="#d8d0c0" stroke-width="2"/><rect x="${x-20}" y="180" width="40" height="12" fill="#e8e0d0"/></g>`).join('')}<path d="M20 180 L200 130 L380 180Z" fill="#f4efe6" stroke="url(#cxG)" stroke-width="3"/><rect y="390" width="400" height="110" fill="#f4efe6"/>${[0,1,2,3].map(i=>`<g class="au-cl" style="animation-delay:-${i*9}s;animation-duration:30s"><ellipse cx="${i*110}" cy="${410+i%2*30}" rx="70" ry="22" fill="#fff" opacity=".85"/></g>`).join('')}${(o.figs||[]).map((k,i)=>fig(k,[200,90,310][i],292,196,.3+i*.5)).join('')}`,
+  scroll:o=>`<rect width="400" height="500" fill="#2a2a3a"/><g class="cx-unroll"><rect x="60" y="150" width="280" height="230" fill="#efe0b8"/>${[...Array(8)].map((_,i)=>`<text x="80" y="${180+i*24}" style="font:15px Georgia,serif;fill:#6b4a2a;letter-spacing:2px">${['ΜΗΝΙΝ ΑΕΙΔΕ ΘΕΑ','ΠΗΛΗΙΑΔΕΩ ΑΧΙΛΗΟΣ','ΟΥΛΟΜΕΝΗΝ Η ΜΥΡΙ','ΑΧΑΙΟΙΣ ΑΛΓΕ ΕΘΗΚΕ','ΠΟΛΛΑΣ Δ ΙΦΘΙΜΟΥΣ','ΨΥΧΑΣ ΑΙΔΙ ΠΡΟΙΑΨΕΝ','ΗΡΩΩΝ ΑΥΤΟΥΣ ΔΕ','ΕΛΩΡΙΑ ΤΕΥΧΕ ΚΥΝΕΣΣΙΝ'][i]}</text>`).join('')}</g><rect x="50" y="140" width="300" height="14" rx="7" fill="#8a6a3a"/><rect x="50" y="376" width="300" height="14" rx="7" fill="#8a6a3a"/>${(o.labels||[]).map((l,i)=>lbl(l,[110,290,200][i],[404,404,440][i],2+i*.8,13)).join('')}`,
+  names:o=>`${sky()}${o.pairs.map(([g,r],i)=>`<g transform="translate(0 ${190+i*50})"><g class="cx-in" style="animation-delay:${.4+i*.9}s"><rect x="40" width="130" height="36" rx="18" fill="#f4efe6" stroke="#8a7a5a"/><text x="105" y="24" text-anchor="middle" style="font:700 15px Georgia,serif;fill:#3a2a1a">${g}</text><path d="M180 18 h36 l-8 -7 M216 18 l-8 7" stroke="#c9a24e" stroke-width="3" fill="none"/><rect x="226" width="134" height="36" rx="18" fill="#2a1f18" stroke="url(#cxG)" stroke-width="1.5"/><text x="293" y="24" text-anchor="middle" style="font:700 15px Georgia,serif;fill:#f2d58a">${r}</text></g></g>`).join('')}<text x="105" y="180" text-anchor="middle" style="font:600 12px system-ui;fill:#3a2a1a;letter-spacing:.1em">GRIEKS</text><text x="293" y="180" text-anchor="middle" style="font:600 12px system-ui;fill:#3a2a1a;letter-spacing:.1em">ROMEINS</text>`,
+  cosmos:o=>`<rect width="400" height="500" fill="#0d1430"/>${[...Array(40)].map((_,i)=>`<circle class="au-star" style="animation-delay:${(i*.2).toFixed(1)}s" cx="${(i*71)%400}" cy="${(i*53)%300+20}" r="${1+(i%3)*.6}" fill="#fff6c4"/>`).join('')}<g class="cx-rise"><circle cx="200" cy="470" r="190" fill="#3f6a3a"/><path d="M60 380 q60 -30 110 0 t120 -10" stroke="#2f5a2a" stroke-width="10" fill="none"/></g>${lbl('Gaia, de Aarde',200,350,2,14)}${lbl('Uranus, de Hemel',200,140,1,14)}${[0,1,2].map(i=>`<g class="cx-in" style="animation-delay:${3.5+i*.7}s"><path d="M${70+i*130} 330 q-10 -70 20 -90 q30 20 20 90z" fill="#5a4a6a" opacity=".85"/><circle cx="${90+i*130}" cy="232" r="16" fill="#6a5a7a"/></g>`).join('')}${lbl('titanen',200,300,5.2,13)}`,
+  row3:o=>`${hall(o.c||'#24384a')}${o.items.map(([k,l],i)=>`${pic(k,16+i*130,160,110,170,.5+i*1.4,true)}${lbl(l,71+i*130,344,1+i*1.4,11)}`).join('')}`,
+  door:o=>`${hall(o.c)}<g transform="translate(110 140)"><rect width="180" height="250" fill="#1a120c"/>${o.k?`<clipPath id="cxdc"><rect width="180" height="250"/></clipPath><g clip-path="url(#cxdc)"><g class="cx-zoom"><image href="${src(o.k)}" width="180" height="250" preserveAspectRatio="xMidYMid slice"/></g></g>`:`<rect width="180" height="250" fill="#fff4c8" opacity=".85"/>`}<rect width="90" height="250" fill="#6b3a22" stroke="url(#cxG)" stroke-width="3" class="cx-doorA"/><rect x="90" width="90" height="250" fill="#6b3a22" stroke="url(#cxG)" stroke-width="3" class="cx-doorB"/><path d="M-12 0 h204" stroke="url(#cxG)" stroke-width="10"/></g>${lbl(o.label,200,406,.6,15)}${o.sub?lbl(o.sub,200,446,1.2,12):''}${(o.figs||[]).map((k,i)=>fig(k,[60,340][i],300,190,.2)).join('')}`,
+  rhyme:o=>`${hall(o.c)}${o.k?pic(o.k,110,150,180,150,.2,true):''}${o.words.map((w,i)=>`<text x="200" y="${o.k?345+i*34:200+i*44}" text-anchor="middle" class="cx-in" style="font:italic 700 ${o.k?22:28}px Georgia,serif;fill:#f2d58a;animation-delay:${.6+i*1.1}s">${w}</text>`).join('')}`,
+  balance:o=>`${hall(o.c)}${pic(o.k,40,150,320,220,.2)}<path d="M200 150 V370" stroke="#ffe08a" stroke-width="3" stroke-dasharray="8 6" class="cx-in" style="animation-delay:1.5s"/>${o.lines?o.lines.map((l,i)=>`<path d="${l}" stroke="#ffe08a" stroke-width="3" class="cx-in" style="animation-delay:${2+i*.6}s" fill="none"/>`).join(''):''}${lbl(o.label,200,388,2.5,14)}`,
+  doors5:o=>`${hall(o.c||'#3a2a1c')}${o.items.map((l,i)=>`<g transform="translate(${16+i*76} 190)"><g class="cx-in" style="animation-delay:${.4+i*.9}s"><rect width="64" height="150" rx="32" fill="${['#c9a24e','#5f7fa8','#7a1f22','#e8e2d6','#9fc18a'][i]}" stroke="url(#cxG)" stroke-width="3"/><text x="32" y="176" text-anchor="middle" style="font:700 13px Georgia,serif;fill:#f2d58a">${l}</text><text x="32" y="85" text-anchor="middle" style="font:700 22px Georgia,serif;fill:#2a1f18">${i+1}</text></g></g>`).join('')}`,
+  spread:o=>`<rect width="400" height="500" fill="#2a2a3a"/>${[...Array(30)].map((_,i)=>`<circle class="au-star" style="animation-delay:${(i*.3).toFixed(1)}s" cx="${(i*67)%400}" cy="${(i*41)%480}" r="1.2" fill="#fff6c4"/>`).join('')}<g transform="translate(200 300)"><rect x="-40" y="-50" width="80" height="100" fill="#7a1f22" stroke="url(#cxG)" stroke-width="4"/><text y="6" text-anchor="middle" style="font:700 12px Georgia,serif;fill:#f2d58a">ICONOLOGIA</text>${o.items.map((l,i)=>{ const a=[-150,-60,30,120][i]*Math.PI/180, dx=Math.round(Math.cos(a)*140), dy=Math.round(Math.sin(a)*110); return `<g class="cx-fly" style="--dx:${dx}px;--dy:${dy}px;animation-delay:${.6+i*1}s"><rect x="-22" y="-28" width="44" height="56" fill="#2a56a5" stroke="url(#cxG)" stroke-width="2"/></g><g transform="translate(${dx} ${dy+44})">${lbl(l,0,0,1.4+i,12)}</g>`; }).join('')}</g>`
+ });
+ Object.assign(CX,{
+  'pre_kenner|0|0':{t:'qmark',k:'q17a',label:'Wie schilderde dit echt?'},
+  'pre_kenner|0|1':{t:'workshop',k:'m5c',figs:['leoyoung','verrocchio']},
+  'pre_kenner|0|2':{t:'steps3',items:[['q17a','pigment malen'],['kg7b','panelen klaarmaken'],['m5c','meeschilderen']],foot:'Vanaf hun twaalfde in de leer'},
+  'pre_kenner|0|4':{t:'copies',k:'m5c',labels:['origineel','kopie','navolger']},
+  'pre_kenner|0|6':{t:'labels',items:[['Leonardo da Vinci',1],['Toegeschreven aan Leonardo',.75],['Werkplaats van Leonardo',.5],['Naar Leonardo',.2]]},
+  'pre_kenner|0|7':{t:'labels',items:[['Leonardo da Vinci',1],['Toegeschreven aan Leonardo',.75],['Werkplaats van Leonardo',.5],['Naar Leonardo',.2]]},
+  'pre_kenner|0|9':{t:'compare',a:'q9',b:'q17a',la:'meester: botten en huid',lb:'werkplaats: vlakker',c:'#24384a'},
+  'pre_kenner|0|13':{t:'grid4',items:[['q9','echt'],['q17a','werkplaats'],['k1b','kopie'],['k14b','vervalsing']]},
+  'pre_bijbel|0|0':{t:'keys5',label:'Vijf sleutels'},
+  'pre_bijbel|0|3':{t:'book',k:'kg2c',motto:'',label:'Uit de Gulden Legende: Anna en Joachim'},
+  'pre_bijbel|0|5':{t:'compare',a:'j1',b:'kg2g',la:'Oude Testament: Isaak',lb:'Nieuwe Testament: Christus',mid:'→',c:'#3a2a1c'},
+  'pre_bijbel|0|8':{t:'strip',k:'q2b',label:'Lees van links naar rechts'},
+  'pre_bijbel|0|11':{t:'grid4',items:[['kg2d','Maria: blauw over rood'],['x4','Petrus: grijs krulhaar'],['kg2g','Johannes: jong'],['s4a1','Judas: apart']]},
+  'pre_bijbel|0|13':{t:'loupe',k:'o5',label:'de schenkers aan de rand'},
+  'pre_bijbel|0|16':{t:'vanish',items:['q2b','o5','kg2d'],after:'hb4',afterLabel:'Beeldenstorm, 1566'},
+  'pre_bijbel|0|18':{t:'reveal',k:'m4a',label:'Helden van het Oude Testament'},
+  'pre_deugden|0|0':{t:'reveal',k:'r4',label:'De Schilderkunst, naar Ripa'},
+  'pre_deugden|0|2':{t:'book',k:'r1',motto:'',label:'Iconologia, Rome 1593'},
+  'pre_deugden|0|3':{t:'compare',a:'r1',b:'y5b',la:'de Hoop',lb:'de Roem (Fama)',c:'#24384a'},
+  'pre_deugden|0|6':{t:'loupe',k:'d1b',label:'de attributen'},
+  'pre_deugden|0|8':{t:'spread',items:['Frans','Duits','Engels','Nederlands 1644']},
+  'pre_deugden|0|9':{t:'book',k:'d5',motto:'',label:'Nederlandse vertaling, 1644'},
+  'pre_deugden|0|12':{t:'grid4',items:[['r1','Hoop'],['d1b','Gerechtigheid'],['d4','Hoogmoed'],['d5','Afgunst']]},
+  'pre_deugden|0|13':{t:'reveal',k:'dB',label:'De zeven hoofdzonden'},
+  'pre_myth|0|0':{t:'olympus',figs:['zeus']},
+  'pre_myth|0|1':{t:'scroll',labels:['Homerus','Hesiodus','± 700 v.C.']},
+  'pre_myth|0|2':{t:'compare',a:'y4',b:'y1c',la:'Zeus: de bliksem',lb:'Poseidon: de zee',c:'#2a3444'},
+  'pre_myth|0|3':{t:'names',pairs:[['Zeus','Jupiter'],['Hera','Juno'],['Aphrodite','Venus'],['Ares','Mars'],['Hermes','Mercurius']]},
+  'pre_myth|0|5':{t:'olympus',figs:['zeus','hera']},
+  'pre_myth|0|6':{t:'cosmos'},
+  'pre_myth|0|13':{t:'grid4',items:[['y5a','Apollo'],['y3','Artemis (Diana)'],['y2','Hermes (Mercurius)'],['m1','Dionysos (Bacchus)']]},
+  'pre_myth|0|15':{t:'names',pairs:[['Zeus','Jupiter'],['Poseidon','Neptunus'],['Athena','Minerva'],['Artemis','Diana'],['Dionysos','Bacchus']]},
+  'pre_myth|0|17':{t:'row3',items:[['y4','bliksem en adelaar'],['y1','drietand'],['y2a','gevleugelde helm']]},
+  'pre_myth|0|25':{t:'olympus',figs:['zeus','hera','kronos']},
+  'pre_stijl|0|0':{t:'doors5',items:['zaal 1','zaal 2','zaal 3','zaal 4','zaal 5']},
+  'pre_stijl|0|2':{t:'door',label:'De eerste deur',figs:['laura']},
+  'pre_stijl|0|3':{t:'door',k:'kg1a',label:'Zaal 1: middeleeuwen',sub:'ca. 1250–1450',c:'#5a3a1a'},
+  'pre_stijl|0|6':{t:'rhyme',k:'kg2d',words:['Goud en plat?','Middeleeuws,','dat is dat!'],c:'#5a3a1a'},
+  'pre_stijl|0|7':{t:'door',k:'kg5b',label:'Zaal 2: renaissance',sub:'ca. 1400–1600',c:'#2a4a5a'},
+  'pre_stijl|0|9':{t:'balance',k:'kg7a',label:'rust en evenwicht',c:'#2a4a5a'},
+  'pre_stijl|0|11':{t:'rhyme',k:'kg7a',words:['Alles in balans?','Dat is renaissance.'],c:'#2a4a5a'},
+  'pre_stijl|0|13':{t:'door',k:'oB',label:'Zaal 3: barok',sub:'ca. 1600–1750',c:'#1a1410'},
+  'pre_stijl|0|15':{t:'balance',k:'x4',label:'beweging: schuine lijnen',lines:['M60 360 L340 170','M80 170 L320 360'],c:'#1a1410'},
+  'pre_stijl|0|17':{t:'rhyme',k:'oB',words:['Licht in het duister?','Barok in vol luister!'],c:'#1a1410'},
+  'pre_stijl|0|19':{t:'door',label:'Zaal 4: neoclassicisme',sub:'ca. 1760–1830',c:'#5a6470'},
+  'pre_stijl|0|21':{t:'rhyme',words:['strak en glad,','scherpe lijnen,','figuren als marmer'],c:'#5a6470'},
+  'pre_stijl|0|22':{t:'rhyme',words:['Zuilen, toga’s, strakke lijn?','Dat moet','neoclassicisme zijn!'],c:'#5a6470'},
+  'pre_stijl|0|24':{t:'door',k:'hg2',label:'Zaal 5: impressionisme',sub:'ca. 1870–1900',c:'#4a7a5a'},
+  'pre_stijl|0|28':{t:'rhyme',k:'hg2',words:['Van dichtbij een vlek,','van veraf perfect.'],c:'#4a7a5a'},
+  'pre_stijl|0|29':{t:'doors5',items:['goud','diepte','drama','marmer','vegen']},
+  'pre_stijl|0|30':{t:'doors5',items:['hemel','echte wereld','theater','oudheid','naar buiten']},
+  'pre_stijl|0|33':{t:'rhyme',words:['Vijf stijlen herkend.','Zie wat','anderen missen!']},
+  'pre_kg1|0|0':{t:'door',k:'kg1a',label:'Deel 1: middeleeuwen',sub:'1250–1430',c:'#5a3a1a',figs:['laura']},
+  'pre_kg2|0|0':{t:'door',k:'kg5b',label:'Deel 2: Italiaanse renaissance',sub:'1420–1600',c:'#2a4a5a',figs:['laura']}
+ });
+ function apply(){ try{ Object.keys(CX).forEach(key=>{ const [id,c,b]=key.split('|'); const S=storyById(id); const x=S&&S.chapters[+c]&&S.chapters[+c].beats[+b]; if(x&&!x.art&&!x.q) x.anim='cx:'+key; }); }catch(e){} }
+ apply(); addEventListener('load',()=>setTimeout(apply,2000));
+}catch(e){ console.warn('cx2',e); } })();
 </script>
 
 </body>
