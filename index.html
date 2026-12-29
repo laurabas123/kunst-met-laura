@@ -5805,7 +5805,7 @@ let NAPSRC=null;
 function napSpeak(k){ try{ if(NAPSRC){ NAPSRC.onended=null; NAPSRC.stop(); } }catch(e){} NAPSRC=null; if(!vxOn()||!auInit()||!window.NAPVOX||!NAPVOX[k]) return;
   const bin=atob(NAPVOX[k]), arr=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
   AU.ctx.decodeAudioData(arr.buffer,buf=>{ const s=AU.ctx.createBufferSource(); s.buffer=buf; s.connect(AU.ctx.destination); musDuck(true); s.onended=()=>{ if(NAPSRC===s){ NAPSRC=null; musDuck(false); } }; NAPSRC=s; s.start(); },()=>{}); }
-var VOXV='20261229c';
+var VOXV='20261229d';
 function napLoad(){ if(window.NAPVOX||window._napL) return; window._napL=1; const s=document.createElement('script'); s.src='vox/napoleon.js?v='+VOXV; s.async=true; s.onerror=()=>{window._napL=0;}; document.head.appendChild(s); }
 const NAPL={
  n1:'<b>Bonjour, lieve testers!</b> Ik ben Napoleon Bonaparte. Laura heeft mij gevraagd of ik leuk nieuws met jullie wilde delen.',
@@ -20654,7 +20654,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212790';
+const BUILD='202612212795';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -25592,6 +25592,8 @@ try{ (function(){ const H={
 .hg-will{transform-box:fill-box;transform-origin:center;opacity:0;animation:hgWill 9s ease-out forwards}
 @keyframes hgArt{0%{opacity:0;transform:translateY(16px) scale(.8)}100%{opacity:1;transform:none}}
 .hg-art{transform-box:fill-box;transform-origin:center;opacity:0;animation:hgArt .8s ease-out forwards}
+@keyframes hgFio{0%{opacity:0}12%,75%{opacity:1}88%,100%{opacity:0}}
+.hg-fio{opacity:0;animation:hgFio 7.5s .5s forwards}
 .hg-tide{animation:hgTide 4s ease-in-out infinite}.hg-wave{animation:hgWave 3s linear infinite}
 .hg-sail{transform-box:fill-box;transform-origin:center;animation:hgSpin 6s linear infinite}
 .hg-cl{animation:hgCloud 26s linear infinite}.hg-cl.b{animation-duration:38s;animation-delay:-14s}
@@ -25621,8 +25623,8 @@ try{ (function(){ const H={
    <path d="M170 500 L200 230 L245 230 L275 500Z" fill="#6f8a4a"/><path d="M200 230 L245 230" stroke="#4f6a32" stroke-width="4"/>
    <rect x="245" y="330" width="155" height="170" fill="#7da050"/><path d="M245 360 H400 M245 395 H400 M245 430 H400" stroke="#5f8238" stroke-width="2"/><path d="M262 330 V500 M318 330 V500 M372 330 V500" stroke="#4d7fa3" stroke-width="3" opacity=".7"/>
    ${mill(330,330,1.15)}
-   <path d="M0 236 H400" stroke="#1f3a52" stroke-width="2" stroke-dasharray="7 6" class="hg-f1"/><text x="300" y="228" class="tg hg-f1">zeeniveau</text>
-   <text x="18" y="300" class="tw hg-f2">de zee</text><text x="186" y="222" class="tg hg-f2">dijk</text><text x="262" y="480" class="tw hg-f3">polder</text>${[['l3','luchten'],['hd2b','rivieren'],['hd2','schepen'],['l4a','stormen']].map(([k,l],i)=>`<g transform="translate(${14+i*96} 140)"><g class="hg-art" style="animation-delay:${7+i*1.1}s"><rect x="-3" y="-3" width="94" height="72" fill="#c9a24e"/><image href="${P(k)}" width="88" height="66" preserveAspectRatio="xMidYMid slice"/><rect y="70" width="88" height="18" rx="4" fill="#2a1f18" opacity=".85"/><text x="44" y="83" text-anchor="middle" style="font:700 11px system-ui;fill:#f2d58a">${l}</text></g></g>`).join('')}</svg>`,
+   <path d="M0 236 H400" stroke="#1f3a52" stroke-width="2" stroke-dasharray="7 6" class="hg-fio"/><text x="300" y="228" class="tg hg-fio">zeeniveau</text>
+   <text x="18" y="300" class="tw hg-f2">de zee</text><text x="186" y="222" class="tg hg-fio">dijk</text><text x="262" y="480" class="tw hg-f3">polder</text>${[['l3','luchten'],['hd2b','rivieren'],['hd2','schepen'],['l4a','stormen']].map(([k,l],i)=>`<g transform="translate(${14+i*96} 140)"><g class="hg-art" style="animation-delay:${7+i*1.1}s"><rect x="-3" y="-3" width="94" height="72" fill="#c9a24e"/><image href="${P(k)}" width="88" height="66" preserveAspectRatio="xMidYMid slice"/><rect y="70" width="88" height="18" rx="4" fill="#2a1f18" opacity=".85"/><text x="44" y="83" text-anchor="middle" style="font:700 11px system-ui;fill:#f2d58a">${l}</text></g></g>`).join('')}</svg>`,
   hg_opstand:(()=>{ const T=[['Heiligerlee',300,175,'1568',0,1],['Den Briel',160,318,'1572',1.3],['Haarlem',188,250,'1573',2.6],['Alkmaar',190,205,'1573',3.6],['Leiden',182,287,'1574',4.6],['Antwerpen',205,415,'1585',6],['Breda',238,388,'1625',7.2]];
    const burst=(x,y,d)=>`<g transform="translate(${x} ${y})"><g class="hg-pop" style="animation-delay:${d}s">${[...Array(8)].map((_,k)=>`<path d="M0 0 L3 -14 L-3 -14Z" fill="#e8501c" transform="rotate(${k*45})"/>`).join('')}<circle r="6" fill="#ffd34d"/></g><circle r="14" fill="none" stroke="#e8501c" stroke-width="2" class="hg-ring" style="animation-delay:${d+.3}s"/></g>`;
    const sold=(c,flip,d)=>`<g class="hg-fight${flip?' r':''}" style="animation-delay:${d}s"><g transform="scale(${flip?-1:1} 1)"><circle cx="0" cy="-34" r="6" fill="#e9c9a0"/><path d="M-6 -40 h12 l-2 -6 h-8z" fill="#555"/><path d="M-7 -27 h14 l2 22 h-18z" fill="${c}"/><path d="M-5 -5 l-3 16 M5 -5 l3 16" stroke="#3a2a1a" stroke-width="3"/><path d="M6 -22 L34 -40" stroke="#b9b9b9" stroke-width="3"/></g></g>`;
