@@ -20654,7 +20654,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212685';
+const BUILD='202612212695';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -25429,6 +25429,44 @@ try{ (function(){ const H={
  apply(); addEventListener('load',()=>setTimeout(apply,1000));
  { const _s=setTrack; setTrack=function(){ const r=_s.apply(this,arguments); apply(); return r; }; window.setTrack=setTrack; }
 }catch(e){ console.warn('hg28 init',e); } })();
+</script>
+
+<script>
+/* Laura 29-12: Zeus terug in Mythologie, anjer naar Natuur (klimop staat daar al), geen Sint-Joris meer als opwarmer in deel 3 */
+(function(){ try{
+ const X=(z,l,k)=>`<b>Zichtbaar:</b> ${z}<br><b>Lezing:</b> ${l}<br><b>Zekerheid:</b> ${k}`;
+ const RV='<span class="pbtag rv">Opwarmen</span>';
+ const ZEUS={icon:null,name:'Bliksem en adelaar',in:{img:'y4',t:'Jupiter slingert bliksemschichten naar de ondeugden',a:'Paolo Veronese',y:'1554–1556',where:'Louvre, Parijs (oorspronkelijk Dogepaleis, Venetië)',s:'Veronese Jupiter hurling thunderbolts at the vices'},
+  question:'Hoog in de lucht slingert een bebaarde god bliksemschichten naar beneden. Wie is hij?',
+  opts:['Zeus, de oppergod (bij de Romeinen Jupiter)','Ares, de god van de oorlog (bij de Romeinen Mars)','Hephaistos, de smid (bij de Romeinen Vulcanus)'],c:0,
+  exp:'<span class="pbtag">① Mythologie</span>'+X('een bebaarde god hoog in de wolken die bliksemschichten naar beneden gooit, met een adelaar naast zich.','De <b>bliksemschicht</b> en de <b>adelaar</b> zijn de attributen van <b>Zeus</b>, bij de Romeinen <b>Jupiter</b>, de oppergod van de Olympus. Vorsten lieten zich graag met hem vergelijken. Zeus staat ook bekend om zijn liefdesavonturen, waarvoor hij steeds een andere gedaante aannam: een stier, een zwaan, een gouden regen.','Heel zeker: bliksem en adelaar horen altijd bij Zeus.'),
+  also:[{img:'y4a',t:'Jupiter, Neptunus en Pluto',a:'Caravaggio',y:'ca. 1597',n:'Caravaggio’s enige plafondschildering: de drie broers rond een wereldbol.',s:'Caravaggio Jupiter Neptune Pluto Casino Ludovisi'},{img:'y4b',t:'Jupiter en Callisto',a:'Peter Paul Rubens',y:'1613',n:'Jupiter heeft zich als Diana vermomd om de nimf Callisto te verleiden; zijn adelaar verraadt hem.',s:'Rubens Jupiter and Callisto Kassel'},{img:'y4c',t:'Jupiter en Juno',a:'Annibale Carracci',y:'ca. 1597–1600',n:'Het koningspaar van de goden, met zijn adelaar en haar pauw.',s:'Annibale Carracci Jupiter and Juno Farnese'}]};
+ const IO={name:'Opwarmen',warmUp:1,also:[],in:{img:'e3',t:'Jupiter en Io',a:'Correggio',y:'ca. 1532–1533',where:'Kunsthistorisches Museum, Wenen',s:'Correggio Jupiter and Io Vienna'},
+  question:'Opwarmen uit deel 2: een vrouw geeft zich over aan een donkere wolk; in de wolk zie je vaag een gezicht en een hand. Welke god vermomde zich zo vaak om vrouwen te verleiden?',
+  opts:['Zeus','Apollo','Poseidon'],c:0,
+  exp:RV+X('een naakte vrouw die een grijze wolk omhelst; in de wolk een vaag gezicht en een hand.','Het is <b>Zeus</b> (Jupiter). Je leerde in deel 2 dat hij voor zijn liefdes steeds een andere gedaante aannam. Hier verstopt hij zich in een wolk om de nimf <b>Io</b> te verleiden, uit het zicht van zijn jaloerse vrouw Hera.','Heel zeker: dit verhaal staat in Ovidius’ Metamorfosen.')};
+ let ANJ=null;
+ function apply(){ try{ const T=TRACKS.pb2; if(!T) return; const L1=T.rounds[0], L3=T.rounds[2];
+  /* 1. anjer bewaren en Zeus op zijn plek */
+  const ai=L1.q.findIndex(q=>q&&q.in&&q.in.img==='m5');
+  if(ai>=0){ if(!ANJ) ANJ=JSON.parse(JSON.stringify(L1.q[ai])); L1.q[ai]=JSON.parse(JSON.stringify(ZEUS));
+   try{ const F=fmtP('pb2',0); if(F) F.q[ai]='abc'; delete TFS['pb2|q|0|'+ai]; }catch(e){}
+   const pq=L1.q.find(x=>x&&x.pairIds); if(pq&&pq.pairIds.includes(ai)){ pq.pairL[ai]=ZEUS.name; pq.pairR[ai]='Zeus, de oppergod'; } }
+  /* 2. anjer in Natuur, vóór de koppelvraag */
+  if(ANJ&&!L3.q.some(q=>q&&q.in&&q.in.img==='m5')){ const A=JSON.parse(JSON.stringify(ANJ));
+   A.exp=String(A.exp).replace(/\s*Twijfelde je bij Vermeer\?[^<]*<b>liefde<\/b> in het algemeen, niet over een verloving\.\s*/,' ').replace('<span class="pbtag">① Mythologie</span>','<br>').replace(/^/,'<span class="pbtag">③ Natuur en fabeldieren</span>');
+   A.cmpOther=['n5','dy6','dz6'];
+   const pi=L3.q.findIndex(q=>q&&q.pairIds); const at=pi>=0?pi:L3.q.length; L3.q.splice(at,0,A);
+   try{ const F=fmtP('pb2',2); if(F&&F.q&&F.q.length===L3.q.length-1) F.q.splice(at,0,'cmp'); }catch(e){} }
+  /* 3. deel 3: geen Sint-Joris als opwarmer */
+  try{ const P=TRACKS.pb3.rounds[0]; const ji=P.q.findIndex(q=>q&&q.in&&q.in.img==='o3b'); if(ji>=0){ P.q[ji]=JSON.parse(JSON.stringify(IO)); const F=fmtP('pb3',0); if(F) F.q[ji]='abc'; delete TFS['pb3|q|0|'+ji]; } }catch(e){}
+  try{ const hh=x=>{ let v=2166136261; for(const ch of x){ v^=ch.charCodeAt(0); v=Math.imul(v,16777619); } return v>>>0; };
+   [[TRACKS.pb2.rounds[0],'y4'],[TRACKS.pb2.rounds[2],'m5'],[TRACKS.pb3.rounds[0],'e3']].forEach(([R,k])=>{ const q=R.q.find(x=>x&&x.in&&x.in.img===k&&!x.pairIds); if(!q) return; const good=q.opts[q.c], key=String(q.question); q.opts=q.opts.slice().sort((a,b)=>hh(key+'|'+a)-hh(key+'|'+b)); q.c=q.opts.indexOf(good); }); }catch(e){}
+  try{ FMT_SEQ_RESET(); }catch(e){}
+ }catch(e){ console.warn('pb2z',e); } }
+ apply(); addEventListener('load',()=>setTimeout(apply,1100));
+ { const _s=setTrack; setTrack=function(){ const r=_s.apply(this,arguments); apply(); return r; }; window.setTrack=setTrack; }
+}catch(e){ console.warn('pb2z init',e); } })();
 </script>
 
 </body>
