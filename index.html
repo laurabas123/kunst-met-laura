@@ -7371,7 +7371,7 @@ const TRACKS_MUS = {
   arabesque1:{t:'Première Arabesque', c:'Claude Debussy, 1888', p:'Ada Sassoli, harp, 1920 (publiek domein, Library of Congress National Jukebox)'}
 };
 const STORY_MUS = { cara:{main:['frescobaldi','orfeo','gagliarde'],sad:'ninfa'}, medici:{main:['josquin','gagliarde','palestrina','branle','susato'],sad:'palestrina'}, leo:{main:['josquin','branle','palestrina','gagliarde','susato'],sad:'palestrina'}, louis:{main:['bourree','loure','gavotte'],feast:'gavotte'}, rem:{main:['loure','frescobaldi','orfeo'],sad:'ninfa'}, rubens:{main:['orfeo','frescobaldi','gagliarde'],sad:'ninfa'}, zeus:{main:['palestrina','orfeo','josquin'],sad:'ninfa'}, pre_bijbel:{main:['palestrina','josquin'],sad:'palestrina'}, vincent:{main:['gymnopedie','gymno3'],sad:'gymno3'} };
-const MUS_VOL = .32;
+const MUS_VOL = .14;
 function musPool(sid){ const M=STORY_MUS[sid]; return M?[].concat(M.main):[]; }
 function musTrackFor(sid,mood){ const M=STORY_MUS[sid]; if(!M) return null; if(mood==='sad'&&M.sad) return M.sad; if(mood==='feast'&&M.feast) return M.feast;
   const P=musPool(sid), c=(typeof STQ!=='undefined'&&STQ&&STQ.c)||0; if(AU.trackId&&P.includes(AU.trackId)&&AU.poolCh===c) return AU.trackId; AU.poolCh=c; return P[c%P.length]; }
@@ -20654,7 +20654,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212765';
+const BUILD='202612212775';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -25558,6 +25558,97 @@ try{ (function(){ const H={
  apply(); addEventListener('load',()=>setTimeout(apply,1400));
  const _s=setTrack; setTrack=function(){ const r=_s.apply(this,arguments); apply(); return r; }; window.setTrack=setTrack;
 }catch(e){ console.warn('bal3 init',e); } })();
+</script>
+
+<script>
+/* Laura 29-12: voorkennis Hollandse glorie: bij elke uitleg een animatie */
+(function(){ try{
+ const css=`.an-hg{position:absolute;inset:0;z-index:3;overflow:hidden;border-radius:inherit}.an-hg svg{width:100%;height:100%;display:block}
+@keyframes hgTide{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes hgWave{from{transform:translateX(0)}to{transform:translateX(-80px)}}
+@keyframes hgSpin{to{transform:rotate(360deg)}}
+@keyframes hgCloud{from{transform:translateX(-120px)}to{transform:translateX(460px)}}
+@keyframes hgBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+@keyframes hgFade{from{opacity:0}to{opacity:1}}
+@keyframes hgRise{from{transform:translateY(120px)}to{transform:translateY(0)}}
+@keyframes hgFall{0%{transform:translateY(-200px);opacity:0}15%{opacity:1}100%{transform:translateY(0);opacity:1}}
+@keyframes hgShrink{from{transform:scaleY(1)}to{transform:scaleY(.25)}}
+@keyframes hgSink{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(60px) rotate(14deg)}}
+@keyframes hgYears{0%,18%{transform:translateY(0)}22%,40%{transform:translateY(-40px)}44%,62%{transform:translateY(-80px)}66%,84%{transform:translateY(-120px)}88%,100%{transform:translateY(-160px)}}
+@keyframes hgPuff{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@keyframes hgRain{from{transform:translateY(-40px)}to{transform:translateY(500px)}}
+@keyframes hgGrow{0%,55%{transform:scaleY(0)}80%,100%{transform:scaleY(1)}}
+@keyframes hgBloom{0%,75%{transform:scale(0)}95%,100%{transform:scale(1)}}
+@keyframes hgFlag{0%,100%{transform:skewY(0)}50%{transform:skewY(4deg)}}
+.hg-tide{animation:hgTide 4s ease-in-out infinite}.hg-wave{animation:hgWave 3s linear infinite}
+.hg-sail{transform-box:fill-box;transform-origin:center;animation:hgSpin 6s linear infinite}
+.hg-cl{animation:hgCloud 26s linear infinite}.hg-cl.b{animation-duration:38s;animation-delay:-14s}
+.hg-bob{transform-box:fill-box;transform-origin:center bottom;animation:hgBob 3s ease-in-out infinite}
+.hg-f1{opacity:0;animation:hgFade 1s 1s forwards}.hg-f2{opacity:0;animation:hgFade 1s 3s forwards}.hg-f3{opacity:0;animation:hgFade 1s 5.5s forwards}
+.hg-rise{transform:translateY(120px);animation:hgRise 3s 1s ease-out forwards}
+.hg-years{animation:hgYears 9s ease-in-out forwards}
+.hg-puff{transform-box:fill-box;transform-origin:center;animation:hgPuff 2.2s ease-out infinite}.hg-puff.d2{animation-delay:.8s}.hg-puff.d3{animation-delay:1.5s}
+.hg-flag{transform-box:fill-box;transform-origin:left center;animation:hgFlag 2s ease-in-out infinite}
+.hg-shrink{transform-box:fill-box;transform-origin:center bottom;animation:hgShrink 5s 1.5s ease-in forwards}
+.hg-sink{transform-box:fill-box;transform-origin:center;animation:hgSink 6s 1s ease-in forwards}
+.hg-fall{opacity:0;animation:hgFall 1.6s 5s cubic-bezier(.3,1.4,.6,1) forwards}
+.hg-rain{animation:hgRain 1.1s linear infinite}
+.hg-grow{transform-box:fill-box;transform-origin:center bottom;transform:scaleY(0);animation:hgGrow 9s ease-out forwards}
+.hg-bloom{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:hgBloom 9s ease-out forwards}
+.an-hg .tg{font:600 15px system-ui,sans-serif;fill:#3a2a1a}.an-hg .tw{font:700 15px system-ui,sans-serif;fill:#fff8e6}
+@media (prefers-reduced-motion:reduce){.an-hg *{animation-duration:.01s!important;animation-iteration-count:1!important}}`;
+ try{ const s=document.createElement('style'); s.textContent=css; document.head.appendChild(s); }catch(e){}
+ const V='viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"';
+ const cloud=(x,y,c)=>`<g class="hg-cl ${c||''}"><g transform="translate(${x} ${y})"><ellipse cx="0" cy="0" rx="34" ry="14" fill="#fff" opacity=".85"/><ellipse cx="22" cy="-8" rx="22" ry="13" fill="#fff" opacity=".85"/><ellipse cx="-20" cy="-5" rx="18" ry="11" fill="#fff" opacity=".85"/></g></g>`;
+ const mill=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-9 0 L-6 -46 L6 -46 L9 0Z" fill="#6b4a2a"/><path d="M-7 -46 L0 -56 L7 -46Z" fill="#3a2a1a"/><g transform="translate(0 -46)"><g class="hg-sail"><rect x="-1.5" y="-38" width="3" height="76" fill="#3a2a1a"/><rect x="-38" y="-1.5" width="76" height="3" fill="#3a2a1a"/><rect x="1.5" y="-36" width="9" height="30" fill="#e8dcc0" opacity=".9"/><rect x="-10.5" y="6" width="9" height="30" fill="#e8dcc0" opacity=".9"/><rect x="6" y="1.5" width="30" height="9" fill="#e8dcc0" opacity=".9"/><rect x="-36" y="-10.5" width="30" height="9" fill="#e8dcc0" opacity=".9"/><circle r="3" fill="#2a1f18"/></g></g></g>`;
+ const A={
+  hg_water:`<svg ${V}><defs><linearGradient id="hgs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb0c8"/><stop offset="1" stop-color="#d8e4ea"/></linearGradient></defs>
+   <rect width="400" height="500" fill="url(#hgs)"/>${cloud(40,70)}${cloud(250,110,'b')}
+   <g class="hg-tide"><rect x="0" y="250" width="190" height="260" fill="#3d6688"/><g class="hg-wave"><path d="M0 252 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#bcd3e2" stroke-width="3" fill="none"/></g>
+    <g transform="translate(70 248)"><g class="hg-bob"><path d="M-22 0 L22 0 L15 10 L-15 10Z" fill="#5a3a1e"/><path d="M0 0 L0 -36 L20 -6Z" fill="#efe4cc"/></g></g></g>
+   <path d="M170 500 L200 230 L245 230 L275 500Z" fill="#6f8a4a"/><path d="M200 230 L245 230" stroke="#4f6a32" stroke-width="4"/>
+   <rect x="245" y="330" width="155" height="170" fill="#7da050"/><path d="M245 360 H400 M245 395 H400 M245 430 H400" stroke="#5f8238" stroke-width="2"/><path d="M262 330 V500 M318 330 V500 M372 330 V500" stroke="#4d7fa3" stroke-width="3" opacity=".7"/>
+   ${mill(330,330,1.15)}
+   <path d="M0 236 H400" stroke="#1f3a52" stroke-width="2" stroke-dasharray="7 6" class="hg-f1"/><text x="300" y="228" class="tg hg-f1">zeeniveau</text>
+   <text x="18" y="300" class="tw hg-f2">de zee</text><text x="186" y="222" class="tg hg-f2">dijk</text><text x="262" y="480" class="tw hg-f3">polder</text></svg>`,
+  hg_opstand:`<svg ${V}><rect width="400" height="500" fill="#d9c9a3"/><rect y="360" width="400" height="140" fill="#8a7048"/>
+   <path d="M50 360 V150" stroke="#4a3520" stroke-width="5"/><g transform="translate(52 154)"><g class="hg-flag"><rect width="100" height="66" fill="#f4eee0"/><path d="M8 8 L92 58 M92 8 L8 58" stroke="#b5241c" stroke-width="9" stroke-linecap="round"/></g></g>
+   <text x="30" y="395" class="tw">Spanje</text>
+   <path d="M250 360 V150" stroke="#4a3520" stroke-width="5"/><g class="hg-rise"><g transform="translate(252 154)"><g class="hg-flag"><rect width="100" height="22" fill="#e07a1f"/><rect y="22" width="100" height="22" fill="#fff"/><rect y="44" width="100" height="22" fill="#2b4f8a"/></g></g></g>
+   <text x="250" y="395" class="tw">Oranje</text>
+   <circle cx="200" cy="335" r="18" fill="#cfc6b6" class="hg-puff"/><circle cx="160" cy="340" r="14" fill="#cfc6b6" class="hg-puff d2"/><circle cx="240" cy="340" r="15" fill="#cfc6b6" class="hg-puff d3"/>
+   <rect x="130" y="250" width="140" height="48" rx="8" fill="#2a1f18" opacity=".85"/><svg x="130" y="250" width="140" height="48" viewBox="0 0 140 48"><g class="hg-years">${['1568','1584','1600','1621','1648'].map((y,i)=>`<text x="70" y="${34+i*40}" text-anchor="middle" style="font:700 30px Georgia,serif;fill:#f2d58a">${y}</text>`).join('')}</g></svg>
+   <text x="200" y="460" text-anchor="middle" class="tw">Tachtig jaar vechten voor vrijheid</text></svg>`,
+  hg_ramp:`<svg ${V}><rect width="400" height="500" fill="#a9b6c0"/><rect y="300" width="400" height="200" fill="#4f6a80"/>
+   <text x="90" y="215" text-anchor="middle" style="font:700 44px Georgia,serif;fill:#5a1e14">1672</text>
+   <g transform="translate(110 290)"><g class="hg-sink"><path d="M-50 0 L50 0 L38 22 L-38 22Z" fill="#5a3a1e"/><path d="M-4 0 V-70 M-34 0 V-48 M28 0 V-52" stroke="#3a2a1a" stroke-width="3"/><path d="M-4 -68 L30 -40 L-4 -32Z M-34 -46 L-10 -26 L-34 -20Z" fill="#e8dcc0"/><path d="M-4 -70 l14 4 l-14 4z" fill="#e07a1f"/></g></g>
+   <g transform="translate(290 290)"><g class="hg-shrink">${[0,1,2,3,4,5,6,7].map(i=>`<ellipse cx="0" cy="${-i*9}" rx="28" ry="7" fill="#e2b340" stroke="#a9791c" stroke-width="1.5"/>`).join('')}</g></g>
+   <text x="252" y="320" class="tw">schatkist</text>
+   <g transform="translate(200 210)"><g class="hg-fall"><ellipse cx="0" cy="0" rx="44" ry="30" fill="#f4efe6"/><circle cx="-34" cy="18" r="16" fill="#f4efe6"/><circle cx="34" cy="18" r="16" fill="#f4efe6"/><circle cx="-36" cy="44" r="14" fill="#ece5d8"/><circle cx="36" cy="44" r="14" fill="#ece5d8"/><path d="M-20 -6 q20 -14 40 0" stroke="#d8cfbf" stroke-width="3" fill="none"/></g></g>
+   <text x="200" y="470" text-anchor="middle" class="tw hg-f3">De pruikentijd: kleiner, eleganter, Franser</text></svg>`,
+  hg_haag:`<svg ${V}><rect width="400" height="500" fill="#9aa3a8"/>
+   <g class="hg-cl"><ellipse cx="60" cy="70" rx="70" ry="26" fill="#6f777c"/></g><g class="hg-cl b"><ellipse cx="200" cy="120" rx="90" ry="30" fill="#7d8589"/></g>
+   ${[30,90,150,210,270,330,370].map((x,i)=>`<path class="hg-rain" style="animation-delay:-${(i*.17).toFixed(2)}s" d="M${x} 0 l-6 22" stroke="#d6dde0" stroke-width="2" opacity=".6"/>`).join('')}
+   <rect y="250" width="400" height="90" fill="#5e7078"/><g class="hg-wave"><path d="M0 262 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#c4ced2" stroke-width="2.5" fill="none"/></g>
+   <rect y="335" width="400" height="165" fill="#c9b892"/>
+   <g transform="translate(130 345)"><g class="hg-bob"><path d="M-48 0 Q-50 -26 -30 -28 L30 -28 Q50 -26 48 0Z" fill="#4a3624"/><path d="M-2 -28 V-104" stroke="#2a1f18" stroke-width="4"/><path d="M0 -100 L44 -40 L0 -36Z" fill="#8a6a4a"/></g></g>
+   <g transform="translate(250 372)"><circle cy="-34" r="7" fill="#2a2420"/><path d="M-9 -26 L9 -26 L13 8 L-13 8Z" fill="#2a2420"/><path d="M10 -18 L30 -6" stroke="#2a2420" stroke-width="4"/><ellipse cx="34" cy="-4" rx="9" ry="6" fill="#6a5a44"/></g>
+   <g transform="translate(345 500)"><path class="hg-grow" d="M0 0 V-140" stroke="#4f7a2a" stroke-width="7"/><path class="hg-grow" d="M0 -60 q-26 -6 -32 -26 q20 2 32 16" fill="#5f8f32"/>
+    <g transform="translate(0 -146)"><g class="hg-bloom">${[...Array(14)].map((_,i)=>`<ellipse rx="7" ry="20" cy="-22" fill="#f2bf22" transform="rotate(${i*360/14})"/>`).join('')}<circle r="15" fill="#6b3f12"/></g></g></g>
+   <text x="20" y="470" class="tw hg-f1">Grijze luchten in Scheveningen</text></svg>`
+ };
+ const _a=animHTML; animHTML=function(k){ if(A[k]) return `<div class="an an-hg">${A[k]}</div>`; return _a.apply(this,arguments); }; window.animHTML=animHTML;
+ function apply(){ try{ const S=PRE_LIST.find(s=>s.id==='pre_hg'); if(!S||S._an) return; const B=S.chapters[0].beats;
+  const f=re=>B.find(x=>re.test(x.n||x.x||''));
+  const w=f(/onder de zeespiegel/); if(w) w.anim='hg_water';
+  const o=f(/Dan komt de <b>Opstand<\/b>/); if(o) o.anim='hg_opstand';
+  const r=f(/het <b>Rampjaar<\/b>/); if(r) r.anim='hg_ramp';
+  const h=f(/<b>Haagse School<\/b>/); if(h){ h.anim='hg_haag'; const i=B.indexOf(h); if(!B.some(x=>x.art==='P:hf5')) B.splice(i+1,0,{art:'P:hf5',t:'Ochtendrit langs het strand',a:'Anton Mauve',yr:'1876',x:'Zo ziet de <b>Haagse School</b> eruit: een grijze lucht, nat zand en ruiters langs de vloedlijn bij Scheveningen. Bijna geen kleur, maar je voelt de wind.'}); }
+  const q1=B.find(x=>x.q&&/protestants/.test(x.q)); if(q1) q1.img='P:e3_witte';
+  const q2=B.find(x=>x.q&&/Welke volgorde klopt/.test(x.q)); if(q2) q2.img='P:gB';
+  S._an=1; }catch(e){ console.warn('hganim',e); } }
+ apply(); addEventListener('load',()=>setTimeout(apply,1000));
+}catch(e){ console.warn('hganim init',e); } })();
 </script>
 
 </body>
