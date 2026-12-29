@@ -5805,7 +5805,7 @@ let NAPSRC=null;
 function napSpeak(k){ try{ if(NAPSRC){ NAPSRC.onended=null; NAPSRC.stop(); } }catch(e){} NAPSRC=null; if(!vxOn()||!auInit()||!window.NAPVOX||!NAPVOX[k]) return;
   const bin=atob(NAPVOX[k]), arr=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
   AU.ctx.decodeAudioData(arr.buffer,buf=>{ const s=AU.ctx.createBufferSource(); s.buffer=buf; s.connect(AU.ctx.destination); musDuck(true); s.onended=()=>{ if(NAPSRC===s){ NAPSRC=null; musDuck(false); } }; NAPSRC=s; s.start(); },()=>{}); }
-var VOXV='20261229e';
+var VOXV='20261229f';
 function napLoad(){ if(window.NAPVOX||window._napL) return; window._napL=1; const s=document.createElement('script'); s.src='vox/napoleon.js?v='+VOXV; s.async=true; s.onerror=()=>{window._napL=0;}; document.head.appendChild(s); }
 const NAPL={
  n1:'<b>Bonjour, lieve testers!</b> Ik ben Napoleon Bonaparte. Laura heeft mij gevraagd of ik leuk nieuws met jullie wilde delen.',
@@ -20654,7 +20654,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212845';
+const BUILD='202612212865';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -25706,6 +25706,170 @@ try{ (function(){ const H={
   S._an=1; }catch(e){ console.warn('hganim',e); } }
  apply(); addEventListener('load',()=>setTimeout(apply,1000));
 }catch(e){ console.warn('hganim init',e); } })();
+</script>
+
+<script>
+/* Laura 29-12: animatiemotor voor alle voorkennisfilmpjes en kunstenaarsverhalen (criteria voorkennisfilmpje) */
+(function(){ try{
+ const V='viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"';
+ const css=`.an-au{position:absolute;inset:0;z-index:3;overflow:hidden;border-radius:inherit}.an-au svg{width:100%;height:100%;display:block}
+@keyframes auRay{0%,100%{opacity:.18}50%{opacity:.42}}@keyframes auFlick{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:.6;transform:scaleY(.85)}}
+@keyframes auDrift{from{transform:translateX(-140px)}to{transform:translateX(520px)}}@keyframes auBoat{from{transform:translateX(-120px)}to{transform:translateX(520px)}}
+@keyframes auMote{0%{transform:translate(0,0);opacity:0}20%{opacity:.8}100%{transform:translate(30px,-90px);opacity:0}}
+@keyframes auSway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}@keyframes auBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes auWalkL{from{transform:translateX(-160px)}to{transform:translateX(0)}}@keyframes auWalkR{from{transform:translateX(160px)}to{transform:translateX(0)}}
+@keyframes auStep{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes auArt{0%{opacity:0;transform:scale(.86) translateY(14px)}100%{opacity:1;transform:none}}
+@keyframes auArtX{0%,42%{opacity:1}50%,100%{opacity:0}}@keyframes auArtY{0%,48%{opacity:0}56%,100%{opacity:1}}
+@keyframes auKB{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes auChip{0%{opacity:0;transform:translateY(10px) scale(.9)}100%{opacity:1;transform:none}}
+@keyframes auWave{from{transform:translateX(0)}to{transform:translateX(-80px)}}
+@keyframes auBolt{0%,86%,100%{opacity:0}88%,92%{opacity:1}}@keyframes auStar{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes auSpin{to{transform:rotate(360deg)}}@keyframes auSmoke{0%{transform:translateY(0) scale(.6);opacity:.5}100%{transform:translateY(-60px) scale(1.6);opacity:0}}
+@keyframes auFlash{0%,86%,100%{opacity:0}88%{opacity:.35}91%{opacity:0}93%{opacity:.25}}
+@keyframes auSwL{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}@keyframes auSwR{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
+@keyframes auSpark{0%,40%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.4)}}
+@keyframes auCoin{0%{transform:translateY(-60px);opacity:0}15%{opacity:1}100%{transform:translateY(200px);opacity:0}}
+@keyframes auHeart{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-150px);opacity:0}}
+@keyframes auPage{0%{transform:translateY(0) rotate(0);opacity:0}20%{opacity:1}100%{transform:translateY(-140px) rotate(25deg);opacity:0}}
+.au-flash{opacity:0;animation:auFlash 4.5s linear infinite}.au-swl{transform-box:fill-box;transform-origin:100% 100%;animation:auSwL 1.4s ease-in-out infinite}.au-swr{transform-box:fill-box;transform-origin:0% 100%;animation:auSwR 1.4s ease-in-out infinite}
+.au-spark{transform-box:fill-box;transform-origin:center;animation:auSpark 1.4s ease-in-out infinite}.au-coin{animation:auCoin 3.6s ease-in infinite}
+.au-heart{animation:auHeart 5s ease-out infinite}.au-page{animation:auPage 5.5s ease-out infinite}
+.au-ray{animation:auRay 5s ease-in-out infinite}.au-fl{transform-box:fill-box;transform-origin:center bottom;animation:auFlick 1.3s ease-in-out infinite}
+.au-cl{animation:auDrift 40s linear infinite}.au-boat{animation:auBoat 26s linear infinite}
+.au-mote{animation:auMote 6s ease-in-out infinite}
+.au-sway{transform-box:fill-box;transform-origin:center bottom;animation:auSway 4s ease-in-out infinite}
+.au-br{animation:auBreath 3.2s ease-in-out infinite}
+.au-wl{animation:auWalkL 2.6s ease-out both}.au-wr{animation:auWalkR 2.6s ease-out both}.au-step{animation:auStep .5s ease-in-out 5}
+.au-art{transform-box:fill-box;transform-origin:center;opacity:0;animation:auArt 1s ease-out forwards}
+.au-kb{transform-box:fill-box;transform-origin:center;animation:auKB 12s ease-in-out alternate infinite}
+.au-x{animation:auArtX 9s ease-in-out forwards}.au-y{opacity:0;animation:auArtY 9s ease-in-out forwards}
+.au-chip{opacity:0;animation:auChip .6s ease-out forwards}.au-wave{animation:auWave 3.5s linear infinite}
+.au-bolt{animation:auBolt 4.5s linear infinite}.au-star{animation:auStar 2.4s ease-in-out infinite}
+.au-spin{transform-box:fill-box;transform-origin:center;animation:auSpin 9s linear infinite}
+.au-smoke{transform-box:fill-box;transform-origin:center;animation:auSmoke 4s ease-out infinite}
+.au-ch svg{width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){.an-au *{animation-duration:.01s!important;animation-iteration-count:1!important}}`;
+ try{ const s=document.createElement('style'); s.textContent=css; document.head.appendChild(s); }catch(e){}
+ const DEF=`<defs><linearGradient id="auG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a0"/><stop offset=".45" stop-color="#c9a24e"/><stop offset=".7" stop-color="#8f6a22"/><stop offset="1" stop-color="#e8cd7c"/></linearGradient>
+  <pattern id="auDam" width="28" height="36" patternUnits="userSpaceOnUse"><rect width="28" height="36" fill="#6e1f2b"/><path d="M14 4 q8 8 0 14 q-8 -6 0 -14 M14 18 q8 6 0 14 q-8 -8 0 -14" fill="#7f2a37"/></pattern>
+  <pattern id="auDamG" width="28" height="36" patternUnits="userSpaceOnUse"><rect width="28" height="36" fill="#23402f"/><path d="M14 4 q8 8 0 14 q-8 -6 0 -14 M14 18 q8 6 0 14 q-8 -8 0 -14" fill="#2c4f3a"/></pattern>
+  <radialGradient id="auVig" cx="50%" cy="45%" r="70%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient><radialGradient id="auGlow"><stop offset="0" stop-color="#fff3c4" stop-opacity=".85"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+  <linearGradient id="auRayG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient>
+  <linearGradient id="auSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb0c8"/><stop offset="1" stop-color="#e6e9e4"/></linearGradient>
+  <linearGradient id="auSkyIt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa6cf"/><stop offset="1" stop-color="#f3dcae"/></linearGradient>
+  <linearGradient id="auNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1a3a"/><stop offset="1" stop-color="#28407a"/></linearGradient></defs>`;
+ const floorChk=(y,h,a,b)=>{ const H=170, ys=[0,.085,.185,.3,.44,.61,.8,1].map(v=>v*h), X=(xb,yy)=>200+(xb-200)*(yy+H)/(h+H); let d=''; for(let r=0;r<7;r++) for(let c=-8;c<18;c++){ if((r+c)%2) continue; const xa=c*48-184, xb=xa+48, y0=ys[r], y1=ys[r+1]; d+=`M${X(xa,y0).toFixed(1)} ${y0.toFixed(1)}L${X(xb,y0).toFixed(1)} ${y0.toFixed(1)}L${X(xb,y1).toFixed(1)} ${y1.toFixed(1)}L${X(xa,y1).toFixed(1)} ${y1.toFixed(1)}Z`; } return `<g transform="translate(0 ${y})"><rect width="400" height="${h}" fill="${a}"/><path d="${d}" fill="${b}"/></g>`; };
+ const cloud=(x,y,s,c)=>`<g class="au-cl" style="animation-delay:-${(x/12).toFixed(1)}s"><g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="40" ry="15" fill="${c||'#fff'}" opacity=".85"/><ellipse cx="22" cy="-9" rx="24" ry="14" fill="${c||'#fff'}" opacity=".85"/><ellipse cx="-22" cy="-5" rx="20" ry="12" fill="${c||'#fff'}" opacity=".85"/></g></g>`;
+ const candle=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-3" y="0" width="6" height="22" fill="#fbf4e2"/><ellipse class="au-fl" cx="0" cy="-5" rx="3.5" ry="7" fill="#ffcc4d"/><circle cy="-4" r="14" fill="url(#auGlow)" opacity=".7"/></g>`;
+ const chand=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="62" fill="url(#auGlow)" opacity=".8"/><path d="M0 -40 V6" stroke="#c9a24e" stroke-width="2"/><path d="M-46 20 q46 28 92 0" stroke="url(#auG)" stroke-width="4" fill="none"/>${[-44,-22,0,22,44].map(xx=>`<rect x="${xx-2}" y="${6+Math.abs(xx)/4}" width="4" height="12" fill="#fffaf0"/><ellipse class="au-fl" cx="${xx}" cy="${3+Math.abs(xx)/4}" rx="3" ry="5" fill="#ffd34d"/>`).join('')}</g>`;
+ const motes=(x0,x1,y0,y1,n)=>[...Array(n)].map((_,i)=>`<circle class="au-mote" style="animation-delay:${(i*0.7).toFixed(1)}s" cx="${x0+((i*53)%(x1-x0))}" cy="${y0+((i*37)%(y1-y0))}" r="${1.2+(i%3)*.6}" fill="#fff6d0"/>`).join('');
+ const TH={
+  church:()=>`<rect width="400" height="500" fill="#3a2f2a"/>${[0,1,2,3].map(i=>`<path d="M${i*100} 500 V170 Q${i*100+50} 60 ${i*100+100} 170 V500" fill="#4a3d35" stroke="#2a211c" stroke-width="6"/>`).join('')}
+   ${[50,150,250,350].map((x,i)=>`<g transform="translate(${x} 200)"><path d="M-22 60 V-10 Q0 -48 22 -10 V60Z" fill="#1b2a4a"/>${['#b8402e','#2a56a5','#e2b340','#3f7a4a','#7a3f8a'].map((c,k)=>`<rect x="${-18+(k%3)*12}" y="${-6+Math.floor(k/3)*24+(i%2)*6}" width="11" height="22" fill="${c}" opacity=".85"/>`).join('')}<path d="M-22 60 V-10 Q0 -48 22 -10 V60Z" fill="none" stroke="#c9a24e" stroke-width="2"/></g>
+   <path class="au-ray" style="animation-delay:${i*1.2}s" d="M${x-22} 230 L${x+22} 230 L${x+90} 500 L${x-10} 500Z" fill="url(#auRayG)"/>`).join('')}
+   ${floorChk(400,100,'#5a4a3e','#3a2f28')}${candle(40,382)}${candle(360,382)}${candle(110,390)}${candle(290,390)}${motes(20,380,200,400,10)}`,
+  palace:()=>`<rect width="400" height="370" fill="url(#auDam)"/><rect width="400" height="34" fill="#f1e6cc"/><path d="M0 34 H400" stroke="url(#auG)" stroke-width="8"/><rect y="300" width="400" height="70" fill="#f1e6cc"/>${[0,1,2,3].map(k=>`<rect x="${14+k*100}" y="310" width="72" height="48" fill="none" stroke="#c9a24e" stroke-width="2.5"/>`).join('')}<path d="M0 300 H400" stroke="url(#auG)" stroke-width="6"/>
+   ${[0,384].map(x=>`<rect x="${x}" y="40" width="16" height="262" fill="url(#auG)"/>`).join('')}${floorChk(370,130,'#ece6da','#2b2622')}${chand(200,40)}${motes(40,360,120,360,8)}`,
+  court:()=>`<rect width="400" height="370" fill="url(#auDamG)"/><rect width="400" height="34" fill="#efe3c6"/><path d="M0 34 H400" stroke="url(#auG)" stroke-width="8"/>${[40,300].map(x=>`<g><rect x="${x}" y="70" width="60" height="200" rx="30" fill="#dfe9f2" stroke="url(#auG)" stroke-width="6"/><path d="M${x+30} 70 V270 M${x} 170 H${x+60}" stroke="#c9a24e" stroke-width="2"/><path class="au-ray" d="M${x} 270 L${x+60} 270 L${x+110} 370 L${x+20} 370Z" fill="url(#auRayG)"/></g>`).join('')}<path d="M0 300 H400" stroke="url(#auG)" stroke-width="6"/>${floorChk(370,130,'#efe8da','#6b4a2a')}${chand(200,40)}`,
+  studio:()=>`<rect width="400" height="500" fill="#6b5236"/>${[0,1,2,3,4,5].map(i=>`<rect x="${i*70}" y="0" width="64" height="380" fill="#76593b"/>`).join('')}<path d="M0 30 H400 M0 60 H400" stroke="#4a3622" stroke-width="10"/>
+   <rect x="250" y="80" width="120" height="160" fill="#cfe0ea" stroke="#4a3622" stroke-width="8"/><path d="M310 80 V240 M250 160 H370" stroke="#4a3622" stroke-width="5"/>
+   <path class="au-ray" d="M250 90 L370 90 L250 420 L90 420Z" fill="url(#auRayG)"/>${motes(130,330,150,400,12)}
+   <rect y="380" width="400" height="120" fill="#5a4028"/>${[...Array(9)].map((_,k)=>`<path d="M${k*50} 380 l-30 120" stroke="#46301c" stroke-width="2"/>`).join('')}
+   <g transform="translate(70 230)"><path d="M10 160 L40 0 M70 160 L40 0 M40 0 V160" stroke="#3a2614" stroke-width="5"/><rect x="2" y="30" width="76" height="60" fill="#efe4cc" stroke="#3a2614" stroke-width="3"/></g>
+   ${['#b8402e','#2a56a5','#e2b340','#3f7a4a'].map((c,i)=>`<g transform="translate(${180+i*26} 370)"><rect x="-8" y="-18" width="16" height="18" rx="3" fill="#ddd2bc"/><rect x="-7" y="-10" width="14" height="9" fill="${c}"/></g>`).join('')}`,
+  amsterdam:()=>`<rect width="400" height="500" fill="url(#auSky)"/>${cloud(60,70,1)}${cloud(260,110,.8)}
+   ${[[0,'#7a3b2e'],[70,'#5a4a3a'],[130,'#8a5a3a'],[200,'#4a3a32'],[260,'#7a4e34'],[330,'#6a3a2e']].map(([x,c],i)=>`<g transform="translate(${x} 0)"><path d="M0 330 V${200-(i%2)*20} l14 -14 v-14 h10 v-14 h${46} v14 h10 v14 l14 14 V330Z" fill="${c}" stroke="#2a1f18" stroke-width="1.5"/><path d="M8 ${200-(i%2)*20} h78" stroke="url(#auG)" stroke-width="2"/>${[0,1,2].map(r=>`<rect x="14" y="${215+r*36-(i%2)*20}" width="18" height="24" fill="#e8dcc0"/><rect x="50" y="${215+r*36-(i%2)*20}" width="18" height="24" fill="#e8dcc0"/>`).join('')}</g>`).join('')}
+   <rect y="330" width="400" height="170" fill="#4e6a80"/><g class="au-wave"><path d="M0 345 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#b9cfdd" stroke-width="2" fill="none"/></g>
+   <g class="au-boat"><g transform="translate(0 372)"><path d="M-34 0 h68 l-8 12 h-52z" fill="#5a3a1e"/><path d="M0 0 V-46 L26 -8Z" fill="#efe4cc"/></g></g>`,
+  italy:()=>`<rect width="400" height="500" fill="url(#auSkyIt)"/><circle cx="320" cy="90" r="34" fill="#ffe8a6" opacity=".9"/>${cloud(80,80,.9)}
+   <path d="M0 330 Q100 270 200 300 T400 290 V500 H0Z" fill="#a8935e"/>${[[30,240],[90,220],[150,250],[250,230],[330,245]].map(([x,y])=>`<g><rect x="${x}" y="${y}" width="56" height="${330-y}" fill="#e3c9a0"/><path d="M${x-4} ${y} l32 -18 l32 18z" fill="#b5532e"/><rect x="${x+10}" y="${y+16}" width="10" height="16" fill="#6b4a2a"/><rect x="${x+34}" y="${y+16}" width="10" height="16" fill="#6b4a2a"/></g>`).join('')}
+   <g transform="translate(200 230)"><path d="M-40 0 q40 -70 80 0z" fill="#c4683e"/><rect x="-46" y="0" width="92" height="60" fill="#e8d3ad"/><path d="M0 -44 v-18" stroke="#c9a24e" stroke-width="4"/><circle cy="-64" r="5" fill="url(#auG)"/></g>
+   ${[20,370,120].map((x,i)=>`<path class="au-sway" style="animation-delay:${i}s" d="M${x} 400 q-12 -60 0 -130 q12 70 0 130z" fill="#2f4a2a"/>`).join('')}<rect y="400" width="400" height="100" fill="#8a7048"/>`,
+  paris:()=>`<rect width="400" height="500" fill="url(#auSky)"/>${cloud(100,80,1)}${cloud(300,120,.7)}${[0,1,2,3].map(i=>`<g transform="translate(${i*100} 0)"><rect x="4" y="170" width="92" height="190" fill="#e6dcc6"/><path d="M0 170 h100 l-10 -30 h-80z" fill="#5c6a78"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${14+c*26}" y="${186+r*46}" width="16" height="30" fill="#7c8fa0"/><path d="M${12+c*26} ${216+r*46} h20" stroke="#2a2a2a" stroke-width="2"/>`).join('')).join('')}</g>`).join('')}<rect y="360" width="400" height="140" fill="#9a9488"/>${[60,200,340].map((x,i)=>`<g class="au-sway" style="animation-delay:${i*.8}s"><path d="M${x} 360 V300" stroke="#3a2a1a" stroke-width="6"/><circle cx="${x}" cy="290" r="28" fill="#5f7f3a"/></g>`).join('')}`,
+  sea:()=>`<rect width="400" height="500" fill="url(#auSky)"/>${cloud(60,90,1.1,'#d9e0e4')}${cloud(260,130,1,'#c8d0d6')}<rect y="300" width="400" height="200" fill="#3d6688"/>${[0,1,2].map(r=>`<g class="au-wave" style="animation-duration:${3+r}s"><path d="M0 ${310+r*40} q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#bcd3e2" stroke-width="2.5" fill="none"/></g>`).join('')}<g class="au-boat"><g transform="translate(0 300) scale(1.4)"><path d="M-40 0 h80 l-10 14 h-60z" fill="#5a3a1e"/><path d="M-4 0 V-70 M-26 0 V-46" stroke="#3a2a1a" stroke-width="3"/><path d="M-4 -66 l34 30 h-34z M-26 -44 l22 22 h-22z" fill="#efe4cc"/></g></g>`,
+  storm:()=>`<rect width="400" height="500" fill="#3a4450"/>${cloud(60,90,1.3,'#5a636c')}${cloud(260,120,1.2,'#4a535c')}<path class="au-bolt" d="M240 130 l-24 60 h18 l-20 60 l46 -78 h-20 l18 -42z" fill="#fff6b0"/><rect y="300" width="400" height="200" fill="#26384a"/>${[0,1,2].map(r=>`<g class="au-wave" style="animation-duration:${2+r*.6}s"><path d="M0 ${312+r*40} q20 -16 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#cfdbe4" stroke-width="3" fill="none"/></g>`).join('')}`,
+  tavern:()=>`<rect width="400" height="500" fill="#3e2a1c"/>${[0,1,2,3,4].map(i=>`<rect x="${i*84}" y="0" width="78" height="360" fill="#4a3322"/>`).join('')}<path d="M0 40 H400" stroke="#2a1a10" stroke-width="12"/>${[90,310].map(x=>`<g transform="translate(${x} 120)"><path d="M0 -80 V-10" stroke="#2a1a10" stroke-width="2"/><rect x="-12" y="-10" width="24" height="30" rx="4" fill="#c9a24e" opacity=".9"/><circle cy="6" r="40" fill="url(#auGlow)"/><ellipse class="au-fl" cy="5" rx="4" ry="7" fill="#ffd34d"/></g>`).join('')}<rect y="360" width="400" height="140" fill="#2e1f14"/><rect x="40" y="330" width="320" height="22" fill="#6b4a2a"/>${[80,160,250,320].map(x=>`<g transform="translate(${x} 316)"><rect x="-8" y="0" width="16" height="16" rx="2" fill="#c9a24e"/><circle class="au-smoke" cx="0" cy="-6" r="5" fill="#fff" opacity=".3"/></g>`).join('')}`,
+  land:()=>`<rect width="400" height="500" fill="url(#auSky)"/>${cloud(50,80,1)}${cloud(250,120,.8)}${cloud(380,60,.7)}<path d="M0 300 Q120 240 240 280 T400 260 V500 H0Z" fill="#7f9b58"/><path d="M0 360 Q140 310 280 350 T400 340 V500 H0Z" fill="#6c8a46"/>${[[60,300],[330,280],[200,330]].map(([x,y],i)=>`<g class="au-sway" style="animation-delay:${i}s"><path d="M${x} ${y} v-40" stroke="#4a3622" stroke-width="6"/><circle cx="${x}" cy="${y-52}" r="26" fill="#4f6f32"/></g>`).join('')}${[0,1,2].map(i=>`<path class="au-cl" style="animation-duration:${18+i*6}s;animation-delay:-${i*5}s" d="M${40+i*30} ${110+i*14} q6 -6 12 0 q6 -6 12 0" stroke="#2a2a2a" stroke-width="2" fill="none"/>`).join('')}`,
+  starry:()=>`<rect width="400" height="500" fill="url(#auNight)"/>${[...Array(26)].map((_,i)=>`<circle class="au-star" style="animation-delay:${(i*.3).toFixed(1)}s" cx="${(i*67)%400}" cy="${40+(i*41)%260}" r="${1+(i%3)}" fill="#fff6c4"/>`).join('')}<g transform="translate(300 110)"><circle r="26" fill="#ffe88a"/><circle r="40" fill="url(#auGlow)"/></g>${[0,1].map(i=>`<path class="au-spin" style="animation-duration:${14+i*6}s" d="M${140+i*90} ${150+i*40} m-40 0 a40 22 0 1 0 80 0 a30 16 0 1 0 -60 0" stroke="#7fa0e0" stroke-width="5" fill="none" opacity=".7"/>`).join('')}<path d="M0 400 Q100 360 200 390 T400 380 V500 H0Z" fill="#14203f"/><path class="au-sway" d="M60 420 q-24 -120 0 -260 q24 140 0 260z" fill="#0b1226"/>`,
+  gallery:()=>`<rect width="400" height="380" fill="#7a1f22"/><rect width="400" height="40" fill="#efe3c6"/><path d="M0 40 H400" stroke="url(#auG)" stroke-width="8"/><path class="au-ray" d="M120 0 L280 0 L360 380 L40 380Z" fill="url(#auRayG)" opacity=".3"/>${[[20,90,80,64],[310,90,70,56]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#3a2a1a" stroke="url(#auG)" stroke-width="6"/>`).join('')}<path d="M0 330 H400" stroke="url(#auG)" stroke-width="4"/>${floorChk(380,120,'#c9a77a','#8a6a44')}<rect x="150" y="400" width="100" height="18" rx="4" fill="#4a2a1a"/>`,
+  cell:()=>`<rect width="400" height="500" fill="#4a4540"/>${[...Array(10)].map((_,r)=>[...Array(6)].map((_,c)=>`<rect x="${c*70+(r%2)*35-20}" y="${r*40}" width="66" height="36" fill="#55504a" stroke="#3a3632" stroke-width="2"/>`).join('')).join('')}<path d="M250 90 V190 H320 V90 Q285 50 250 90Z" fill="#cfe0ea" stroke="#2a2622" stroke-width="5"/><path class="au-ray" d="M250 190 L320 190 L260 420 L130 420Z" fill="url(#auRayG)"/>${motes(140,300,200,400,8)}<rect y="400" width="400" height="100" fill="#3a3530"/><rect x="40" y="340" width="150" height="14" fill="#6b4a2a"/><g transform="translate(80 316)"><path d="M0 24 l30 -8 l30 8 v4 l-30 -6 l-30 6z" fill="#efe4cc" stroke="#6b4a2a"/></g>${candle(160,318)}`
+ };
+ const THMAP={church:'church',duomo:'church',mus_med:'church',palace:'palace',versailles:'palace',mirrors:'palace',vaux:'palace',hall:'palace',ballet:'palace',bedroom:'court',court:'court',mus_neo:'court',studio:'studio',workshop:'studio',yellowhouse:'studio',amsterdam:'amsterdam',antwerp:'amsterdam',mill:'land',auction:'gallery',rome:'italy',romeday:'italy',florence:'italy',naples:'italy',malta:'italy',tuscany:'italy',paris:'paris',sea:'sea',storm:'storm',tavern:'tavern',cafe:'tavern',field:'land',garden:'land',clos:'land',starry:'starry',gallery:'gallery',mus_hall:'gallery',mus_hallm:'gallery',mus_ren:'gallery',mus_bar:'gallery',mus_imp:'gallery',cell:'cell'};
+ const NAMES=(()=>{ const m=[]; try{ Object.keys(SC).forEach(k=>{ const n=String(SC[k].name||''); if(!n||/\(|^(Agent|Ober|Hoveling|Rechter)$/.test(n)) return; const parts=n.replace(/^(Koning|Koningin|Paus|Kardinaal|Grootmeester|Broeder|Aartshertogin|Vrouwe)\s+/,'').split(/\s+/); const last=parts.length>1?parts[parts.length-1].replace(/[’']/g,''):parts[0]; const first=parts[0]; m.push([k,new RegExp('\\b('+[n,first.length>3?first:null,last.length>3&&!/^(Medici|Gogh|Rijn)$/.test(last)?last:null].filter(Boolean).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b')]); }); }catch(e){} return m; })();
+ const chSVG=k=>{ try{ return charSVG(SC[k],0,false,false,'stand'); }catch(e){ return ''; } };
+ const strip=t=>String(t||'').replace(/<[^>]+>/g,'');
+ const artSrc=a=>{ try{ const s=storyImg(a); if(!s||/^data:image\/gif/.test(s)) return null; return s; }catch(e){ return null; } };
+ function build(id,c,b){ const S=storyById(id); if(!S) return ''; const C=S.chapters[c], x=C.beats[b]; let sc={}; try{ sc=storySceneState(S,c,b)||{}; }catch(e){}
+  const th=THMAP[sc.bg]||(S.pre?'gallery':'palace'); const txt=strip(x.s?x.x:x.n);
+  /* figuren: wie op het toneel staat + wie genoemd wordt */
+  const order=(sc.order||[]).filter(k=>SC[k]&&sc.actors&&sc.actors[k]).slice(0,3); const pos={}; order.forEach(k=>pos[k]=sc.actors[k].at||'c');
+  const named=NAMES.filter(([k,re])=>re.test(txt)&&!order.includes(k)).map(([k])=>k).slice(0,2);
+  if(x.s&&SC[x.s]&&!order.includes(x.s)&&!named.includes(x.s)) named.unshift(x.s);
+  const slots={l:62,c:200,r:338}; const used=new Set(order.map(k=>pos[k])); const free=['l','r','c'].filter(p=>!used.has(p));
+  let figs=order.map(k=>({k,at:pos[k],enter:false}));
+  named.slice(0,Math.max(0,3-figs.length)).forEach((k,i)=>{ const at=free[i]||'r'; figs.push({k,at,enter:true}); });
+  /* schilderijen: genoemde schilders of titels uit dit hoofdstuk, nooit het eerstvolgende schilderij (dat komt erna groot in beeld) */
+  const arts=[]; C.beats.forEach((y,j)=>{ if(y.art&&!y.obj) arts.push({j,a:y.art,t:strip(y.t),m:strip(y.a)}); });
+  const nextArt=(()=>{ for(let j=b+1;j<Math.min(C.beats.length,b+3);j++) if(C.beats[j].art) return C.beats[j].art; return null; })();
+  const low=txt.toLowerCase(); const hit=arts.filter(o=>o.a!==nextArt&&(()=>{ const ws=(o.t+' '+o.m).toLowerCase().split(/[^a-zà-ÿ]+/).filter(w=>w.length>5&&!/^(portret|schilderij|kopie|werkplaats|uit|met|naar)$/.test(w)); return ws.some(w=>low.includes(w)); })());
+  const pics=[...new Map(hit.map(o=>[o.a,o])).values()].slice(0,2).map(o=>artSrc(o.a)).filter(Boolean);
+  /* kernbegrippen */
+  const chips=pics.length?[]:[...String(x.s?x.x:x.n||'').matchAll(/<b>([^<]{2,40})<\/b>/g)].map(m=>m[1]).slice(0,4);
+  const figH=176, figW=110;
+  const figHTML=figs.map((f,i)=>{ const cx=slots[f.at]||200; const anim=f.enter?(f.at==='l'?'au-wl':'au-wr'):''; return `<g class="${anim}" style="animation-delay:${.2+i*.4}s"><g class="${f.enter?'au-step':''}"><foreignObject x="${cx-figW/2}" y="${500-figH-6}" width="${figW}" height="${figH}"><div xmlns="http://www.w3.org/1999/xhtml" class="au-ch au-br" style="width:100%;height:100%;animation-delay:-${i}s">${chSVG(f.k)}</div></foreignObject></g></g>`; }).join('');
+  const picHTML=pics.map((src,i)=>{ const w=pics.length>1?170:240, h=w*.76, x0=pics.length>1?(i?216:14):80, y0=pics.length>1?168:160; return `<g class="${pics.length>1?'':''}"><g transform="translate(${x0} ${y0})"><g class="au-art" style="animation-delay:${.6+i*1.4}s"><rect x="-8" y="-8" width="${w+16}" height="${h+16}" fill="url(#auG)"/><rect x="-3" y="-3" width="${w+6}" height="${h+6}" fill="#3a2a14"/><clipPath id="auc${b}_${i}"><rect width="${w}" height="${h}"/></clipPath><g clip-path="url(#auc${b}_${i})"><g class="au-kb"><image href="${src}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/></g></g></g></g></g>`; }).join('');
+  const chipHTML=chips.map((t,i)=>{ const n=chips.length, w=Math.min(176,Math.max(90,t.length*9+28)), cols=n>2?2:n, row=Math.floor(i/2), col=i%2, x0=cols===1?200-w/2:(col?206:194-w), y0=175+row*44; return `<g transform="translate(${x0} ${y0})"><g class="au-chip" style="animation-delay:${.8+i*1.1}s"><rect width="${w}" height="34" rx="17" fill="#2a1f18" opacity=".9" stroke="url(#auG)" stroke-width="2"/><text x="${w/2}" y="22" text-anchor="middle" style="font:700 14px Georgia,serif;fill:#f2d58a">${t.replace(/&/g,'&amp;')}</text></g></g>`; }).join('');
+  const FX=[[/bliksem|onweer|storm|donder/i,()=>`<rect width="400" height="500" fill="#0a0f18" class="au-flash"/><path class="au-bolt" d="M230 150 l-30 70 h22 l-24 70 l56 -92 h-24 l22 -48z" fill="#fff6b0"/>`],
+   [/oorlog|vecht|zwaard|soldat|musket|aanslag|gearresteerd|arresteren|gevangen|gedood|vermoord|duel|steken/i,()=>`<g transform="translate(200 238)"><g class="au-swl"><path d="M0 0 L-70 -70" stroke="#d9d9d9" stroke-width="6" stroke-linecap="round"/><path d="M-14 -22 l28 28" stroke="#8a6a2a" stroke-width="8"/></g><g class="au-swr"><path d="M0 0 L70 -70" stroke="#d9d9d9" stroke-width="6" stroke-linecap="round"/><path d="M14 -22 l-28 28" stroke="#8a6a2a" stroke-width="8"/></g><circle r="10" fill="#ffe08a" class="au-spark"/></g>`],
+   [/goud|geld|rijk|florijn|duurder|schatrijk|fortuin|betaal/i,()=>[...Array(9)].map((_,i)=>`<g class="au-coin" style="animation-delay:${(i*.45).toFixed(2)}s"><ellipse cx="${60+i*35}" cy="150" rx="9" ry="9" fill="url(#auG)" stroke="#8f6a22"/></g>`).join('')],
+   [/pest|stierven|stierf|overleed|overlijden|begraven|sterven|de dood/i,()=>`<rect width="400" height="500" fill="url(#auVig)"/>`],
+   [/vuur|brand|verbrand|vlammen/i,()=>[...Array(7)].map((_,i)=>`<path class="au-fl" style="animation-delay:${(i*.2).toFixed(1)}s" d="M${40+i*55} 330 q-14 -30 0 -60 q14 30 0 60z" fill="${i%2?'#ff9a2a':'#ffcf4a'}" opacity=".85"/>`).join('')],
+   [/liefde|verliefd|getrouwd|trouwde|bruiloft|minnaar/i,()=>[...Array(6)].map((_,i)=>`<path class="au-heart" style="animation-delay:${(i*.8).toFixed(1)}s" transform="translate(${70+i*52} 320) scale(.9)" d="M0 6 C-12 -6 -6 -16 0 -9 C6 -16 12 -6 0 6Z" fill="#d9536a"/>`).join('')],
+   [/boek|schreef|brief|gedicht|bibliotheek|geschreven/i,()=>[...Array(5)].map((_,i)=>`<g class="au-page" style="animation-delay:${(i*1.1).toFixed(1)}s"><rect x="${70+i*60}" y="300" width="26" height="34" rx="2" fill="#f4ecd8" stroke="#b8a37a"/><path d="M${75+i*60} 310 h16 M${75+i*60} 318 h16 M${75+i*60} 326 h10" stroke="#8a7a5a"/></g>`).join('')],
+   [/idee|uitvinding|ontdek|uitgevonden|wonder/i,()=>[...Array(10)].map((_,i)=>`<path class="au-star" style="animation-delay:${(i*.3).toFixed(1)}s" transform="translate(${50+(i*37)%300} ${180+(i*29)%130})" d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2Z" fill="#ffe08a"/>`).join('')]];
+  const f=(!pics.length&&!chips.length)?FX.find(([re])=>re.test(txt)):(FX.slice(3,4).find(([re])=>re.test(txt)));
+  const fxHTML=f?f[1]():'';
+  return `<svg ${V}>${DEF}${TH[th]?TH[th]():''}${fxHTML}${picHTML}${chipHTML}${figHTML}</svg>`;
+ }
+ window.AUTO_ANIM_BUILD=build;
+ const _a=animHTML; animHTML=function(k){ if(typeof k==='string'&&k.startsWith('auto:')){ const [,id,c,b]=k.split(':'); try{ return `<div class="an an-au">${build(id,+c,+b)}</div>`; }catch(e){ console.warn('auto',e); return ''; } } return _a.apply(this,arguments); }; window.animHTML=animHTML;
+ function apply(){ try{ const all=(typeof PRE_LIST!=='undefined'?PRE_LIST:[]).concat(typeof STORIES!=='undefined'?STORIES:[]); all.forEach(S=>{ if(!S||!S.chapters) return; S.chapters.forEach((C,c)=>C.beats.forEach((x,b)=>{ if(!x||x.anim||x.art||x.q||x.obj) return; if(!(x.s&&x.x)&&!x.n) return; x.anim='auto:'+S.id+':'+c+':'+b; })); }); }catch(e){ console.warn('auto apply',e); } }
+ apply(); addEventListener('load',()=>setTimeout(apply,1600));
+}catch(e){ console.warn('auto init',e); } })();
+</script>
+
+<script>
+/* Laura 29-12: elke vraag in een filmpje of verhaal krijgt een passend schilderij */
+(function(){ try{
+ const MAP={'pre_deugden|0|4':'P:r1','pre_deugden|0|7':'P:d1b','pre_deugden|0|11':'st_p1','pre_stijl|0|23':'P:r4','pre_stijl|0|31':'P:pB','pre_myth|0|4':'P:t2','pre_myth|0|10':'P:f4','pre_myth|0|14':'P:y2','pre_bijbel|0|2':'P:u1c','pre_bijbel|0|7':'P:j1b','pre_bijbel|0|10':'P:pb1','pre_bijbel|0|15':'P:n3_20a','pre_ge|0|4':'P:rb2','pre_ge|0|8':'P:s1','pre_ge|0|12':'P:q20','pre_kenner|0|3':'P:q17a','pre_kenner|0|8':'P:it_henry','pre_kenner|0|12':'P:k14b'};
+ const ok=a=>{ try{ return !!storyImg(a); }catch(e){ return false; } };
+ const _q=qImg; qImg=function(C,b){ let r=null; try{ r=_q.apply(this,arguments); }catch(e){}
+  if(r) return r; try{ const S=STQ&&storyById(STQ.id); const key=S?S.id+'|'+STQ.c+'|'+b:''; if(MAP[key]&&ok(MAP[key])) return MAP[key];
+   for(let i=b-1;i>=0;i--){ const a=C.beats[i].art; if(a&&!C.beats[i].obj&&ok(a)) return a; }
+   for(let i=b+4;i<C.beats.length;i++){ const a=C.beats[i].art; if(a&&!C.beats[i].obj&&ok(a)) return a; }
+   if(S){ for(const CC of S.chapters) for(const y of CC.beats) if(y.art&&!y.obj&&ok(y.art)) return y.art; }
+  }catch(e){} return null; }; window.qImg=qImg;
+}catch(e){ console.warn('qimg',e); } })();
+</script>
+
+<script>
+/* Laura 29-12: kunstenaarsverhalen eindigen met een mooi, rond slot */
+(function(){ try{
+ const END={cara:['Caravaggio','1571–1610','Een leven vol licht en duisternis, precies zoals zijn schilderijen.'],medici:['De Medici','1434–1743','Eén familie, drie eeuwen, en een stad vol meesterwerken die nu van iedereen is.'],leo:['Leonardo da Vinci','1452–1519','Hij zag de wereld als een raadsel, en loste het op met pen en penseel.'],louis:['Lodewijk XIV','1638–1715','Hij maakte van een paleis een zon, en heel Europa draaide eromheen.'],rem:['Rembrandt','1606–1669','Hij verloor bijna alles, behalve zijn blik. Die kijkt je nog altijd aan.'],rubens:['Peter Paul Rubens','1577–1640','Schilder, diplomaat en ridder: één leven, groot genoeg voor drie.'],vincent:['Vincent van Gogh','1853–1890','Bij zijn leven verkocht hij bijna niets. Nu kent de hele wereld zijn zonnebloemen.'],zeus:['Zeus','van de oudheid tot nu','Goden sterven niet: je ziet ze terug in elk museum.'],hildegard:['Hildegard van Bingen','1098–1179','Een meisje dat als kind aan het klooster werd gegeven, werd de stem van haar eeuw.'],botticelli:['Sandro Botticelli','ca. 1445–1510','Eerst vergeten, toen herontdekt, en nu de schilder van de beroemdste Venus ter wereld.'],artemisia:['Artemisia Gentileschi','1593–ca. 1656','Ze weigerde te zwijgen, en schilderde zich de geschiedenis in.'],morisot:['Berthe Morisot','1841–1895','In een wereld vol mannen schilderde zij het licht, en veroverde ze haar plek.'],christine:['Christine de Pizan','ca. 1364–ca. 1430','Zes eeuwen geleden pakte zij de pen, en schreef ze vrouwen de geschiedenis in.'],leyster:['Judith Leyster','1609–1660','Ruim twee eeuwen vergeten, en nu schittert de ster van Haarlem weer.']};
+ const css=`.se-wow{margin:12px auto 6px;max-width:420px;text-align:center}.se-show{position:relative;width:100%;aspect-ratio:4/3;border:8px solid #c9a24e;outline:2px solid #6b4a1e;box-shadow:0 10px 30px rgba(0,0,0,.45);overflow:hidden;background:#1a130c}
+.se-show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:seFade var(--T) linear infinite;animation-delay:var(--d)}
+
+.se-life{font:600 13px system-ui;letter-spacing:.08em;color:#c9a24e;margin-top:10px;text-transform:uppercase}.se-name{font-family:Georgia,serif;font-size:1.5rem;color:#f2d58a;margin:2px 0}
+.se-line{font-family:Georgia,serif;font-style:italic;font-size:1.15rem;line-height:1.4;color:#f4ecd8;margin:6px 8px 0;opacity:0;animation:seIn 1.2s 1.2s ease-out forwards}@keyframes seIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}`;
+ try{ const s=document.createElement('style'); s.textContent=css; document.head.appendChild(s); }catch(e){}
+ const _d=window.storyChapterDone; window.storyChapterDone=function(){ const id=STQ&&STQ.id, c=STQ&&STQ.c; const S=id&&storyById(id); const last=S&&c===S.chapters.length-1; const r=_d.apply(this,arguments);
+  try{ if(S&&last&&!S.pre&&END[id]){ const box=document.querySelector('.story-end'); if(box&&!box.querySelector('.se-wow')){ const arts=[]; S.chapters.forEach(C=>C.beats.forEach(y=>{ if(y.art&&!y.obj) arts.push(y.art); })); const src=[...new Set(arts)].map(a=>{ try{ return storyImg(a); }catch(e){ return null; } }).filter(s=>s&&!/^data:image\/gif/.test(s)).slice(-6);
+   const n=Math.max(1,src.length), T=n*3.2; const [nm,yrs,line]=END[id];
+   const pct=100/n; const kf=document.createElement('style'); kf.textContent=`@keyframes seFade{0%{opacity:0;transform:scale(1)}${(pct*.15).toFixed(2)}%{opacity:1}${(pct*.9).toFixed(2)}%{opacity:1}${(pct*1.1).toFixed(2)}%{opacity:0;transform:scale(1.07)}100%{opacity:0}}`; document.head.appendChild(kf); const w=document.createElement('div'); w.className='se-wow'; w.innerHTML=`${src.length?`<div class="se-show" style="--T:${T}s">${src.map((s,i)=>`<img src="${s}" alt="" style="--d:${(i*3.2).toFixed(1)}s;animation-duration:${T}s">`).join('')}</div>`:''}<div class="se-life">${yrs}</div><div class="se-name">${nm}</div><p class="se-line">${line}</p>`;
+   const bub=box.querySelector('.ob-bubble'); if(bub) bub.after(w); else box.appendChild(w); } } }catch(e){ console.warn('se',e); }
+  return r; };
+}catch(e){ console.warn('end init',e); } })();
 </script>
 
 </body>
