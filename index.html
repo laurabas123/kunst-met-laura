@@ -20654,7 +20654,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212945';
+const BUILD='202612212975';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -26327,6 +26327,235 @@ try{ (function(){ const H={
 }catch(e){ console.warn('cx6',e); } })();
 </script>
 
+<script>
+/* Laura 29-12: eindtoets Genres alleen over wat de cursus behandelt (de rangorde, portretsoorten, genre, landschap, dier, stilleven) */
+(function(){ try{
+ const M=(img,t,a,y)=>({img,t,a,y,where:'Metropolitan Museum of Art, New York'});
+ const HI=M('g_hist','De roof van de Sabijnse vrouwen','Nicolas Poussin','ca. 1633–34'), PA=M('g_peac','Pauwen','Melchior d’Hondecoeter','1683'), RU=M('g_ruis','Korenvelden','Jacob van Ruisdael','ca. 1670'), ST=M('g_steen','Het losbandige huishouden','Jan Steen','ca. 1663–64'), HO=M('g_hooch','Vrouw met een kan en een man bij een bed','Pieter de Hooch','ca. 1667–70'), FL=M('g_flow','Boeket in een kristallen vaas','Nicolaes van Veerendael','1662'), BA=M('g_babbe','Malle Babbe','Frans Hals','ca. 1640'), DU=M('g_duren','Burgemeester Jan van Duren','Gerard ter Borch','ca. 1666–67');
+ const X=(z,l,k)=>`<b>Zichtbaar:</b> ${z}<br><b>Lezing:</b> ${l}<br><b>Zekerheid:</b> ${k}`;
+ const sh=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+ const abc=(meta,p,good,bad,e)=>{ const o=sh([good,...bad]); return {k:'abc',img:meta.img,meta,p,o,c:o.indexOf(good),e}; };
+ const tf=(meta,p,ok,e)=>({k:'tf',img:meta.img,meta,p:'Stelling: '+p,o:['Waar','Niet waar'],c:ok?0:1,e});
+ const cmp=(p,good,others,e)=>{ const imgs=sh([{m:good,ok:1},...others.map(m=>({m}))]); return {k:'cmp',imgs,p,c:imgs.findIndex(z=>z.ok),e}; };
+ function build(){ return [
+  abc(HI,'Poussin schilderde een tafereel uit de vroegste geschiedenis van Rome, met tientallen figuren in heftige beweging. Waar stond zo’n schilderij op de ladder van de academie?','Bovenaan: het historiestuk',['In het midden: het genrestuk','Onderaan, net boven het stilleven'],X('soldaten die vrouwen wegdragen, klassieke gebouwen, een heerser op een verhoging.','een verzonnen of overgeleverd verhaal over menselijke daden, met een les erin: dat is precies wat de academie het hoogst waardeerde.','groot. Poussin gold als hét voorbeeld voor de Franse academie.')),
+  cmp('Welk van deze vier schilderijen stond het <b>laagst</b> op de ladder van de academie?',FL,[HI,DU,ST],'Het is het bloemstuk van Van Veerendael. Een stilleven toont dingen zonder leven en zonder verhaal: onderaan de ladder, al betaalden verzamelaars er soms veel voor.'),
+  abc(BA,'Hals schilderde deze lachende vrouw snel en los, met een uil op haar schouder. Er was geen opdrachtgever die betaalde voor een waardig portret. Wat voor werk is dit?','Een tronie: een studie van een kop en een karakter',['Een portrait historié: een portret als verhaal','Een regentenstuk voor een gasthuis'],X('een grijnzende vrouw, losse toetsen, geen deftige kleding of pose.','geen portret om iemand te eren, maar een expressieve kop om te verkopen: net als de lachende jongen uit les 2.','redelijk. Haar naam is bekend, maar het werk werkt als tronie: om de uitdrukking, niet om de persoon.')),
+  tf(DU,'deze burgemeester laat zich losjes en informeel neerzetten, net als de koopman op de kantelende stoel.',false,X('een staande man in stemmig zwart, rechtop, met zijn hoed op tafel.','hij kiest voor waardigheid, zoals de regenten: zo hoort een bestuurder eruit te zien. De koopman van Hals was juist een uitzondering.','groot. Ter Borch maakte er ook een even sober portret van zijn vrouw bij.')),
+  abc(ST,'Kaarten op de vloer, een indommelende vrouw, een man die met de meid flirt en een kind dat de beurs pakt. Wat wilde Steen zijn kopers laten zien?','Zo moet het níet: een waarschuwing, met een knipoog',['Een eerlijk verslag van hoe zijn eigen gezin leefde','Een scène uit een Bijbelverhaal over de verloren zoon'],X('wanorde overal: speelkaarten, een omgevallen kan, niemand die oplet.','het omgekeerde van het deugdzame huishouden met de linnenkast. Kopers lachten erom en kregen tegelijk een les mee.','groot. ‘Een huishouden van Jan Steen’ is er zelfs een spreekwoord door geworden.')),
+  abc(HO,'Waarom stond zo’n binnenhuis van De Hooch volgens de academie <b>hoger</b> dan een stilleven?','Er staan mensen in die iets doen',['Het doek is groter dan de meeste stillevens','De Hooch was duurder dan stillevenschilders'],X('een vrouw met een kan, een man bij een bed, een hond, licht door het raam.','de ladder volgt het leven: mensen boven dieren, dieren boven dingen. Een genrestuk toont mensen, maar zonder groot verhaal, dus onder het historiestuk.','groot: zo legde de academie de rangorde zelf uit.')),
+  abc(RU,'Bijna twee derde van het doek is lucht. Waarom stond zo’n landschap volgens de academici laag op de ladder?','Er staat geen menselijke daad centraal, dus geen verhaal',['Wolken schilderen gold als te makkelijk','Korenvelden waren een onwaardig onderwerp'],X('een lage horizon, een zandweg, een paar piepkleine figuurtjes, enorme wolken.','de natuur zelf is het onderwerp. Voor de academie betekende dat: geen verhaal, dus laag, hoe knap het ook is.','groot. Kopers in Holland dachten er anders over: landschappen verkochten goed.')),
+  tf(PA,'voor de academie stond dit dierstuk boven een stilleven, maar onder een landschap.',true,X('pauwen, een kalkoen en een aap: levende dieren in een tuin.','dieren leven, dus ze staan boven dode dingen. Maar ze hebben geen verhaal en de wereld om hen heen telt minder: tussen landschap en stilleven.','groot: dat is de plaats uit les 4.')),
+  tf(FL,'Van Veerendael zette dit boeket echt zo in één vaas en schilderde het in één keer na.',false,X('een iris, tulpen en rozen samen in één vaas.','die bloeien niet tegelijk. De schilder werkte met losse studies en stelde een boeket samen dat nooit bestond.','groot: dat deden bloemschilders vrijwel altijd.'))
+ ]; }
+ const _b=finQzBuild; finQzBuild=function(t){ if(t==='genres'){ try{ return {items:build(),i:0,a:null,sc:0,vg:1}; }catch(e){} } return _b.apply(this,arguments); }; window.finQzBuild=finQzBuild;
+ const _f=finalView; finalView=function(){ try{ if(st.t==='genres'){ const F=(st.final||{}).genres; if(F&&F.qz&&!F.qz.vg&&!F.passed){ finalNew(); } } }catch(e){} return _f.apply(this,arguments); }; window.finalView=finalView;
+}catch(e){ console.warn('fing',e); } })();
+</script>
+<script>
+/* Laura 29-12: slot voorkennis Hollandse glorie: de rode draad in vier schilderijen */
+(function(){ try{
+ window.CX_CFG=window.CX_CFG||{}; CX_CFG['pre_hg|0|14']={t:'grid4',c1:'#2a3a4a',c2:'#1a2430',items:[['l3','Water'],['hc3','Geloof'],['hd2','Handel'],['ra1','Licht']]};
+ function ap(){ try{ const S=PRE_LIST.find(s=>s.id==='pre_hg'); const b=S&&S.chapters[0].beats[14]; if(b&&/rode draad/.test(b.x||'')) b.anim='cx:pre_hg|0|14'; }catch(e){} }
+ ap(); setTimeout(ap,1500); addEventListener('load',()=>setTimeout(ap,1300));
+}catch(e){ console.warn('hgslot',e); } })();
+</script>
+<script>
+/* Laura 29-12: maatwerk voor alle overige voorkennis- en introfilmpjes */
+(function(){ try{
+ const T=window.CX_T; if(!T) return;
+ const css=`@keyframes c7Tilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}@keyframes c7Dark{0%{opacity:0}40%,100%{opacity:.82}}@keyframes c7Spot{0%,35%{opacity:0}60%,100%{opacity:1}}
+@keyframes c7Blur{0%,15%{filter:blur(0)}35%,65%{filter:blur(6px)}85%,100%{filter:blur(0)}}@keyframes c7Flash{0%,40%{opacity:0}44%{opacity:1}60%,100%{opacity:0}}@keyframes c7Shapes{0%,45%{opacity:0;transform:scale(.4)}65%,100%{opacity:1;transform:none}}
+@keyframes c7Heart{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translateY(-140px) scale(1.2);opacity:0}}@keyframes c7Fly{0%{transform:translate(0,0) scale(1);opacity:1}80%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@keyframes c7Shut{0%,60%{transform:scaleX(0)}100%{transform:scaleX(1)}}@keyframes c7Open{0%,25%{transform:scaleX(1)}60%,100%{transform:scaleX(.08)}}@keyframes c7Knife{0%,100%{transform:translateX(0) rotate(-20deg)}50%{transform:translateX(30px) rotate(-20deg)}}
+@keyframes c7Pile{from{transform:translateY(-200px);opacity:0}to{transform:none;opacity:1}}@keyframes c7Glow{0%,100%{opacity:.35}50%{opacity:1}}@keyframes c7Dance{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(14px) rotate(8deg)}75%{transform:translateX(-14px) rotate(-8deg)}}
+@keyframes c7Word{0%,10%{opacity:0;letter-spacing:0}25%,45%{opacity:1;letter-spacing:6px}60%,100%{opacity:0;letter-spacing:14px}}@keyframes c7Page{0%,30%{transform:rotateY(0)}60%,100%{transform:rotateY(-180deg)}}@keyframes c7Rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes c7Flick{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.25)}}
+.c7-tilt{transform-box:fill-box;transform-origin:50% 100%;animation:c7Tilt 3.4s ease-in-out infinite}.c7-dark{animation:c7Dark 3s ease-in forwards;opacity:0}.c7-spot{animation:c7Spot 3.5s ease-out forwards;opacity:0}
+.c7-blur{animation:c7Blur 7s ease-in-out infinite}.c7-flash{animation:c7Flash 6s ease-out forwards;opacity:0}.c7-shapes{transform-box:fill-box;transform-origin:center;animation:c7Shapes 6s ease-out forwards;opacity:0}
+.c7-heart{animation:c7Heart 3s ease-out infinite;opacity:0}.c7-fly{animation:c7Fly 1.6s ease-in forwards}.c7-shut{transform-box:fill-box;transform-origin:left center;animation:c7Shut 4s ease-in forwards}.c7-shutR{transform-box:fill-box;transform-origin:right center;animation:c7Shut 4s ease-in forwards}
+.c7-open{transform-box:fill-box;transform-origin:left center;animation:c7Open 4s ease-in-out forwards}.c7-openR{transform-box:fill-box;transform-origin:right center;animation:c7Open 4s ease-in-out forwards}
+.c7-knife{transform-box:fill-box;transform-origin:center;animation:c7Knife 1.2s ease-in-out infinite}.c7-pile{animation:c7Pile .9s ease-out forwards;opacity:0}.c7-glow{animation:c7Glow 2.2s ease-in-out infinite}
+.c7-dance{transform-box:fill-box;transform-origin:50% 100%;animation:c7Dance 2.4s ease-in-out infinite}.c7-word{animation:c7Word 5s ease-in-out forwards;opacity:0}.c7-page{transform-box:fill-box;transform-origin:left center;animation:c7Page 3s ease-in-out infinite}
+.c7-rise{transform-box:fill-box;transform-origin:50% 100%;animation:c7Rise 1.4s ease-out forwards;transform:scaleY(0)}.c7-flick{transform-box:fill-box;transform-origin:50% 100%;animation:c7Flick .7s ease-in-out infinite}`;
+ try{ const s=document.createElement('style'); s.textContent=css; document.head.appendChild(s); }catch(e){}
+ const src=k=>{ try{ k=String(k); if(window.STIMG&&STIMG[k]) return STIMG[k]; return P(k.replace(/^P:/,'')); }catch(e){ return ''; } };
+ const ch=k=>{ try{ if(k==='laura'&&typeof lauraSVG==='function') return lauraSVG(0,false,true); return charSVG(SC[k],0,false,false,'stand'); }catch(e){ return ''; } };
+ const fig=(k,cx,y,h,d,cls)=>`<g class="cx-in" style="animation-delay:${d||0}s"><g class="${cls||''}"><foreignObject x="${cx-h*.31}" y="${y}" width="${h*.62}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" class="cx-ch" style="width:100%;height:100%">${ch(k)}</div></foreignObject></g></g>`;
+ const lbl=(t,x,y,d,fs)=>{ const f=fs||13, w=Math.max(70,t.length*f*.6+24); return `<g transform="translate(${x-w/2} ${y})"><g class="cx-in" style="animation-delay:${d}s"><rect width="${w}" height="${f+14}" rx="${(f+14)/2}" fill="#2a1f18" stroke="url(#cxG)" stroke-width="1.5" opacity=".95"/><text x="${w/2}" y="${f+8}" text-anchor="middle" style="font:700 ${f}px Georgia,serif;fill:#f2d58a">${t}</text></g></g>`; };
+ const L=o=>o.label?lbl(o.label,200,452,o.ld||1.5,14):'';
+ const pic=(k,x,y,w,h,d)=>`<g transform="translate(${x} ${y})"><g class="cx-in" style="animation-delay:${d}s"><rect x="-6" y="-6" width="${w+12}" height="${h+12}" fill="url(#cxG)"/><image href="${src(k)}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/></g></g>`;
+ const room=(c,f)=>`<rect width="400" height="380" fill="${c||'#7a1f22'}"/><path d="M0 60 H400" stroke="url(#cxG)" stroke-width="6"/>${[...Array(8)].map((_,i)=>`<path d="M${25+i*50} 60 v320" stroke="#000" stroke-opacity=".08" stroke-width="18"/>`).join('')}<rect y="380" width="400" height="120" fill="${f||'#b8946a'}"/>${[...Array(9)].map((_,i)=>`<path d="M${i*50} 380 l-30 120" stroke="#000" stroke-opacity=".12" stroke-width="2"/>`).join('')}<path d="M0 380 H400" stroke="url(#cxG)" stroke-width="4"/>`;
+ const lustre=(x,d)=>`<g transform="translate(${x} 0)"><path d="M0 0 V40" stroke="#c9a24e" stroke-width="2"/><g class="c7-glow" style="animation-delay:${d}s"><circle cy="52" r="26" fill="url(#cxGlow)"/></g><path d="M-22 50 Q0 70 22 50" stroke="url(#cxG)" stroke-width="4" fill="none"/>${[-22,-8,8,22].map(dx=>`<path d="M${dx} 50 v-8" stroke="#fff" stroke-width="3"/><circle cx="${dx}" cy="40" r="3" fill="#ffe08a"/>`).join('')}</g>`;
+ Object.assign(T,{
+  /* spreker in een museumzaal, schilderijen schuiven aan de wand */
+  talk:o=>`${room(o.c)}${lustre(200,0)}${(o.items||[]).map((k,i,A)=>{ const n=A.length, w=n>2?104:140, gap=(400-n*w)/(n+1); return pic(k,gap+i*(w+gap),135,w,Math.min(w*1.15,150),.4+i*1.1); }).join('')}${o.fig?fig(o.fig,o.fx||330,300,190,.1):''}${L(o)}`,
+  /* Ripa: voorsnijder aan tafel, boeken stapelen op */
+  ripa:o=>`${room('#5a2a22','#6b4a2a')}${lustre(120,0)}${lustre(280,1)}<rect x="40" y="330" width="250" height="16" fill="#efe6d2"/><rect x="50" y="346" width="12" height="80" fill="#4a3020"/><rect x="268" y="346" width="12" height="80" fill="#4a3020"/><ellipse cx="140" cy="322" rx="48" ry="16" fill="#e8e0d0"/><ellipse cx="140" cy="314" rx="34" ry="14" fill="#9a4a22"/><g transform="translate(190 300)"><g class="c7-knife"><path d="M0 0 L46 -8 L48 -2 L2 6Z" fill="#d8dde0"/><rect x="-18" y="-1" width="20" height="6" fill="#4a3020"/></g></g>${[0,1,2,3,4].map(i=>`<g class="c7-pile" style="animation-delay:${1.2+i*.8}s"><rect x="${222-i*3}" y="${320-i*14}" width="${60+i*4}" height="12" fill="${['#7a1f22','#2a4a6a','#4a6a2a','#6a4a2a','#c9a24e'][i]}" stroke="#1a120c"/></g>`).join('')}${fig('ripa',330,290,200,.2)}${lbl('Cesare Ripa, voorsnijder in Rome',200,452,1.5,14)}`,
+  /* twee figuren met een hartje of verbindingsteken ertussen */
+  family:o=>`<rect width="400" height="500" fill="#bcd0e6"/>${[0,1,2].map(i=>`<g class="au-cl" style="animation-delay:-${i*12}s"><ellipse cx="${60+i*140}" cy="${90+i*30}" rx="70" ry="22" fill="#fff" opacity=".8"/></g>`).join('')}<rect y="390" width="400" height="110" fill="#f4efe6"/>${(o.figs||[]).map((k,i)=>fig(k,[120,280][i],190,230,.3+i*.7)).join('')}<g transform="translate(200 230)"><g class="cx-pulse"><text text-anchor="middle" y="16" style="font:700 52px Georgia,serif;fill:#c8262b">${o.mid||'♥'}</text></g></g>${[0,1,2].map(i=>`<g transform="translate(${170+i*30} 260)"><g class="c7-heart" style="animation-delay:${i*1}s"><text text-anchor="middle" style="font:22px Georgia;fill:#e05a6a">♥</text></g></g>`).join('')}${L(o)}`,
+  /* Kronos slikt zijn kinderen in, Zeus ontsnapt */
+  swallow:o=>`<rect width="400" height="500" fill="#2a2440"/>${[...Array(18)].map((_,i)=>`<circle class="au-star" style="animation-delay:${(i*.3).toFixed(1)}s" cx="${(i*67)%400}" cy="${(i*41)%200+20}" r="1.3" fill="#fff6c4"/>`).join('')}<rect y="400" width="400" height="100" fill="#3a3050"/>${fig('kronos',140,170,250,.1)}${[0,1,2,3,4].map(i=>`<g transform="translate(${300+i*12} ${300-i*24})"><g class="c7-fly" style="--dx:${-150-i*12}px;--dy:${-90+i*24}px;animation-delay:${1+i*.9}s"><circle r="11" fill="#f2d0b0" stroke="#8a5a3a"/><circle cx="-3" cy="-2" r="1.5" fill="#2a1f18"/><circle cx="3" cy="-2" r="1.5" fill="#2a1f18"/></g></g>`).join('')}<g style="opacity:0;animation:cxIn 1s 6s ease-out forwards">${fig('zeus',320,230,190,6)}${lbl('Zeus ontsnapt!',320,200,6.3,13)}</g>${lbl('Kronos slikt zijn kinderen in',200,452,.6,14)}`,
+  /* gesloten lijsten met vraagteken; o.on licht op */
+  mystery:o=>`${room(o.c||'#24384a')}${[...Array(o.n||3)].map((_,i,A)=>{ const n=A.length, w=n===1?180:100, gap=(400-n*w)/(n+1), x=gap+i*(w+gap), on=i===o.on; return `<g transform="translate(${x} 150)"><g class="cx-in" style="animation-delay:${.3+i*.6}s"><rect x="-6" y="-6" width="${w+12}" height="${w*1.3+12}" fill="url(#cxG)"/><rect width="${w}" height="${w*1.3}" fill="${on?'#fff4c8':'#2a2420'}"/>${on?`<rect width="${w}" height="${w*1.3}" fill="url(#cxGlow)" class="c7-glow"/>`:''}<text x="${w/2}" y="${w*.85}" text-anchor="middle" class="${on?'cx-pulse':''}" style="font:700 ${w*.6}px Georgia,serif;fill:${on?'#c9a24e':'#5a4a3a'}">?</text><text x="${w/2}" y="${w*1.3+34}" text-anchor="middle" style="font:700 14px Georgia,serif;fill:#f2d58a">${n>1?'Nr. '+(i+1):''}</text></g></g>`; }).join('')}${o.bolt?`<path class="cx-boltk" d="M330 40 l-26 60 h20 l-22 64 l52 -86 h-22 l20 -38z" fill="#fff3a0"/>`:''}${L(o)}`,
+  /* vier stappen van de kijkmethode, met schilderij erboven */
+  steps:o=>{ const S=[['👁','Kijk & wie'],['🗝','Attribuut'],['◐','Dubbel'],['✓','Zeker?']]; return `${room('#3a3050','#6b5a44')}${o.k?pic(o.k,125,128,150,120,.2):''}${S.map(([ic,t],i)=>{ const on=o.on===4||i===o.on, done=o.on===4||i<o.on; return `<g transform="translate(${18+i*94} 272)"><g class="cx-in" style="animation-delay:${.8+i*.6}s"><rect width="82" height="96" rx="10" fill="${on?'#f2d58a':done?'#e8dcc2':'#3a2f2a'}" stroke="url(#cxG)" stroke-width="${on?4:2}"/>${on?`<rect width="82" height="96" rx="10" fill="url(#cxGlow)" class="c7-glow"/>`:''}<text x="41" y="40" text-anchor="middle" style="font:26px Georgia;fill:${on||done?'#2a1f18':'#a89a8a'}">${ic}</text><text x="41" y="68" text-anchor="middle" style="font:700 12px Georgia,serif;fill:${on||done?'#2a1f18':'#a89a8a'}">${t}</text><text x="41" y="90" text-anchor="middle" style="font:600 9px system-ui;fill:${on||done?'#6b4a1e':'#6a5a4a'}">STAP ${i+1}</text></g></g>`; }).join('')}${L(o)}`; },
+  /* letterlijk en betekenis */
+  double:o=>`${room('#2a3a4a')}${pic(o.k,60,90,280,190,.2)}${lbl(o.a||'1. Wat je letterlijk ziet',200,300,1.2,14)}${lbl(o.b||'2. Wat het nog meer zegt',200,340,2.6,14)}${o.warn?`<g transform="translate(200 395)"><g class="cx-in" style="animation-delay:4.2s"><text text-anchor="middle" class="cx-pulse" style="font:700 16px Georgia,serif;fill:#f2d58a">⚠ ${o.warn}</text></g></g>`:''}`,
+  /* drie uitspraken onder elkaar, met icoon */
+  lines3:o=>`${room('#24384a')}${o.items.map(([ic,t],i)=>`<g transform="translate(36 ${170+i*70})"><g class="cx-in" style="animation-delay:${.8+i*1.4}s"><rect width="328" height="50" rx="25" fill="#f6f1e6" stroke="url(#cxG)" stroke-width="2"/><circle cx="25" cy="25" r="18" fill="#2a1f18"/><text x="25" y="31" text-anchor="middle" style="font:16px Georgia;fill:#f2d58a">${ic}</text><text x="54" y="31" style="font:700 15px Georgia,serif;fill:#2a1f18">${t}</text></g></g>`).join('')}`,
+  /* een idee wordt een mens */
+  idea:o=>`${room('#2a2440','#5a4a3a')}<g transform="translate(200 250)"><text text-anchor="middle" class="c7-word" style="font:700 40px Georgia,serif;fill:#f2d58a">${o.word}</text></g><g style="opacity:0;animation:cxIn 1.4s 3s ease-out forwards">${pic(o.k,90,110,220,250,3)}</g>${L(o)}`,
+  /* tijdlijn met schilderijen die opduiken */
+  tl:o=>{ const n=o.items.length, w=n>3?78:100, gap=(400-n*w)/(n+1); return `${room(o.c||'#2a3444')}<path d="M20 330 H380" stroke="url(#cxG)" stroke-width="6"/><path d="M372 320 L392 330 L372 340Z" fill="#c9a24e"/>${o.items.map(([k,t],i)=>{ const x=gap+i*(w+gap); return `${pic(k,x,170,w,w*1.25,.5+i*1.1)}<g class="cx-in" style="animation-delay:${.7+i*1.1}s"><circle cx="${x+w/2}" cy="330" r="9" fill="#f2d58a" stroke="#2a1f18" stroke-width="2"/></g>${lbl(t,x+w/2,348,.9+i*1.1,11)}`; }).join('')}${L(o)}`; },
+  /* kerk met schilderijen in de bogen, kaarsen en kijkers */
+  church:o=>`<rect width="400" height="500" fill="#3a3028"/>${[0,1,2].map(i=>`<path d="M${20+i*125} 400 V170 Q${77+i*125} 80 ${135+i*125} 170 V400" fill="#2a221c" stroke="#5a4a3a" stroke-width="8"/>`).join('')}${o.items.map((k,i)=>pic(k,38+i*125,175,80,110,.4+i*1.1)).join('')}${[60,200,340].map((x,i)=>`<g transform="translate(${x} 330)"><rect x="-4" y="0" width="8" height="30" fill="#efe6d2"/><g class="c7-flick" style="animation-delay:${i*.2}s"><ellipse cy="-6" rx="4" ry="9" fill="#ffcc4a"/></g><circle cy="-6" r="24" fill="url(#cxGlow)" class="c7-glow"/></g>`).join('')}<rect y="400" width="400" height="100" fill="#4a3a2c"/>${[0,1,2,3,4,5].map(i=>`<g transform="translate(${40+i*64} ${440+(i%2)*10})"><circle r="9" fill="#2a1f18"/><path d="M-12 8 h24 l6 50 h-36z" fill="${['#5a3a2a','#3a4a5a','#6a5a3a'][i%3]}"/></g>`).join('')}${L(o)}`,
+  /* kantelend schilderij */
+  tilt:o=>`${room('#4a5a3a','#8a7a5a')}<g transform="translate(200 360)"><g class="c7-tilt"><g transform="translate(-110 -270)"><rect x="-8" y="-8" width="236" height="276" fill="url(#cxG)"/><image href="${src(o.k)}" width="220" height="260" preserveAspectRatio="xMidYMid slice"/></g></g></g>${L(o)}`,
+  /* lichten uit, spotlight op schilderij */
+  lights:o=>`${room('#5a2a22')}${pic(o.k,70,110,260,220,.1)}<rect width="400" height="500" fill="#000" class="c7-dark"/><g class="c7-spot"><path d="M170 0 L230 0 L360 360 L40 360Z" fill="url(#cxRay)" opacity=".55"/><clipPath id="c7cl"><rect x="70" y="110" width="260" height="220"/></clipPath><image href="${src(o.k)}" x="70" y="110" width="260" height="220" preserveAspectRatio="xMidYMid slice" clip-path="url(#c7cl)"/></g>${L(o)}`,
+  /* ramen gaan open, zonlicht */
+  window:o=>`${room('#d8cdb4','#8a6a44')}<g transform="translate(80 90)"><rect x="-8" y="-8" width="256" height="236" fill="#6b4a2a"/><clipPath id="c7wc"><rect width="240" height="220"/></clipPath><g clip-path="url(#c7wc)"><g class="cx-zoom"><image href="${src(o.k)}" width="240" height="220" preserveAspectRatio="xMidYMid slice"/></g></g><rect width="120" height="220" fill="#f6f1e6" stroke="#6b4a2a" stroke-width="4" class="c7-open"/><rect x="120" width="120" height="220" fill="#f6f1e6" stroke="#6b4a2a" stroke-width="4" class="c7-openR"/></g><path class="au-ray" d="M120 310 L320 310 L400 500 L40 500Z" fill="url(#cxRay)" opacity=".5"/><g class="cx-sun"><circle cx="340" cy="80" r="30" fill="#ffe08a"/></g>${L(o)}`,
+  /* ogen dichtknijpen: wazig, scherp */
+  squint:o=>`${room('#3a5a6a')}<g class="c7-blur">${pic(o.k,40,100,320,220,.2)}</g><g transform="translate(200 380)"><g class="cx-pulse"><path d="M-60 0 Q0 -30 60 0" stroke="#f2d58a" stroke-width="5" fill="none"/><path d="M-60 0 Q0 18 60 0" stroke="#f2d58a" stroke-width="5" fill="none"/></g></g>${L(o)}`,
+  /* camera flitst, schilderij wordt kleur en vorm */
+  photo:o=>`${room('#2a2a2a','#4a4a4a')}<g transform="translate(60 120)"><rect width="110" height="80" rx="10" fill="#2a1f18" stroke="#8a8a8a" stroke-width="3"/><circle cx="55" cy="40" r="24" fill="#4a5a6a" stroke="#c9a24e" stroke-width="4"/><rect x="74" y="-12" width="24" height="12" fill="#2a1f18"/></g><rect width="400" height="500" fill="#fff" class="c7-flash"/>${pic(o.k,200,110,160,200,3.2)}<g class="c7-shapes" style="animation-delay:0s"><circle cx="90" cy="300" r="30" fill="#c8262b"/><rect x="40" y="250" width="40" height="40" fill="#2a56a5"/><path d="M110 260 l30 50 h-60z" fill="#f2c51f"/></g>${L(o)}`,
+  /* koninklijke 'Instagram' */
+  insta:o=>`${room('#7a1f22')}<g transform="translate(110 112)"><rect width="180" height="300" rx="24" fill="#1a1a1a"/><rect x="10" y="40" width="160" height="250" rx="4" fill="#f6f1e6"/><circle cx="28" cy="56" r="9" fill="#c9a24e"/><text x="44" y="60" style="font:700 10px system-ui;fill:#2a1f18">${o.who||'lodewijk.xiv'}</text><image href="${src(o.k)}" x="10" y="72" width="160" height="180" preserveAspectRatio="xMidYMid slice"/><text x="18" y="274" style="font:16px Georgia;fill:#c8262b">♥</text><text x="40" y="273" style="font:700 10px system-ui;fill:#2a1f18" class="cx-in">1.643 vind-ik-leuks</text></g>${[0,1,2,3].map(i=>`<g transform="translate(${150+i*30} 330)"><g class="c7-heart" style="animation-delay:${i*.7}s"><text text-anchor="middle" style="font:24px Georgia;fill:#e05a6a">♥</text></g></g>`).join('')}${L(o)}`,
+  /* galabal: kroonluchters, dansende paren, schilderij aan de wand */
+  gala:o=>`${room('#6e1f2b','#d8c49a')}${lustre(80,0)}${lustre(200,.6)}${lustre(320,1.2)}${pic(o.k,100,135,200,150,.3)}${[0,1,2,3].map(i=>`<g transform="translate(${60+i*95} 420)"><g class="c7-dance" style="animation-delay:${i*.6}s"><circle cx="-8" cy="-50" r="8" fill="#2a1f18"/><path d="M-16 -42 h16 l4 42 h-24z" fill="#2a1f18"/><circle cx="12" cy="-48" r="8" fill="#f2d0b0"/><path d="M4 -40 h16 l14 40 h-44z" fill="${['#c8262b','#5f7fa8','#c9a24e','#7a4a8a'][i]}"/></g></g>`).join('')}${L(o)}`,
+  /* bogen tekenen: rond en spits */
+  arch:o=>`${room('#e8e0d0','#a89a7a')}${(o.kind==='round'?['r','r','r']:['r','p','r']).map((t,i)=>`<g transform="translate(${50+i*110} 360)"><g class="c7-rise" style="animation-delay:${.4+i*1}s"><path d="${t==='r'?'M0 0 V-160 A50 50 0 0 1 100 -160 V0':'M0 0 V-160 Q0 -230 50 -260 Q100 -230 100 -160 V0'}" fill="none" stroke="#6b5a44" stroke-width="12"/></g>${lbl(t==='r'?'rondboog':'spitsboog',50,12,1+i*1,12)}</g>`).join('')}${L(o)}`,
+  /* elke dag een paar minuten: kalender bladert */
+  daily:o=>`${room('#24384a')}<g transform="translate(130 120)"><rect width="140" height="160" rx="8" fill="#f6f1e6" stroke="url(#cxG)" stroke-width="3"/><rect width="140" height="34" rx="8" fill="#c8262b"/><text x="70" y="23" text-anchor="middle" style="font:700 14px system-ui;fill:#fff">ELKE DAG</text>${(o.items||[]).map((k,i)=>`<g style="opacity:0;animation:cxIn .8s ${.6+i*1.6}s ease-out forwards"><image href="${src(k)}" x="14" y="44" width="112" height="104" preserveAspectRatio="xMidYMid slice"/></g>`).join('')}</g><g transform="translate(200 340)"><g class="cx-spin"><circle r="30" fill="#f6f1e6" stroke="url(#cxG)" stroke-width="4"/><path d="M0 0 V-20 M0 0 H14" stroke="#2a1f18" stroke-width="4"/></g></g>${L(o)}`
+ });
+ const C={
+  'pre_deugden|0|1':{t:'ripa'},
+  'pre_stijl|0|1':{t:'talk',fig:'laura',items:['s4a2','gB','hg2'],label:'Twee dingen en één ezelsbruggetje'},
+  'pre_myth|0|9':{t:'family',figs:['kronos','rhea'],label:'Kronos en Rhea: broer en zus'},
+  'pre_myth|0|11':{t:'swallow'},
+  'pre_myth|0|12':{t:'family',figs:['zeus','hera'],label:'Zeus trouwt zijn zus Hera'},
+  'pre_myth|0|18':{t:'mystery',n:3,on:0,label:'Drie familieleden'},
+  'pre_myth|0|20':{t:'mystery',n:3,on:1,label:'Nu jij'},
+  'pre_myth|0|23':{t:'mystery',n:3,on:2,bolt:1,label:'Het mooiste: van Zeus zelf'},
+  'pre_bijbel|0|4':{t:'book',k:'br3',label:'Legenda Aurea: de verhalen van de kerk'},
+  'pbf_1|0|0':{t:'steps',on:-1,k:'b1',label:'Vier lessen, één schilderij'},
+  'pbf_1|0|4':{t:'row3',items:[['q13a','Stralenkrans: heilige'],['yB','Antiek of naakt: god'],['p1','Symbolen: een idee']]},
+  'pbf_1|0|6':{t:'steps',on:0,k:'b1',label:'Eerst kijken, dan wie'},
+  'pbf_2|0|0':{t:'steps',on:1,k:'q13a',label:'Stap twee: het attribuut'},
+  'pbf_2|0|3':{t:'row3',items:[['q11b','Sleutels: Petrus'],['o4','Toren: Barbara'],['d1','Weegschaal: Rechtvaardigheid']]},
+  'pbf_2|0|4':{t:'loupe',k:'o4c',label:'Zoek altijd twee aanwijzingen'},
+  'pbf_2|0|5':{t:'loupe',k:'q13a',label:'Op zoek naar attributen!'},
+  'pbf_3|0|0':{t:'steps',on:2,k:'b1',label:'Stap drie: de dubbele betekenis'},
+  'pbf_3|0|4':{t:'double',k:'b1',warn:'Niet alles heeft een verborgen betekenis'},
+  'pbf_4|0|0':{t:'steps',on:3,k:'b1',label:'Stap vier: hoe zeker weet je dat?'},
+  'pbf_4|0|3':{t:'qmark',k:'b1',label:'Kenners zijn het oneens'},
+  'pbf_4|0|4':{t:'lines3',k:'b1',items:[['👁','Dit zie ik.'],['📖','Zo wordt het vaak gelezen.'],['?','Hier twijfelen kenners.']]},
+  'pbf_5|0|0':{t:'steps',on:4,k:'b1',label:'Vier lessen, vier stappen'},
+  'pbf_5|0|1':{t:'mystery',n:1,on:0,label:'Nu jij: twee details, één lezing'},
+  'pb2f_1|0|0':{t:'qmark',k:'yB',label:'Waar komen symbolen vandaan?'},
+  'pb2f_1|0|1':{t:'grid4',items:[['yB','Mythologie'],['q11b','Bijbel en heiligen'],['m5','Natuur'],['p1','Allegorie']]},
+  'pb2f_1|0|2':{t:'idea',word:'DE TIJD',k:'p2c',label:'Een idee krijgt een lichaam'},
+  'pb2f_1|0|3':{t:'reveal',k:'zp2',label:'De zoekplaat: Allegorie op het geloof'},
+  'pb3f_1|0|0':{t:'qmark',k:'s4a2',label:'Praten zonder voorwerpen'},
+  'pb3f_1|0|1':{t:'grid4',items:[['dz12','Kleur'],['dz16','Gebaar'],['s4a2','Grootte en plaats'],['jm2','Licht']]},
+  'pb3f_1|0|2':{t:'reveal',k:'zp3',label:'De zoekplaat: El Greco'},
+  'pb4f_1|0|0':{t:'row3',items:[['n3_B1','Velázquez'],['n3_1','Parmigianino'],['n3_7','Caravaggio']]},
+  'pb4f_1|0|1':{t:'grid4',items:[['n3_1','Spiegels'],['n3_8b','Kaarslicht'],['n3_11','Een vliegend muiltje'],['it_henry','Een koning die breed staat']]},
+  'pb4f_1|0|2':{t:'reveal',k:'zp4',label:'De zoekplaat: Jan Steen'},
+  'pb5f_1|0|0':{t:'tl',items:[['kg1b','1285'],['q2b','1430'],['mB','1480'],['s4c5','1650']],label:'Symbolen veranderen mee'},
+  'pb5f_1|0|1':{t:'grid4',items:[['kg1b','Gouden hemels'],['e5mer','Muizenvallen'],['mB','Goden als filosofie'],['s4c5','Barok die je raakt']]},
+  'pb5f_1|0|2':{t:'reveal',k:'e5zp',label:'Carnaval tegen Vasten'},
+  'pb6f_1|0|0':{t:'tl',items:[['n3_11','1767'],['s4e1','1818'],['hg1','1889'],['hh2','1930']],label:'Oude symbolen, nieuwe handen'},
+  'pb6f_1|0|1':{t:'tl',items:[['n3_11','Rococo'],['s4d3','Verlichting'],['s4e1','Romantiek'],['hg1','Van Gogh'],['hh2','Mondriaan']]},
+  'pb6f_1|0|2':{t:'reveal',k:'e6zp',label:'Gin Lane van Hogarth'},
+  'kgf_A|0|0':{t:'talk',fig:'laura',c:'#2a2440',items:['kh64','kg1b','kh47'],label:'Duizend jaar kunst'},
+  'kgf_A|0|1':{t:'church',items:['kg1b','s4a3','kh49'],label:'Schilderijen waren hun Bijbel'},
+  'kgf_A|0|2':{t:'compare',a:'kh47',b:'e5lor2',la:'Bayeux: de verovering',lb:'Siena: goed bestuur',c:'#3a2a1c'},
+  'kgf_A|0|5':{t:'tl',items:[['kh64','iconen'],['kg1b','Duccio'],['kg2d','Giotto']],label:'Van iconen naar Giotto'},
+  'kgf_B|0|0':{t:'vanish',items:['kh64','kg1b','kg1a'],after:'kg5a',afterLabel:'Florence, 1420: het goud is weg'},
+  'kgf_B|0|1':{t:'compare',a:'kg1b',b:'x1',la:'Middeleeuwen',lb:'Renaissance',mid:'→',c:'#2a3444'},
+  'kgf_B|0|4':{t:'talk',fig:'laura',items:['kg5a','kg5d','x1'],label:'De mens staat centraal'},
+  'kgf_C|0|0':{t:'compare',a:'kg5a',b:'b1',la:'Florence',lb:'Brugge',mid:'↔',c:'#2a3444'},
+  'kgf_C|0|1':{t:'loupe',k:'n3_3',label:'Elke draad, elke spiegeling'},
+  'kgf_C|0|4':{t:'loupe',k:'b1',label:'Pak je vergrootglas'},
+  'kgf_D|0|0':{t:'grid4',items:[['w1','Leonardo'],['kg7a','Rafaël'],['kg7d','Michelangelo'],['n3_13b','Titiaan']]},
+  'kgf_D|0|1':{t:'compare',a:'kg5a',b:'w1',la:'Nog stijf',lb:'Vloeiend, in evenwicht',mid:'→',c:'#2a3444'},
+  'kgf_D|0|4':{t:'steps3',items:[['kg2d','Giotto'],['kg5a','Piero'],['kg7a','Rafaël']],foot:'Hoger kon de lat bijna niet'},
+  'kgf_E|0|0':{t:'tilt',k:'s4c2',label:'De vreemdste zaal'},
+  'kgf_E|0|1':{t:'compare',a:'kg7a',b:'s4c1',la:'Balans',lb:'Onrust',mid:'≠',c:'#3a3a2a'},
+  'kgf_E|0|4':{t:'tilt',k:'s4c1',label:'Raar? Expres!'},
+  'kgf_F|0|0':{t:'lights',k:'k9a',label:'Lichten uit: de barok'},
+  'kgf_F|0|1':{t:'compare',a:'s4c2',b:'s4c5',la:'Koel en vreemd',lb:'Echt en overweldigend',mid:'→',c:'#3a2a2a'},
+  'kgf_F|0|4':{t:'compare',a:'k9a',b:'gB',la:'Rome',lb:'Amsterdam',mid:'→',c:'#2a2420'},
+  'kgf_G|0|0':{t:'compare',a:'n3_12a',b:'s4d3',la:'Rococo',lb:'Classicisme',mid:'↔',c:'#4a3a4a'},
+  'kgf_G|0|1':{t:'tl',items:[['k9a','barok: drama'],['n3_12a','rococo: speels'],['s4d3','classicisme: streng']]},
+  'kgf_G|0|4':{t:'compare',a:'n3_11',b:'s4d3',la:'Speels',lb:'Streng',mid:'?',c:'#4a3a4a'},
+  'kgf_H|0|0':{t:'compare',a:'s4e1',b:'s4e5',la:'Romantiek',lb:'Realisme',mid:'↔',c:'#2a3444'},
+  'kgf_H|0|1':{t:'tl',items:[['s4d3','verstand'],['s4e1','gevoel'],['s4e5','waarheid']]},
+  'kgf_H|0|4':{t:'compare',a:'kh79',b:'s4e5',la:'Gevoel',lb:'Waarheid',mid:'?',c:'#2a3444'},
+  'kgf_I|0|0':{t:'window',k:'kh13',label:'Buiten schilderen, in het licht'},
+  'kgf_I|0|1':{t:'compare',a:'s4e5',b:'s4f2',la:'Zwaar en donker',lb:'Licht en vluchtig',mid:'→',c:'#3a4a5a'},
+  'kgf_I|0|4':{t:'squint',k:'s4f5',label:'Knijp je ogen samen'},
+  'kgf_J|0|0':{t:'row3',items:[['kh100','Matisse'],['kh24','Munch'],['hh2','Mondriaan']]},
+  'kgf_J|0|1':{t:'photo',k:'kh100',label:'De camera legt vast, de schilder mag vrij'},
+  'kgf_J|0|4':{t:'tl',items:[['kh64','goud'],['b1','details'],['gB','licht'],['hh2','blokjes']],label:'Van goud naar blokjes'},
+  'pre_ra0|0|0':{t:'talk',items:['rm_marseille','lou2','ra_eugenie'],label:'Hoe laat je zien dat je macht hebt?'},
+  'pre_ra0|0|1':{t:'insta',k:'lou2',label:'Kijk eens hoe groot ik ben'},
+  'pre_ra0|0|2':{t:'tl',items:[['rm_marseille','goden'],['ra_oranjez','hoven'],['ra_eugenie','vrouwen'],['rs_charpentier','nieuw geld']],label:'Drie eeuwen pracht'},
+  'pre_ra1|0|0':{t:'compare',a:'rm_marseille',b:'ra_amalia',la:'Rubens in Parijs',lb:'Amalia in Den Haag',mid:'→',c:'#3a2a1a'},
+  'pre_ra2|0|0':{t:'sunking',label:'Hij was de zon'},
+  'pre_ra2|0|1':{t:'row3',items:[['rv_jupiter','als Jupiter'],['rv_nocret','als Apollo'],['lou2','als de zon']]},
+  'pre_ra2|0|2':{t:'compare',a:'ra_w3',b:'lou2',la:'Willem III',lb:'Lodewijk XIV',mid:'⚔',c:'#3a2a1a'},
+  'pre_ra3|0|0':{t:'compare',a:'lou2',b:'ra_oopjen',la:'Pracht van het hof',lb:'Zwart, kant en parels',mid:'→',c:'#2a2420'},
+  'pre_ra4|0|0':{t:'compare',a:'ra_hortense',b:'rq_sisi',la:'Moeder',lb:'Modeicoon',mid:'of',c:'#4a2a3a'},
+  'pre_ra5|0|0':{t:'compare',a:'rv_largill',b:'rs_charpentier',la:'Toen: goden',lb:'Nu: een jurk van Worth',mid:'→',c:'#3a2a1a'},
+  'pre_ra6|0|0':{t:'gala',k:'rv_nocret',label:'Het galabal: terug bij de goden'},
+  'pre_rx0|0|0':{t:'compare',a:'lou2',b:'rx_fete',la:'Zware pracht',lb:'Roze, zijde en liefde',mid:'→',c:'#4a3a4a'},
+  'pre_rx4|0|0':{t:'gala',k:'p2c',label:'Een plafond vol goden'},
+  'pre_mj0|0|0':{t:'loupe',k:'ma1',label:'Elke parel vertelt iets'},
+  'pre_mj4|0|0':{t:'gala',k:'n3_B1',label:'Een prinsesje en haar hofdames'},
+  'pre_mb0|0|0':{t:'grid4',items:[['hm_linnen','Kasten'],['kh107','Tronen'],['kh106','Sofa’s'],['ra_bertin','Stoelen']]},
+  'pre_mb4|0|0':{t:'gala',k:'ra_oranjez',label:'Alles samen één kunstwerk'},
+  'kgf_v1|0|0':{t:'compare',a:'kg1b',b:'av_amiens',la:'Op doek',lb:'In steen',mid:'→',c:'#3a3a3a'},
+  'kgf_v1|0|1':{t:'arch',label:'Kijk eerst naar de boog'},
+  'kgf_v1|0|5':{t:'steps3',items:[['av_laach','Romaans'],['av_amiens','Gotiek'],['av_koln','Meesterproef']],foot:'Kijk eerst naar de boog'},
+  'kgf_v2|0|0':{t:'compare',a:'av_amiens',b:'av_duomo',la:'Omhoog naar de hemel',lb:'Terug naar Rome',mid:'→',c:'#3a3a3a'},
+  'kgf_v2|0|1':{t:'arch',kind:'round',label:'De rondboog komt terug'},
+  'kgf_v2|0|4':{t:'compare',a:'av_amiens',b:'av_temp',la:'Gotiek',lb:'Rust, maat en getal',mid:'≠',c:'#3a3a3a'},
+  'kgf_v3|0|0':{t:'lights',k:'bq_gesu',label:'Bouwkunst als theater'},
+  'kgf_v3|0|4':{t:'row3',items:[['bq_carlino','Barok'],['bq_versailles','Classicisme'],['bq_wies','Rococo']]},
+  'kgf_v4|0|0':{t:'row3',items:[['nq_crys2','Machines'],['nq_rijks','Musea'],['nq_eiffel','IJzer']]},
+  'kgf_v4|0|1':{t:'compare',a:'nq_panth',b:'nq_parl',la:'Kostuum: Grieks',lb:'Kostuum: gotisch',mid:'+',c:'#3a3a3a'},
+  'kgf_v4|0|5':{t:'qmark',k:'nq_rijks',label:'Echt of nagemaakt?'},
+  'kgf_v5|0|0':{t:'vanish',items:['nq_parl','nq_rijks','nq_panth'],after:'mq_schr',afterLabel:'Iets nieuws'},
+  'kgf_v5|0|4':{t:'compare',a:'mq_schip',b:'mq_bilb',la:'Baksteen',lb:'Titanium',mid:'→',c:'#3a3a3a'},
+  'intro_symb1|0|0':{t:'talk',fig:'laura',items:['b1','dy7','zp4'],label:'Zien wat anderen missen'},
+  'intro_symb1|0|2':{t:'loupe',k:'b1',label:'Waarom dat hondje?'},
+  'intro_symb1|0|4':{t:'loupe',k:'dy7',label:'Twee ogen: dat is Lucia'},
+  'intro_symb1|0|6':{t:'loupe',k:'zp4',label:'Jan Steen, als een echte kenner'},
+  'intro_symb1|0|7':{t:'door',k:'b1',label:'Kom, we beginnen!'},
+  'open_laura|0|0':{t:'talk',fig:'laura',items:['b1','dy7','zp4'],label:'Welkom in mijn museum'},
+  'open_laura|0|2':{t:'loupe',k:'dy7',label:'Twee ogen: Lucia'},
+  'open_laura|0|3':{t:'qmark',k:'zp4',label:'Eerst lachen, dan de les'},
+  'open_laura|0|4':{t:'daily',items:['b1','dy7','zp4'],label:'Elke dag een paar minuten'},
+  'open_laura|0|5':{t:'door',k:'b2',label:'Verder waar je gebleven was'}
+ };
+ window.CX_CFG=window.CX_CFG||{}; Object.assign(CX_CFG,C);
+ function ap(){ try{ PRE_LIST.forEach(S=>(S.chapters||[]).forEach((Ch,c)=>Ch.beats.forEach((b,i)=>{ const k=S.id+'|'+c+'|'+i; if(C[k]&&!b.q) b.anim='cx:'+k; }))); }catch(e){} }
+ ap(); setTimeout(ap,1500); addEventListener('load',()=>setTimeout(ap,1400));
+}catch(e){ console.warn('cx7',e); } })();
+</script>
+<script>
+/* Laura 29-12: maatwerk-animaties: schilderijen uit losse bundels laden en daarna invullen */
+(function(){ try{
+ const fill=()=>{ try{ document.querySelectorAll('.an image').forEach(im=>{ const h=im.getAttribute('href')||''; const m=/^data:image\/gif[^#]*#(.+)$/.exec(h); if(m){ const u=P(m[1]); if(u&&!/^data:image\/gif/.test(u)) im.setAttribute('href',u); } }); }catch(e){} };
+ const _b=window.bundleLoaded; window.bundleLoaded=function(){ const r=_b&&_b.apply(this,arguments); setTimeout(fill,50); return r; };
+ const pre=id=>{ try{ Object.keys(window.CX_CFG||{}).forEach(key=>{ if(key.split('|')[0]!==id) return; const o=CX_CFG[key]; [o.k,o.a,o.b,o.after].concat((o.items||[]).map(it=>Array.isArray(it)?it[0]:it)).forEach(k=>{ if(k&&typeof k==='string'&&!(window.STIMG&&STIMG[k])) try{ P(k.replace(/^P:/,'')); }catch(e){} }); }); }catch(e){} };
+ const _p=storyPlay; storyPlay=function(id){ pre(id); return _p.apply(this,arguments); }; window.storyPlay=storyPlay;
+ setInterval(()=>{ if(st&&st.view==='story') fill(); },1500);
+}catch(e){ console.warn('cxfix',e); } })();
+</script>
 </body>
 
 
