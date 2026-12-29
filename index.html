@@ -5805,7 +5805,7 @@ let NAPSRC=null;
 function napSpeak(k){ try{ if(NAPSRC){ NAPSRC.onended=null; NAPSRC.stop(); } }catch(e){} NAPSRC=null; if(!vxOn()||!auInit()||!window.NAPVOX||!NAPVOX[k]) return;
   const bin=atob(NAPVOX[k]), arr=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
   AU.ctx.decodeAudioData(arr.buffer,buf=>{ const s=AU.ctx.createBufferSource(); s.buffer=buf; s.connect(AU.ctx.destination); musDuck(true); s.onended=()=>{ if(NAPSRC===s){ NAPSRC=null; musDuck(false); } }; NAPSRC=s; s.start(); },()=>{}); }
-var VOXV='20261229b';
+var VOXV='20261229c';
 function napLoad(){ if(window.NAPVOX||window._napL) return; window._napL=1; const s=document.createElement('script'); s.src='vox/napoleon.js?v='+VOXV; s.async=true; s.onerror=()=>{window._napL=0;}; document.head.appendChild(s); }
 const NAPL={
  n1:'<b>Bonjour, lieve testers!</b> Ik ben Napoleon Bonaparte. Laura heeft mij gevraagd of ik leuk nieuws met jullie wilde delen.',
@@ -20654,7 +20654,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212775';
+const BUILD='202612212790';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -25580,6 +25580,18 @@ try{ (function(){ const H={
 @keyframes hgGrow{0%,55%{transform:scaleY(0)}80%,100%{transform:scaleY(1)}}
 @keyframes hgBloom{0%,75%{transform:scale(0)}95%,100%{transform:scale(1)}}
 @keyframes hgFlag{0%,100%{transform:skewY(0)}50%{transform:skewY(4deg)}}
+@keyframes hgPop{0%{transform:scale(0)}40%{transform:scale(1.4)}60%{transform:scale(.9)}80%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes hgRingK{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(2.2)}}
+@keyframes hgFightL{0%,100%{transform:translateX(0)}50%{transform:translateX(16px) rotate(4deg)}}
+@keyframes hgFightR{0%,100%{transform:translateX(0)}50%{transform:translateX(-16px) rotate(-4deg)}}
+@keyframes hgWill{0%,55%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.1)}80%,100%{opacity:1;transform:scale(1)}}
+.hg-pop{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:hgPop .7s ease-out forwards}
+.hg-ring{transform-box:fill-box;transform-origin:center;opacity:0;animation:hgRingK 1.6s ease-out 3}
+.hg-lbl{opacity:0;animation:hgFade .5s forwards}
+.hg-fight{transform-box:fill-box;transform-origin:center bottom;animation:hgFightL .9s ease-in-out infinite}.hg-fight.r{animation-name:hgFightR}
+.hg-will{transform-box:fill-box;transform-origin:center;opacity:0;animation:hgWill 9s ease-out forwards}
+@keyframes hgArt{0%{opacity:0;transform:translateY(16px) scale(.8)}100%{opacity:1;transform:none}}
+.hg-art{transform-box:fill-box;transform-origin:center;opacity:0;animation:hgArt .8s ease-out forwards}
 .hg-tide{animation:hgTide 4s ease-in-out infinite}.hg-wave{animation:hgWave 3s linear infinite}
 .hg-sail{transform-box:fill-box;transform-origin:center;animation:hgSpin 6s linear infinite}
 .hg-cl{animation:hgCloud 26s linear infinite}.hg-cl.b{animation-duration:38s;animation-delay:-14s}
@@ -25610,22 +25622,26 @@ try{ (function(){ const H={
    <rect x="245" y="330" width="155" height="170" fill="#7da050"/><path d="M245 360 H400 M245 395 H400 M245 430 H400" stroke="#5f8238" stroke-width="2"/><path d="M262 330 V500 M318 330 V500 M372 330 V500" stroke="#4d7fa3" stroke-width="3" opacity=".7"/>
    ${mill(330,330,1.15)}
    <path d="M0 236 H400" stroke="#1f3a52" stroke-width="2" stroke-dasharray="7 6" class="hg-f1"/><text x="300" y="228" class="tg hg-f1">zeeniveau</text>
-   <text x="18" y="300" class="tw hg-f2">de zee</text><text x="186" y="222" class="tg hg-f2">dijk</text><text x="262" y="480" class="tw hg-f3">polder</text></svg>`,
-  hg_opstand:`<svg ${V}><rect width="400" height="500" fill="#d9c9a3"/><rect y="360" width="400" height="140" fill="#8a7048"/>
-   <path d="M50 360 V150" stroke="#4a3520" stroke-width="5"/><g transform="translate(52 154)"><g class="hg-flag"><rect width="100" height="66" fill="#f4eee0"/><path d="M8 8 L92 58 M92 8 L8 58" stroke="#b5241c" stroke-width="9" stroke-linecap="round"/></g></g>
-   <text x="30" y="395" class="tw">Spanje</text>
-   <path d="M250 360 V150" stroke="#4a3520" stroke-width="5"/><g class="hg-rise"><g transform="translate(252 154)"><g class="hg-flag"><rect width="100" height="22" fill="#e07a1f"/><rect y="22" width="100" height="22" fill="#fff"/><rect y="44" width="100" height="22" fill="#2b4f8a"/></g></g></g>
-   <text x="250" y="395" class="tw">Oranje</text>
-   <circle cx="200" cy="335" r="18" fill="#cfc6b6" class="hg-puff"/><circle cx="160" cy="340" r="14" fill="#cfc6b6" class="hg-puff d2"/><circle cx="240" cy="340" r="15" fill="#cfc6b6" class="hg-puff d3"/>
-   <rect x="130" y="250" width="140" height="48" rx="8" fill="#2a1f18" opacity=".85"/><svg x="130" y="250" width="140" height="48" viewBox="0 0 140 48"><g class="hg-years">${['1568','1584','1600','1621','1648'].map((y,i)=>`<text x="70" y="${34+i*40}" text-anchor="middle" style="font:700 30px Georgia,serif;fill:#f2d58a">${y}</text>`).join('')}</g></svg>
-   <text x="200" y="460" text-anchor="middle" class="tw">Tachtig jaar vechten voor vrijheid</text></svg>`,
+   <text x="18" y="300" class="tw hg-f2">de zee</text><text x="186" y="222" class="tg hg-f2">dijk</text><text x="262" y="480" class="tw hg-f3">polder</text>${[['l3','luchten'],['hd2b','rivieren'],['hd2','schepen'],['l4a','stormen']].map(([k,l],i)=>`<g transform="translate(${14+i*96} 140)"><g class="hg-art" style="animation-delay:${7+i*1.1}s"><rect x="-3" y="-3" width="94" height="72" fill="#c9a24e"/><image href="${P(k)}" width="88" height="66" preserveAspectRatio="xMidYMid slice"/><rect y="70" width="88" height="18" rx="4" fill="#2a1f18" opacity=".85"/><text x="44" y="83" text-anchor="middle" style="font:700 11px system-ui;fill:#f2d58a">${l}</text></g></g>`).join('')}</svg>`,
+  hg_opstand:(()=>{ const T=[['Heiligerlee',300,175,'1568',0,1],['Den Briel',160,318,'1572',1.3],['Haarlem',188,250,'1573',2.6],['Alkmaar',190,205,'1573',3.6],['Leiden',182,287,'1574',4.6],['Antwerpen',205,415,'1585',6],['Breda',238,388,'1625',7.2]];
+   const burst=(x,y,d)=>`<g transform="translate(${x} ${y})"><g class="hg-pop" style="animation-delay:${d}s">${[...Array(8)].map((_,k)=>`<path d="M0 0 L3 -14 L-3 -14Z" fill="#e8501c" transform="rotate(${k*45})"/>`).join('')}<circle r="6" fill="#ffd34d"/></g><circle r="14" fill="none" stroke="#e8501c" stroke-width="2" class="hg-ring" style="animation-delay:${d+.3}s"/></g>`;
+   const sold=(c,flip,d)=>`<g class="hg-fight${flip?' r':''}" style="animation-delay:${d}s"><g transform="scale(${flip?-1:1} 1)"><circle cx="0" cy="-34" r="6" fill="#e9c9a0"/><path d="M-6 -40 h12 l-2 -6 h-8z" fill="#555"/><path d="M-7 -27 h14 l2 22 h-18z" fill="${c}"/><path d="M-5 -5 l-3 16 M5 -5 l3 16" stroke="#3a2a1a" stroke-width="3"/><path d="M6 -22 L34 -40" stroke="#b9b9b9" stroke-width="3"/></g></g>`;
+   return `<svg ${V}><rect width="400" height="500" fill="#e6d8b4"/><path d="M0 0 H400 V500 H0Z" fill="#9db6c4"/>
+   <path d="M150 128 L205 108 L262 118 L305 140 L328 182 L336 232 L322 282 L304 330 L296 380 L258 424 L198 440 L156 418 L138 372 L150 330 L168 300 L156 262 L172 222 L162 182Z" fill="#d9c58f" stroke="#7a6438" stroke-width="2.5"/>
+   <path d="M200 175 Q225 160 245 180 Q250 210 228 222 Q205 215 200 195Z" fill="#9db6c4"/>
+   ${T.map(([n,x,y,yr,d,L])=>`${burst(x,y,d)}<text x="${L?x-10:x+10}" y="${y-12}" text-anchor="${L?'end':'start'}" class="tg hg-lbl" style="font-size:12px;animation-delay:${d}s">${n} ${yr}</text>`).join('')}
+   <g transform="translate(72 300)"><g class="hg-will"><circle r="54" fill="#e07a1f"/><clipPath id="hgwc"><circle r="48"/></clipPath><image href="${P('hb5')}" x="-60" y="-52" width="120" height="150" preserveAspectRatio="xMidYMin slice" clip-path="url(#hgwc)"/><rect x="-62" y="52" width="124" height="22" rx="11" fill="#2a1f18"/><text y="68" text-anchor="middle" style="font:700 12px system-ui;fill:#f2d58a">Willem van Oranje</text></g></g>
+   <rect x="14" y="440" width="372" height="60" fill="#8a7048"/>
+   <g transform="translate(150 492)">${sold('#b5241c',0,0)}</g><g transform="translate(250 492)">${sold('#e07a1f',1,0)}</g>
+   <g transform="translate(60 492)">${sold('#b5241c',0,.5)}</g><g transform="translate(340 492)">${sold('#e07a1f',1,.5)}</g>
+   <rect x="16" y="132" width="92" height="36" rx="8" fill="#2a1f18" opacity=".88"/><svg x="16" y="132" width="92" height="36" viewBox="0 0 140 48"><g class="hg-years">${['1568','1572','1574','1585','1648'].map((y,i)=>`<text x="70" y="${36+i*40}" text-anchor="middle" style="font:700 32px Georgia,serif;fill:#f2d58a">${y}</text>`).join('')}</g></svg></svg>`; })(),
   hg_ramp:`<svg ${V}><rect width="400" height="500" fill="#a9b6c0"/><rect y="300" width="400" height="200" fill="#4f6a80"/>
    <text x="90" y="215" text-anchor="middle" style="font:700 44px Georgia,serif;fill:#5a1e14">1672</text>
    <g transform="translate(110 290)"><g class="hg-sink"><path d="M-50 0 L50 0 L38 22 L-38 22Z" fill="#5a3a1e"/><path d="M-4 0 V-70 M-34 0 V-48 M28 0 V-52" stroke="#3a2a1a" stroke-width="3"/><path d="M-4 -68 L30 -40 L-4 -32Z M-34 -46 L-10 -26 L-34 -20Z" fill="#e8dcc0"/><path d="M-4 -70 l14 4 l-14 4z" fill="#e07a1f"/></g></g>
    <g transform="translate(290 290)"><g class="hg-shrink">${[0,1,2,3,4,5,6,7].map(i=>`<ellipse cx="0" cy="${-i*9}" rx="28" ry="7" fill="#e2b340" stroke="#a9791c" stroke-width="1.5"/>`).join('')}</g></g>
    <text x="252" y="320" class="tw">schatkist</text>
    <g transform="translate(200 210)"><g class="hg-fall"><ellipse cx="0" cy="0" rx="44" ry="30" fill="#f4efe6"/><circle cx="-34" cy="18" r="16" fill="#f4efe6"/><circle cx="34" cy="18" r="16" fill="#f4efe6"/><circle cx="-36" cy="44" r="14" fill="#ece5d8"/><circle cx="36" cy="44" r="14" fill="#ece5d8"/><path d="M-20 -6 q20 -14 40 0" stroke="#d8cfbf" stroke-width="3" fill="none"/></g></g>
-   <text x="200" y="470" text-anchor="middle" class="tw hg-f3">De pruikentijd: kleiner, eleganter, Franser</text></svg>`,
+   ${[['he1',30,340,110,7],['he3',170,350,86,8.2],['he2',290,360,66,9.4]].map(([k,x,y,w,d])=>`<g transform="translate(${x} ${y})"><g class="hg-art" style="animation-delay:${d}s"><rect x="-3" y="-3" width="${w+6}" height="${w*.78+6}" fill="#c9a24e"/><image href="${P(k)}" width="${w}" height="${w*.78}" preserveAspectRatio="xMidYMid slice"/></g></g>`).join('')}<text x="200" y="470" text-anchor="middle" class="tw hg-f3">De pruikentijd: kleiner, eleganter, Franser</text></svg>`,
   hg_haag:`<svg ${V}><rect width="400" height="500" fill="#9aa3a8"/>
    <g class="hg-cl"><ellipse cx="60" cy="70" rx="70" ry="26" fill="#6f777c"/></g><g class="hg-cl b"><ellipse cx="200" cy="120" rx="90" ry="30" fill="#7d8589"/></g>
    ${[30,90,150,210,270,330,370].map((x,i)=>`<path class="hg-rain" style="animation-delay:-${(i*.17).toFixed(2)}s" d="M${x} 0 l-6 22" stroke="#d6dde0" stroke-width="2" opacity=".6"/>`).join('')}
@@ -25635,7 +25651,7 @@ try{ (function(){ const H={
    <g transform="translate(250 372)"><circle cy="-34" r="7" fill="#2a2420"/><path d="M-9 -26 L9 -26 L13 8 L-13 8Z" fill="#2a2420"/><path d="M10 -18 L30 -6" stroke="#2a2420" stroke-width="4"/><ellipse cx="34" cy="-4" rx="9" ry="6" fill="#6a5a44"/></g>
    <g transform="translate(345 500)"><path class="hg-grow" d="M0 0 V-140" stroke="#4f7a2a" stroke-width="7"/><path class="hg-grow" d="M0 -60 q-26 -6 -32 -26 q20 2 32 16" fill="#5f8f32"/>
     <g transform="translate(0 -146)"><g class="hg-bloom">${[...Array(14)].map((_,i)=>`<ellipse rx="7" ry="20" cy="-22" fill="#f2bf22" transform="rotate(${i*360/14})"/>`).join('')}<circle r="15" fill="#6b3f12"/></g></g></g>
-   <text x="20" y="470" class="tw hg-f1">Grijze luchten in Scheveningen</text></svg>`
+   ${[['hf3',16,150,112,1],['hf4',144,150,112,2.2],['e3_mauve',272,150,112,3.4]].map(([k,x,y,w,d])=>`<g transform="translate(${x} ${y})"><g class="hg-art" style="animation-delay:${d}s"><rect x="-3" y="-3" width="${w+6}" height="${w*.78+6}" fill="#c9a24e"/><image href="${P(k)}" width="${w}" height="${w*.78}" preserveAspectRatio="xMidYMid slice"/></g></g>`).join('')}<text x="20" y="470" class="tw hg-f1">Grijze luchten in Scheveningen</text></svg>`
  };
  const _a=animHTML; animHTML=function(k){ if(A[k]) return `<div class="an an-hg">${A[k]}</div>`; return _a.apply(this,arguments); }; window.animHTML=animHTML;
  function apply(){ try{ const S=PRE_LIST.find(s=>s.id==='pre_hg'); if(!S||S._an) return; const B=S.chapters[0].beats;
