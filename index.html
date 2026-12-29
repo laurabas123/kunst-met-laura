@@ -20654,7 +20654,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212715';
+const BUILD='202612212720';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -25477,7 +25477,10 @@ try{ (function(){ const H={
    D.e=String(D.e).replace(/<b>Zichtbaar:<\/b>[^<]*/,'<b>Zichtbaar:</b> een ketting van gouden brempeulen om de hals van de koning, en dezelfde peulen op de kragen van de engelen.'); D.zoomImg='pb3brem'; }
   const k='pb3|'+B.img; if(BIGPINS[k]){ delete BIGPINS[k][4]; delete BIGPINS[k][3]; }
   BIGPINS['pb3|pb3brem']={3:{x:37,y:33,l:'',sub:1}};
-  BIGPINS['pb3|n3_B2']={}; BIGPINS['n3_B2']={}; BIGPINS['pb3|dzC']=Object.assign(BIGPINS['pb3|dzC']||{},{3:[{x:35.5,y:44,l:''},{x:64.5,y:44,l:''}]});
+  BIGPINS['pb3|n3_B2']={}; BIGPINS['n3_B2']={}; if(BIGPINS['pb3|g1']) delete BIGPINS['pb3|g1'][0]; if(BIGPINS['g1']) delete BIGPINS['g1'][0];
+  try{ const D=TRACKS.pb3.rounds[3].big.details[0]; if(/Stap 1, beschrijven/.test(D.d)){
+   D.d='<b>Stap 1, beschrijven.</b> Kijk eerst alleen naar wat je ziet. Een vrouw in een donker jak met een bontrand staat bij het raam aan een tafel. In haar hand houdt ze een klein weegschaaltje. Op de tafel liggen parels, gouden kettingen en munten.';
+   D.e='<b>Zichtbaar:</b> een vrouw bij het raam, een weegschaaltje in haar hand, en parels, kettingen en munten op de tafel.<br><b>Lezing:</b> Bij stap 1 noem je alleen wat je ziet, zonder te oordelen. <i>Uit hebzucht</i> is al een oordeel, en <i>de handel bracht rijkdom</i> gaat over de tijd, niet over wat er op het doek staat. Wie goed kijkt, ziet nog iets: de schaaltjes van de weegschaal zijn leeg.<br><b>Zekerheid:</b> Zeker: dit is precies wat er te zien is.'; } }catch(e){} BIGPINS['pb3|dzC']=Object.assign(BIGPINS['pb3|dzC']||{},{3:[{x:35.5,y:44,l:''},{x:64.5,y:44,l:''}]});
  }catch(e){} }
  apply(); addEventListener('load',()=>setTimeout(apply,1200));
  const _b=big; big=function(){ let B=null,o=null; try{ if(st.t==='pb3'&&st.view!=='x'){ B=ROUNDS[st.r]&&ROUNDS[st.r].big; const D=B&&st.bigStep>=0&&B.details[st.bigStep]; if(D&&D.zoomImg){ o=B.img; B.img=D.zoomImg; } } }catch(e){}
