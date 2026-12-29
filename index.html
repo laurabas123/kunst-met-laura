@@ -20654,7 +20654,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212760';
+const BUILD='202612212765';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -25516,6 +25516,48 @@ try{ (function(){ const H={
  const _f=finalView; finalView=function(){ try{ if(st.t==='pb3'){ lab(); const F=(st.final||{}).pb3; if(F&&F.m&&!(F.qz&&F.qz.v3)&&!F.passed){ finalNew(); } } }catch(e){} return _f.apply(this,arguments); }; window.finalView=finalView;
  const _s=setTrack; setTrack=function(){ const r=_s.apply(this,arguments); lab(); return r; }; window.setTrack=setTrack;
 }catch(e){ console.warn('fin3',e); } })();
+</script>
+
+<script>
+/* Laura 29-12: deel 3 balans christelijk / andere thema's */
+(function(){ try{
+ try{ qfixApply(); Object.keys(QFIX).forEach(k=>{ if(/^pb3\|[0-3]\|q\|/.test(k)) delete QFIX[k]; }); }catch(e){}
+ const X=(z,l,k)=>`<b>Zichtbaar:</b> ${z}<br><b>Lezing:</b> ${l}<br><b>Zekerheid:</b> ${k}`, RV='<span class="pbtag rv">Opwarmen</span>';
+ const MET='Metropolitan Museum of Art, New York';
+ const W=(img,t,a,y,where,question,opts,e)=>({name:'Opwarmen',warmUp:1,also:[],in:{img,t,a,y,where:where||MET,s:''},question,opts,c:0,exp:RV+e});
+ const NEW={
+  venus:W('e3_venus','Venus en Adonis','Titiaan','jaren 1550',0,'Opwarmen uit deel 2: een naakte godin klampt zich vast aan een jager die met zijn honden wil vertrekken. Naast haar ligt Cupido te slapen. Wie is zij?',['Venus, de godin van de liefde','Diana, de godin van de jacht','Juno, de koningin van de goden'],X('een naakte vrouw die een jager tegenhoudt, honden, en een slapend jongetje met pijl en boog.','Het slapende jongetje is <b>Cupido</b>, de zoon van <b>Venus</b>. Zij smeekt haar geliefde Adonis niet te gaan jagen; hij gaat toch en wordt gedood door een everzwijn. Diana is wel een jageres, maar zij blijft kuis en heeft geen Cupido bij zich.','Heel zeker: het verhaal komt uit Ovidius’ Metamorfosen.')),
+  fur:W('e3_fur','Portret van een man in een bontmantel','Lombardische schilder','16e eeuw',0,'Opwarmen uit les 2: een rijke man in een zware bontmantel legt zijn hand op zijn borst en kijkt ons recht aan. Wat wil hij daarmee laten zien?',['Dat hij oprecht en betrouwbaar is, als bij een belofte','Dat hij het koud heeft in zijn dunne hemd','Dat hij verdriet heeft om een overleden vrouw'],X('een man met de hand plat op zijn borst en een brief in zijn andere hand.','De hand op de borst is het gebaar van een <b>eed of belofte</b>: kijk mij aan, ik meen het. Dat leerde je bij de edelman van El Greco. Bij rouw zie je eerder een gebogen hoofd of een hand voor het gezicht.','Vrij zeker: dit gebaar komt in veel portretten terug.')),
+  vanc:W('e3_vanc','Vanitas-stilleven','Edwaert Collier','1662',0,'Opwarmen uit deel 2: een schedel, een globe, een viool, een omgevallen beker en een open boek op een rommelige tafel. Wat is de boodschap?',['Alles op aarde is vergankelijk, ook kennis en plezier','Hier woonde een rijke geleerde die van muziek hield','Een oproep om meer te studeren en te reizen'],X('een schedel tussen boeken, muziekinstrumenten, een globe en kostbaarheden.','Dit is een <b>vanitas</b>: de schedel zegt dat alle mooie dingen, van muziek tot geleerdheid, met de dood verdwijnen. Dat leerde je in deel 2 bij de zeepbel en de schedel.','Heel zeker: een schedel tussen kostbaarheden is het vaste teken van de vanitas.')),
+  athene:W('kg7a','De school van Athene','Rafaël','1509–1511','Vaticaanse Musea, Rome','Opwarmen uit les 3: in een enorme zaal staan tientallen geleerden. Alle lijnen van de vloer en de bogen lopen naar de twee mannen in het midden. Wat vertelt Rafaël daarmee?',['Die twee zijn de belangrijksten: de filosofen Plato en Aristoteles','Die twee lopen net naar buiten, de anderen blijven achter','Die twee zijn de jongsten, die nog moeten leren'],X('een zaal vol figuren; in het midden, onder de verste boog, twee mannen naast elkaar.','Net als bij het Laatste Avondmaal trekt het <b>verdwijnpunt</b> je oog naar het belangrijkste: hier de filosofen <b>Plato</b> en <b>Aristoteles</b>. Plato wijst omhoog naar de ideeënwereld, Aristoteles houdt zijn hand boven de aarde.','Heel zeker: de twee middelste figuren zijn Plato en Aristoteles.'))
+ };
+ NEW.icarus={icon:null,name:'Klein in een hoekje',in:{img:'k15',t:'Landschap met de val van Icarus',a:'naar Pieter Bruegel de Oude',y:'ca. 1560',where:'Koninklijke Musea voor Schone Kunsten, Brussel',s:'Landscape with the Fall of Icarus'},
+  question:'Icarus vloog te dicht bij de zon en stort in zee. Bruegel schilderde zijn val piepklein: rechtsonder steken alleen zijn benen boven het water uit. Vooraan ploegt een boer rustig door. Wat zegt die plaatsing?',
+  opts:['De wereld gaat gewoon door: niemand let op zijn val','Icarus is ver weg, dus het perspectief maakt hem klein','Het schilderij gaat eigenlijk over de landbouw'],c:0,
+  exp:'<span class="pbtag">③ Plaats en grootte</span>'+X('een groot landschap met een boer, een herder en een schip; rechtsonder twee benen in het water.','Je leerde: wie groot en centraal staat, is belangrijk. Bruegel draait dat om. De hoofdpersoon van de mythe zit klein in een hoekje, de gewone mensen staan groot vooraan. Zo zegt hij: hoogmoed komt voor de val, en de wereld werkt gewoon door. Er ging een Nederlands spreekwoord rond: geen ploeg staat stil om een mens die sterft.','Gangbaar: dit is de bekendste lezing. Het origineel is mogelijk een vroege kopie naar Bruegel.'),also:[]};
+ function perm(r,ord){ const R=TRACKS.pb3.rounds[r]; const old=R.q.slice(); if(ord.every((o,i)=>old[o]===R.q[i])&&ord.some((o,i)=>o!==i)&&R._perm) return; R.q=ord.map(o=>old[o]); R._perm=1;
+  try{ const F=fmtP('pb3',r); if(F&&F.q){ const fq=F.q.slice(); F.q=ord.map(o=>fq[o]); if(F.qtap){ const qt=Object.assign({},F.qtap); F.qtap={}; ord.forEach((o,i)=>{ if(qt[o]) F.qtap[i]=qt[o]; }); } } }catch(e){}
+  const P=R.q.find(q=>q.pairIds); if(P){ ['pairL','pairR'].forEach(f=>{ if(!P[f]) return; const m=Object.assign({},P[f]); P[f]={}; ord.forEach((o,i)=>{ if(m[o]!==undefined) P[f][i]=m[o]; }); }); }
+  for(let i=0;i<ord.length;i++){ try{ delete TFS['pb3|q|'+r+'|'+i]; }catch(e){} } }
+ function put(r,img,obj){ const R=TRACKS.pb3.rounds[r]; const i=R.q.findIndex(q=>q&&q.in&&q.in.img===img&&!q.pairIds); if(i<0) return -1; R.q[i]=JSON.parse(JSON.stringify(obj)); try{ const F=fmtP('pb3',r); if(F&&F.q) F.q[i]='abc'; if(F&&F.qtap) delete F.qtap[i]; delete TFS['pb3|q|'+r+'|'+i]; }catch(e){} return i; }
+ function apply(){ try{ const T=TRACKS.pb3; if(!T) return;
+  try{ const q=T.rounds[0].q.find(x=>x&&x.in&&x.in.img==='e3'); if(q){ q.question='Opwarmen uit deel 2: een vrouw geeft zich over aan een donkere wolk; in de wolk zie je vaag een gezicht en een hand. Welke god vermomde zich zo om vrouwen te verleiden?'; if(!q._o){ q.opts=['Zeus','Apollo','Poseidon']; q.c=0; q._o=1; } } }catch(e){}
+  /* L2: begin niet-christelijk, christelijk naar het eind */
+  put(1,'kg1e',NEW.venus);
+  if(!T.rounds[1]._perm){ const R=T.rounds[1]; const im=R.q.map(q=>q.in&&q.in.img); const ix=k=>im.indexOf(k); const a=[ix('e3_venus'),ix('kg1a'),ix('dz16'),ix('dy10'),ix('dz14'),ix('jj1')]; if(a.every(x=>x>=0)){ const rest=R.q.map((_,i)=>i).filter(i=>!a.includes(i)); perm(1,a.concat(rest)); } }
+  /* L3: twee niet-christelijke opwarmers, dan christelijk, dan een ander thema */
+  put(2,'jm5',NEW.fur); put(2,'s4a3',NEW.vanc);
+  const si=put(2,'kg4c',NEW.icarus); if(si>=0){ const P=T.rounds[2].q.find(q=>q.pairIds); if(P){ P.pairL[si]='Klein in een hoekje'; P.pairR[si]='De wereld gaat gewoon door'; } }
+  /* L4: hooguit één christelijke opwarmer; christelijke werken achteraan */
+  put(3,'k3',NEW.athene);
+  if(!T.rounds[3]._perm){ const R=T.rounds[3]; const im=R.q.map(q=>q.in&&q.in.img); const ix=k=>im.indexOf(k); const a=[ix('kg7a'),ix('kg2d'),ix('n3_8'),ix('mb5'),ix('jm2'),ix('pb3den')]; if(a.every(x=>x>=0)){ const rest=R.q.map((_,i)=>i).filter(i=>!a.includes(i)); perm(3,a.concat(rest)); } }
+  try{ const hh=x=>{ let v=2166136261; for(const ch of x){ v^=ch.charCodeAt(0); v=Math.imul(v,16777619); } return v>>>0; };
+   [[1,'e3_venus'],[2,'e3_fur'],[2,'e3_vanc'],[2,'k15'],[3,'kg7a'],[0,'e3']].forEach(([r,k])=>{ const q=T.rounds[r].q.find(x=>x&&x.in&&x.in.img===k&&!x.pairIds); if(!q||q._sh) return; const g=q.opts[q.c]; q.opts=q.opts.slice().sort((a,b)=>hh(k+'|'+a)-hh(k+'|'+b)); q.c=q.opts.indexOf(g); q._sh=1; }); }catch(e){}
+  try{ FMT_SEQ_RESET(); }catch(e){}
+ }catch(e){ console.warn('bal3',e); } }
+ apply(); addEventListener('load',()=>setTimeout(apply,1400));
+ const _s=setTrack; setTrack=function(){ const r=_s.apply(this,arguments); apply(); return r; }; window.setTrack=setTrack;
+}catch(e){ console.warn('bal3 init',e); } })();
 </script>
 
 </body>
