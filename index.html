@@ -7722,7 +7722,7 @@ function storyIntro(){ const S=storyById(STQ.id), C=S.chapters[STQ.c]; const fir
 function storyStart(){ if(!STQ) return; auResume(); STQ.intro=false; STQ.b=0; storyView(); }
 function storyNext(){ if(!STQ) return; auResume(); const S=storyById(STQ.id), beats=S.chapters[STQ.c].beats, x=beats[STQ.b];
   if(x&&x.q&&STQ.ans[STQ.b]===undefined) return;
-  if(STQ.b<beats.length-1){ STQ.b++; storyView(); } else storyChapterDone(); }
+  if(STQ.b<beats.length-1){ STQ.b++; storyView(); } else if(S.pre){ const pr=S.pre, ls=S.les||0; storyChapterDone(); try{ auLeave(); }catch(e){} lessonGo(pr,ls); } else storyChapterDone(); }
 function storyBack(){ if(STQ&&STQ.b>0){ STQ.b--; storyView(true); } }
 function storyYN(j){ const x=storyById(STQ.id).chapters[STQ.c].beats[STQ.b]; if(STQ.ans[STQ.b]!==undefined) return; STQ.ans[STQ.b]=j; speak(STQ.id,j?x.na:x.ya); storyView(true); }
 /* vaste, maar per vraag andere volgorde van de antwoorden */
@@ -8143,7 +8143,7 @@ function storyView(still){ const S=storyById(STQ.id), C=S.chapters[STQ.c], beats
       ${crowdHTML(cur.crowd,cur.crowdN,crowdNew)}<div class="props">${propsHTML(cur.props)}</div>${actors}${leaving}${thr}${x.anim?(!still?(STQ._at=performance.now(),animHTML(x.anim)):(/^cara_/.test(x.anim)&&STQ._at?animHTML(x.anim).replace('class="an ','style="--el:-'+((performance.now()-STQ._at)/1000).toFixed(2)+'s" class="an '):'')):''}</div>
       <div class="weather">${weatherHTML(cur.weather)}</div>${x.key?(KF_STILL=!!still,keyFlyHTML(x.key)):''}${bubble}${over}${x.y&&!x.n?`<span class="sy sy-c">${x.y}</span>`:''}</div>
     ${panel}
-    <div class="s-ctrl"><button class="btn" ${STQ.b?'':'disabled'} onclick="storyBack()">‹</button><button class="btn primary big" ${canNext?'':'disabled'} onclick="storyNext()">${STQ.b===beats.length-1?'Einde hoofdstuk ✓':'Verder ›'}</button></div>
+    <div class="s-ctrl"><button class="btn" ${STQ.b?'':'disabled'} onclick="storyBack()">‹</button><button class="btn primary big" ${canNext?'':'disabled'} onclick="storyNext()">${STQ.b===beats.length-1?(storyById(STQ.id).pre?'Start de cursus →':'Einde hoofdstuk ✓'):'Verder ›'}</button></div>
     <div class="s-prog"><i style="width:${Math.round((STQ.b+1)/beats.length*100)}%"></i></div><div class="mus-now muted small center">${(()=>{const t=TRACKS_MUS[musTrackFor(STQ.id,cur.mood)];return t&&auOn()?'♪ '+t.t+' — '+t.c:'';})()}</div></div>`);
   if(x.art) storyEnsure(); if(!still) kfArm(); }
 const GTREE=[[['Gaia','Terra',1],['⚭'],['Uranus','Caelus',1]],[['Kronos','Saturnus',2],['⚭'],['Rhea','Ops',2],['|'],['Aphrodite','Venus',6,'uit het zeeschuim, uit het zaad van Uranus']],[['Hestia','Vesta',3],['Demeter','Ceres',3],['Hades','Pluto',3],['Poseidon','Neptunus',3],['Hera','Juno',3,'',1],['⚭',4],['Zeus','Jupiter',3,'',1]],[['Athena','Minerva',5],['Apollo','Apollo',5],['Artemis','Diana',5],['Ares','Mars',5],['Hephaistos','Vulcanus',5],['Hermes','Mercurius',5],['Dionysos','Bacchus',5]]];
@@ -20654,7 +20654,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212840';
+const BUILD='202612212845';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
