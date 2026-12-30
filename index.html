@@ -20654,7 +20654,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612213290';
+const BUILD='202612213300';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -27388,7 +27388,7 @@ ${say('Vier lichtjes die bewegen!',250,196,1.6,3.6)}${chip('Padua, januari 1610'
  window.rfApply=ap; ap(); [800,2500,5000].forEach(t=>setTimeout(ap,t)); addEventListener('load',()=>setTimeout(ap,1500));
 }catch(e){ console.warn('rf',e); } })();
 </script>
-<script src="img/rf/credits.js?v=4"></script>
+<script src="img/rf/credits.js?v=5"></script>
 <script>
 /* Laura 30-12: vragen die door de beat ervoor werden verklapt, vervangen (alle verhalen) */
 (function(){ try{ const R=[["cara", 4, 10, "Hoe noemen we de schilders", "Honthorst schilderde zoveel nachtscènes bij kaarslicht dat de Italianen hem een bijnaam gaven. Welke?", ["Gherardo delle Notti, Gerard van de nachten", "Il Fiammingo, de Vlaming uit het noorden", "Lo Spagnoletto, het kleine Spanjaardje"], 0, "In Rome heette Gerard van Honthorst <b>Gherardo delle Notti</b>: hij werd beroemd om scènes die alleen door een kaars of fakkel verlicht worden. Il Fiammingo en Lo Spagnoletto waren bijnamen van andere schilders."], ["vincent", 0, 8, "Hoeveel geld stuurde Theo", "Vincent schreef zijn broer bijna zijn hele leven brieven. Hoeveel daarvan zijn bewaard gebleven?", ["Ruim 650 brieven aan Theo", "Ongeveer 30 brieven aan Theo", "Meer dan 5.000 brieven aan Theo"], 0, "Er zijn ruim <b>650 brieven</b> van Vincent aan Theo bewaard, vaak met schetsjes erin. Ze vertellen bijna dag voor dag hoe hij werkte en dacht."], ["vincent", 1, 3, "goedkope prenten", "Wat nam Vincent over uit die Japanse prenten?", ["Vlakke heldere kleuren en sterke omtreklijnen", "Donkere tonen en zachte, wazige schaduwen", "Gouden achtergronden zoals op oude iconen"], 0, "Japanse houtsneden hebben <b>vlakke kleurvlakken</b>, stevige contouren en gedurfde uitsneden. Vincent schilderde ze zelfs na, en zijn kleuren werden daarna veel feller."], ["zeus", 3, 2, "Welk werelddeel draagt", "Kijk boven Europa. Welke kleine figuren vliegen daar, als teken waar dit verhaal om draait?", ["Amortjes, kleine liefdesgoden", "Engelen met bazuinen", "Witte duiven van de vrede"], 0, "<b>Zichtbaar:</b> kleine vliegende jongetjes boven de zee.<br><b>Lezing:</b> amortjes (putti) zeggen: dit gaat over liefde en begeerte.<br><b>Zekerheid:</b> groot: ze horen vast bij liefdesscènes uit de mythologie."], ["zeus", 3, 6, "Wat maakt de Ganymedes", "Kijk goed naar de hand van de kleine Ganymedes. Wat houdt hij nog vast?", ["Een trosje kersen", "Een herdersstaf", "Een gouden beker"], 0, "<b>Zichtbaar:</b> in zijn knuistje zit een trosje kersen.<br><b>Lezing:</b> Rembrandt maakt er een gewoon, bang kind van, dat nog zijn snoepje vasthoudt.<br><b>Zekerheid:</b> groot: de kersen zijn goed te zien."], ["zeus", 4, 2, "Van welk materiaal maakte Phidias", "Phidias maakte ook het grote godenbeeld in het Parthenon in Athene. Van welke godin?", ["Athena", "Hera", "Artemis"], 0, "In het Parthenon stond Phidias’ reusachtige <b>Athena Parthenos</b>, ook van ivoor en goud. Het Parthenon was haar tempel."], ["zeus", 4, 6, "Aan welke drie tekens", "En zijn vrouw Hera? Aan welk dier herken je haar?", ["De pauw", "De uil", "De hinde"], 0, "De <b>pauw</b> hoort bij Hera (Juno). De uil hoort bij Athena, de hinde bij Artemis."], ["artemisia", 0, 5, "Wat is er anders aan Artemisia", "Wie waren de twee ‘ouderlingen’ in dit Bijbelverhaal?", ["Twee gerespecteerde rechters van de stad", "Twee priesters uit de tempel van Jeruzalem", "Twee broers van de man van Susanna"], 0, "In het boek Daniël zijn de ouderlingen <b>twee rechters</b>. Als Susanna weigert, beschuldigen ze haar valselijk. De jonge Daniël ontmaskert hen."], ["leyster", 2, 2, "bordeeltjes", "Hoe heet dit schilderij van Judith Leyster tegenwoordig?", ["Het aanzoek", "De koppelaarster", "Het gebed"], 0, "In het Mauritshuis heet het <b>Het aanzoek</b>. De koppelaarster is een ander soort tafereel, met een oude vrouw die bemiddelt."]]; const ap=()=>{ R.forEach(([sid,c,i,m,q,o,cc,e])=>{ try{ const S=STORIES.find(s=>s.id===sid); const b=S&&S.chapters[c].beats[i]; if(b&&b.q&&b.q.indexOf(m)>=0){ const r=(c+i)%o.length; const oo=o.slice(r).concat(o.slice(0,r)); b.q=q; b.o=oo; b.c=oo.indexOf(o[cc]); b.e=e; } }catch(x){} }); }; ap(); [1500,3200].forEach(t=>setTimeout(ap,t)); }catch(e){} })();
@@ -27592,6 +27592,81 @@ ${fig(Object.assign(S('cornelia')||HEN,{name:'Cornelia',emo:'sad'}),300,248,150,
  const ap=()=>{ try{ if(window.__ANIM0) Object.assign(__ANIM0,MAP); const St=STORIES.find(s=>s.id==='rem'); for(const k in MAP){ const [,c,b]=k.split('|'); const B=St.chapters[+c].beats[+b]; if(B&&!B.q&&!B.art){ B.anim=MAP[k]; delete B.cam; delete B.crowd; } } }catch(e){} };
  ap(); [1000,2500,4000].forEach(t=>setTimeout(ap,t)); addEventListener('load',()=>{ setTimeout(ap,2000); setTimeout(ap,4500); });
 }catch(e){ console.warn('cx13',e); } })();
+</script>
+<script>
+/* Laura 30-12: Rubens volgens de criteria: echte achtergronden (Met / Library of Congress), mensen in beeld, er gebeurt iets */
+(function(){ try{ const L=window.__L2; if(!L) return; const {fig,chip,say,src,bg,DEF,V,S}=L;
+ window.__LDIM=Object.assign(window.__LDIM||{},{u_col:[1600,495],u_white:[1600,828],u_titian:[672,1167],u_rhuis:[1600,819],u_mantua:[1024,699],u_lux:[1024,761],u_antw:[492,711],'rb:storm':[1400,903]});
+ try{ const st=document.createElement('style'); st.textContent=`@keyframes u4Rain{from{transform:translateY(-40px)}to{transform:translateY(40px)}}@keyframes u4Roll{from{transform:translateX(-60px)}to{transform:translateX(30px)}}@keyframes u4Sword{0%,30%{transform:rotate(-70deg)}60%,100%{transform:rotate(0)}}@keyframes u4Quill{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}@keyframes u4Seal{0%,50%{transform:scale(0)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+.u4-rain{animation:u4Rain .5s linear infinite}.u4-roll{animation:u4Roll 6s ease-out both}.u4-sword{transform-box:fill-box;transform-origin:0 100%;animation:u4Sword 2.4s ease-out .8s both}.u4-quill{transform-box:fill-box;transform-origin:0 100%;animation:u4Quill .6s ease-in-out infinite}.u4-seal{transform-box:fill-box;transform-origin:50% 50%;animation:u4Seal 2s ease-out 1.4s both}`; document.head.appendChild(st); }catch(e){}
+ const frame=(k,x,y,w,h,cls,d)=>`<g transform="translate(${x} ${y})"><g class="${cls||'c9-in'}" style="animation-delay:${d||0}s"><rect x="-5" y="-5" width="${w+10}" height="${h+10}" fill="#6a4a1e"/><image href="${src(k)}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/></g></g>`;
+ const RUB=S('rubens'); const RUBY=Object.assign(S('leoyoung'),{name:'Peter Paul (13 jaar)',hair:'#8a5a2a',coat:'#5a1a3a',coatSh:'#3a1028'});
+ const JAN=Object.assign(S('verrocchio'),{name:'vader Jan',hat:'cap',hatC:'#1a1a1a',coat:'#1a1a1a',coatSh:'#0a0a0a',hair:'#5a4a3a'});
+ const MAR=Object.assign(S('isabella'),{name:'moeder Maria',coat:'#3a2a2a',coatSh:'#2a1a1a',hair:'#5a3a1e'});
+ const GRAVIN=Object.assign(S('aartshertogin'),{name:'gravin',coat:'#5a1a3a',coatSh:'#3a1028'});
+ const GONZ=Object.assign(S('charles'),{name:'Vincenzo Gonzaga',coat:'#8a1a1e',coatSh:'#5a1216'});
+ const MDM=Object.assign(S('catharina'),{name:'Maria de’ Medici'});
+ const READ=Object.assign(S('leoyoung'),{name:'voorlezer',coat:'#2a2a3a',coatSh:'#1a1a2a',hair:'#3a2a1a'});
+ const GUEST=c=>Object.assign(S('huygens'),{name:'gast',coat:c,coatSh:'#1a1a1a'});
+ const T={
+  birth:()=>`<rect width="400" height="500" fill="#1a1410"/>
+<g style="animation:c9Out .6s 2.4s forwards"><rect width="400" height="500" fill="#efe4c8"/><text x="200" y="150" text-anchor="middle" style="font:700 18px Georgia,serif;fill:#6b4a1e">Tijdlijn</text><path d="M40 250 H360" stroke="#6b4a1e" stroke-width="4"/>${[['1550',40],['1575',200],['1600',360]].map(([t,x])=>`<path d="M${x} 240 v20" stroke="#6b4a1e" stroke-width="3"/><text x="${x}" y="284" text-anchor="middle" style="font:600 13px system-ui;fill:#6b4a1e">${t}</text>`).join('')}<g style="animation:tlSlide 1.6s ease-out .3s both"><circle cx="213" cy="250" r="11" fill="#a8262b"/><rect x="181" y="196" width="64" height="26" rx="13" fill="#2a1f18"/><text x="213" y="214" text-anchor="middle" style="font:700 13px system-ui;fill:#f2d58a">1577</text></g><text x="200" y="330" text-anchor="middle" style="font:italic 12px Georgia;fill:#6b4a1e">De Nederlanden zijn in opstand tegen Spanje</text></g>
+<g style="opacity:0;animation:c9In .8s 2.6s forwards">${bg('u_col','450 0 700 495',.12,0)}
+${fig(Object.assign(JAN,{emo:'sad'}),110,236,166,'',2.9)}${fig(MAR,270,236,166,'',3.1)}<g transform="translate(275 330)"><g class="c9-in" style="animation-delay:3.6s"><ellipse rx="26" ry="14" fill="#f4ecd8" stroke="#b8a888" stroke-width="2"/><circle cx="-14" cy="-4" r="9" fill="#f0c8a8"/></g></g>
+${say('Ver van huis, maar we zijn veilig.',200,206,4,4)}${chip('Gevlucht naar Duitsland, 1577',200,402,3)}</g>`,
+  page:()=>`${bg('u_antw','0 0 492 711',.15,1.2)}
+${fig(GRAVIN,180,226,176,'',.2)}<path d="M200 380 q60 10 110 -6 l0 20 q-60 14 -110 6z" fill="#5a1a3a" class="c9-in" style="animation-delay:.6s"/>${fig(RUBY,320,262,140,'',.5)}
+${say('Draag mijn sleep, jongen!',180,196,1.4,3.2)}${chip('Antwerpen, ca. 1590',200,402,.4)}`,
+  mantua:()=>`${bg('u_mantua','0 0 1024 699',.12,1.2)}
+${fig(GONZ,290,226,176,'',.2)}${[0,1].map(i=>fig(GUEST(['#1a3a5a','#3a1a2a'][i]),350-i*0,262,128,'',(.4+i*.2).toFixed(1))).join('')}
+<g style="animation:l2In 2.4s ease-out .3s both"><g>${fig(RUB,120,236,166,'')}</g></g><g transform="translate(150 330)"><g class="c9-in" style="animation-delay:2.4s"><rect width="40" height="30" fill="#efe4cc" stroke="#8a7a5a"/><path d="M6 10 h28 M6 18 h20" stroke="#6b4a1e"/></g></g>
+${say('Welkom aan mijn hof in Mantua!',270,196,2.6,3.6)}${chip('Mantua, 1600',200,402,.4)}`,
+  storm:()=>`<rect width="400" height="500" fill="#3a4450"/>${bg('rb:storm','200 0 1000 903',.35,1.4)}
+<g class="u4-roll"><g transform="translate(120 300)"><rect x="-70" y="-50" width="150" height="70" fill="#7a5a32" stroke="#4a3220" stroke-width="4"/>${[0,1,2].map(i=>`<rect x="${-60+i*48}" y="-44" width="40" height="56" fill="#efe4cc" stroke="#6a4a2c" stroke-width="2" opacity=".9"/><path d="M${-50+i*48} -20 q8 10 0 26" stroke="#5a6a7a" stroke-width="5" fill="none" opacity=".7"/>`).join('')}<circle cx="-40" cy="30" r="20" fill="none" stroke="#3a2414" stroke-width="6"/><circle cx="50" cy="30" r="20" fill="none" stroke="#3a2414" stroke-width="6"/></g>
+${fig(Object.assign(S('rubens'),{emo:'sad'}),290,236,166,'')}</g>
+<g class="u4-rain" opacity=".6">${[...Array(40)].map((_,i)=>`<path d="M${(i*37)%400} ${(i*53)%460} l-6 18" stroke="#c8d8e8" stroke-width="2"/>`).join('')}</g>
+${say('Alles is nat geworden!',290,196,1.4,3.4)}${chip('Op weg naar Spanje, 1603',200,402,.4)}`,
+  repair:()=>`${bg('l_ws','100 120 1400 1080',.3,1.6,'#6a4a2a')}
+<g transform="translate(40 170)"><rect width="110" height="150" fill="#d8c8a8" stroke="#6a4a2c" stroke-width="5"/><path d="M10 20 l30 40 M60 10 l20 50 M30 90 l50 30" stroke="#8a7a6a" stroke-width="3" opacity=".6"/></g>
+<g transform="translate(180 150)"><rect width="140" height="180" fill="#efe4cc" stroke="#6a4a2c" stroke-width="5"/><path d="M20 150 q30 -90 60 -40 q20 -60 50 0" stroke="#a8562a" stroke-width="8" fill="none" class="l2-stroke"/><path d="M30 60 q40 -20 80 10" stroke="#3a6aa8" stroke-width="8" fill="none" class="l2-stroke" style="animation-delay:.8s"/></g>
+${fig(Object.assign(S('rubens'),{emo:'happy'}),330,262,150,'',.4)}${chip('Valladolid, 1603',200,402,.4)}`,
+  wedding:()=>`${bg('u_antw','0 0 492 711',.12,1.4)}
+${fig(Object.assign(S('rubens'),{emo:'happy'}),150,236,166,'',.2)}${fig(Object.assign(S('isabella'),{emo:'happy'}),250,236,166,'',.3)}${[0,1,2].map(i=>fig(GUEST(['#1a1a1a','#5a1a1e','#2a3a5a'][i]),[50,330,375][i],270,120,'',(.6+i*.2).toFixed(1))).join('')}
+${[0,1,2,3,4,5].map(i=>`<circle cx="${80+i*50}" cy="${120+(i%2)*20}" r="4" fill="${['#f2d58a','#d84a6a','#efe4cc'][i%3]}" class="c9-pop" style="animation-delay:${(1+i*.2).toFixed(1)}s;animation-duration:30s"/>`).join('')}
+${chip('Bruiloft in Antwerpen, 3 oktober 1609',200,402,.4)}`,
+  reader:()=>`${bg('u_rhuis','300 0 1000 819',.18,1.2)}
+${fig(S('rubens'),130,236,166,'',.2)}<g transform="translate(160 300)"><rect width="70" height="90" fill="#efe4cc" stroke="#6a4a2c" stroke-width="4"/><path d="M12 70 q20 -40 46 -16" stroke="#a8562a" stroke-width="4" fill="none" class="l2-stroke"/></g>
+${fig(READ,300,250,150,'',.5)}<g transform="translate(300 330)"><rect x="-18" y="-6" width="36" height="24" fill="#8a2a2a"/><path d="M0 -6 v24" stroke="#efe4cc"/></g>
+${say('…en Tacitus schrijft…',300,214,1.2,3)}${say('Schrijf op: brief aan Parijs.',140,196,3,3.4)}${chip('Rubenshuis, Antwerpen',200,402,.4)}`,
+  paris:()=>`${bg('u_lux','0 0 1024 761',.3,2.4)}
+${fig(MDM,140,226,176,'',.2)}${[0,1].map(i=>fig(GUEST(['#1a3a8a','#2a2a5a'][i]),40+i*0,262,128,'',.4)).join('')}${fig(S('rubens'),290,236,166,'',.6)}
+<g transform="translate(250 140)">${[0,1,2,3].map(i=>`<rect x="${i*30}" y="${(i%2)*10}" width="24" height="44" fill="#d8c8a8" stroke="#6a4a2c" stroke-width="2" class="c9-pop" style="animation-delay:${(1+i*.3).toFixed(1)}s;animation-duration:30s"/>`).join('')}</g>
+${say('Mijn hele leven, in 24 doeken!',150,196,1.6,3.6)}${chip('Paleis du Luxembourg, Parijs, 1622',200,402,.4)}`,
+  plague:()=>`<rect width="400" height="500" fill="#20160e"/><rect x="260" y="80" width="100" height="130" fill="#6a7a8a" opacity=".5"/><path d="M310 80 v130 M260 145 h100" stroke="#3a2414" stroke-width="6"/>
+<g transform="translate(40 300)"><rect width="200" height="70" fill="#efe4cc" stroke="#6a4a2c" stroke-width="5"/><rect x="-10" y="-50" width="18" height="130" fill="#6a4a2c"/></g><g transform="translate(78 292)"><circle r="16" fill="#e8d0b8"/></g>
+${fig(Object.assign(S('rubens'),{emo:'sad'}),300,236,166,'',.4)}<g transform="translate(60 240)"><path d="M0 0 v30" stroke="#5a3a22" stroke-width="3"/><rect x="-6" y="30" width="12" height="20" fill="#f4ecd8"/><g class="lz-flick"><path d="M0 18 q-6 8 0 14 q6 -6 0 -14" fill="#ffcc4a"/></g></g>${chip('Antwerpen, 1626',200,402,.4)}`,
+  spy:()=>`${bg('u_rhuis','300 0 1000 819',.5,2,'#2a2a4a')}
+<g transform="translate(60 330)"><rect width="280" height="20" fill="#4a3220"/></g>${fig(S('rubens'),150,226,176,'',.2)}
+<g transform="translate(230 300)"><rect width="60" height="40" fill="#efe4cc" stroke="#8a7a5a" stroke-width="2"/><text x="30" y="16" text-anchor="middle" style="font:700 9px monospace;fill:#2a1f18">X7 Q2 M9</text><text x="30" y="30" text-anchor="middle" style="font:700 9px monospace;fill:#2a1f18">R4 K1 Z8</text><circle cx="52" cy="34" r="9" fill="#a8262b" class="u4-seal"/></g>
+<g transform="translate(200 320)"><g class="u4-quill"><path d="M0 0 L20 -46" stroke="#efe4cc" stroke-width="3"/></g></g>${say('In geheimschrift, voor de zekerheid.',200,196,1.4,3.6)}${chip('Geheime brieven, 1627',200,402,.4)}`,
+  madrid:()=>`<rect width="400" height="500" fill="#2a1f18"/><rect y="0" width="400" height="330" fill="#4a3a2c"/>${frame('u_titian',140,90,120,200,'c9-in',.2)}
+${fig(S('rubens'),80,236,166,'',.4)}<g transform="translate(60 300)"><rect width="50" height="70" fill="#efe4cc" stroke="#6a4a2c" stroke-width="4"/><path d="M10 50 q14 -30 30 -10" stroke="#a8562a" stroke-width="3" fill="none" class="l2-stroke"/></g>
+${fig(Object.assign(S('velazquez'),{emo:'happy'}),320,236,166,'',.7)}${say('U kopieert Titiaan?',320,196,1.6,3)}${chip('Koninklijk paleis, Madrid, 1628',200,402,.4)}`,
+  knight:()=>`${bg('u_white','300 0 1000 828',.2,1)}
+${fig(S('charles'),110,226,176,'',.2)}<g transform="translate(150 300)"><g class="u4-sword"><path d="M0 0 L90 -40" stroke="#d8dde2" stroke-width="5"/><path d="M-4 6 l10 -14" stroke="#c9a24e" stroke-width="6"/></g></g>
+${fig(Object.assign(S('rubens'),{emo:'happy'}),280,262,150,'',.5)}${say('Sta op, Sir Peter Paul!',120,190,2.4,3.4)}${chip('Whitehall, Londen, 1630',200,402,.4)}`,
+  helena:()=>`${bg('u_rhuis','300 0 1000 819',.12,1.2)}
+${fig(Object.assign(S('rubens'),{emo:'happy',name:'Rubens (53 jaar)'}),150,236,166,'',.2)}${fig(Object.assign(S('helena'),{emo:'happy',name:'Helena (16 jaar)'}),250,250,150,'',.3)}
+${[0,1,2,3,4].map(i=>`<circle cx="${90+i*55}" cy="${130+(i%2)*20}" r="4" fill="${['#f2d58a','#d84a6a','#efe4cc'][i%3]}" class="c9-pop" style="animation-delay:${(1+i*.2).toFixed(1)}s;animation-duration:30s"/>`).join('')}${chip('Antwerpen, 6 december 1630',200,402,.4)}`,
+  gout:()=>`${bg('u_rhuis','300 0 1000 819',.5,2.4,'#3a2a1a')}
+<g transform="translate(220 150)"><rect width="120" height="160" fill="#efe4cc" stroke="#6a4a2c" stroke-width="5"/><path d="M20 120 q20 -30 30 -6" stroke="#a8562a" stroke-width="4" fill="none"/></g>
+${fig(Object.assign(S('rubens'),{emo:'sad'}),130,236,166,'',.2)}<g transform="translate(160 335)"><rect x="-10" y="-8" width="22" height="16" rx="6" fill="#efe4cc" stroke="#b8a888"/></g>${say('Mijn handen willen niet meer.',140,196,1.4,3.6)}${chip('Antwerpen, 1640',200,402,.4)}`
+ };
+ const _a=window.animHTML; window.animHTML=animHTML=function(k){ if(typeof k==='string'&&k.startsWith('cx14:')){ const f=T[k.slice(5)]; return f?`<div class="an an-c9"><svg ${V}>${DEF}${f()}</svg></div>`:''; } return _a.apply(this,arguments); };
+ const MAP={'rubens|0|0':'cx14:birth','rubens|0|3':'cx14:page','rubens|1|0':'cx14:mantua','rubens|1|2':'cx14:storm','rubens|1|4':'cx14:repair','rubens|2|0':'cx14:wedding','rubens|2|3':'cx14:reader','rubens|2|6':'cx14:paris','rubens|2|8':'cx14:plague','rubens|3|0':'cx14:spy','rubens|3|3':'cx14:madrid','rubens|3|5':'cx14:knight','rubens|4|0':'cx14:helena','rubens|4|5':'cx14:gout'};
+ const ap=()=>{ try{ if(window.__ANIM0) Object.assign(__ANIM0,MAP); const St=STORIES.find(s=>s.id==='rubens'); for(const k in MAP){ const [,c,b]=k.split('|'); const B=St.chapters[+c].beats[+b]; if(B&&!B.q&&!B.art){ B.anim=MAP[k]; delete B.cam; delete B.crowd; } } }catch(e){} };
+ ap(); [1000,2500,4000].forEach(t=>setTimeout(ap,t)); addEventListener('load',()=>{ setTimeout(ap,2000); setTimeout(ap,4500); });
+}catch(e){ console.warn('cx14',e); } })();
 </script>
 </body>
 
