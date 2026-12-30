@@ -27371,6 +27371,10 @@ ${say('Vier lichtjes die bewegen!',250,196,1.6,3.6)}${chip('Padua, januari 1610'
 /* Laura 30-12: afwisseling: schilderijen aan de muur rouleren per beat, zodat hetzelfde werk niet steeds terugkomt */
 (function(){ try{ const _w=window.wallArts; if(typeof _w!=='function') return; window.wallArts=wallArts=function(S,c,b){ const L=_w.apply(this,arguments); try{ if(!L||L.length<2) return L; const D=(window.STORY_WALL&&(STORY_WALL[S.id]||STORY_WALL._))||[]; const pool=[...new Set([...L,...D])]; const near=new Set(); try{ const C=S.chapters[c]; for(let i=Math.max(0,b-2);i<=Math.min(C.beats.length-1,b+2);i++){ if(C.beats[i].art) near.add(C.beats[i].art); } }catch(e){} const P2=pool.filter(k=>!near.has(k)); const A=P2.length>=2?P2:pool; let n=0; for(let i=0;i<c;i++) n+=S.chapters[i].beats.length; n+=b; const o=(n*3)%A.length; return A.slice(o).concat(A.slice(0,o)); }catch(e){ return L; } }; }catch(e){ console.warn('wallrot',e); } })();
 </script>
+<script>
+/* Laura 30-12: het verhaal heet nu De Medici-familie (Catharina blijft de verteller) */
+(function(){ try{ const ap=()=>{ const S=STORIES.find(s=>s.id==='medici'); if(!S) return; S.t='De Medici-familie'; S.sub='Bankiers, kunstenaars en een koningin van Frankrijk'; S.intro='Catharina de’ Medici neemt je mee door de geschiedenis van de Medici-familie: bankiers die met geld, kunst en list Florence in handen kregen. Je beleeft het leven van Cosimo, Lorenzo il Magnifico en Catharina zelf, en ontdekt hoe de Medici Botticelli, Michelangelo en de Uffizi mogelijk maakten.'; S.outro='Magnifico! Je kent nu de Medici-familie achter de Florentijnse renaissance. Zonder het geld van de Medici geen Primavera, geen David van Donatello en geen Uffizi. En dankzij Anna Maria Luisa kun je al die kunst vandaag nog in Florence zien.'; }; ap(); [1000,2500].forEach(t=>setTimeout(ap,t)); }catch(e){} })();
+</script>
 </body>
 
 
