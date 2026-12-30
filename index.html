@@ -20654,7 +20654,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612213345';
+const BUILD='202612213355';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -27388,7 +27388,7 @@ ${say('Vier lichtjes die bewegen!',250,196,1.6,3.6)}${chip('Padua, januari 1610'
  window.rfApply=ap; ap(); [800,2500,5000].forEach(t=>setTimeout(ap,t)); addEventListener('load',()=>setTimeout(ap,1500));
 }catch(e){ console.warn('rf',e); } })();
 </script>
-<script src="img/rf/credits.js?v=9"></script>
+<script src="img/rf/credits.js?v=10"></script>
 <script>
 /* Laura 30-12: vragen die door de beat ervoor werden verklapt, vervangen (alle verhalen) */
 (function(){ try{ const R=[["cara", 4, 10, "Hoe noemen we de schilders", "Honthorst schilderde zoveel nachtscènes bij kaarslicht dat de Italianen hem een bijnaam gaven. Welke?", ["Gherardo delle Notti, Gerard van de nachten", "Il Fiammingo, de Vlaming uit het noorden", "Lo Spagnoletto, het kleine Spanjaardje"], 0, "In Rome heette Gerard van Honthorst <b>Gherardo delle Notti</b>: hij werd beroemd om scènes die alleen door een kaars of fakkel verlicht worden. Il Fiammingo en Lo Spagnoletto waren bijnamen van andere schilders."], ["vincent", 0, 8, "Hoeveel geld stuurde Theo", "Vincent schreef zijn broer bijna zijn hele leven brieven. Hoeveel daarvan zijn bewaard gebleven?", ["Ruim 650 brieven aan Theo", "Ongeveer 30 brieven aan Theo", "Meer dan 5.000 brieven aan Theo"], 0, "Er zijn ruim <b>650 brieven</b> van Vincent aan Theo bewaard, vaak met schetsjes erin. Ze vertellen bijna dag voor dag hoe hij werkte en dacht."], ["vincent", 1, 3, "goedkope prenten", "Wat nam Vincent over uit die Japanse prenten?", ["Vlakke heldere kleuren en sterke omtreklijnen", "Donkere tonen en zachte, wazige schaduwen", "Gouden achtergronden zoals op oude iconen"], 0, "Japanse houtsneden hebben <b>vlakke kleurvlakken</b>, stevige contouren en gedurfde uitsneden. Vincent schilderde ze zelfs na, en zijn kleuren werden daarna veel feller."], ["zeus", 3, 2, "Welk werelddeel draagt", "Kijk boven Europa. Welke kleine figuren vliegen daar, als teken waar dit verhaal om draait?", ["Amortjes, kleine liefdesgoden", "Engelen met bazuinen", "Witte duiven van de vrede"], 0, "<b>Zichtbaar:</b> kleine vliegende jongetjes boven de zee.<br><b>Lezing:</b> amortjes (putti) zeggen: dit gaat over liefde en begeerte.<br><b>Zekerheid:</b> groot: ze horen vast bij liefdesscènes uit de mythologie."], ["zeus", 3, 6, "Wat maakt de Ganymedes", "Kijk goed naar de hand van de kleine Ganymedes. Wat houdt hij nog vast?", ["Een trosje kersen", "Een herdersstaf", "Een gouden beker"], 0, "<b>Zichtbaar:</b> in zijn knuistje zit een trosje kersen.<br><b>Lezing:</b> Rembrandt maakt er een gewoon, bang kind van, dat nog zijn snoepje vasthoudt.<br><b>Zekerheid:</b> groot: de kersen zijn goed te zien."], ["zeus", 4, 2, "Van welk materiaal maakte Phidias", "Phidias maakte ook het grote godenbeeld in het Parthenon in Athene. Van welke godin?", ["Athena", "Hera", "Artemis"], 0, "In het Parthenon stond Phidias’ reusachtige <b>Athena Parthenos</b>, ook van ivoor en goud. Het Parthenon was haar tempel."], ["zeus", 4, 6, "Aan welke drie tekens", "En zijn vrouw Hera? Aan welk dier herken je haar?", ["De pauw", "De uil", "De hinde"], 0, "De <b>pauw</b> hoort bij Hera (Juno). De uil hoort bij Athena, de hinde bij Artemis."], ["artemisia", 0, 5, "Wat is er anders aan Artemisia", "Wie waren de twee ‘ouderlingen’ in dit Bijbelverhaal?", ["Twee gerespecteerde rechters van de stad", "Twee priesters uit de tempel van Jeruzalem", "Twee broers van de man van Susanna"], 0, "In het boek Daniël zijn de ouderlingen <b>twee rechters</b>. Als Susanna weigert, beschuldigen ze haar valselijk. De jonge Daniël ontmaskert hen."], ["leyster", 2, 2, "bordeeltjes", "Hoe heet dit schilderij van Judith Leyster tegenwoordig?", ["Het aanzoek", "De koppelaarster", "Het gebed"], 0, "In het Mauritshuis heet het <b>Het aanzoek</b>. De koppelaarster is een ander soort tafereel, met een oude vrouw die bemiddelt."]]; const ap=()=>{ R.forEach(([sid,c,i,m,q,o,cc,e])=>{ try{ const S=STORIES.find(s=>s.id===sid); const b=S&&S.chapters[c].beats[i]; if(b&&b.q&&b.q.indexOf(m)>=0){ const r=(c+i)%o.length; const oo=o.slice(r).concat(o.slice(0,r)); b.q=q; b.o=oo; b.c=oo.indexOf(o[cc]); b.e=e; } }catch(x){} }); }; ap(); [1500,3200].forEach(t=>setTimeout(ap,t)); }catch(e){} })();
@@ -27920,6 +27920,81 @@ ${say('Mijn dochter is er!',230,196,1.4,3.2)}${chip('Het hof van Karel I, Londen
  const ap=()=>{ try{ if(window.__ANIM0) Object.assign(__ANIM0,MAP); const St=STORIES.find(s=>s.id==='artemisia'); for(const k in MAP){ const [,c,b]=k.split('|'); const B=St.chapters[+c].beats[+b]; if(B&&!B.q&&!B.art){ B.anim=MAP[k]; delete B.cam; delete B.crowd; } } }catch(e){} };
  ap(); [1000,2500,4000].forEach(t=>setTimeout(ap,t)); addEventListener('load',()=>{ setTimeout(ap,2000); setTimeout(ap,4500); });
 }catch(e){ console.warn('cx18',e); } })();
+</script>
+<script>
+/* Laura 30-12: Leyster en Morisot volgens de criteria: echte achtergronden (Met / Library of Congress), mensen in beeld, er gebeurt iets */
+(function(){ try{ const L=window.__L2; if(!L) return; const {fig,chip,say,src,bg,DEF,V,S}=L;
+ window.__LDIM=Object.assign(window.__LDIM||{},{y_haar:[1600,1099],y_ams:[1600,1207],y_bavo:[1294,1600],r_stud:[1290,1600],m_corot:[1600,1097],m_daum:[1600,1163],m_louvre:[430,414],m_gard:[1600,1333],v_mont:[1600,1292]});
+ const frame=(k,x,y,w,h,cls,d)=>`<g transform="translate(${x} ${y})"><g class="${cls||'c9-in'}" style="animation-delay:${d||0}s"><rect x="-5" y="-5" width="${w+10}" height="${h+10}" fill="#6a4a1e"/><image href="${src(k)}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/></g></g>`;
+ const tl=(a,b,c,x,yr,note)=>`<g style="animation:c9Out .6s 2.4s forwards"><rect width="400" height="500" fill="#efe4c8"/><text x="200" y="150" text-anchor="middle" style="font:700 18px Georgia,serif;fill:#6b4a1e">Tijdlijn</text><path d="M40 250 H360" stroke="#6b4a1e" stroke-width="4"/>${[[a,40],[b,200],[c,360]].map(([t,xx])=>`<path d="M${xx} 240 v20" stroke="#6b4a1e" stroke-width="3"/><text x="${xx}" y="284" text-anchor="middle" style="font:600 13px system-ui;fill:#6b4a1e">${t}</text>`).join('')}<g style="animation:tlSlide 1.6s ease-out .3s both"><circle cx="${x}" cy="250" r="11" fill="#a8262b"/><rect x="${x-32}" y="196" width="64" height="26" rx="13" fill="#2a1f18"/><text x="${x}" y="214" text-anchor="middle" style="font:700 13px system-ui;fill:#f2d58a">${yr}</text></g><text x="200" y="330" text-anchor="middle" style="font:italic 12px Georgia;fill:#6b4a1e">${note}</text></g>`;
+ const LEY=S('leyster'), HALS=S('hals'), MOL=S('molenaer');
+ const JAN=Object.assign(S('rembrandt'),{name:'vader Jan Willemsz',hat:'cap',hatC:'#3a3a2a',coat:'#5a4a32',coatSh:'#3a3022',hair:'#c9b48a'});
+ const TRYN=Object.assign(S('saskia'),{name:'moeder Trijn',coat:'#2a2a2a',coatSh:'#1a1a1a'});
+ const YLEY=Object.assign(S('leyster'),{name:'Judith (19 jaar)'});
+ const DEAN=Object.assign(S('huygens'),{name:'deken van het gilde',coat:'#141414',coatSh:'#0a0a0a'});
+ const PUP=Object.assign(S('leoyoung'),{name:'leerling Willem',coat:'#5a4a3a',coatSh:'#3a3022',hair:'#c9a46a'});
+ const BURG=c=>Object.assign(S('huygens'),{name:'handelaar',coat:c,coatSh:'#1a1a1a'});
+ const EXP=c=>Object.assign(S('theo'),{name:'deskundige',coat:c,coatSh:'#1a1a1a'});
+ const BER=S('berthe'), EDMA=S('edma'), MANET=S('manet'), EUG=S('eugene'), JUL=S('julie');
+ const COROT=Object.assign(S('theo'),{name:'Camille Corot',hair:'#d8d4cc',coat:'#3a4a5a',coatSh:'#2a3440'});
+ const PAR=c=>Object.assign(S('theo'),{name:'bezoeker',coat:c,coatSh:'#1a1a1a'});
+ const PARW=c=>Object.assign(S('edma'),{name:'bezoekster',coat:c,coatSh:'#1a1a1a'});
+ const T={
+  y_birth:()=>`<rect width="400" height="500" fill="#1a1410"/>${tl('1600','1625','1650',112,'1609','Het Twaalfjarig Bestand met Spanje begint')}
+<g style="opacity:0;animation:c9In .8s 2.6s forwards">${bg('y_haar','200 0 1100 1099',.08,0)}
+${fig(JAN,100,236,166,'',2.9)}<g transform="translate(70 340)"><g class="c9-in" style="animation-delay:3.4s"><ellipse cx="0" cy="0" rx="22" ry="8" fill="#8a6a3a"/><rect x="-22" y="0" width="44" height="36" fill="#a8743a" stroke="#6a4a2a" stroke-width="3"/><path d="M-22 12 h44 M-22 24 h44" stroke="#5a3a1e" stroke-width="3"/></g></g>
+${fig(TRYN,280,236,166,'',3.1)}<g transform="translate(285 330)"><g class="c9-in" style="animation-delay:3.6s"><ellipse rx="26" ry="14" fill="#f4ecd8" stroke="#b8a888" stroke-width="2"/><circle cx="-14" cy="-4" r="9" fill="#f0c8a8"/></g></g>
+${say('Ons achtste kind: Judith.',270,206,4,3.4)}${chip('Haarlem, juli 1609',200,402,3)}</g>`,
+  y_utrecht:()=>`<rect width="400" height="500" fill="#2a1e16"/><rect y="0" width="400" height="330" fill="#3a2e22"/>${frame('y_tb',140,50,120,180,'c9-in',.2)}
+${fig(Object.assign(YLEY,{emo:'surprised'}),290,236,166,'',.4)}${fig(BURG('#1a1a1a'),80,250,150,'',.6)}
+${say('Wat een licht en donker!',290,196,1.4,3.4)}${chip('Utrecht, ca. 1628: ter Brugghen',200,402,.4)}`,
+  y_guild:()=>`${bg('y_bavo','0 300 1294 1300',.15,1)}
+<g transform="translate(110 320)"><rect width="180" height="24" fill="#4a3220"/></g>${fig(DEAN,140,236,166,'',.2)}<g transform="translate(170 300)"><rect width="60" height="20" fill="#efe4cc" stroke="#8a7a5a"/><path d="M8 10 h40" stroke="#6b4a1e" stroke-width="2" class="l2-stroke"/></g>
+${fig(Object.assign(LEY,{emo:'happy'}),300,236,166,'',.5)}${say('Ingeschreven als meester.',150,196,1.4,3.4)}${chip('Sint-Lucasgilde, Haarlem, 1633',200,402,.4)}`,
+  y_runaway:()=>`${bg('y_haar','600 200 1000 899',.2,1.4)}
+<g transform="translate(270 130)"><rect width="110" height="200" fill="#6a3a2a" stroke="#3a2414" stroke-width="5"/><rect x="40" y="120" width="34" height="80" fill="#3a2414"/><text x="55" y="40" text-anchor="middle" style="font:700 11px Georgia;fill:#efe4cc">HALS</text></g>
+<g style="animation:l2In 3s ease-out reverse both"><g>${fig(PUP,250,262,140,'')}</g></g><g transform="translate(270 340)"><rect width="30" height="22" fill="#6a4a2a"/></g>
+${fig(Object.assign(LEY,{emo:'angry'}),90,236,166,'',.4)}${say('Hij loopt gewoon weg naar Hals!',110,196,1.4,3.6)}${chip('Haarlem, 1635',200,402,.4)}`,
+  y_wed:()=>`${bg('y_ams','0 200 1600 1007',.05,.6)}
+${fig(Object.assign(MOL,{emo:'happy'}),160,236,166,'',.2)}${fig(Object.assign(LEY,{emo:'happy'}),250,236,166,'',.3)}
+${[0,1,2,3,4].map(i=>`<circle cx="${90+i*55}" cy="${150+(i%2)*20}" r="4" fill="${['#f2d58a','#d84a6a','#efe4cc'][i%3]}" class="c9-pop" style="animation-delay:${(1+i*.2).toFixed(1)}s;animation-duration:30s"/>`).join('')}
+${chip('Getrouwd, op naar Amsterdam, 1636',200,402,.4)}`,
+  y_tulip:()=>`${bg('r_stud','100 300 1100 1100',.35,1.6,'#6a4a2a')}
+<g transform="translate(150 300)"><rect width="100" height="20" fill="#4a3220"/><g transform="translate(50 -10)"><ellipse rx="12" ry="8" fill="#a8742a"/><path d="M0 -8 q-4 -20 0 -30" stroke="#3a6a3a" stroke-width="3" fill="none"/><path d="M-8 -40 q8 -16 16 0 q-8 8 -16 0z" fill="#d84a3a"/><path d="M-4 -40 l4 -10 l4 10" fill="#efe4cc"/></g></g>
+${[0,1].map(i=>fig(BURG(['#1a1a1a','#3a2a1a'][i]),[80,320][i],236,166,'',(.2+i*.2).toFixed(1))).join('')}${say('Vijfduizend gulden!',80,196,1.2,2.6)}${say('Zesduizend!',320,196,2.4,2.6)}
+${fig(LEY,200,282,110,'',.6)}<g transform="translate(220 360)"><rect width="34" height="26" fill="#efe4cc" stroke="#8a7a5a"/><path d="M17 20 q-6 -8 0 -16 q6 8 0 16" fill="#d84a3a"/></g>${chip('Tulpenmanie, 1637',200,402,.4)}`,
+  y_louvre:()=>`${bg('m_louvre','0 0 430 414',.2,1)}
+<g transform="translate(160 140)"><rect width="80" height="100" fill="#8a6a4a" stroke="#4a3220" stroke-width="4"/><path d="M0 0 L80 100 M80 0 L0 100" stroke="#5a4028" stroke-width="3"/></g>${[0,1].map(i=>fig(EXP(['#1a1a1a','#3a2a2a'][i]),[80,320][i],236,166,'',(.4+i*.2).toFixed(1))).join('')}
+${say('Een echte Frans Hals!',80,196,1.2,3)}${say('Weet u dat wel zeker?',320,196,2.6,3)}${chip('Het Louvre, Parijs 1892',200,402,.4)}`,
+  m_copy:()=>`<rect width="400" height="500" fill="#1a1410"/>${tl('1800','1850','1900',290,'1857','Napoleon III is keizer van Frankrijk')}
+<g style="opacity:0;animation:c9In .8s 2.6s forwards"><rect width="400" height="500" fill="#c8b8a0"/><rect y="330" width="400" height="170" fill="#8a6a4a"/>${frame('y_tb',40,80,70,104,'c9-in',2.8)}${frame('m_corot',150,90,100,68,'c9-in',2.9)}${frame('y_haar',290,90,90,62,'c9-in',3)}
+${fig(BER,120,236,166,'',3.1)}<g transform="translate(150 300)"><rect width="56" height="70" fill="#efe4cc" stroke="#6a4a2c" stroke-width="4"/><path d="M8 50 q14 -30 40 -10" stroke="#8a6a4a" stroke-width="3" fill="none" class="l2-stroke"/></g>
+${fig(EDMA,300,236,166,'',3.3)}${say('Nog één keer die hand.',130,196,4,3.4)}${chip('Kopiëren in het Louvre, 1857',200,402,3)}</g>`,
+  m_corot:()=>`${bg('m_corot','300 0 1000 1097',.05,.8)}
+${fig(COROT,200,236,166,'',.2)}${fig(BER,90,250,150,'',.4)}${fig(EDMA,320,250,150,'',.6)}<g transform="translate(100 320)"><path d="M0 60 L20 0 L40 60" stroke="#6a4a2a" stroke-width="3" fill="none"/><rect x="4" y="0" width="34" height="30" fill="#efe4cc"/></g>
+${say('Schilder wat je echt ziet, buiten!',200,196,1.4,3.6)}${chip('Les bij Corot, 1861',200,402,.4)}`,
+  m_salon:()=>`${bg('m_daum','0 100 1600 1063',.1,0)}
+${fig(Object.assign(BER,{emo:'happy'}),300,262,150,'',.4)}${say('Ik ben aangenomen!',300,226,1.4,3.2)}${chip('De Salon, Parijs 1864',200,402,.4)}`,
+  m_manet:()=>`${bg('m_louvre','0 0 430 414',.25,1.2)}
+${fig(MANET,130,236,166,'',.2)}${fig(BER,290,236,166,'',.4)}${say('Mademoiselle, wilt u voor mij poseren?',150,196,1.4,4)}${chip('Het Louvre, 1868',200,402,.4)}`,
+  m_1874:()=>`${bg('v_mont','0 0 1600 1292',.2,1)}
+<g transform="translate(20 110)"><rect width="360" height="190" fill="#e8dcc4" stroke="#8a6a4a" stroke-width="4"/>${frame('m_gard',20,20,100,80,'c9-in',.2)}${frame('m_degas',140,26,96,88,'c9-in',.3)}</g>
+${[0,1,2].map(i=>fig(Object.assign(PAR(['#1a1a1a','#3a2a2a','#2a2a3a'][i]),{emo:i===1?'angry':'happy'}),[70,200,330][i],262,140,'',(.6+i*.2).toFixed(1))).join('')}${say('Dit is toch niet af?!',200,226,1.6,3.2)}${chip('Boulevard des Capucines, 15 april 1874',200,402,.4)}`,
+  m_wed:()=>`${bg('m_gard','200 0 1300 1333',.08,.8)}
+${fig(Object.assign(EUG,{emo:'happy'}),160,236,166,'',.2)}${fig(Object.assign(BER,{emo:'happy'}),250,236,166,'',.3)}${[0,1,2,3,4].map(i=>`<circle cx="${90+i*55}" cy="${150+(i%2)*20}" r="4" fill="${['#f2d58a','#d84a6a','#efe4cc'][i%3]}" class="c9-pop" style="animation-delay:${(1+i*.2).toFixed(1)}s;animation-duration:30s"/>`).join('')}${chip('Bruiloft met Eugène, december 1874',200,402,.4)}`,
+  m_julie:()=>`<rect width="400" height="500" fill="#e8dcc4"/><rect y="330" width="400" height="170" fill="#8a6a4a"/>
+<g transform="translate(240 80)"><rect width="120" height="90" fill="#9ab8c8" stroke="#6a4a2c" stroke-width="5"/><path d="M0 60 q60 -30 120 -10" stroke="#5a8a4a" stroke-width="6" fill="none"/></g>
+${fig(Object.assign(BER,{emo:'happy'}),110,236,166,'',.2)}<g transform="translate(220 380)"><path d="M-40 0 h80 l-10 30 h-60z" fill="#efe4cc" stroke="#b8a888" stroke-width="3"/><ellipse cy="-2" rx="22" ry="10" fill="#f4ecd8"/><circle cx="-10" cy="-6" r="7" fill="#f0c8a8"/></g><g transform="translate(140 300)"><rect width="50" height="64" fill="#efe4cc" stroke="#6a4a2c" stroke-width="3"/><path d="M10 40 q15 -20 30 0" stroke="#8a6a4a" stroke-width="2" fill="none" class="l2-stroke"/></g>
+${say('Mijn mooiste model.',110,196,1.4,3.2)}${chip('Parijs, 1878: Julie',200,402,.4)}`,
+  m_draw:()=>`<rect width="400" height="500" fill="#d8ccb4"/><rect y="330" width="400" height="170" fill="#7a5a3a"/>${frame('m_draw',150,70,100,126,'c9-in',.2)}
+${fig(Object.assign(BER,{emo:'sad'}),110,236,166,'',.4)}${fig(JUL,280,262,140,'',.6)}<g transform="translate(250 340)"><rect width="50" height="36" fill="#efe4cc" stroke="#8a7a5a"/><path d="M8 26 q16 -20 34 0" stroke="#5a4a3a" stroke-width="2" fill="none" class="l2-stroke"/></g>
+${chip('Berthe en Julie, na 1892',200,402,.4)}`
+ };
+ const _a=window.animHTML; window.animHTML=animHTML=function(k){ if(typeof k==='string'&&k.startsWith('cx19:')){ const f=T[k.slice(5)]; return f?`<div class="an an-c9"><svg ${V}>${DEF}${f()}</svg></div>`:''; } return _a.apply(this,arguments); };
+ const MAP={'leyster|0|0':'cx19:y_birth','leyster|0|3':'cx19:y_utrecht','leyster|1|3':'cx19:y_guild','leyster|1|4':'cx19:y_runaway','leyster|3|0':'cx19:y_wed','leyster|3|2':'cx19:y_tulip','leyster|3|5':'cx19:y_louvre','morisot|0|0':'cx19:m_copy','morisot|0|3':'cx19:m_corot','morisot|0|4':'cx19:m_salon','morisot|1|0':'cx19:m_manet','morisot|1|5':'cx19:m_1874','morisot|2|0':'cx19:m_wed','morisot|2|2':'cx19:m_julie','morisot|3|0':'cx19:m_draw'};
+ const ap=()=>{ try{ if(window.__ANIM0) Object.assign(__ANIM0,MAP); const Ly=STORIES.find(s=>s.id==='leyster'); if(Ly.chapters[0].t==='De Leidster') Ly.chapters[0].t='De brouwersdochter'; for(const k in MAP){ const [sid,c,b]=k.split('|'); const St=STORIES.find(s=>s.id===sid); const B=St.chapters[+c].beats[+b]; if(B&&!B.q&&!B.art){ B.anim=MAP[k]; delete B.cam; delete B.crowd; } } }catch(e){} };
+ ap(); [1000,2500,4000].forEach(t=>setTimeout(ap,t)); addEventListener('load',()=>{ setTimeout(ap,2000); setTimeout(ap,4500); });
+}catch(e){ console.warn('cx19',e); } })();
 </script>
 </body>
 
