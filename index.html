@@ -20654,7 +20654,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612213045';
+const BUILD='202612213050';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -25709,6 +25709,10 @@ try{ (function(){ const H={
 </script>
 
 <script>
+/* Laura 30-12: originele animaties van de verhalen vastleggen (voor herstel) */
+(function(){ try{ window.__ANIM0={}; STORIES.forEach(S=>(S.chapters||[]).forEach((C,c)=>C.beats.forEach((b,i)=>{ __ANIM0[S.id+'|'+c+'|'+i]=b.anim||''; }))); }catch(e){ console.warn('cap',e); } })();
+</script>
+<script>
 /* Laura 29-12: animatiemotor voor alle voorkennisfilmpjes en kunstenaarsverhalen (criteria voorkennisfilmpje) */
 (function(){ try{
  const V='viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"';
@@ -26992,6 +26996,12 @@ try{ (function(){ const H={
  const _b=finQzBuild; finQzBuild=function(t){ if(t==='pb4'){ try{ return {items:build(),i:0,a:null,sc:0,v4:1}; }catch(e){} } return _b.apply(this,arguments); }; window.finQzBuild=finQzBuild;
  const _f=finalView; finalView=function(){ try{ if(st.t==='pb4'){ const F=(st.final||{}).pb4; if(F&&F.qz&&!F.qz.v4&&!F.passed){ F.qz=finQzBuild('pb4'); try{ save(); }catch(e){} } } }catch(e){} return _f.apply(this,arguments); }; window.finalView=finalView;
 }catch(e){ console.warn('fin4',e); } })();
+</script>
+<script>
+/* Laura 30-12: verhalen terug naar het oorspronkelijke toneel met alle figuren en de menigte; maatwerk-overlays dekten dat af */
+(function(){ try{ const R=()=>{ try{ if(!window.__ANIM0) return; STORIES.forEach(S=>(S.chapters||[]).forEach((C,c)=>C.beats.forEach((b,i)=>{ const k=S.id+'|'+c+'|'+i; if(!(k in __ANIM0)) return; const o=__ANIM0[k]; if(o) b.anim=o; else delete b.anim; }))); }catch(e){} };
+ R(); setTimeout(R,1500); setTimeout(R,3000); addEventListener('load',()=>{ setTimeout(R,1700); setTimeout(R,3500); });
+}catch(e){ console.warn('restore',e); } })();
 </script>
 </body>
 
