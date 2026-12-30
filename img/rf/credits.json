@@ -406,5 +406,41 @@
 "bron": "Library of Congress (no known restrictions / publiek domein)",
 "url": "https://www.loc.gov/item/2009631467/",
 "licentie": "Publiek domein (No known restrictions on publication.)"
+},
+"bd_psy": {
+"title": "Cupid and Psyche / Antonio Canova",
+"bron": "The Metropolitan Museum of Art (Open Access, CC0)",
+"url": "https://www.metmuseum.org/art/collection/search/188954",
+"licentie": "CC0"
+},
+"kh42": {
+"title": "Cupid and Psyche / Antonio Canova",
+"bron": "The Metropolitan Museum of Art (Open Access, CC0)",
+"url": "https://www.metmuseum.org/art/collection/search/188954",
+"licentie": "CC0"
+},
+"gv_farnese": {
+"title": "Palazzo Farnese, section / Anonymous, French, 16th century early to mid-16th century",
+"bron": "The Metropolitan Museum of Art (Open Access, CC0)",
+"url": "https://www.metmuseum.org/art/collection/search/360507",
+"licentie": "CC0"
+},
+"av_antw": {
+"title": "[Grande Place with town hall, Antwerp, Belgium]",
+"bron": "Library of Congress (no known restrictions / publiek domein)",
+"url": "https://www.loc.gov/item/2001697875/",
+"licentie": "Publiek domein (No known restrictions on reproduction.)"
+},
+"gv_pubblico": {
+"title": "Siena. Palazzo Pubblico visto dalla Costarella",
+"bron": "Library of Congress (no known restrictions / publiek domein)",
+"url": "https://www.loc.gov/item/2025712811/",
+"licentie": "Publiek domein (No known restrictions on publication.)"
+},
+"br1": {
+"title": "[An illuminated page of the...Gutenberg Bible...]",
+"bron": "Library of Congress (no known restrictions / publiek domein)",
+"url": "https://www.loc.gov/item/2006680004/",
+"licentie": "Publiek domein (No known restrictions on publication.)"
 }
 }
