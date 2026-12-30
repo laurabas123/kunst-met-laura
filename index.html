@@ -20654,7 +20654,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612213050';
+const BUILD='202612213060';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -27002,6 +27002,36 @@ try{ (function(){ const H={
 (function(){ try{ const R=()=>{ try{ if(!window.__ANIM0) return; STORIES.forEach(S=>(S.chapters||[]).forEach((C,c)=>C.beats.forEach((b,i)=>{ const k=S.id+'|'+c+'|'+i; if(!(k in __ANIM0)) return; const o=__ANIM0[k]; if(o) b.anim=o; else delete b.anim; }))); }catch(e){} };
  R(); setTimeout(R,1500); setTimeout(R,3000); addEventListener('load',()=>{ setTimeout(R,1700); setTimeout(R,3500); });
 }catch(e){ console.warn('restore',e); } })();
+</script>
+<script>
+/* Laura 30-12: lichte laag bovenop het oorspronkelijke toneel (Caravaggio): effecten en schilderijen alleen in de bovenste helft, figuren blijven vrij */
+(function(){ try{
+ const css=`.an-lite{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}.an-lite svg{position:absolute;inset:0;width:100%;height:100%}
+@keyframes lzFall{0%{transform:translateY(-40px) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(190px) rotate(200deg);opacity:0}}@keyframes lzGlint{0%,70%,100%{opacity:0}80%{opacity:1}}@keyframes lzClashL{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}@keyframes lzClashR{0%,100%{transform:rotate(0)}50%{transform:rotate(22deg)}}
+@keyframes lzFly{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}@keyframes lzSlide{from{transform:translateY(0)}to{transform:translateY(250px)}}@keyframes lzIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}@keyframes lzTap{0%,100%{transform:rotate(-40deg)}50%{transform:rotate(-5deg)}}@keyframes lzFlick{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.25)}}@keyframes lzPulse{0%,100%{opacity:.5}50%{opacity:1}}
+.lz-fall{animation:lzFall 3.6s linear infinite;opacity:0}.lz-glint{animation:lzGlint 2.6s ease-in-out infinite;opacity:0}.lz-cl{transform-box:fill-box;transform-origin:100% 100%;animation:lzClashL .9s ease-in-out infinite}.lz-cr{transform-box:fill-box;transform-origin:0 100%;animation:lzClashR .9s ease-in-out infinite}
+.lz-fly{animation:lzFly 1.8s ease-out infinite;opacity:0}.lz-slide{animation:lzSlide 6s ease-in forwards}.lz-in{animation:lzIn 1s ease-out both}.lz-tap{transform-box:fill-box;transform-origin:0 100%;animation:lzTap 1.4s ease-in-out 3}.lz-flick{transform-box:fill-box;transform-origin:50% 100%;animation:lzFlick .7s ease-in-out infinite}.lz-pulse{animation:lzPulse 2s ease-in-out infinite}`;
+ try{ const s=document.createElement('style'); s.textContent=css; document.head.appendChild(s); }catch(e){}
+ const src=k=>{ try{ k=String(k); if(window.STIMG&&STIMG[k]) return STIMG[k]; return P(k.replace(/^P:/,'')); }catch(e){ return ''; } };
+ const V='viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"';
+ const frame=(k,x,y,w,h,d)=>`<g transform="translate(${x} ${y})"><g class="lz-in" style="animation-delay:${d||.4}s"><rect x="-5" y="-5" width="${w+10}" height="${h+10}" fill="#c9a24e" stroke="#6b4a1e" stroke-width="2"/><image href="${src(k)}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/></g></g>`;
+ const sword=(cls)=>`<g class="${cls}"><path d="M0 0 L70 -70" stroke="#e8edf0" stroke-width="5" stroke-linecap="round"/><path d="M-8 -8 L8 8" stroke="#c9a24e" stroke-width="5"/></g>`;
+ const L={
+  pages:()=>[...Array(8)].map((_,i)=>`<g transform="translate(${30+i*46} 120)"><g class="lz-fall" style="animation-delay:${(i*.45).toFixed(2)}s"><rect x="-11" y="-14" width="22" height="28" fill="#f4ecd8" stroke="#8a7a5a"/><path d="M-6 -6 h12 M-6 0 h12 M-6 6 h8" stroke="#8a7a5a"/><circle cx="5" cy="9" r="3" fill="#a8262b"/></g></g>`).join(''),
+  glint:()=>`<g transform="translate(232 300)"><g class="lz-glint"><path d="M0 -14 L3 -3 L14 0 L3 3 L0 14 L-3 3 L-14 0 L-3 -3Z" fill="#fff"/></g></g>`,
+  throw:()=>[...Array(6)].map((_,i)=>`<g transform="translate(${140+i*8} ${300-i*10})"><g class="lz-fly" style="--dx:${120+i*25}px;--dy:${-120+i*22}px;animation-delay:${(i*.25).toFixed(2)}s"><ellipse rx="12" ry="10" fill="#6a8a3a" stroke="#3a5a1a" stroke-width="2"/><path d="M-7 -3 q7 -7 14 0" stroke="#3a5a1a" stroke-width="2" fill="none"/></g></g>`).join(''),
+  duel:()=>`<g transform="translate(200 250)"><g transform="translate(-6 0)">${sword('lz-cl')}</g><g transform="translate(6 0) scale(-1 1)">${sword('lz-cl')}</g><circle r="8" fill="#fff6b0" class="lz-pulse"/></g>`,
+  knight:()=>`<g transform="translate(300 330) scale(-1 1)"><g class="lz-tap"><path d="M0 0 L170 -28" stroke="#e8edf0" stroke-width="5" stroke-linecap="round"/><path d="M-4 -10 L4 10" stroke="#c9a24e" stroke-width="6"/></g></g><g class="lz-pulse"><circle cx="90" cy="290" r="60" fill="#ffe08a" opacity=".25"/></g><g transform="translate(200 150)"><g class="lz-in" style="animation-delay:1.5s"><path d="M-34 0 h68 M0 -34 v68" stroke="#fff" stroke-width="16"/><path d="M-34 0 h68 M0 -34 v68" stroke="#c8262b" stroke-width="0"/><path d="M-20 -34 L0 -10 L20 -34 Z M-20 34 L0 10 L20 34Z M-34 -20 L-10 0 L-34 20Z M34 -20 L10 0 L34 20Z" fill="#fff" stroke="#c9a24e" stroke-width="1.5"/></g></g>`,
+  rope:()=>`<g transform="translate(286 120)"><g class="lz-slide"><circle cy="0" r="9" fill="#2a1f18"/><path d="M-8 8 h16 l4 34 h-24z" fill="#2a1f18"/><path d="M-6 14 L0 -4 M6 14 L0 -4" stroke="#2a1f18" stroke-width="4"/></g></g>`,
+  chapel:()=>frame('P:oB',125,128,150,108,.3),
+  rip:()=>`${frame('cara2',150,130,100,120,.4)}<g class="lz-in" style="animation-delay:1.4s"><rect x="135" y="262" width="130" height="26" rx="13" fill="#2a1f18" stroke="#c9a24e"/><text x="200" y="280" text-anchor="middle" style="font:700 14px Georgia,serif;fill:#f2d58a">1571 – 1610</text></g>${[110,290].map((x,i)=>`<g transform="translate(${x} 230)"><rect x="-4" y="0" width="8" height="34" fill="#efe6d2"/><g class="lz-flick" style="animation-delay:${i*.3}s"><ellipse cy="-7" rx="4.5" ry="10" fill="#ffcc4a"/></g></g>`).join('')}`
+ };
+ const MAP={'cara|2|0':'pages','cara|2|1':'glint','cara|2|6':'throw','cara|2|10':'duel','cara|3|6':'knight','cara|3|11':'rope','cara|1|8':'chapel','cara|1|9':'chapel','cara|4|7':'rip'};
+ window.LITE_MAP=MAP;
+ const _a=window.animHTML; window.animHTML=animHTML=function(k){ if(typeof k==='string'&&k.startsWith('lite:')){ const f=L[k.slice(5)]; return f?`<div class="an an-lite"><svg ${V}>${f()}</svg></div>`:''; } return _a.apply(this,arguments); };
+ const ap=()=>{ try{ STORIES.forEach(S=>(S.chapters||[]).forEach((C,c)=>C.beats.forEach((b,i)=>{ const k=S.id+'|'+c+'|'+i; if(MAP[k]&&!b.q&&!b.art&&!(window.__ANIM0&&__ANIM0[k])) b.anim='lite:'+MAP[k]; }))); }catch(e){} };
+ [1600,3100,3700].forEach(t=>setTimeout(ap,t)); ap(); addEventListener('load',()=>{ setTimeout(ap,1800); setTimeout(ap,3600); setTimeout(ap,4200); });
+}catch(e){ console.warn('lite',e); } })();
 </script>
 </body>
 
