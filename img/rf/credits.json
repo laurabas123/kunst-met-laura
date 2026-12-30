@@ -484,5 +484,41 @@
 "bron": "Library of Congress (no known restrictions / publiek domein)",
 "url": "https://www.loc.gov/item/91732153/",
 "licentie": "Publiek domein (No known restrictions on publication in the U.S. Use elsewhere may be restricted by other countries' laws. For general information see \"Copyright and Other Rest)"
+},
+"r_mill": {
+"title": "The Windmill / Rembrandt (Rembrandt van Rijn)",
+"bron": "The Metropolitan Museum of Art (Open Access, CC0)",
+"url": "https://www.metmuseum.org/art/collection/search/364149",
+"licentie": "CC0"
+},
+"r_stud": {
+"title": "The Painter in His Studio / Adriaen van Ostade",
+"bron": "The Metropolitan Museum of Art (Open Access, CC0)",
+"url": "https://www.metmuseum.org/art/collection/search/370478",
+"licentie": "CC0"
+},
+"r_kerk": {
+"title": "Interior of the Oude Kerk, Delft / Emanuel de Witte",
+"bron": "The Metropolitan Museum of Art (Open Access, CC0)",
+"url": "https://www.metmuseum.org/art/collection/search/438490",
+"licentie": "CC0"
+},
+"r_west": {
+"title": "'D' Wester Kerck', in: Tooneel Der Voornaamste Nederlands Huizen, En Lust Hoven, Naar T Leven Afgebeeld / Carel Allard",
+"bron": "The Metropolitan Museum of Art (Open Access, CC0)",
+"url": "https://www.metmuseum.org/art/collection/search/735239",
+"licentie": "CC0"
+},
+"r_mag": {
+"title": "Man with a Magnifying Glass / Rembrandt (Rembrandt van Rijn)",
+"bron": "The Metropolitan Museum of Art (Open Access, CC0)",
+"url": "https://www.metmuseum.org/art/collection/search/437399",
+"licentie": "CC0"
+},
+"r_brou": {
+"title": "The Smokers / Adriaen Brouwer",
+"bron": "The Metropolitan Museum of Art (Open Access, CC0)",
+"url": "https://www.metmuseum.org/art/collection/search/435807",
+"licentie": "CC0"
 }
 }
