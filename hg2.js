@@ -1,7 +1,7 @@
 /* Hollandse glorie v2 (Laura 31-12): zoek-en-tik, kies-er-één-uit-vier, koppelpuzzel, nieuwe meesterwerken, Zichtbaar/Lezing/Zekerheid, moeilijker */
 (function(){ try{
 const X=(z,l,k)=>`<b>Zichtbaar:</b> ${z}<br><b>Lezing:</b> ${l}<br><b>Zekerheid:</b> ${k}`;
-const V='?v=1', RM='Rijksmuseum, Amsterdam';
+const V='?v=2', RM='Rijksmuseum, Amsterdam';
 const NEW={hg_jesse:['De boom van Jesse','Geertgen tot Sint Jans (toegeschreven)','ca. 1500'],hg_alk:['De zeven werken van barmhartigheid','Meester van Alkmaar','1504'],hg_kalf:['De dans om het gouden kalf','Lucas van Leyden','ca. 1530'],
  hg_bicker:['De compagnie van kapitein Roelof Bicker','Bartholomeus van der Helst','ca. 1640–1643'],hg_thomas:['De ongelovige Thomas','Hendrick ter Brugghen','ca. 1622'],hg_prins:['Prinsjesdag','Jan Steen','ca. 1665'],
  hg_singel:['De Singelbrug bij de Paleisstraat in Amsterdam','George Hendrik Breitner','1898'],hg_gaanb:['De aanbidding van de koningen','Geertgen tot Sint Jans','ca. 1480–1485'],hg_oost:['De aanbidding van de koningen (drieluik)','Jacob Cornelisz van Oostsanen','1517'],
@@ -142,7 +142,7 @@ R[2]={q:[
   '<b>Van der Helst</b>: elke schutter betaalde. <b>Ter Brugghen</b>: caravaggisme uit Rome. <b>Saenredam</b>: de gewitte kerk. <b>Rembrandt</b>: in 1715 bijgesneden.')
 ],
 big:null,fmt:{q:['abc','tap','tf','abc','abc','cmp','pair'],b:['abc','tf','abc','tap','abc'],
- qtap:{1:{x:51,y:45,r:7,boxes:[[42,35,60,56]],p:'Thomas wilde pas geloven als hij het met eigen handen voelde. Waar is het <b>bewijs</b>? Tik erop.'}},
+ qtap:{1:{x:51,y:49,r:7,boxes:[[42,38,61,61]],p:'Thomas wilde pas geloven als hij het met eigen handen voelde. Waar is het <b>bewijs</b>? Tik erop.'}},
  btap:{3:{x:92,y:50,r:7,boxes:[[84,40,100,58]],p:'Waar ligt de stad waar de schepen <b>thuiskomen</b>? Tik erop.'}}},
 pins:{0:{x:40,y:50,l:''},1:{x:62,y:54,l:''},2:{x:46,y:10,l:''},3:{x:92,y:50,l:''},4:{x:52,y:88,l:''}},
 zek:['Zeker: de reis van Van Neck (1598–1599) is goed gedocumenteerd.','Zeker: saluutschoten waren gebruikelijk bij aankomst.','Zeker voor de Prinsenvlag; de precieze kleuren zijn verbleekt.','Zeker: de VOC werd opgericht op 20 maart 1602.','Zeker voor de feiten; hoe we het beeld nu wegen, is een moderne lezing.']};

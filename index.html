@@ -20656,7 +20656,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612213480';
+const BUILD='202612213485';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -28177,7 +28177,33 @@ ${say('Waar is mijn man nu weer?',260,300,1.4,3.4)}${chip('De Olympus',200,402,.
  ap(); [500,1500,3000,6000].forEach(t=>setTimeout(ap,t)); addEventListener('load',()=>setTimeout(ap,800));
 }catch(e){ console.warn('anim75',e); } })();
 </script>
-<script src="hg2.js?v=1"></script>
+<script>
+/* Laura 31-12: voorkennis Hollandse glorie, water-scène met actie: dijkwerkers, molen die pompt, golven die beuken */
+(function(){ try{ const L=window.__L2; if(!L) return; const {fig,chip,say,DEF,V,S}=L;
+ try{ const st=document.createElement('style'); st.textContent=`@keyframes d2Wave{0%,100%{transform:translateX(0)}50%{transform:translateX(-18px)}}@keyframes d2Hit{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes d2Walk{0%{transform:translateX(-60px)}100%{transform:translateX(150px)}}@keyframes d2Mill{to{transform:rotate(360deg)}}@keyframes d2Splash{0%,60%{opacity:0;transform:scale(.4)}75%{opacity:.9}100%{opacity:0;transform:scale(1.3)}}@keyframes d2Rise{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.d2-wave{animation:d2Wave 2.4s ease-in-out infinite}.d2-hit{animation:d2Hit .7s ease-in-out infinite}.d2-walk{animation:d2Walk 6s linear infinite}.d2-mill{transform-box:fill-box;transform-origin:50% 50%;animation:d2Mill 5s linear infinite}.d2-spl{transform-box:fill-box;transform-origin:50% 100%;animation:d2Splash 2.4s ease-out infinite}.d2-rise{animation:d2Rise 2.4s ease-in-out infinite}`; document.head.appendChild(st); }catch(e){}
+ const W=(c,h)=>Object.assign(S('huygens'),{name:'dijkwerker',coat:c,coatSh:'#2a2a2a',hat:'cap',hatC:h||'#5a4a3a',hair:'#7a5a3a'});
+ const basket=`<g><ellipse cx="0" cy="0" rx="16" ry="7" fill="#7a5a32"/><path d="M-16 0 q16 18 32 0" fill="#6a4a2a"/><ellipse cx="0" cy="-2" rx="13" ry="5" fill="#5a4a3a"/></g>`;
+ const T={water:()=>`<rect width="400" height="500" fill="#9fb8cc"/>
+<path d="M0 0 H400 V200 H0z" fill="#b8cad8"/><g opacity=".85"><ellipse cx="80" cy="60" rx="50" ry="16" fill="#fff"/><ellipse cx="300" cy="90" rx="60" ry="18" fill="#eef3f7"/></g>
+<g class="d2-rise"><path d="M0 230 Q40 220 80 232 T160 230 V500 H0z" fill="#4a6e8c"/></g>
+<g class="d2-wave">${[0,1,2,3].map(i=>`<path d="M${-20+i*45} ${250+i*40} q15 -12 30 0 q15 -12 30 0" stroke="#d8e6f0" stroke-width="3" fill="none" opacity=".8"/>`).join('')}</g>
+<g class="d2-spl"><path d="M150 236 q-10 -30 -2 -46 q6 18 10 4 q4 20 10 -2 q4 24 -8 44z" fill="#e8f2f8"/></g>
+<path d="M140 500 L170 214 L250 214 L290 500z" fill="#7a6a3e"/><path d="M170 214 L250 214 L256 236 L164 236z" fill="#8aa05a"/>
+${[0,1,2,3,4].map(i=>`<rect x="${160+i*4}" y="${236+i*50}" width="6" height="36" fill="#5a3a1e"/>`).join('')}
+<path d="M290 500 L250 214 H400 V500z" fill="#7a9a52"/><path d="M290 330 H400" stroke="#4a6e8c" stroke-width="5"/><path d="M300 420 H400" stroke="#4a6e8c" stroke-width="4"/>
+<g transform="translate(345 210)"><path d="M-14 0 L-20 70 H20 L14 0z" fill="#6a5a4a"/><path d="M-16 0 L0 -18 L16 0z" fill="#4a3a2a"/><rect x="-5" y="44" width="10" height="26" fill="#2a1a10"/><g class="d2-mill"><g transform="translate(0 -6)">${[0,90,180,270].map(a=>`<g transform="rotate(${a})"><rect x="-3" y="-62" width="6" height="58" fill="#5a3a1e"/><rect x="3" y="-60" width="14" height="44" fill="#efe4cc" stroke="#5a3a1e"/></g>`).join('')}</g></g></g>
+${fig(W('#6a5a3a'),205,120,110,'d2-hit',.2)}<g transform="translate(222 176)" class="d2-hit"><rect x="-3" y="-34" width="6" height="40" fill="#5a3a1e"/><rect x="-14" y="-40" width="28" height="12" rx="3" fill="#3a2a1a"/></g>
+<g class="d2-walk"><g>${fig(W('#4a5a6a','#2a2a2a'),190,330,120,'',.4)}<g transform="translate(206 356)">${basket}</g></g></g>
+${fig(W('#7a4a2a'),330,300,124,'',.6)}<g transform="translate(312 372)"><path d="M0 0 l30 -40" stroke="#5a3a1e" stroke-width="5"/><path d="M26 -46 l12 -4 l-2 12z" fill="#8a8a8a"/></g>
+${say('Nog een mand klei!',300,280,1.4,3.4)}${say('De zee komt hoger!',150,150,3.6,3)}${chip('Eeuwenlang: dijken, molens en sluizen',200,470,.4)}`};
+ const _a=window.animHTML; window.animHTML=animHTML=function(k){ if(typeof k==='string'&&k.startsWith('cx22:')){ const f=T[k.slice(5)]; return f?`<div class="an an-c9"><svg ${V}>${DEF}${f()}</svg></div>`:''; } return _a.apply(this,arguments); };
+ const MAP={'pre_hg|0|1':'cx22:water'};
+ const ap=()=>{ try{ if(window.__ANIM0) Object.assign(__ANIM0,MAP); const St=storyById('pre_hg'); for(const k in MAP){ const [,c,b]=k.split('|'); const B=St.chapters[+c].beats[+b]; if(B&&!B.q&&!B.art){ B.anim=MAP[k]; delete B.cam; delete B.crowd; } } }catch(e){} };
+ ap(); [1000,2500].forEach(t=>setTimeout(ap,t)); addEventListener('load',()=>setTimeout(ap,2000));
+}catch(e){ console.warn('cx22',e); } })();
+</script>
+<script src="hg2.js?v=2"></script>
 </body>
 
 
