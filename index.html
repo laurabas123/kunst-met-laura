@@ -20654,7 +20654,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612213315';
+const BUILD='202612213325';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -27388,7 +27388,7 @@ ${say('Vier lichtjes die bewegen!',250,196,1.6,3.6)}${chip('Padua, januari 1610'
  window.rfApply=ap; ap(); [800,2500,5000].forEach(t=>setTimeout(ap,t)); addEventListener('load',()=>setTimeout(ap,1500));
 }catch(e){ console.warn('rf',e); } })();
 </script>
-<script src="img/rf/credits.js?v=6"></script>
+<script src="img/rf/credits.js?v=7"></script>
 <script>
 /* Laura 30-12: vragen die door de beat ervoor werden verklapt, vervangen (alle verhalen) */
 (function(){ try{ const R=[["cara", 4, 10, "Hoe noemen we de schilders", "Honthorst schilderde zoveel nachtscènes bij kaarslicht dat de Italianen hem een bijnaam gaven. Welke?", ["Gherardo delle Notti, Gerard van de nachten", "Il Fiammingo, de Vlaming uit het noorden", "Lo Spagnoletto, het kleine Spanjaardje"], 0, "In Rome heette Gerard van Honthorst <b>Gherardo delle Notti</b>: hij werd beroemd om scènes die alleen door een kaars of fakkel verlicht worden. Il Fiammingo en Lo Spagnoletto waren bijnamen van andere schilders."], ["vincent", 0, 8, "Hoeveel geld stuurde Theo", "Vincent schreef zijn broer bijna zijn hele leven brieven. Hoeveel daarvan zijn bewaard gebleven?", ["Ruim 650 brieven aan Theo", "Ongeveer 30 brieven aan Theo", "Meer dan 5.000 brieven aan Theo"], 0, "Er zijn ruim <b>650 brieven</b> van Vincent aan Theo bewaard, vaak met schetsjes erin. Ze vertellen bijna dag voor dag hoe hij werkte en dacht."], ["vincent", 1, 3, "goedkope prenten", "Wat nam Vincent over uit die Japanse prenten?", ["Vlakke heldere kleuren en sterke omtreklijnen", "Donkere tonen en zachte, wazige schaduwen", "Gouden achtergronden zoals op oude iconen"], 0, "Japanse houtsneden hebben <b>vlakke kleurvlakken</b>, stevige contouren en gedurfde uitsneden. Vincent schilderde ze zelfs na, en zijn kleuren werden daarna veel feller."], ["zeus", 3, 2, "Welk werelddeel draagt", "Kijk boven Europa. Welke kleine figuren vliegen daar, als teken waar dit verhaal om draait?", ["Amortjes, kleine liefdesgoden", "Engelen met bazuinen", "Witte duiven van de vrede"], 0, "<b>Zichtbaar:</b> kleine vliegende jongetjes boven de zee.<br><b>Lezing:</b> amortjes (putti) zeggen: dit gaat over liefde en begeerte.<br><b>Zekerheid:</b> groot: ze horen vast bij liefdesscènes uit de mythologie."], ["zeus", 3, 6, "Wat maakt de Ganymedes", "Kijk goed naar de hand van de kleine Ganymedes. Wat houdt hij nog vast?", ["Een trosje kersen", "Een herdersstaf", "Een gouden beker"], 0, "<b>Zichtbaar:</b> in zijn knuistje zit een trosje kersen.<br><b>Lezing:</b> Rembrandt maakt er een gewoon, bang kind van, dat nog zijn snoepje vasthoudt.<br><b>Zekerheid:</b> groot: de kersen zijn goed te zien."], ["zeus", 4, 2, "Van welk materiaal maakte Phidias", "Phidias maakte ook het grote godenbeeld in het Parthenon in Athene. Van welke godin?", ["Athena", "Hera", "Artemis"], 0, "In het Parthenon stond Phidias’ reusachtige <b>Athena Parthenos</b>, ook van ivoor en goud. Het Parthenon was haar tempel."], ["zeus", 4, 6, "Aan welke drie tekens", "En zijn vrouw Hera? Aan welk dier herken je haar?", ["De pauw", "De uil", "De hinde"], 0, "De <b>pauw</b> hoort bij Hera (Juno). De uil hoort bij Athena, de hinde bij Artemis."], ["artemisia", 0, 5, "Wat is er anders aan Artemisia", "Wie waren de twee ‘ouderlingen’ in dit Bijbelverhaal?", ["Twee gerespecteerde rechters van de stad", "Twee priesters uit de tempel van Jeruzalem", "Twee broers van de man van Susanna"], 0, "In het boek Daniël zijn de ouderlingen <b>twee rechters</b>. Als Susanna weigert, beschuldigen ze haar valselijk. De jonge Daniël ontmaskert hen."], ["leyster", 2, 2, "bordeeltjes", "Hoe heet dit schilderij van Judith Leyster tegenwoordig?", ["Het aanzoek", "De koppelaarster", "Het gebed"], 0, "In het Mauritshuis heet het <b>Het aanzoek</b>. De koppelaarster is een ander soort tafereel, met een oude vrouw die bemiddelt."]]; const ap=()=>{ R.forEach(([sid,c,i,m,q,o,cc,e])=>{ try{ const S=STORIES.find(s=>s.id===sid); const b=S&&S.chapters[c].beats[i]; if(b&&b.q&&b.q.indexOf(m)>=0){ const r=(c+i)%o.length; const oo=o.slice(r).concat(o.slice(0,r)); b.q=q; b.o=oo; b.c=oo.indexOf(o[cc]); b.e=e; } }catch(x){} }); }; ap(); [1500,3200].forEach(t=>setTimeout(ap,t)); }catch(e){} })();
@@ -27736,6 +27736,81 @@ ${say('Wat een kleuren!',280,226,1.8,3)}${chip('Tentoonstelling, Amsterdam 1905'
  const ap=()=>{ try{ if(window.__ANIM0) Object.assign(__ANIM0,MAP); const St=STORIES.find(s=>s.id==='vincent'); St.chapters[0].beats[1].ty='1863'; for(const k in MAP){ const [,c,b]=k.split('|'); const B=St.chapters[+c].beats[+b]; if(B&&!B.q&&!B.art){ B.anim=MAP[k]; delete B.cam; delete B.crowd; } } }catch(e){} };
  ap(); [1000,2500,4000].forEach(t=>setTimeout(ap,t)); addEventListener('load',()=>{ setTimeout(ap,2000); setTimeout(ap,4500); });
 }catch(e){ console.warn('cx15',e); } })();
+</script>
+<script>
+/* Laura 30-12: Lodewijk XIV volgens de criteria: echte achtergronden (Met), mensen in beeld, er gebeurt iets */
+(function(){ try{ const L=window.__L2; if(!L) return; const {fig,chip,say,src,bg,DEF,V,S}=L;
+ window.__LDIM=Object.assign(window.__LDIM||{},{o_vaux:[1136,746],o_vers:[1216,660],o_gard:[1536,840],o_tuil:[1600,843],o_pont:[1600,711]});
+ try{ const st=document.createElement('style'); st.textContent=`@keyframes o6Fw{0%{transform:scale(0);opacity:1}70%{opacity:1}100%{transform:scale(1);opacity:0}}@keyframes o6Spout{0%{transform:scaleY(0)}100%{transform:scaleY(1)}}@keyframes o6Snow{from{transform:translateY(-30px)}to{transform:translateY(40px)}}@keyframes o6Ray{from{transform:rotate(0)}to{transform:rotate(360deg)}}@keyframes o6Cart{from{transform:translateX(-140px)}to{transform:translateX(120px)}}@keyframes o6Ham{0%,100%{transform:rotate(0)}50%{transform:rotate(-35deg)}}
+.o6-fw{transform-box:fill-box;transform-origin:50% 50%;animation:o6Fw 1.8s ease-out infinite}.o6-spout{transform-box:fill-box;transform-origin:50% 100%;animation:o6Spout 1.2s ease-out 1.8s both}.o6-snow{animation:o6Snow 1.6s linear infinite}.o6-ray{transform-box:fill-box;transform-origin:50% 50%;animation:o6Ray 14s linear infinite}.o6-cart{animation:o6Cart 7s linear infinite}.o6-ham{transform-box:fill-box;transform-origin:100% 100%;animation:o6Ham .6s ease-in-out infinite}`; document.head.appendChild(st); }catch(e){}
+ const LK=S('louiskid'), LOU=S('louis'), ANNE=S('anne'), FOU=S('fouquet'), CRT=S('courtier'), DART=S('dartagnan');
+ const LK4=Object.assign(S('louiskid'),{name:'Lodewijk (4 jaar)'});
+ const MAZ=Object.assign(S('verrocchio'),{name:'kardinaal Mazarin',hat:'cap',hatC:'#a8121e',coat:'#a8121e',coatSh:'#780c14',hair:'#3a2a1a'});
+ const REB=c=>Object.assign(S('verrocchio'),{name:'opstandeling',hat:'cap',hatC:'#3a3a2a',coat:c,coatSh:'#2a2a1e',emo:'angry'});
+ const GST=c=>Object.assign(S('courtier'),{name:'gast',coat:c});
+ const BERN=Object.assign(S('verrocchio'),{name:'Bernini',hat:'',coat:'#1a1a1a',coatSh:'#0a0a0a',hair:'#d8d4cc'});
+ const WORK=c=>Object.assign(S('verrocchio'),{name:'arbeider',hat:'cap',hatC:'#7a6a4a',coat:c,coatSh:'#3a3022'});
+ const GARD=Object.assign(S('verrocchio'),{name:'tuinman',hat:'cap',hatC:'#3a5a2a',coat:'#3a5a2a',coatSh:'#2a4020'});
+ const OLD=Object.assign(S('louis'),{name:'Lodewijk (76 jaar)',hair:'#d8d4cc'});
+ const KID5=Object.assign(S('louiskid'),{name:'achterkleinzoon (5 jaar)'});
+ const T={
+  child:()=>`<rect width="400" height="500" fill="#1a1410"/>
+<g style="animation:c9Out .6s 2.4s forwards"><rect width="400" height="500" fill="#efe4c8"/><text x="200" y="150" text-anchor="middle" style="font:700 18px Georgia,serif;fill:#6b4a1e">Tijdlijn</text><path d="M40 250 H360" stroke="#6b4a1e" stroke-width="4"/>${[['1600',40],['1650',200],['1700',360]].map(([t,x])=>`<path d="M${x} 240 v20" stroke="#6b4a1e" stroke-width="3"/><text x="${x}" y="284" text-anchor="middle" style="font:600 13px system-ui;fill:#6b4a1e">${t}</text>`).join('')}<g style="animation:tlSlide 1.6s ease-out .3s both"><circle cx="178" cy="250" r="11" fill="#a8262b"/><rect x="146" y="196" width="64" height="26" rx="13" fill="#2a1f18"/><text x="178" y="214" text-anchor="middle" style="font:700 13px system-ui;fill:#f2d58a">1643</text></g><text x="200" y="330" text-anchor="middle" style="font:italic 12px Georgia;fill:#6b4a1e">Rembrandt werkt aan zijn late meesterwerken</text></g>
+<g style="opacity:0;animation:c9In .8s 2.6s forwards">${bg('o_tuil','300 0 1000 843',.15,.8)}
+<g transform="translate(150 230)"><path d="M0 170 V20 q50 -40 100 0 V170z" fill="#2a3a8a" stroke="#c9a24e" stroke-width="6"/><rect x="-10" y="120" width="120" height="50" fill="#c9a24e"/></g>
+${fig(LK4,200,282,110,'',2.9)}${fig(ANNE,70,236,166,'',3.1)}${fig(MAZ,330,236,166,'',3.3)}
+${say('Hij is nog te klein. Wij regeren.',300,196,4,4)}${chip('Parijs, 1643',200,402,3)}</g>`,
+  fronde:()=>`${bg('o_pont','200 0 1200 711',.15,1)}
+<g transform="translate(110 330)"><path d="M0 40 l30 -40 l40 10 l30 -20 l40 30 l40 -10 l30 30z" fill="#6a5a42" stroke="#3a2e1e" stroke-width="3"/></g>
+${[0,1,2,3].map(i=>fig(REB(['#5a4a32','#3a4a5a','#6a3a2a','#4a4a3a'][i]),70+i*85,240+(i%2)*14,150,'',(.2+i*.15).toFixed(2))).join('')}${[0,1,2,3].map(i=>`<path d="M${95+i*85} 260 L${100+i*85} 170" stroke="#4a3a2a" stroke-width="4"/><path d="M${100+i*85} 170 l-5 12 h10z" fill="#9a9a9a"/>`).join('')}
+${say('Weg met Mazarin!',200,150,1.4,3.4)}${chip('De Fronde, Parijs 1648',200,402,.4)}`,
+  escape:()=>`<rect width="400" height="500" fill="#0e1424"/>${bg('o_pont','200 0 1200 711',.75,1.6,'#1a2a5a')}
+<g class="o6-cart" style="animation-duration:9s"><g transform="translate(120 300)"><rect x="-60" y="-50" width="120" height="70" rx="10" fill="#1a1a1a" stroke="#c9a24e" stroke-width="3"/><rect x="-40" y="-40" width="30" height="24" fill="#f2c56a" opacity=".6"/><circle cx="-34" cy="30" r="18" fill="none" stroke="#3a2a1a" stroke-width="6"/><circle cx="40" cy="30" r="18" fill="none" stroke="#3a2a1a" stroke-width="6"/><path d="M60 -10 h60" stroke="#3a2a1a" stroke-width="4"/><ellipse cx="150" cy="0" rx="34" ry="18" fill="#3a2a22"/><path d="M175 -10 q14 -22 26 -8" fill="#3a2a22"/></g></g>
+<g class="o6-snow" opacity=".7">${[...Array(36)].map((_,i)=>`<circle cx="${(i*41)%400}" cy="${(i*67)%460}" r="2" fill="#efefef"/>`).join('')}</g>${say('Stil! Niemand mag het merken.',200,150,1.2,3.4)}${chip('Nacht van 5 op 6 januari 1649',200,402,.4)}`,
+  ballet:()=>`<rect width="400" height="500" fill="#0e0a14"/><path d="M0 0 h400 v40 q-200 30 -400 0z" fill="#6a121e"/><path d="M0 0 v330 q30 -150 60 -300z M400 0 v330 q-30 -150 -60 -300z" fill="#8a1a26"/>
+<g transform="translate(200 230)"><g class="o6-ray">${[...Array(16)].map((_,i)=>`<path d="M0 0 L${Math.cos(i*Math.PI/8)*120} ${Math.sin(i*Math.PI/8)*120}" stroke="#f2c51f" stroke-width="5" opacity=".5"/>`).join('')}</g><circle r="40" fill="#f2c51f" opacity=".25"/></g>
+${fig(Object.assign(S('louissun')||LK,{name:'Lodewijk (15 jaar)'}),200,226,176,'',.3)}<rect y="400" width="400" height="100" fill="#1a1014"/>${[...Array(9)].map((_,i)=>`<circle cx="${25+i*44}" cy="${430+(i%2)*10}" r="14" fill="#2a2024"/>`).join('')}
+${chip('Ballet de la Nuit, 1653',200,402,.4)}`,
+  vaux:()=>`${bg('o_vaux','150 60 850 650',.08,.6)}
+${fig(Object.assign(FOU,{emo:'happy'}),140,236,166,'',.2)}${fig(LOU,280,236,166,'',.4)}${[0,1].map(i=>fig(GST(['#5a1a3a','#1a3a5a'][i]),[40,370][i],270,120,'',(.6+i*.2).toFixed(1))).join('')}
+<g transform="translate(150 380)"><rect width="100" height="14" fill="#efe4cc"/>${[0,1,2].map(i=>`<circle cx="${20+i*30}" cy="-4" r="6" fill="${['#c8402a','#e8c84a','#5a8a3a'][i]}"/>`).join('')}</g>
+${say('Welkom in mijn kasteel, Majesteit!',150,196,1.4,3.6)}${chip('Vaux-le-Vicomte, 17 augustus 1661',200,402,.4)}`,
+  fire:()=>`${bg('o_vaux','150 60 850 650',.6,1,'#0a1440')}
+${[[80,170,'#f2c51f'],[200,150,'#d84a6a'],[320,180,'#6ad8f2'],[140,220,'#efefef'],[270,215,'#f2c51f']].map(([x,y,c],i)=>`<g transform="translate(${x} ${y})"><g class="o6-fw" style="animation-delay:${(i*.35).toFixed(2)}s">${[...Array(12)].map((_,j)=>`<path d="M0 0 L${Math.cos(j*Math.PI/6)*36} ${Math.sin(j*Math.PI/6)*36}" stroke="${c}" stroke-width="3"/>`).join('')}</g></g>`).join('')}
+${fig(Object.assign(LOU,{emo:'angry'}),110,236,166,'',.3)}${[0,1,2].map(i=>fig(Object.assign(GST(['#5a1a3a','#1a3a5a','#3a3a1a'][i]),{emo:'happy'}),230+i*55,262,130,'',(.5+i*.15).toFixed(2))).join('')}
+${say('Mooier dan bij mij…',110,236,1.8,3.4)}`,
+  bernini:()=>`${bg('o_tuil','300 0 1000 843',.2,1.2)}
+${fig(BERN,130,236,166,'',.3)}<g transform="translate(160 300)"><g class="c9-pop" style="animation-delay:1s;animation-duration:30s"><rect width="90" height="60" fill="#efe4cc" stroke="#8a7a5a" stroke-width="2"/><path d="M8 50 h74 M14 50 v-24 h62 v24 M30 26 q15 -20 30 0" stroke="#5a4a3a" stroke-width="2" fill="none"/></g></g>
+${fig(LOU,300,236,166,'',.5)}${say('Mijn ontwerp voor het Louvre, Sire.',140,196,1.4,3.6)}${chip('Parijs, 1665',200,402,.4)}`,
+  build:()=>`${bg('o_vers','0 0 1216 660',.12,.8)}
+${[0,1,2].map(i=>`<g transform="translate(${40+i*130} 170)"><path d="M0 0 v150 M40 0 v150 M0 50 h40 M0 100 h40" stroke="#7a5a3a" stroke-width="4"/></g>`).join('')}
+<g class="o6-cart"><g transform="translate(120 360)"><rect x="-30" y="-24" width="60" height="26" fill="#8a6a3a" stroke="#4a3220" stroke-width="3"/>${[0,1,2].map(i=>`<rect x="${-24+i*16}" y="-36" width="14" height="12" fill="#d8ccb0"/>`).join('')}<circle cx="-18" cy="6" r="10" fill="none" stroke="#3a2414" stroke-width="4"/><circle cx="18" cy="6" r="10" fill="none" stroke="#3a2414" stroke-width="4"/></g></g>
+${[0,1,2].map(i=>fig(WORK(['#6a5a3a','#5a4a3a','#4a4a3a'][i]),[90,220,330][i],262,130,'',(.2+i*.2).toFixed(1))).join('')}<g transform="translate(240 330)"><g class="o6-ham"><path d="M0 0 L-20 -20" stroke="#6a4a2a" stroke-width="4"/><rect x="-28" y="-28" width="14" height="10" fill="#6a6a6a"/></g></g>
+${chip('Bouwplaats Versailles, ca. 1670',200,402,.4)}`,
+  lever:()=>`<rect width="400" height="500" fill="#3a1418"/><rect y="320" width="400" height="180" fill="#6a4a2a"/>
+<g transform="translate(110 100)"><rect width="180" height="40" fill="#a8121e"/><path d="M0 40 q20 140 0 220 M180 40 q-20 140 0 220" stroke="#c9a24e" stroke-width="6" fill="none"/><rect x="10" y="200" width="160" height="40" fill="#efe4cc"/></g>
+${fig(LOU,200,226,170,'',.2)}${[0,1,2].map(i=>fig(CRT,[60,330,370][i],262-(i===0?0:8),130,'',(.4+i*.2).toFixed(1))).join('')}<g transform="translate(80 340)"><g class="c9-pop" style="animation-delay:1s;animation-duration:30s"><path d="M0 0 h30 l6 30 h-42z" fill="#f4f0e8" stroke="#b8a888"/></g></g>
+${say('Ik mag het hemd aangeven!',100,206,1.4,3.6)}${chip('De lever, 8 uur ’s ochtends',200,402,.4)}`,
+  walk:()=>`${bg('o_gard','300 0 1100 840',.08,.6)}
+${fig(LOU,170,236,166,'',.2)}<g transform="translate(130 300)"><g class="c9-pop" style="animation-delay:1s;animation-duration:30s"><rect width="34" height="44" fill="#efe4cc" stroke="#8a7a5a"/><path d="M5 10 h24 M5 18 h20 M5 26 h24" stroke="#6b4a1e"/></g></g>${[0,1,2].map(i=>fig(CRT,260+i*45,262,130,'',(.4+i*.2).toFixed(1))).join('')}
+${say('Eerst naar het Latona-bassin.',170,196,1.4,3.6)}${chip('De tuinen van Le Nôtre',200,402,.4)}`,
+  fount:()=>`${bg('o_gard','0 0 900 840',.1,.8)}
+<g transform="translate(280 360)"><ellipse rx="80" ry="18" fill="#6a8aa8" stroke="#4a4a4a" stroke-width="3"/><g class="o6-spout"><path d="M-6 0 q6 -140 12 0z" fill="#c8e0f0" opacity=".85"/></g></g>
+${fig(GARD,90,262,140,'',.2)}<g transform="translate(110 320)"><path d="M0 0 l14 -4" stroke="#c9a24e" stroke-width="5"/></g><text x="130" y="300" class="l2-note" style="font:900 14px system-ui;fill:#f2d58a">TUUT!</text>
+${fig(LOU,190,250,150,'',.6)}${chip('Fonteinen van Versailles',200,402,.4)}`,
+  ill:()=>`<rect width="400" height="500" fill="#2a1014"/><rect y="320" width="400" height="180" fill="#4a3020"/>
+<g transform="translate(60 260)"><rect width="200" height="80" fill="#efe4cc" stroke="#a8121e" stroke-width="5"/><rect x="-10" y="-130" width="18" height="210" fill="#c9a24e"/><rect x="-10" y="-140" width="230" height="30" fill="#a8121e"/></g><g transform="translate(98 252)"><circle r="16" fill="#e8d0b8"/><path d="M-16 -4 q16 -18 32 0" fill="#d8d4cc"/></g>
+${fig(KID5,320,282,110,'',.4)}${chip('Versailles, augustus 1715',200,402,.4)}`,
+  death:()=>`${bg('o_vers','0 0 1216 660',.4,1.2,'#2a2a3a')}
+<g transform="translate(200 260)"><rect x="-60" y="0" width="120" height="16" fill="#c9a24e"/></g>${fig(Object.assign(CRT,{emo:'sad'}),200,170,100,'',.3)}
+${[0,1,2,3,4].map(i=>fig(Object.assign(GST(['#1a1a1a','#3a1a2a','#1a2a3a','#2a2a1a','#3a3a3a'][i]),{emo:'sad'}),40+i*80,300,110,'',(.8+i*.1).toFixed(1))).join('')}
+${say('De koning is dood. Leve de koning!',200,160,1.4,4)}${chip('Versailles, 1 september 1715',200,402,.4)}`
+ };
+ const _a=window.animHTML; window.animHTML=animHTML=function(k){ if(typeof k==='string'&&k.startsWith('cx16:')){ const f=T[k.slice(5)]; return f?`<div class="an an-c9"><svg ${V}>${DEF}${f()}</svg></div>`:''; } return _a.apply(this,arguments); };
+ const MAP={'louis|0|0':'cx16:child','louis|0|1':'cx16:fronde','louis|0|4':'cx16:escape','louis|0|6':'cx16:ballet','louis|1|0':'cx16:vaux','louis|1|2':'cx16:fire','louis|1|7':'cx16:bernini','louis|1|8':'cx16:build','louis|3|0':'cx16:lever','louis|3|3':'cx16:walk','louis|3|6':'cx16:fount','louis|4|0':'cx16:ill','louis|4|5':'cx16:death'};
+ const ap=()=>{ try{ if(window.__ANIM0) Object.assign(__ANIM0,MAP); const St=STORIES.find(s=>s.id==='louis'); for(const k in MAP){ const [,c,b]=k.split('|'); const B=St.chapters[+c].beats[+b]; if(B&&!B.q&&!B.art){ B.anim=MAP[k]; delete B.cam; delete B.crowd; } } }catch(e){} };
+ ap(); [1000,2500,4000].forEach(t=>setTimeout(ap,t)); addEventListener('load',()=>{ setTimeout(ap,2000); setTimeout(ap,4500); });
+}catch(e){ console.warn('cx16',e); } })();
 </script>
 </body>
 
