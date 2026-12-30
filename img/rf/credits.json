@@ -748,5 +748,41 @@
 "bron": "The Metropolitan Museum of Art (Open Access, CC0)",
 "url": "https://www.metmuseum.org/art/collection/search/438817",
 "licentie": "CC0"
+},
+"h_rud": {
+"title": "Rüdesheim / Wenceslaus Hollar",
+"bron": "The Metropolitan Museum of Art (Open Access, CC0)",
+"url": "https://www.metmuseum.org/art/collection/search/360847",
+"licentie": "CC0"
+},
+"c_bh": {
+"title": "The Belles Heures of Jean de France, duc de Berry / The Limbourg Brothers",
+"bron": "The Metropolitan Museum of Art (Open Access, CC0)",
+"url": "https://www.metmuseum.org/art/collection/search/470306",
+"licentie": "CC0"
+},
+"c_jde": {
+"title": "The Hours of Jeanne d'Evreux, Queen of France / Jean Pucelle",
+"bron": "The Metropolitan Museum of Art (Open Access, CC0)",
+"url": "https://www.metmuseum.org/art/collection/search/470309",
+"licentie": "CC0"
+},
+"h_trier": {
+"title": "[Trier (Treves), Porta Nigra (Black Gate), Moselle, valley of, Germany]",
+"bron": "Library of Congress (no known restrictions / publiek domein)",
+"url": "https://www.loc.gov/item/2002713961/",
+"licentie": "Publiek domein (No known restrictions on publication.)"
+},
+"h_bingen": {
+"title": "[Mouse Tower and Rossel, Bingen, the Rhine, Germany]",
+"bron": "Library of Congress (no known restrictions / publiek domein)",
+"url": "https://www.loc.gov/item/2002714058/",
+"licentie": "Publiek domein (No known restrictions on publication.)"
+},
+"h_venice": {
+"title": "[The Doges' Palace and the Piazzetta, Venice, Italy]",
+"bron": "Library of Congress (no known restrictions / publiek domein)",
+"url": "https://www.loc.gov/item/2001700990/",
+"licentie": "Publiek domein (No known restrictions on reproduction.)"
 }
 }
