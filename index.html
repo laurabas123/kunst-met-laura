@@ -20654,7 +20654,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612213070';
+const BUILD='202612213075';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -27032,6 +27032,29 @@ try{ (function(){ const H={
  const ap=()=>{ try{ STORIES.forEach(S=>(S.chapters||[]).forEach((C,c)=>C.beats.forEach((b,i)=>{ const k=S.id+'|'+c+'|'+i; if(MAP[k]&&!b.q&&!b.art&&!(window.__ANIM0&&__ANIM0[k])) b.anim='lite:'+MAP[k]; }))); }catch(e){} };
  [1600,3100,3700].forEach(t=>setTimeout(ap,t)); ap(); addEventListener('load',()=>{ setTimeout(ap,1800); setTimeout(ap,3600); setTimeout(ap,4200); });
 }catch(e){ console.warn('lite',e); } })();
+</script>
+<script>
+/* Laura 30-12: Caravaggio scène 1: kaart van Italië met Milaan en het stadje Caravaggio, en de jongen groeit sneller op */
+(function(){ try{
+ const css=`.an-grow .ag1,.an-grow .ag2{display:block!important}
+.an-grow .ag1{animation:agA 5.4s ease-in-out forwards!important;animation-delay:calc(.2s + var(--el,0s))!important}
+.an-grow .ag2{animation:agB 5.4s ease-in-out forwards!important;animation-delay:calc(.2s + var(--el,0s))!important}
+.an-grow .ag3{opacity:0;animation:agC 5.4s ease-in-out forwards!important;animation-delay:calc(.2s + var(--el,0s))!important}
+.an-grow .ag3 .ag-tag{animation:agTag 5.4s forwards!important}
+.ck-map{position:absolute;right:3%;top:24%;width:44%;pointer-events:none;z-index:4}.ck-map svg{width:100%;height:auto;display:block}
+@keyframes ckIn{from{opacity:0;transform:translateY(-8px) scale(.95)}to{opacity:1;transform:none}}@keyframes ckPing{0%{r:4;opacity:.9}100%{r:18;opacity:0}}@keyframes ckDash{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+.ck-in{animation:ckIn .6s ease-out both}.ck-ping{animation:ckPing 1.4s ease-out infinite}.ck-dash{stroke-dasharray:4 4;animation:ckDash 1s linear 1.4s both}`;
+ try{ const s=document.createElement('style'); s.textContent=css; document.head.appendChild(s); }catch(e){}
+ const MAP=`<div class="ck-map"><svg viewBox="0 0 200 220"><g class="ck-in" style="animation-delay:.2s"><rect x="2" y="2" width="196" height="216" rx="10" fill="#f4ecd8" stroke="#c9a24e" stroke-width="4"/>
+<path d="M40 40 L70 30 L105 34 L140 28 L165 44 L150 58 L128 62 L120 78 L132 100 L150 122 L172 140 L186 158 L176 166 L160 150 L150 162 L156 186 L146 196 L132 176 L122 150 L104 128 L86 106 L70 88 L56 72 L44 62Z" fill="#cfe0b0" stroke="#7a8a5a" stroke-width="2"/>
+<path d="M40 166 L62 160 L72 172 L56 188 L38 182Z" fill="#cfe0b0" stroke="#7a8a5a" stroke-width="2"/><path d="M150 200 L172 194 L178 206 L156 212Z" fill="#cfe0b0" stroke="#7a8a5a" stroke-width="2"/>
+<text x="100" y="20" text-anchor="middle" style="font:700 12px Georgia,serif;fill:#6b4a1e">Italië, 1571</text></g>
+<g class="ck-in" style="animation-delay:.7s"><circle cx="72" cy="52" r="5" fill="#2a1f18"/><text x="64" y="44" text-anchor="end" style="font:700 11px system-ui;fill:#2a1f18">Milaan</text></g>
+<path class="ck-dash" d="M76 54 L96 60" stroke="#a8262b" stroke-width="2.5" fill="none"/>
+<g class="ck-in" style="animation-delay:1.5s"><circle cx="99" cy="61" r="5" fill="#a8262b"/><circle cx="99" cy="61" r="4" fill="none" stroke="#a8262b" stroke-width="2" class="ck-ping"/><rect x="82" y="68" width="70" height="17" rx="8" fill="#2a1f18"/><text x="117" y="80" text-anchor="middle" style="font:700 10px system-ui;fill:#f2d58a">Caravaggio</text></g>
+<g class="ck-in" style="animation-delay:2.4s"><circle cx="112" cy="128" r="3.5" fill="#6b4a1e" opacity=".7"/><text x="118" y="132" style="font:600 9px system-ui;fill:#6b4a1e;opacity:.8">Rome</text></g></svg></div>`;
+ const _a=window.animHTML; window.animHTML=animHTML=function(k){ const h=_a.apply(this,arguments); try{ if(k==='cara_kid'&&typeof h==='string'){ const i=h.lastIndexOf('</div>'); if(i>0) return h.slice(0,i)+MAP+h.slice(i); } }catch(e){} return h; };
+}catch(e){ console.warn('ckid',e); } })();
 </script>
 </body>
 
