@@ -20654,7 +20654,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612213085';
+const BUILD='202612213090';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -27081,10 +27081,9 @@ try{ (function(){ const H={
   atelier:()=>`<rect width="400" height="500" fill="#5a4330"/>
 <rect x="18" y="70" width="80" height="150" fill="#cfe0ea" stroke="#3a2614" stroke-width="7"/><path d="M58 70 V220 M18 145 H98" stroke="#3a2614" stroke-width="4"/>
 <path class="au-ray" d="M20 220 L98 220 L260 470 L40 470Z" fill="url(#cxRay)" opacity=".55"/>
-${frame('st_tva',120,108,92,74,'Titiaan, Venus en Adonis: zo’n werk van zijn eigen leermeester liet Peterzano zijn leerlingen bestuderen',.2)}
-${frame('p4ven',228,100,74,60,'Titiaan, Venus en de luitspeler: Peterzano noemde zichzelf trots ‘leerling van Titiaan’',.6)}
-${frame('P:kg7a',316,96,70,54,'Rafaël, De school van Athene: het grote voorbeeld van harmonie en tekenkunst',1)}
-<rect x="300" y="170" width="92" height="10" fill="#3a2614"/>${['#a8262b','#2a56a5','#d9a441','#3f7a4a','#6a4a8a'].map((c,i)=>`<rect x="${306+i*17}" y="${150-(i%2)*6}" width="12" height="${20+(i%2)*6}" rx="3" fill="${c}" stroke="#2a1f18"/>`).join('')}
+${frame('pz1',114,104,100,78,'Simone Peterzano, Angelica en Medoro: een verhaal uit een ridderepos, rijk aan kleur zoals bij Titiaan',.2)}
+${frame('pz2',232,94,50,90,'Simone Peterzano, Venus en Cupido (Statens Museum for Kunst, Kopenhagen)',.6)}
+${frame('pz3',300,98,70,90,'Simone Peterzano, De heilige Jozef met het Kind: kijk naar dat echte, gerimpelde gezicht. Zulk realisme nam Caravaggio mee',1)}
 <rect y="400" width="400" height="100" fill="#3e2e20"/>${[...Array(9)].map((_,i)=>`<path d="M${i*50} 400 l-30 100" stroke="#000" stroke-opacity=".15" stroke-width="2"/>`).join('')}
 <g transform="translate(230 210)"><path d="M18 196 L48 0 M98 196 L68 0 M58 0 V196" stroke="#6b4a2a" stroke-width="6" stroke-linecap="round"/><rect x="6" y="18" width="104" height="120" fill="#efe4cc" stroke="#6b4a2a" stroke-width="4"/><path class="c9-paint" d="M20 110 Q40 60 58 80 T96 50" stroke="#7a1f22" stroke-width="5" fill="none"/><path class="c9-paint" style="animation-delay:1.2s" d="M24 124 Q60 100 96 118" stroke="#2a56a5" stroke-width="4" fill="none"/><circle class="c9-in" style="animation-delay:2.2s" cx="74" cy="58" r="10" fill="#d9a441"/></g>
 ${fig(PETER,330,208,210,'stand','',.1)}<g transform="translate(300 300)"><g class="c9-brush"><path d="M0 0 L-46 -40" stroke="#4a3020" stroke-width="5" stroke-linecap="round"/><path d="M-46 -40 l-6 -6" stroke="#7a1f22" stroke-width="7" stroke-linecap="round"/></g></g>
