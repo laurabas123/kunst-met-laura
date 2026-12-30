@@ -20654,7 +20654,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612213015';
+const BUILD='202612213020';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -26932,6 +26932,13 @@ try{ (function(){ const H={
 <script>
 /* Laura 30-12: luchtpomp (deel 4 les 2): pijltje bij de glazen kom kleiner en hoger, pijltje bij de meisjes weg */
 (function(){ try{ const B=TRACKS.pb4&&TRACKS.pb4.rounds[1].big; if(!B||B.img!=='n4wr') return; B.details[1].pin={x:49,y:62,l:'',sub:1}; delete B.details[2].pin; delete B.details[2].pins; }catch(e){ console.warn('p4wr',e); } })();
+</script>
+<script>
+/* Laura 30-12: luchtpomp detail 3 en 4: gelijkwaardige, aannemelijke opties */
+(function(){ try{ const B=TRACKS.pb4&&TRACKS.pb4.rounds[1].big; if(!B||B.img!=='n4wr') return;
+ B.details[2].opts=['Opvoeding: ook meisjes moesten de wetenschap leren','Gevoel naast verstand: zij lijden mee met de vogel','Bijgeloof: zij zien de geleerde als een tovenaar']; B.details[2].c=1;
+ B.details[3].opts=['De maan als vanitas: de vogel heeft niet lang meer','Sterrenkunde was het vakgebied van deze geleerde','Een knipoog naar een club die bij volle maan vergaderde']; B.details[3].c=2;
+}catch(e){ console.warn('p4wr2',e); } })();
 </script>
 </body>
 
