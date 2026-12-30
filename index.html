@@ -20654,7 +20654,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612212995';
+const BUILD='202612213015';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -26461,7 +26461,7 @@ try{ (function(){ const H={
   'pb3f_1|0|1':{t:'grid4',items:[['dz12','Kleur'],['dz16','Gebaar'],['s4a2','Grootte en plaats'],['jm2','Licht']]},
   'pb3f_1|0|2':{t:'reveal',k:'zp3',label:'De zoekplaat: El Greco'},
   'pb4f_1|0|0':{t:'row3',items:[['n3_B1','Velázquez'],['n3_1','Parmigianino'],['n3_7','Caravaggio']]},
-  'pb4f_1|0|1':{t:'grid4',items:[['n3_1','Spiegels'],['n3_8b','Kaarslicht'],['n3_11','Een vliegend muiltje'],['it_henry','Een koning die breed staat']]},
+  'pb4f_1|0|1':{t:'grid4',items:[['n3_1','Spiegels'],['n3_8b','Kaarslicht'],['n3_11','Vliegend muiltje'],['it_henry','Brede koning']]},
   'pb4f_1|0|2':{t:'reveal',k:'zp4',label:'De zoekplaat: Jan Steen'},
   'pb5f_1|0|0':{t:'tl',items:[['kg1b','1285'],['q2b','1430'],['mB','1480'],['s4c5','1650']],label:'Symbolen veranderen mee'},
   'pb5f_1|0|1':{t:'grid4',items:[['kg1b','Gouden hemels'],['e5mer','Muizenvallen'],['mB','Goden als filosofie'],['s4c5','Barok die je raakt']]},
@@ -26888,6 +26888,50 @@ try{ (function(){ const H={
 (function(){ try{
  const _d=window.storyChapterDone; window.storyChapterDone=function(){ const r=_d.apply(this,arguments); try{ setTimeout(()=>{ const el=document.querySelector('.se-line'); if(el&&typeof voxPlay==='function') voxPlay('ends',el.textContent.trim()); },300); }catch(e){} return r; };
 }catch(e){ console.warn('endvox',e); } })();
+</script>
+<script>
+/* Laura 30-12: beeld valt samen met het woord: schilderijen verschijnen precies als ze genoemd worden; staande portretten niet te ver ingezoomd */
+(function(){ try{
+ const CPS=17;
+ const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/<[^>]+>/g,'');
+ const beatText=key=>{ try{ const [id,c,b]=key.split('|'); const S=(typeof PRE_LIST!=='undefined'&&PRE_LIST.find(s=>s.id===id))||(typeof STORIES!=='undefined'&&STORIES.find(s=>s.id===id)); const B=S&&S.chapters[+c].beats[+b]; return B?norm(B.x||B.n||''):''; }catch(e){ return ''; } };
+ const STOP=new Set(['een','het','de','als','van','met','die','dat','voor','zijn','haar','naar','door','nog','niet']);
+ function sync(key,html){
+  const text=beatText(key); if(!text) return html;
+  const re=/animation-delay:([\d.]+)s|animation:\s*[\w-]+\s+[\d.]+s\s+([\d.]+)s|>([^<>]{2,60})<\/text>/g; let m,last=0; const anchors=[]; let from=0;
+  while((m=re.exec(html))){ if(m[1]!=null) last=+m[1]; else if(m[2]!=null) last=+m[2]; else { const words=norm(m[3]).split(/[^a-z0-9]+/).filter(w=>w.length>=3&&!STOP.has(w)); let p=-1; for(const w of words){ const i=text.indexOf(w.slice(0,Math.max(4,Math.min(w.length,6)))); if(i>=0){ p=i; break; } } if(p>=0){ const tgt=p/CPS+.5; const prev=anchors[anchors.length-1]; if(!prev||(last>prev[0]&&tgt>prev[1])) anchors.push([last,tgt]); } } }
+  if(!anchors.length) return html;
+  const pts=[[0,0]].concat(anchors);
+  const f=d=>{ for(let i=1;i<pts.length;i++){ if(d<=pts[i][0]){ const [a0,b0]=pts[i-1],[a1,b1]=pts[i]; return b0+(d-a0)*(b1-b0)/((a1-a0)||1); } } const [a,b]=pts[pts.length-1]; return Math.max(0,d-a+b); };
+  return html.replace(/animation-delay:([\d.]+)s/g,(s,d)=>'animation-delay:'+Math.max(0,f(+d)).toFixed(2)+'s').replace(/(animation:\s*[\w-]+\s+[\d.]+s\s+)([\d.]+)s/g,(s,a,d)=>a+Math.max(0,f(+d)).toFixed(2)+'s');
+ }
+ const fit=()=>{ try{ document.querySelectorAll('.an image').forEach(im=>{ if(im.dataset.fit) return; const h=im.getAttribute('href')||''; if(!h||/^data:image\/gif/.test(h)) return; const pa=im.getAttribute('preserveAspectRatio')||''; if(!/slice/.test(pa)) return; im.dataset.fit=1; const I=new Image(); I.onload=()=>{ const bw=+im.getAttribute('width')||1, bh=+im.getAttribute('height')||1; if(I.naturalHeight/I.naturalWidth > (bh/bw)*1.35) im.setAttribute('preserveAspectRatio','xMidYMin slice'); }; I.src=h; }); }catch(e){} };
+ const _a=window.animHTML; window.animHTML=animHTML=function(k){ const h=_a.apply(this,arguments); try{ if(typeof k==='string'&&k.startsWith('cx:')){ setTimeout(fit,400); setTimeout(fit,2500); return sync(k.slice(3),h); } }catch(e){} return h; };
+}catch(e){ console.warn('sync',e); } })();
+</script>
+<script>
+/* Laura 30-12: Las Meninas (deel 4 les 1): alleen een klein pijltje naar het rode kruis van Velázquez */
+(function(){ try{ BIGPINS['pb4|n3_B1']={2:{x:24,y:57,l:'',sub:1}}; }catch(e){} })();
+</script>
+<script>
+/* Laura 30-12: opwarmer deel 4 les 1 komt nu echt uit deel 2 (Maria Magdalena) in plaats van de vlucht naar Egypte */
+(function(){ try{ const R=TRACKS.pb4&&TRACKS.pb4.rounds[0]; if(!R) return; const i=R.q.findIndex(q=>q.in&&q.in.img==='pb5dav'); if(i<0) return;
+ R.q[i]=Object.assign({},R.q[i],{in:{img:'p4mag2',t:'De boetvaardige Magdalena',a:'Georges de La Tour',y:'ca. 1640',where:'Metropolitan Museum of Art, New York',s:'Georges de La Tour The Penitent Magdalen'},
+ question:'Opwarmen uit deel 2: een vrouw zit ’s avonds bij een kaars, met haar hand op een schedel. Haar sieraden liggen afgelegd op tafel en op de grond. Wie is zij?',
+ opts:['Maria Magdalena','De heilige Lucia','Een allegorie van de Nacht'],c:0,
+ exp:'<span class="pbtag rv">Opwarmen</span><b>Zichtbaar:</b> lang, los haar, een schedel onder haar hand, een kaars in de spiegel en afgelegde parels.<br><b>Lezing:</b> Het lange haar ken je uit deel 2: daarmee droogde Maria Magdalena de voeten van Christus. Hier heeft ze spijt van haar oude, rijke leven: de sieraden gaan af, de schedel herinnert haar aan de dood. Lucia herken je aan haar ogen op een schaal; een allegorie van de Nacht draagt sterren of een maan.<br><b>Zekerheid:</b> Heel zeker: de Met en vrijwel alle kenners noemen dit De boetvaardige Magdalena.'});
+}catch(e){ console.warn('p4wu',e); } })();
+</script>
+<script>
+/* Laura 30-12: vergelijkvraag 'slang' (deel 4 les 2) moeilijker: vier madonna's, en de vraag noemt de slang niet meer */
+(function(){ try{ const R=TRACKS.pb4&&TRACKS.pb4.rounds[1]; const q=R&&R.q.find(x=>x.in&&x.in.img==='dy1'&&x.cmpOther); if(!q) return;
+ q.cmpOther=['q5c','dy5','m3a'];
+ q.cmpP=q.cmpP.replace(/^[\s\S]*?\?/,'Op welk schilderij <b>overwinnen</b> Maria en het kind samen de zonde uit het verhaal van Adam en Eva?');
+}catch(e){ console.warn('p4slang',e); } })();
+</script>
+<script>
+/* Laura 30-12: luchtpomp (deel 4 les 2): pijltje bij de glazen kom kleiner en hoger, pijltje bij de meisjes weg */
+(function(){ try{ const B=TRACKS.pb4&&TRACKS.pb4.rounds[1].big; if(!B||B.img!=='n4wr') return; B.details[1].pin={x:49,y:62,l:'',sub:1}; delete B.details[2].pin; delete B.details[2].pins; }catch(e){ console.warn('p4wr',e); } })();
 </script>
 </body>
 
