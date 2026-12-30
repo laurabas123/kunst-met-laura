@@ -442,5 +442,47 @@
 "bron": "Library of Congress (no known restrictions / publiek domein)",
 "url": "https://www.loc.gov/item/2006680004/",
 "licentie": "Publiek domein (No known restrictions on publication.)"
+},
+"l_vin": {
+"title": "A Small Town on the Crest of a Slope / Fra Bartolomeo (Bartolomeo di Paolo del Fattorino)",
+"bron": "The Metropolitan Museum of Art (Open Access, CC0)",
+"url": "https://www.metmuseum.org/art/collection/search/338148",
+"licentie": "CC0"
+},
+"l_ws": {
+"title": "New Inventions of Modern Times [Nova Reperta], The Invention of Oil Painting, plate 14 / Jan Collaert I",
+"bron": "The Metropolitan Museum of Art (Open Access, CC0)",
+"url": "https://www.metmuseum.org/art/collection/search/659725",
+"licentie": "CC0"
+},
+"l_alps": {
+"title": "Alpine Landscape with a Deep Valley, from \"The Large Landscapes\" / Johannes van Doetecum I",
+"bron": "The Metropolitan Museum of Art (Open Access, CC0)",
+"url": "https://www.metmuseum.org/art/collection/search/415703",
+"licentie": "CC0"
+},
+"l_head": {
+"title": "The Head of the Virgin in Three-Quarter View Facing Right / Leonardo da Vinci",
+"bron": "The Metropolitan Museum of Art (Open Access, CC0)",
+"url": "https://www.metmuseum.org/art/collection/search/337496",
+"licentie": "CC0"
+},
+"l_pv": {
+"title": "Courtyard of the Palazzo Vecchio, Florence / S. Cecchi",
+"bron": "The Metropolitan Museum of Art (Open Access, CC0)",
+"url": "https://www.metmuseum.org/art/collection/search/338442",
+"licentie": "CC0"
+},
+"l_milan": {
+"title": "Milano. Castle of the Sforzas",
+"bron": "Library of Congress (no known restrictions / publiek domein)",
+"url": "https://www.loc.gov/item/2025711769/",
+"licentie": "Publiek domein (No known restrictions on publication.)"
+},
+"l_grazie": {
+"title": "Santa Maria delle Grazie. Refectory containing picture of Last supper by Leonardo da Vinci",
+"bron": "Library of Congress (no known restrictions / publiek domein)",
+"url": "https://www.loc.gov/item/91732153/",
+"licentie": "Publiek domein (No known restrictions on publication in the U.S. Use elsewhere may be restricted by other countries' laws. For general information see \"Copyright and Other Rest)"
 }
 }
