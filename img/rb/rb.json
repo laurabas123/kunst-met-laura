@@ -1,0 +1,169 @@
+{
+"naples": {
+"f": "naples",
+"title": "Bay of Naples–A Land of Smouldering Fire / Alfred William Hunt 1871",
+"url": "https://www.metmuseum.org/art/collection/search/341667",
+"bron": "Met CC0"
+},
+"cell": {
+"f": "cell",
+"title": "Saint-Guilhem Cloister /  late 12th–early 13th century",
+"url": "https://www.metmuseum.org/art/collection/search/472181",
+"bron": "Met CC0"
+},
+"sea": {
+"f": "sea",
+"title": "A State Yacht and Other Craft in Calm Water / Jan van de Cappelle ca. 1660",
+"url": "https://www.metmuseum.org/art/collection/search/435842",
+"bron": "Met CC0"
+},
+"storm": {
+"f": "storm",
+"title": "A Storm at Sea with a Large Ship and a Small Boat with Two Figures / Carl August Ehrensvärd 1765–1800",
+"url": "https://www.metmuseum.org/art/collection/search/651682",
+"bron": "Met CC0"
+},
+"gallery": {
+"f": "gallery",
+"title": "The Flemish Picture Gallery, the Mansion of Thomas Hope, Duchess Street, Portland Place / Robert William Billings 1830–51",
+"url": "https://www.metmuseum.org/art/collection/search/359163",
+"bron": "Met CC0"
+},
+"bedroom": {
+"f": "bedroom",
+"title": "A Bedroom in Bernstorff Palace near Copenhagen / Johan Vilhelm Gertner ca. 1845",
+"url": "https://www.metmuseum.org/art/collection/search/782305",
+"bron": "Met CC0"
+},
+"garden": {
+"f": "garden",
+"title": "Le Bassin d'Apollon [The Fountain of Apollo, Versailles] / Adam Perelle 1680s",
+"url": "https://www.metmuseum.org/art/collection/search/360437",
+"bron": "Met CC0"
+},
+"mill": {
+"f": "mill",
+"title": "Landscape with Windmill / Anthonie Erkelens late 18th century",
+"url": "https://www.metmuseum.org/art/collection/search/363061",
+"bron": "Met CC0"
+},
+"antwerp": {
+"f": "antwerp",
+"title": "Antwerp Cathedral (Prospectvs Tvrris Ecclesiæ Cathedralis) / Wenceslaus Hollar 1649",
+"url": "https://www.metmuseum.org/art/collection/search/360640",
+"bron": "Met CC0"
+},
+"field": {
+"f": "field",
+"title": "Wheat Fields / Jacob van Ruisdael",
+"url": "https://www.metmuseum.org/art/collection/search/437549",
+"bron": "Met CC0"
+},
+"studio": {
+"f": "studio",
+"title": "The Interior of a Woman Painter's Studio / Marie Victoire Lemoine 1789",
+"url": "https://www.metmuseum.org/art/collection/search/436875",
+"bron": "Met CC0"
+},
+"palace": {
+"f": "palace",
+"title": "Design for a Palace Interior / Leonardo Marini 1730–97",
+"url": "https://www.metmuseum.org/art/collection/search/343248",
+"bron": "Met CC0"
+},
+"tavern": {
+"f": "tavern",
+"title": "The Dance at the Inn / Adriaen van Ostade 1652",
+"url": "https://www.metmuseum.org/art/collection/search/355165",
+"bron": "Met CC0"
+},
+"starry": {
+"f": "starry",
+"title": "Design for The Magic Flute:  The Hall of Stars in the Palace of the Queen of the Night, Act 1, Scene 6 / Karl Friedrich Schinkel 1847–49",
+"url": "https://www.metmuseum.org/art/collection/search/359883",
+"bron": "Met CC0"
+},
+"ballet": {
+"f": "ballet",
+"title": "Proscenium Arch of a Court Theater / Anonymous, Italian, 18th century 18th century",
+"url": "https://www.metmuseum.org/art/collection/search/401799",
+"bron": "Met CC0"
+},
+"florence": {
+"f": "florence",
+"title": "The river Arno, Florence, Italy",
+"url": "https://www.loc.gov/item/2020682736/",
+"bron": "Library of Congress, publiek domein",
+"rights": "No known restrictions on publication."
+},
+"duomo": {
+"f": "duomo",
+"title": "[The Cathedral, panoramic view from Vecchio Palace, Florence, Italy]",
+"url": "https://www.loc.gov/item/2001700794/",
+"bron": "Library of Congress, publiek domein",
+"rights": "No known restrictions on reproduction."
+},
+"romeday": {
+"f": "romeday",
+"title": "[View of the Forum, Rome, Italy]",
+"url": "https://www.loc.gov/item/2001700945/",
+"bron": "Library of Congress, publiek domein",
+"rights": "No known restrictions on reproduction."
+},
+"rome": {
+"f": "rome",
+"title": "[Forum Romano, Rome, Italy]",
+"url": "https://www.loc.gov/item/2001700944/",
+"bron": "Library of Congress, publiek domein",
+"rights": "No known restrictions on reproduction."
+},
+"clos": {
+"f": "clos",
+"title": "Amboise, Le Chateau",
+"url": "https://www.loc.gov/item/2025705436/",
+"bron": "Library of Congress, publiek domein",
+"rights": "No known restrictions on publication."
+},
+"vaux": {
+"f": "vaux",
+"title": "Melun - Chateau de Vaux-le-Vicomte",
+"url": "https://www.loc.gov/item/2025706161/",
+"bron": "Library of Congress, publiek domein",
+"rights": "No known restrictions on publication."
+},
+"versailles": {
+"f": "versailles",
+"title": "[The palace, exterior, Versailles, France]",
+"url": "https://www.loc.gov/item/2001698730/",
+"bron": "Library of Congress, publiek domein",
+"rights": "No known restrictions on reproduction."
+},
+"mirrors": {
+"f": "mirrors",
+"title": "Splendeurs et Charmes de Versailles. Galerie des Glaces - Salle de la Signature de la Paix (Juin 1919) Hall of Mirrors - Room of the signing of the Peace 1919",
+"url": "https://www.loc.gov/item/2025709128/",
+"bron": "Library of Congress, publiek domein",
+"rights": "No known restrictions on publication."
+},
+"amsterdam": {
+"f": "amsterdam",
+"title": "[Old Zÿds, the Kolk (canal), Amsterdam, Holland]",
+"url": "https://www.loc.gov/item/2001698763/",
+"bron": "Library of Congress, publiek domein",
+"rights": "No known restrictions on reproduction."
+},
+"paris": {
+"f": "paris",
+"title": "Paris. Notre-Dame - Perspective de la Seine. From the Seine",
+"url": "https://www.loc.gov/item/2025708550/",
+"bron": "Library of Congress, publiek domein",
+"rights": "No known restrictions on publication."
+},
+"malta": {
+"f": "malta",
+"title": "Valletta - Malta - Entrance Grand Harbour",
+"url": "https://www.loc.gov/item/2025713609/",
+"bron": "Library of Congress, publiek domein",
+"rights": "No known restrictions on publication."
+}
+}
