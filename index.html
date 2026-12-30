@@ -20654,7 +20654,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612213325';
+const BUILD='202612213335';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -27388,7 +27388,7 @@ ${say('Vier lichtjes die bewegen!',250,196,1.6,3.6)}${chip('Padua, januari 1610'
  window.rfApply=ap; ap(); [800,2500,5000].forEach(t=>setTimeout(ap,t)); addEventListener('load',()=>setTimeout(ap,1500));
 }catch(e){ console.warn('rf',e); } })();
 </script>
-<script src="img/rf/credits.js?v=7"></script>
+<script src="img/rf/credits.js?v=8"></script>
 <script>
 /* Laura 30-12: vragen die door de beat ervoor werden verklapt, vervangen (alle verhalen) */
 (function(){ try{ const R=[["cara", 4, 10, "Hoe noemen we de schilders", "Honthorst schilderde zoveel nachtscènes bij kaarslicht dat de Italianen hem een bijnaam gaven. Welke?", ["Gherardo delle Notti, Gerard van de nachten", "Il Fiammingo, de Vlaming uit het noorden", "Lo Spagnoletto, het kleine Spanjaardje"], 0, "In Rome heette Gerard van Honthorst <b>Gherardo delle Notti</b>: hij werd beroemd om scènes die alleen door een kaars of fakkel verlicht worden. Il Fiammingo en Lo Spagnoletto waren bijnamen van andere schilders."], ["vincent", 0, 8, "Hoeveel geld stuurde Theo", "Vincent schreef zijn broer bijna zijn hele leven brieven. Hoeveel daarvan zijn bewaard gebleven?", ["Ruim 650 brieven aan Theo", "Ongeveer 30 brieven aan Theo", "Meer dan 5.000 brieven aan Theo"], 0, "Er zijn ruim <b>650 brieven</b> van Vincent aan Theo bewaard, vaak met schetsjes erin. Ze vertellen bijna dag voor dag hoe hij werkte en dacht."], ["vincent", 1, 3, "goedkope prenten", "Wat nam Vincent over uit die Japanse prenten?", ["Vlakke heldere kleuren en sterke omtreklijnen", "Donkere tonen en zachte, wazige schaduwen", "Gouden achtergronden zoals op oude iconen"], 0, "Japanse houtsneden hebben <b>vlakke kleurvlakken</b>, stevige contouren en gedurfde uitsneden. Vincent schilderde ze zelfs na, en zijn kleuren werden daarna veel feller."], ["zeus", 3, 2, "Welk werelddeel draagt", "Kijk boven Europa. Welke kleine figuren vliegen daar, als teken waar dit verhaal om draait?", ["Amortjes, kleine liefdesgoden", "Engelen met bazuinen", "Witte duiven van de vrede"], 0, "<b>Zichtbaar:</b> kleine vliegende jongetjes boven de zee.<br><b>Lezing:</b> amortjes (putti) zeggen: dit gaat over liefde en begeerte.<br><b>Zekerheid:</b> groot: ze horen vast bij liefdesscènes uit de mythologie."], ["zeus", 3, 6, "Wat maakt de Ganymedes", "Kijk goed naar de hand van de kleine Ganymedes. Wat houdt hij nog vast?", ["Een trosje kersen", "Een herdersstaf", "Een gouden beker"], 0, "<b>Zichtbaar:</b> in zijn knuistje zit een trosje kersen.<br><b>Lezing:</b> Rembrandt maakt er een gewoon, bang kind van, dat nog zijn snoepje vasthoudt.<br><b>Zekerheid:</b> groot: de kersen zijn goed te zien."], ["zeus", 4, 2, "Van welk materiaal maakte Phidias", "Phidias maakte ook het grote godenbeeld in het Parthenon in Athene. Van welke godin?", ["Athena", "Hera", "Artemis"], 0, "In het Parthenon stond Phidias’ reusachtige <b>Athena Parthenos</b>, ook van ivoor en goud. Het Parthenon was haar tempel."], ["zeus", 4, 6, "Aan welke drie tekens", "En zijn vrouw Hera? Aan welk dier herken je haar?", ["De pauw", "De uil", "De hinde"], 0, "De <b>pauw</b> hoort bij Hera (Juno). De uil hoort bij Athena, de hinde bij Artemis."], ["artemisia", 0, 5, "Wat is er anders aan Artemisia", "Wie waren de twee ‘ouderlingen’ in dit Bijbelverhaal?", ["Twee gerespecteerde rechters van de stad", "Twee priesters uit de tempel van Jeruzalem", "Twee broers van de man van Susanna"], 0, "In het boek Daniël zijn de ouderlingen <b>twee rechters</b>. Als Susanna weigert, beschuldigen ze haar valselijk. De jonge Daniël ontmaskert hen."], ["leyster", 2, 2, "bordeeltjes", "Hoe heet dit schilderij van Judith Leyster tegenwoordig?", ["Het aanzoek", "De koppelaarster", "Het gebed"], 0, "In het Mauritshuis heet het <b>Het aanzoek</b>. De koppelaarster is een ander soort tafereel, met een oude vrouw die bemiddelt."]]; const ap=()=>{ R.forEach(([sid,c,i,m,q,o,cc,e])=>{ try{ const S=STORIES.find(s=>s.id===sid); const b=S&&S.chapters[c].beats[i]; if(b&&b.q&&b.q.indexOf(m)>=0){ const r=(c+i)%o.length; const oo=o.slice(r).concat(o.slice(0,r)); b.q=q; b.o=oo; b.c=oo.indexOf(o[cc]); b.e=e; } }catch(x){} }); }; ap(); [1500,3200].forEach(t=>setTimeout(ap,t)); }catch(e){} })();
@@ -27811,6 +27811,64 @@ ${say('De koning is dood. Leve de koning!',200,160,1.4,4)}${chip('Versailles, 1 
  const ap=()=>{ try{ if(window.__ANIM0) Object.assign(__ANIM0,MAP); const St=STORIES.find(s=>s.id==='louis'); for(const k in MAP){ const [,c,b]=k.split('|'); const B=St.chapters[+c].beats[+b]; if(B&&!B.q&&!B.art){ B.anim=MAP[k]; delete B.cam; delete B.crowd; } } }catch(e){} };
  ap(); [1000,2500,4000].forEach(t=>setTimeout(ap,t)); addEventListener('load',()=>{ setTimeout(ap,2000); setTimeout(ap,4500); });
 }catch(e){ console.warn('cx16',e); } })();
+</script>
+<script>
+/* Laura 30-12: Botticelli volgens de criteria: echte achtergronden (Met / Library of Congress), mensen in beeld, er gebeurt iets */
+(function(){ try{ const L=window.__L2; if(!L) return; const {fig,chip,say,src,bg,DEF,V,S}=L;
+ window.__LDIM=Object.assign(window.__LDIM||{},{'rb:florence':[1024,531],'rb:duomo':[1024,754],cm_piaz:[1600,1160],cm_duomo:[1600,1269],cm_cloi:[1600,1600],cm_garden:[1600,1018],b_smn:[983,629],b_sist:[431,212],l_ws:[1600,1212]});
+ try{ const st=document.createElement('style'); st.textContent=`@keyframes b7Scrape{0%,100%{transform:translateX(0)}50%{transform:translateX(18px)}}@keyframes b7Flame{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.15)}}@keyframes b7Proc{from{transform:translateX(-160px)}to{transform:translateX(120px)}}@keyframes b7Tear{0%{transform:translateY(0);opacity:1}100%{transform:translateY(16px);opacity:0}}
+.b7-scrape{animation:b7Scrape 1s ease-in-out infinite}.b7-flame{transform-box:fill-box;transform-origin:50% 100%;animation:b7Flame .5s ease-in-out infinite}.b7-proc{animation:b7Proc 10s linear both}.b7-tear{animation:b7Tear 1.4s ease-in infinite}`; document.head.appendChild(st); }catch(e){}
+ const BOT=S('botticelli'), LOR=S('lorenzo'), GIU=S('giuliano'), SAV=S('savonarola'), SIM=S('simonetta'), LIP=S('lippi');
+ const MAR=Object.assign(S('verrocchio'),{name:'vader Mariano',hat:'cap',hatC:'#5a4a32',coat:'#6a5a3a',coatSh:'#4a3e28',hair:'#c9b48a'});
+ const SMER=Object.assign(S('catharina'),{name:'moeder Smeralda',coat:'#5a3a2a',coatSh:'#3a2a1e',hair:'#5a3a1e',hat:''});
+ const JUD=c=>Object.assign(S('verrocchio'),{name:'rechter',hat:'cap',hatC:'#7a1a1e',coat:c,coatSh:'#3a1216'});
+ const LAMA=Object.assign(S('verrocchio'),{name:'Guaspare del Lama',hat:'cap',hatC:'#1a1a1a',coat:'#2a3a5a',coatSh:'#1a2440'});
+ const CIT=c=>Object.assign(S('verrocchio'),{name:'Florentijn',hat:'cap',hatC:'#3a2a1a',coat:c,coatSh:'#2a2a2a'});
+ const CONS=Object.assign(S('verrocchio'),{name:'samenzweerder',hat:'hood',hatC:'#1a1a1a',coat:'#1a1a1a',coatSh:'#0a0a0a',emo:'angry'});
+ const FIC=Object.assign(S('verrocchio'),{name:'Marsilio Ficino',hat:'cap',hatC:'#7a1a1e',coat:'#7a1a1e',coatSh:'#5a1216',hair:'#d8d4cc'});
+ const KID=c=>Object.assign(S('leoyoung'),{name:'kind van Savonarola',coat:'#efe7d6',coatSh:'#cfc6b0',hair:c});
+ const T={
+  birth:()=>`<rect width="400" height="500" fill="#1a1410"/>
+<g style="animation:c9Out .6s 2.4s forwards"><rect width="400" height="500" fill="#efe4c8"/><text x="200" y="150" text-anchor="middle" style="font:700 18px Georgia,serif;fill:#6b4a1e">Tijdlijn</text><path d="M40 250 H360" stroke="#6b4a1e" stroke-width="4"/>${[['1400',40],['1450',200],['1500',360]].map(([t,x])=>`<path d="M${x} 240 v20" stroke="#6b4a1e" stroke-width="3"/><text x="${x}" y="284" text-anchor="middle" style="font:600 13px system-ui;fill:#6b4a1e">${t}</text>`).join('')}<g style="animation:tlSlide 1.6s ease-out .3s both"><circle cx="184" cy="250" r="11" fill="#a8262b"/><rect x="152" y="196" width="64" height="26" rx="13" fill="#2a1f18"/><text x="184" y="214" text-anchor="middle" style="font:700 13px system-ui;fill:#f2d58a">1445</text></g><text x="200" y="330" text-anchor="middle" style="font:italic 12px Georgia;fill:#6b4a1e">Cosimo de’ Medici regeert Florence</text></g>
+<g style="opacity:0;animation:c9In .8s 2.6s forwards">${bg('rb:florence','200 0 700 531',.12,.6)}
+${fig(MAR,100,236,166,'',2.9)}<g transform="translate(60 330)"><path d="M0 0 h70 l-6 40 h-58z" fill="#a8743a" stroke="#6a4a2a" stroke-width="3"/><g class="b7-scrape"><path d="M20 -6 h30" stroke="#8a8a8a" stroke-width="5"/></g></g>
+${fig(SMER,280,236,166,'',3.1)}<g transform="translate(285 330)"><g class="c9-in" style="animation-delay:3.6s"><ellipse rx="26" ry="14" fill="#f4ecd8" stroke="#b8a888" stroke-width="2"/><circle cx="-14" cy="-4" r="9" fill="#f0c8a8"/></g></g>
+${say('Ons jongste kind: Alessandro.',270,206,4,3.6)}${chip('Leerlooiers aan de Arno, ca. 1445',200,402,3)}</g>`,
+  fortitudo:()=>`${bg('l_ws','100 120 1400 1080',.3,1.6,'#6a4a2a')}
+<g transform="translate(150 120)"><rect width="100" height="190" fill="#efe4cc" stroke="#6a4a2c" stroke-width="5"/><path d="M50 40 q-14 30 0 60 q14 30 0 60" stroke="#8a6a4a" stroke-width="3" fill="none" class="l2-stroke"/><circle cx="50" cy="30" r="10" fill="none" stroke="#8a6a4a" stroke-width="2"/></g>
+${fig(BOT,90,236,166,'',.2)}${[0,1].map(i=>fig(JUD(['#7a1a1e','#5a1a2a'][i]),[300,350][i],250,150,'',(.5+i*.2).toFixed(1))).join('')}
+${say('Een sterke vrouw, voor onze rechtbank.',290,206,1.4,3.6)}${chip('Werkplaats van Sandro, 1470',200,402,.4)}`,
+  smn:()=>`${bg('b_smn','0 0 983 629',.1,.9)}
+${fig(LAMA,110,236,166,'',.2)}<g transform="translate(140 330)"><g class="c9-pop" style="animation-delay:1.2s;animation-duration:30s"><circle r="8" fill="#e8c84a" stroke="#a8862a"/><circle cx="10" cy="4" r="8" fill="#e8c84a" stroke="#a8862a"/></g></g>${fig(BOT,280,236,166,'',.4)}
+${say('Zet de Medici er maar in!',120,196,1.4,3.4)}${chip('Santa Maria Novella, Florence, 1475',200,402,.4)}`,
+  simonetta:()=>`${bg('rb:duomo','0 100 1024 654',.25,1.4,'#3a3a4a')}
+<g class="b7-proc"><g transform="translate(150 330)"><rect x="-80" y="-14" width="160" height="22" fill="#efe4cc" stroke="#8a7a5a" stroke-width="3"/>${[0,1,2,3,4].map(i=>`<circle cx="${-60+i*30}" cy="-20" r="6" fill="${['#f4f0f0','#e8b8c8'][i%2]}"/>`).join('')}</g>${[0,1,2,3].map(i=>fig(CIT(['#1a1a1a','#2a2a3a','#1a1a1a','#3a2a2a'][i]),[60,110,190,240][i],262,130,'',(.1*i).toFixed(1))).join('')}</g>
+${fig(Object.assign(BOT,{emo:'sad'}),340,236,166,'',.6)}${chip('Florence rouwt om Simonetta, 1476',200,402,.4)}`,
+  mass:()=>`${bg('cm_duomo','0 100 1600 1169',.35,1.4)}
+${fig(LOR,110,236,166,'',.2)}${fig(GIU,180,236,166,'',.3)}${[0,1].map(i=>fig(CONS,[290,345][i],236,166,'',(.5+i*.2).toFixed(1))).join('')}<g transform="translate(296 330)"><g class="c9-pop" style="animation-delay:2s;animation-duration:30s"><path d="M0 0 L16 -6" stroke="#d8dde2" stroke-width="3"/></g></g>
+${say('Ssst… wacht op het teken.',320,196,1.6,3.6)}${chip('De Dom, 26 april 1478',200,402,.4)}`,
+  sistine:()=>`${bg('b_sist','0 0 431 212',.25,.8,'#5a4a3a')}
+<g transform="translate(110 200)"><path d="M0 0 v150 M120 0 v150 M0 60 h120 M0 130 h120" stroke="#6a4a2a" stroke-width="6"/></g>${fig(BOT,170,130,130,'',.3)}<g transform="translate(220 150)"><path d="M0 0 q20 -30 40 0" stroke="#3a6aa8" stroke-width="5" fill="none" class="l2-stroke"/></g>
+${fig(Object.assign(S('verrocchio'),{name:'Perugino'}),320,262,140,'',.6)}${say('Snel, voor de kalk droogt!',300,226,1.4,3.4)}${chip('Sixtijnse Kapel, Rome, 1481',200,402,.4)}`,
+  myth:()=>`${bg('cm_garden','200 0 1200 1018',.15,1.2)}
+<g transform="translate(150 120)"><rect width="150" height="110" fill="#efe4cc" stroke="#6a4a2c" stroke-width="5"/><path d="M20 90 q20 -60 40 -20 q20 -50 40 0 q20 -30 30 10" stroke="#5a8a6a" stroke-width="4" fill="none" class="l2-stroke"/></g>
+${fig(BOT,200,262,150,'',.2)}${fig(FIC,70,236,166,'',.4)}${fig(Object.assign(LOR,{emo:'happy'}),330,236,166,'',.6)}
+${say('Schoonheid leidt de ziel naar God.',90,196,1.4,3.8)}${chip('Bij de Medici, ca. 1482',200,402,.4)}`,
+  sermon:()=>`${bg('cm_cloi','100 300 1400 1200',.3,1.4)}
+${fig(Object.assign(SAV,{emo:'angry'}),110,226,176,'',.2)}${[0,1].map(i=>fig(Object.assign(CIT(['#1a1a1a','#3a2a2a'][i]),{emo:'sad'}),[230,350][i],262,130,'',(.4+i*.2).toFixed(1))).join('')}
+${fig(Object.assign(BOT,{emo:'sad'}),290,250,150,'',.6)}<g transform="translate(296 290)"><circle r="3" fill="#8ac8f2" class="b7-tear"/></g>
+${say('Bekeer je, Florence!',110,186,1.2,3.4)}${chip('San Marco, Florence, 1494',200,402,.4)}`,
+  kids:()=>`${bg('cm_piaz','200 100 1200 1060',.25,1.2,'#5a3a1a')}
+<g transform="translate(300 90)"><path d="M-50 260 L0 0 L50 260z" fill="#6a4a2a" stroke="#3a2414" stroke-width="4"/>${[0,1,2].map(i=>`<g transform="translate(${-30+i*30} 240)"><g class="b7-flame" style="animation-delay:${i*.15}s"><path d="M-12 20 Q-16 -20 0 -40 Q16 -20 12 20Z" fill="${['#ff6a1a','#ffb02a','#ff8a1a'][i]}" opacity=".85"/></g></g>`).join('')}</g>
+<g transform="translate(40 150)"><rect width="80" height="170" fill="#4a3220" stroke="#2a1a10" stroke-width="5"/></g>${fig(Object.assign(CIT('#6a3a5a'),{emo:'sad'}),80,236,150,'',.2)}
+${[0,1].map(i=>fig(KID(['#3a2414','#c9a46a'][i]),[160,210][i],282,110,'',(.4+i*.2).toFixed(1))).join('')}<g transform="translate(180 360)"><ellipse rx="10" ry="14" fill="#c8d8e8" stroke="#c9a24e" stroke-width="3"/></g><g transform="translate(228 360)"><ellipse rx="10" ry="12" fill="#a8742a"/><path d="M0 -12 l8 -20" stroke="#5a3a1e" stroke-width="3"/></g>
+${say('Geef ons uw ijdelheden!',190,236,1.4,3.4)}${chip('Florence, februari 1497',200,402,.4)}`
+ };
+ const _a=window.animHTML; window.animHTML=animHTML=function(k){ if(typeof k==='string'&&k.startsWith('cx17:')){ const f=T[k.slice(5)]; return f?`<div class="an an-c9"><svg ${V}>${DEF}${f()}</svg></div>`:''; } return _a.apply(this,arguments); };
+ const MAP={'botticelli|0|0':'cx17:birth','botticelli|0|5':'cx17:fortitudo','botticelli|1|0':'cx17:smn','botticelli|1|4':'cx17:simonetta','botticelli|1|5':'cx17:mass','botticelli|2|0':'cx17:sistine','botticelli|2|2':'cx17:myth','botticelli|3|2':'cx17:sermon','botticelli|3|3':'cx17:kids'};
+ const ap=()=>{ try{ if(window.__ANIM0) Object.assign(__ANIM0,MAP); const St=STORIES.find(s=>s.id==='botticelli'); if(St.chapters[0].t==='Het tonnetje') St.chapters[0].t='De leerlooierszoon'; for(const k in MAP){ const [,c,b]=k.split('|'); const B=St.chapters[+c].beats[+b]; if(B&&!B.q&&!B.art){ B.anim=MAP[k]; delete B.cam; delete B.crowd; } } }catch(e){} };
+ ap(); [1000,2500,4000].forEach(t=>setTimeout(ap,t)); addEventListener('load',()=>{ setTimeout(ap,2000); setTimeout(ap,4500); });
+}catch(e){ console.warn('cx17',e); } })();
 </script>
 </body>
 
