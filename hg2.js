@@ -345,15 +345,17 @@ function finHG(){ const M=k=>kgcMeta(k), sh=a=>{ for(let i=a.length-1;i>0;i--){ 
   C('hm_seren',['h3c','hm_drink','hm_jong'],'Welk werk is van <b>Judith Leyster</b>, de eerste vrouw met een eigen atelier in het Haarlemse gilde?','<b>De serenade</b> (1629). Leyster werkte in de losse stijl van Frans Hals; haar werk werd lang aan hem toegeschreven. Pas in 1893 herkende men haar monogram: JL met een ster.'),
   T('bq_maurits','Het Mauritshuis werd gebouwd voor stadhouder Maurits van Nassau.',false,'Niet waar: het Mauritshuis (1633–1644) werd gebouwd voor <b>Johan Maurits van Nassau-Siegen</b>, gouverneur van Nederlands-Brazilië. Stadhouder Maurits was toen al dood.')
  ]; }
-const _fb=window.finQzBuild||finQzBuild;
-window.finQzBuild=finQzBuild=function(t){ if(t==='hg'){ try{ return {items:finHG(),i:0,a:null,sc:0}; }catch(e){ console.warn('finHG',e); } } return _fb.apply(this,arguments); };
+window.HG2FIN=finHG; const _fb=window.finQzBuild||finQzBuild;
+window.finQzBuild=finQzBuild=function(t){ if(t==='hg__old'){ try{ return {items:finHG(),i:0,a:null,sc:0}; }catch(e){ console.warn('finHG',e); } } return _fb.apply(this,arguments); };
 
-function apply(){ try{ const T=TRACKS.hg; if(!T) return; FMT_T.hg=FMT_T.hg||{};
- R.forEach((N,r)=>{ const O=T.rounds[r]; if(!O) return;
+function apply(){ try{ const T=TRACKS.hg; if(!T) return; FMT_T.hg=FMT_T.hg||{}; window.HG2FMT=window.HG2FMT||{}; window.HG2PINS=window.HG2PINS||{};
+ const SRC=(typeof HG_ROUNDS!=='undefined')?HG_ROUNDS:T.rounds;
+ R.forEach((N,r)=>{ const O=SRC[r]; if(!O) return;
   O.q=JSON.parse(JSON.stringify(N.q));
   if(N.big) O.big=JSON.parse(JSON.stringify(N.big)); else if(!O.__zlz){ zlz(O.big,N.zek); O.__zlz=1; }
-  FMT_T.hg[r]=JSON.parse(JSON.stringify(N.fmt));
-  if(N.pins&&O.big) BIGPINS['hg|'+O.big.img]=N.pins; });
+  window.HG2FMT[r]=JSON.parse(JSON.stringify(N.fmt));
+  if(N.pins&&O.big) window.HG2PINS[O.big.img]=N.pins; });
+ try{ window.hg3Build&&hg3Build(); }catch(e){ console.warn('hg3',e); }
  window._IMGM=null; try{ FMT_SEQ_RESET(); }catch(e){}
 }catch(e){ console.warn('hg2',e); } }
 apply(); addEventListener('load',()=>setTimeout(apply,1300));
