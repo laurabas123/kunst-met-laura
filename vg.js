@@ -28,6 +28,7 @@ try{ const st=document.createElement('style'); st.textContent=`@keyframes vgFly{
 .vg-wr{animation:vgWalkR 5s ease-in-out both;animation-delay:var(--d,0s)}
 .vg-sway{transform-box:fill-box;transform-origin:50% 100%;animation:vgSway 2.4s ease-in-out infinite}
 .vg-rise{animation:vgRise 2.6s ease-out infinite;animation-delay:var(--d,0s)}`; document.head.appendChild(st); }catch(e){}
+try{ const s3=document.createElement('style'); s3.textContent='.hg-remw{animation:vgBob 2.2s ease-in-out infinite!important}.hg-walk{animation-fill-mode:both!important;animation-timing-function:linear!important}'; document.head.appendChild(s3); }catch(e){}
 
 const blocked=k=>!k||/^data:/.test(P(k)||'');
 const ART=k=>{ if(Array.isArray(k)){ for(const x of k) if(!blocked(x)) return src(x); k=null; } if(k&&!blocked(k)) return src(k); try{ return __ARTSRC(__ARTKEY()); }catch(e){ return ''; } };
@@ -68,9 +69,11 @@ try{ Object.assign(window.IMGO||(window.IMGO={}),{z_titan:'img/rf/z_titan.jpg?v=
 /* vraagbeelden klein, als decoratie: een schilderij komt maar één keer groot in beeld */
 try{ const st2=document.createElement('style'); st2.textContent=`.sp-q .sq-img{display:block;width:auto;max-width:62%;margin:0 auto 10px;padding:8px;background:#6a4a22;border-radius:4px;box-shadow:0 6px 14px rgba(0,0,0,.35)}.sp-q .sq-img img{max-height:120px;width:auto;display:block;margin:0 auto}.sp-q .sq-img span{font-size:11px}`; document.head.appendChild(st2); }catch(e){}
 window.__VG={fig,chip,say,src,S,E,W,ART,BGT,birds,walkers,env,coin,frame,easel,brush,candle,table,train,coach,boat,petals,rain,stars,sun,mill,cypress,grave,heart,note,fire,book,thought,sky,field,room,win,blocked};
+window.__VGAPS=window.__VGAPS||[];
 window.__VGREG=function(sid,pref,T,MAP){ const _a=window.animHTML; window.animHTML=animHTML=function(k){ if(typeof k==='string'&&k.startsWith(pref+':')){ const f=T[k.slice(pref.length+1)]; try{ return f?`<div class="an an-c9"><svg ${V}>${DEF}${f()}</svg></div>`:''; }catch(e){ console.warn(pref,k,e); return ''; } } return _a.apply(this,arguments); };
  const ap=()=>{ try{ if(window.__ANIM0) Object.assign(__ANIM0,MAP); const St=storyById(sid); if(!St) return; for(const k in MAP){ const [,c,b]=k.split('|'); const B=St.chapters[+c]&&St.chapters[+c].beats[+b]; if(B&&!B.q&&!B.art){ B.anim=MAP[k]; delete B.cam; delete B.crowd; } } }catch(e){} };
- ap(); [800,2000,4000].forEach(t=>setTimeout(ap,t)); addEventListener('load',()=>{ setTimeout(ap,1500); setTimeout(ap,4200); }); };
+ __VGAPS.push(ap); ap(); [800,2000,4000,6000,9000].forEach(t=>setTimeout(ap,t)); addEventListener('load',()=>{ setTimeout(ap,1500); setTimeout(ap,4200); setTimeout(ap,6500); }); };
+(function(){ const w=()=>{ if(typeof storyView!=='function'||storyView.__vg) return; const _sv=storyView; window.storyView=storyView=function(){ try{ (window.__VGAPS||[]).forEach(f=>f()); }catch(e){} return _sv.apply(this,arguments); }; storyView.__vg=1; }; w(); addEventListener('load',()=>setTimeout(w,100)); })();
 }catch(e){ console.warn('vg',e); } })();
 
 /* ===== Vincent ===== */

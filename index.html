@@ -20658,7 +20658,7 @@ function kgImgFix(){ KGC_IDS.forEach(t=>TRACKS[t].rounds.forEach(R=>(R.sets||[])
 try{ addSym4(); }catch(e){} try{ addPairBron(); }catch(e){} try{ addKGC(); }catch(e){} try{ kgHard(); }catch(e){ console.warn('kgHard',e); } try{ kgBfix(); }catch(e){} try{ kgImgFix(); }catch(e){} try{ tapAddAll(); }catch(e){ console.warn('tapAddAll',e); } try{ addPairX(); }catch(e){} try{ vqBoot(); }catch(e){} try{ hofBoot(); }catch(e){} try{ if(/[?&#]tester=(1|aan)/.test(location.href)){ st.beta=true; st.devAll=true; save(); history.replaceState(null,'',location.pathname); setTimeout(()=>{ try{ toast('Testermodus aan: alles staat open'); }catch(e){} },1500); } if(/[?&#]tester=(0|uit)/.test(location.href)){ st.beta=false; st.devAll=false; save(); history.replaceState(null,'',location.pathname); } }catch(e){} try{ splitDeel3(); if(['start','home'].includes(st.view)) render(); }catch(e){ console.error(e); }
 
 /* nieuwe versie? bij terugkomen in de app even checken en melden */
-const BUILD='202612213530';
+const BUILD='202612213540';
 function verCheck(){ if(location.protocol!=='https:') return; fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{ const m=t.match(/const BUILD='(\d+)'/); let seen=''; try{ seen=localStorage.getItem('vupdSeen')||''; }catch(e){} if(m&&m[1]!==BUILD&&m[1]!==seen&&!document.querySelector('.vupd')){ if(!['start','home','paths','stories','profile'].includes(st.view)){ clearTimeout(window._vcT); window._vcT=setTimeout(verCheck,20000); return; } const d=document.createElement('button'); d.className='vupd'; d.textContent='✨ Er is een nieuwe versie. Tik om te verversen'; d.onclick=()=>{ try{ localStorage.setItem('vupdSeen',m[1]); }catch(e){} d.remove(); location.replace(location.pathname+'?v='+m[1]); }; document.body.appendChild(d); } }).catch(()=>{}); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) verCheck(); }); setTimeout(verCheck,8000); setInterval(verCheck,300000);
 
@@ -25685,7 +25685,7 @@ try{ (function(){ const H={
     <g transform="translate(200 46)"><circle r="60" fill="url(#hgGlow)"/><path d="M0 -12 V8" stroke="#c9a24e" stroke-width="2"/><path d="M-46 22 q46 28 92 0" stroke="url(#hgGold)" stroke-width="4" fill="none"/><path d="M-28 30 q28 18 56 0" stroke="url(#hgGold)" stroke-width="3" fill="none"/>${[-44,-26,-9,9,26,44].map(x=>`<rect x="${x-2}" y="${8+Math.abs(x)/4}" width="4" height="12" fill="#fffaf0"/><ellipse cx="${x}" cy="${5+Math.abs(x)/4}" rx="3" ry="5" fill="#ffd34d" class="hg-flick"/>`).join('')}${[-36,-18,0,18,36].map(x=>`<path d="M${x} ${32+Math.abs(x)/5} l-3 10 l3 6 l3 -6z" fill="#e8f2ff" opacity=".9"/>`).join('')}</g>
    </g>
    ${fr('he1',22,150,128,6.3)}${fr('he3',172,160,108,7.4)}${fr('he2',304,168,82,8.5)}
-   ${walk('courtier',470,4.6,13,0,140)}${walk('anne',476,5.6,14,0,132)}${walk('fouquet',472,7,13.5,1,138)}${walk('diane',478,8.2,15,1,130)}
+   ${walk('courtier',470,8.8,16,0,140)}${walk('anne',476,10,17,0,132)}${walk('fouquet',472,9.4,16.5,1,138)}${walk('diane',478,11,18,1,130)}
    <rect x="40" y="474" width="320" height="24" rx="12" fill="#2a1f18" opacity=".82" class="hg-f3"/><text x="200" y="491" text-anchor="middle" class="tw hg-f3" style="font-size:13px">De pruikentijd: kleiner, eleganter, Franser</text></svg>`; })(),
   hg_haag:`<svg ${V}><rect width="400" height="500" fill="#9aa3a8"/>
    <g class="hg-cl"><ellipse cx="60" cy="70" rx="70" ry="26" fill="#6f777c"/></g><g class="hg-cl b"><ellipse cx="200" cy="120" rx="90" ry="30" fill="#7d8589"/></g>
@@ -28198,14 +28198,15 @@ ${[0,1,2,3,4].map(i=>`<rect x="${160+i*4}" y="${236+i*50}" width="6" height="36"
 ${fig(W('#6a5a3a'),205,120,110,'d2-hit',.2)}<g transform="translate(222 176)" class="d2-hit"><rect x="-3" y="-34" width="6" height="40" fill="#5a3a1e"/><rect x="-14" y="-40" width="28" height="12" rx="3" fill="#3a2a1a"/></g>
 <g class="d2-walk"><g>${fig(W('#4a5a6a','#2a2a2a'),190,330,120,'',.4)}<g transform="translate(206 356)">${basket}</g></g></g>
 ${fig(W('#7a4a2a'),330,300,124,'',.6)}<g transform="translate(312 372)"><path d="M0 0 l30 -40" stroke="#5a3a1e" stroke-width="5"/><path d="M26 -46 l12 -4 l-2 12z" fill="#8a8a8a"/></g>
-${say('Nog een mand klei!',300,280,1.4,3.4)}${say('De zee komt hoger!',150,150,3.6,3)}${chip('Eeuwenlang: dijken, molens en sluizen',200,470,.4)}`};
+${say('Nog een mand klei!',300,280,1.4,3.4)}${[['l3','luchten'],['ob4','rivieren'],['hd2','schepen'],['l4a','stormen']].map(([k,l],i)=>`<g transform="translate(${16+i*96} 172)"><g class="c9-pop" style="animation-delay:${3.2+i*.9}s"><rect x="-5" y="-5" width="86" height="70" fill="#c9a24e" stroke="#6a4a1a" stroke-width="2"/><image href="${P(k)}" width="76" height="60" preserveAspectRatio="xMidYMid slice"/><rect x="8" y="64" width="60" height="16" rx="3" fill="#2a1f18" opacity=".85"/><text x="38" y="76" text-anchor="middle" style="font:700 10px Georgia;fill:#fff8e6">${l}</text></g></g>`).join('')}${say('De zee komt hoger!',150,150,3.6,3)}${chip('Eeuwenlang: dijken, molens en sluizen',200,470,.4)}`};
  const _a=window.animHTML; window.animHTML=animHTML=function(k){ if(typeof k==='string'&&k.startsWith('cx22:')){ const f=T[k.slice(5)]; return f?`<div class="an an-c9"><svg ${V}>${DEF}${f()}</svg></div>`:''; } return _a.apply(this,arguments); };
  const MAP={'pre_hg|0|1':'cx22:water'};
  const ap=()=>{ try{ if(window.__ANIM0) Object.assign(__ANIM0,MAP); const St=storyById('pre_hg'); for(const k in MAP){ const [,c,b]=k.split('|'); const B=St.chapters[+c].beats[+b]; if(B&&!B.q&&!B.art){ B.anim=MAP[k]; delete B.cam; delete B.crowd; } } }catch(e){} };
  ap(); [1000,2500].forEach(t=>setTimeout(ap,t)); addEventListener('load',()=>setTimeout(ap,2000));
 }catch(e){ console.warn('cx22',e); } })();
 </script>
-<script src="vg.js?v=8"></script>
+<script src="vg.js?v=9"></script>
+<script src="vg2.js?v=2"></script>
 <script src="hg2.js?v=2"></script>
 </body>
 
