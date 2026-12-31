@@ -176,7 +176,7 @@ R[3]={q:[
   '<b>Houckgeest</b>: het graf van Willem van Oranje. <b>Van de Velde</b>: naar Karel II. <b>Van der Heyden</b>: brandspuit en lantaarns. <b>Steen</b>: Prinsjesdag.')
 ],
 big:null,fmt:{q:['tap','abc','tf','abc','abc','cmp','pair'],b:['abc','abc','tap','tf','abc'],
- qtap:{0:{x:66,y:75,r:8,boxes:[[52,57,86,93]],p:'Bezoekers komen kijken bij het graf van de <b>Vader des Vaderlands</b>. Tik op het monument.'}},
+ qtap:{0:{x:66,y:75,r:8,boxes:[[52,57,86,93]],p:'Aan de pilaren hangen zwarte rouwborden van rijke doden. Maar ergens in deze kerk ligt de <b>Vader des Vaderlands</b> begraven. Wie is dat, en waar ligt hij? Tik erop.'}},
  btap:{2:{x:50,y:13,r:7,boxes:[[43,5,57,22]],p:'Iets aan het plafond verraadt dat dit een <b>katholieke</b> stad is. Tik erop.'}}},
 pins:null,zek:['Zeker: zo zwoeren protestanten hun eed.','Zeker: Spanje was katholiek; de eed op het kruisbeeld is goed te zien.','Zeker: Münster was een katholiek prinsbisdom.','Zeker: het verdrag ligt nog in het Nationaal Archief.','Zeker: Ter Borch was in Münster; zijn zelfportret tussen de toeschouwers is waarschijnlijk.']};
 
