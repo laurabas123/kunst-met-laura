@@ -111,7 +111,7 @@ big:{img:'hg_kalf',t:NEW.hg_kalf[0],a:NEW.hg_kalf[1],y:NEW.hg_kalf[2],where:RM,s
 fmt:{q:['abc','abc','tf','tap','abc','cmp','pair'],b:['tap','abc','abc','abc','tf'],
  qtap:{3:{x:73,y:45,r:7,boxes:[[66,28,80,66]],p:'Hoog in de kerk wordt een <b>heiligenbeeld</b> van zijn sokkel gehaald. Tik op die plek.'}},
  btap:{0:{x:43,y:52,r:6,boxes:[[37,45,49,60]],p:'Ergens danst het volk om een <b>afgod</b>. Tik op het beeld.'}}},
-pins:{0:{x:43,y:52,l:''},1:{x:40,y:38,l:''},2:{x:45,y:76,l:''},3:{x:14,y:57,l:''},4:{x:62,y:80,l:''}}};
+pins:{0:{x:43,y:52,l:''},1:{x:40,y:38,l:''},2:{x:45.5,y:69,l:''},3:{x:14,y:57,l:''},4:{x:62,y:80,l:''}}};
 
 /* ===== Les 3 — De jonge Republiek ===== */
 R[2]={q:[
