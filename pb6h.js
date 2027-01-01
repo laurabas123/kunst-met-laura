@@ -35,7 +35,7 @@ const GL={tap:{0:'Jenever kreeg in Londen de bijnaam <i>mother’s ruin</i>. Tik
   5:{q:'In welke periode past deze moraliserende satire uit 1751 het best?',o:['Verlichting','Rococo','Realisme'],c:0,
    e:'Hogarth, 1751: een prent die het volk wil <b>verbeteren</b> met kritiek en satire. Dat past bij de <b>Verlichting</b>. Pas op: het rococo is uit dezelfde tijd, maar luchtig en speels. Het realisme kwam een eeuw later.'}}};
 function apGL(){ try{ const T=TRACKS.pb6; if(!T) return; const r=T.rounds.findIndex(R=>R&&/Gin Lane/.test(R.title||'')); if(r<0) return; const R=T.rounds[r], D=R.big&&R.big.details; if(!D) return; const F=FMT_T.pb6&&FMT_T.pb6[r];
- Object.keys(GL.d).forEach(k=>{ const d=D[+k], N=GL.d[k]; if(!d||d._gl) return; if(N.d) d.d=N.d; if(N.q) d.q=N.q; if(N.e) d.e=N.e; if(N.o){ const [o,c]=rot(N.o,N.c,'gl'+k); d.opts=o; d.c=c; } d._gl=1; });
+ Object.keys(GL.d).forEach(k=>{ const d=D[+k], N=GL.d[k]; if(!d) return; if(N.d) d.d=N.d; if(N.q) d.q=N.q; if(N.e) d.e=N.e; if(N.o&&!(d.opts&&d.opts.length===N.o.length&&N.o.every(x=>d.opts.includes(x)))){ const [o,c]=rot(N.o,N.c,'gl'+k); d.opts=o; d.c=c; } });
  if(F&&F.btap) Object.keys(GL.tap).forEach(k=>{ if(F.btap[k]) F.btap[k].p=GL.tap[k]; });
 }catch(e){ console.warn('pb6gl',e); } }
 
