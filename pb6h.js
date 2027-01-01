@@ -21,6 +21,25 @@ function ap(){ try{ const T=TRACKS.pb6; if(!T) return; const R=T.rounds[3]; if(!
   if(Q.cmpOther&&Q.in.img==='vb2'){ const [o,c]=rot(CMPV.o,0,'vb2cmp'); Q.question=CMPV.q; Q.cmpP=CMPV.p+' <span class="muted">Tik op ⤢ om te vergroten.</span>'; Q.opts=o; Q.c=c; if(Q.exp!==tag+CMPV.e) Q.exp=tag+CMPV.e; return; }
   const N=QS[Q.in.img]; if(!N||Q.pairIds) return; if(Q.question===N.q) return; const [o,c]=rot(N.o,0,Q.in.img+'h'); Q.question=N.q; Q.opts=o; Q.c=c; Q.exp=tag+N.e; if(F.q) F.q[i]=N.f; try{ delete TFS['pb6|q|3|'+i]; }catch(e){} });
 }catch(e){ console.warn('pb6h',e); } }
+
+/* Zoekplaat Gin Lane: geen weggevers meer */
+const GL={tap:{0:'Jenever kreeg in Londen de bijnaam <i>mother’s ruin</i>. Tik op de plek waar Hogarth die bijnaam letterlijk in beeld brengt.',1:'Eén zaak in deze straat heeft een eigenaar die Gripe heet, “grijpgraag”. Tik op die zaak.'},
+ d:{0:{d:'Jenever heette in Londen <i>mother’s ruin</i>. Zoek waar je ziet waarom.',e:'Gevonden: de moeder op de trap, met zweren op haar benen, ziet niet dat haar baby over de reling valt. Er is nog meer.'},
+  1:{d:'In deze straat gaat bijna iedereen ten onder. Zoek de zaak die er juist aan verdient.',e:'Goed gezien: de pandjesbaas <b>S. Gripe</b>. Een man beleent zijn zaag, een vrouw haar pannen, allemaal voor drankgeld.'},
+  2:{d:'Op een bord bij de kelder staat: “Drunk for a penny, dead drunk for twopence”.',q:'Wat belooft het bord er nog meer bij?',o:['Gratis schoon stro om je roes op uit te slapen','Een gratis maaltijd bij elke derde borrel','Een bed in de herberg voor een halve penny'],c:0,
+   e:'<b>Zichtbaar:</b> een bord boven de keldertrap.<br><b>Lezing:</b> “Clean straw for nothing”: in de kelder kon je gratis je roes uitslapen op stro. Jenever was <b>goedkoper dan brood</b>.<br><b>Zekerheid:</b> Heel zeker: de tekst staat er letterlijk.'},
+  3:{d:'Rechtsboven storten huizen in. In een van de ruïnes hangt een man aan een balk.',q:'Welk beroep had hij, volgens de prent?',o:['Barbier','Pandjesbaas','Stokebrander'],c:0,
+   e:'<b>Zichtbaar:</b> een vervallen huis met een opgehangen man op zolder.<br><b>Lezing:</b> De <b>barbier</b> heeft geen klanten meer: niemand laat zich nog scheren. Pandjesbaas, stokebrander en begrafenisondernemer zijn juist de enigen die goed verdienen.<br><b>Zekerheid:</b> Zeker: zo beschrijven bijna alle toelichtingen de prent.'},
+  4:{d:'Gin Lane verscheen in februari 1751. Datzelfde jaar nam het parlement een nieuwe wet aan.',q:'Wat regelde die wet?',o:['Hogere belasting en strengere vergunningen voor jenever','Een volledig verbod op sterke drank in Londen','Gratis bier voor arbeiders in plaats van jenever'],c:0,
+   e:'<b>Zichtbaar:</b> een prent vol ellende, goedkoop verkocht voor een groot publiek.<br><b>Lezing:</b> Hogarth steunde de <b>Gin Act van 1751</b>, die jenever duurder en moeilijker verkrijgbaar maakte. Een verbod kwam er niet. In de tegenhanger <b>Beer Street</b> drinkt men bier en bloeit alles.<br><b>Zekerheid:</b> Zeker: de prenten en de wet horen bij dezelfde campagne.'},
+  5:{q:'In welke periode past deze moraliserende satire uit 1751 het best?',o:['Verlichting','Rococo','Realisme'],c:0,
+   e:'Hogarth, 1751: een prent die het volk wil <b>verbeteren</b> met kritiek en satire. Dat past bij de <b>Verlichting</b>. Pas op: het rococo is uit dezelfde tijd, maar luchtig en speels. Het realisme kwam een eeuw later.'}}};
+function apGL(){ try{ const T=TRACKS.pb6; if(!T) return; const r=T.rounds.findIndex(R=>R&&/Gin Lane/.test(R.title||'')); if(r<0) return; const R=T.rounds[r], D=R.big&&R.big.details; if(!D) return; const F=FMT_T.pb6&&FMT_T.pb6[r];
+ Object.keys(GL.d).forEach(k=>{ const d=D[+k], N=GL.d[k]; if(!d||d._gl) return; if(N.d) d.d=N.d; if(N.q) d.q=N.q; if(N.e) d.e=N.e; if(N.o){ const [o,c]=rot(N.o,N.c,'gl'+k); d.opts=o; d.c=c; } d._gl=1; });
+ if(F&&F.btap) Object.keys(GL.tap).forEach(k=>{ if(F.btap[k]) F.btap[k].p=GL.tap[k]; });
+}catch(e){ console.warn('pb6gl',e); } }
+
+const _ap0=ap; ap=function(){ _ap0(); apGL(); };
 window.pb6Harder=ap; ap(); [800,2000,3600,6000,9000].forEach(t=>setTimeout(ap,t)); addEventListener('load',()=>{ setTimeout(ap,1200); setTimeout(ap,5500); });
 ['setTrack','openRound'].forEach(fn=>{ try{ const o=window[fn]; if(typeof o!=='function'||o.__pb6h) return; const w=function(){ const r=o.apply(this,arguments); ap(); return r; }; w.__pb6h=1; window[fn]=w; try{ if(fn==='setTrack') setTrack=w; else openRound=w; }catch(e){} }catch(e){} });
 }catch(e){ console.warn('pb6h init',e); } })();
