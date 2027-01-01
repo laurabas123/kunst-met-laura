@@ -1,7 +1,7 @@
 /* Hollandse glorie v3 (Laura 31-12): drie delen, elk met opwarmen, vijf lessen en een meesterproef; het volgende deel gaat de dag na de meesterproef om 8:00 open. Alle nieuwe afbeeldingen: Rijksmuseum (CC0). */
 (function(){ try{
 const X=(z,l,k)=>`<b>Zichtbaar:</b> ${z}<br><b>Lezing:</b> ${l}<br><b>Zekerheid:</b> ${k}`;
-const RM='Rijksmuseum, Amsterdam', V='?v=1';
+const RM='Rijksmuseum, Amsterdam', V='?v=2';
 const hs=s=>{ let h=7; for(const ch of String(s)) h=(h*31+ch.charCodeAt(0))>>>0; return h; };
 const rot=(opts,c,seed)=>{ const n=opts.length, k=hs(seed)%n; const o=opts.map((_,i)=>opts[(i+k)%n]); return [o,(c-k+n)%n]; };
 /* metadata nieuwe werken: [titel, maker, jaar] */
@@ -102,7 +102,7 @@ q:[
  Q('h2_fazant','Een eed op een fazant','In 1454 gaf Filips de Goede in Rijsel een beroemd feest. Zijn ridders zwoeren een eed op een levende fazant. Waartoe beloofden ze zich?',['Een kruistocht tegen de Turken','Trouw aan de Franse koning','Vrede met de opstandige stad Gent'],0,
   X('een feestzaal met gedekte tafels, verklede figuren en fakkeldragers; boven hun hoofden staan namen geschreven.','Een jaar eerder, in 1453, was <b>Constantinopel</b> gevallen. Op het <b>Feest van de Fazant</b> beloofden Filips en zijn ridders op kruistocht te gaan. Het kwam er nooit van, maar het feest liet heel Europa zien hoe rijk het Bourgondische hof was.','Zeker: de geloften zijn bewaard. Dit schilderij is veel later gemaakt, als herinnering.')),
  Q('h2_karel5','Zeventien gewesten','Karel V werd in 1500 geboren en voegde de Nederlanden samen. Wat regelde hij in 1549 met de Pragmatieke Sanctie?',['De gewesten gingen bij erfenis samen naar één vorst','De gewesten kregen samen een eigen koning','De gewesten werden officieel deel van Spanje'],0,
-  X('een jonge vorst met baret en bontkraag, in een rijk versierde lijst met marmer.','Karel voegde gewest na gewest toe: Friesland (1524), Utrecht (1528), Groningen (1536), Gelre (1543). Met de <b>Pragmatieke Sanctie</b> bepaalde hij dat de <b>Zeventien Provinciën</b> voortaan altijd samen naar één erfgenaam zouden gaan. Zo ontstond de basis van de latere Nederlanden.','Zeker: de Pragmatieke Sanctie is een bekend staatsstuk.')),
+  X('een jonge vorst met rood haar, een platte baret en een bontkraag.','Karel voegde gewest na gewest toe: Friesland (1524), Utrecht (1528), Groningen (1536), Gelre (1543). Met de <b>Pragmatieke Sanctie</b> bepaalde hij dat de <b>Zeventien Provinciën</b> voortaan altijd samen naar één erfgenaam zouden gaan. Zo ontstond de basis van de latere Nederlanden.','Zeker: de Pragmatieke Sanctie is een bekend staatsstuk.')),
  Q('h2_erasmus','De beroemdste geleerde','Erasmus uit Rotterdam was rond 1520 de beroemdste geleerde van Europa. In welke taal schreef hij zijn Lof der Zotheid (1511)?',['In het Latijn','In het Nederlands','In het Grieks'],0,
   X('een man met zwarte muts en donkere mantel die geconcentreerd in een boek schrijft.','Erasmus (ca. 1466–1536) schreef in het <b>Latijn</b>, de taal van geleerden in heel Europa. In de <i>Lof der Zotheid</i> spot hij met hebzuchtige monniken en domme vroomheid. Hij wilde de kerk van binnenuit verbeteren, maar koos nooit voor Luther.','Zeker. Dit portret is een kopie naar Hans Holbein, die Erasmus meermaals schilderde.')),
  Q('h2_abdic','Een keizer stopt','In 1555 deed Karel V in Brussel afstand. Hij leunde daarbij op de schouder van een jonge edelman. Aan wie gaf hij de Nederlanden?',['Zijn zoon Filips II','Zijn broer Ferdinand','Die jonge edelman: Willem van Oranje'],0,
