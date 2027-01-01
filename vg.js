@@ -30,6 +30,19 @@ try{ const st=document.createElement('style'); st.textContent=`@keyframes vgFly{
 .vg-rise{animation:vgRise 2.6s ease-out infinite;animation-delay:var(--d,0s)}`; document.head.appendChild(st); }catch(e){}
 try{ const s3=document.createElement('style'); s3.textContent='.hg-remw{animation:vgBob 2.2s ease-in-out infinite!important}.hg-walk{animation-fill-mode:both!important;animation-timing-function:linear!important}'; document.head.appendChild(s3); }catch(e){}
 
+/* Laura 1-1: brede werken bij zoek-en-tik op de telefoon meteen groot, opzij te vegen */
+try{ const s5=document.createElement('style'); s5.textContent='.fm-tap.fm-zoom.fm-auto .fm-tapimg img{height:min(48svh,440px)!important}.fm-tap.fm-zoom.fm-auto .fm-scroll{max-height:none}.fm-swipe{display:block;text-align:center;font-size:12px;opacity:.75;margin:4px 0 0}'; document.head.appendChild(s5); }catch(e){}
+setInterval(()=>{ try{ if(window.innerWidth>=820) return; document.querySelectorAll('.fm-tap:not([data-az])').forEach(t=>{ const im=t.querySelector('.fm-tapimg img'); if(!im||!im.naturalWidth) return; t.setAttribute('data-az','1'); if(im.naturalWidth/im.naturalHeight<1.55) return; t.classList.add('fm-zoom','fm-auto'); const b=t.querySelector('.fm-zbtn'); if(b) b.textContent='Heel werk tonen'; const sc=t.querySelector('.fm-scroll'); if(sc){ requestAnimationFrame(()=>{ sc.scrollLeft=0; }); if(!t.querySelector('.fm-swipe')){ const h=document.createElement('small'); h.className='fm-swipe'; h.textContent='⇆ Veeg opzij om het hele werk te zien'; sc.after(h); } } }); }catch(e){} },400);
+
+/* Laura 1-1: beelden verschijnen precies als de verteller ze noemt (data-vat = seconden na start van de stem) */
+try{ const sst=document.createElement('style'); sst.textContent='.vat{opacity:0;transform:scale(.55);transform-box:fill-box;transform-origin:center;transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.4,.4,1)}.vat.on{opacity:1;transform:none}'; document.head.appendChild(sst); }catch(e){}
+(function(){ let T=[]; const clear=()=>{ T.forEach(clearTimeout); T=[]; };
+ const run=(t0)=>{ clear(); document.querySelectorAll('.vat:not(.on)').forEach(el=>{ const d=Math.max(0,parseFloat(el.getAttribute('data-vat')||'0')*1000-(performance.now()-t0)); T.push(setTimeout(()=>el.classList.add('on'),d)); }); };
+ addEventListener('voxstart',()=>{ const t0=performance.now(); setTimeout(()=>run(t0),30); });
+ setInterval(()=>{ const els=document.querySelectorAll('.vat:not(.on):not([data-vs])'); if(!els.length) return; const t0=performance.now(); els.forEach(el=>el.setAttribute('data-vs','1'));
+  setTimeout(()=>{ let voice=false; try{ voice=vxOn()&&!!VOXSRC; }catch(e){} if(!voice){ let on=false; try{ on=vxOn(); }catch(e){} if(!on) run(t0); else setTimeout(()=>{ let v2=false; try{ v2=!!VOXSRC; }catch(e){} if(!v2) run(t0); },1500); } },700); },300);
+})();
+
 const blocked=k=>!k||/^data:/.test(P(k)||'');
 const ART=k=>{ if(Array.isArray(k)){ for(const x of k) if(!blocked(x)) return src(x); k=null; } if(k&&!blocked(k)) return src(k); try{ return __ARTSRC(__ARTKEY()); }catch(e){ return ''; } };
 /* achtergrond: getekend type uit BG2/BG met echte kunst in lijsten */
@@ -67,7 +80,7 @@ const E=(k,emo,o)=>Object.assign(S(k),emo?{emo}:{},o||{});
 
 try{ Object.assign(window.IMGO||(window.IMGO={}),{z_titan:'img/rf/z_titan.jpg?v=1',z_louisjup:'img/rf/z_louisjup.jpg?v=1',z_napo:'img/rf/z_napo.jpg?v=1'}); Object.assign(KH_META,{z_titan:{t:'De nederlaag van de titanen',a:'prent naar Giulio Romano',y:'ca. 1700',where:'Rijksmuseum, Amsterdam',s:''},z_louisjup:{t:'Lodewijk XIV als Jupiter',a:'Franse prent',y:'1659',where:'Rijksmuseum, Amsterdam',s:''},z_napo:{t:'Portret van Napoleon I',a:'naar François Gérard',y:'1805–1808',where:'Metropolitan Museum of Art, New York',s:''}}); }catch(e){}
 /* vraagbeelden klein, als decoratie: een schilderij komt maar één keer groot in beeld */
-try{ const st2=document.createElement('style'); st2.textContent=`.sp-q .sq-img{display:block;width:auto;max-width:62%;margin:0 auto 10px;padding:8px;background:#6a4a22;border-radius:4px;box-shadow:0 6px 14px rgba(0,0,0,.35)}.sp-q .sq-img img{max-height:120px;width:auto;display:block;margin:0 auto}.sp-q .sq-img span{font-size:11px}`; document.head.appendChild(st2); }catch(e){}
+try{ const st2=document.createElement('style'); st2.textContent=`.sp-q .sq-img{display:block;width:auto;max-width:100%;margin:0 auto 10px;padding:8px;background:#6a4a22;border-radius:4px;box-shadow:0 6px 14px rgba(0,0,0,.35)}.sp-q .sq-img img{max-height:min(46vh,420px);max-width:100%;width:auto;display:block;margin:0 auto}.sp-q .sq-img span{font-size:11px}`; document.head.appendChild(st2); }catch(e){}
 window.__VG={fig,chip,say,src,S,E,W,ART,BGT,birds,walkers,env,coin,frame,easel,brush,candle,table,train,coach,boat,petals,rain,stars,sun,mill,cypress,grave,heart,note,fire,book,thought,sky,field,room,win,blocked};
 window.__VGAPS=window.__VGAPS||[];
 window.__VGREG=function(sid,pref,T,MAP){ const _a=window.animHTML; window.animHTML=animHTML=function(k){ if(typeof k==='string'&&k.startsWith(pref+':')){ const f=T[k.slice(pref.length+1)]; try{ return f?`<div class="an an-c9"><svg ${V}>${DEF}${f()}</svg></div>`:''; }catch(e){ console.warn(pref,k,e); return ''; } } return _a.apply(this,arguments); };

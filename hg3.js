@@ -377,11 +377,12 @@ window.hg3Build=function(){ try{
   C.L.forEach((L,i)=>{ let R,F,P,B;
    if(L[0]==='old'){ const O=HG_ROUNDS[L[1]]; R={title:'Hollandse glorie · '+C.short.replace(/:.*/,'')+' · '+L[2],sub:O.sub,q:O.q.slice(),big:O.big}; F=JSON.parse(JSON.stringify((window.HG2FMT||{})[L[1]]||{q:[],b:[],qtap:{},btap:{}})); P=(window.HG2PINS||{})[O.big&&O.big.img]; B=OB[L[1]]; OLDROUND[id+'|'+i]=L[1]; }
    else { const N=NL[L[1]]; R={title:'Hollandse glorie · '+C.short.replace(/:.*/,'')+' · '+N.title,sub:N.sub,q:N.q,big:N.big}; F=JSON.parse(JSON.stringify(N.fmt)); P=N.pins; const nb=NEWB[L[1]]; B={name:nb[0],icon:(OB[(i+2)%OB.length]||{}).icon||'tulip',txt:nb[1]}; }
-   if(i===0){ const w=WARM[id]; R.q=w.concat(R.q); F.q=w.map(()=>'abc').concat(F.q||[]); const qt={}; Object.keys(F.qtap||{}).forEach(k=>{ qt[+k+w.length]=F.qtap[k]; }); F.qtap=qt; }
+   if(i===0){ const w=WARM[id], n=w.length; const shiftK=o=>{ if(!o) return o; const r={}; Object.keys(o).forEach(k=>{ r[isNaN(+k)?k:(+k+n)]=o[k]; }); return r; };
+    R.q=w.concat(R.q.map(q=>{ if(!q||!q.pairIds) return q; const c=Object.assign({},q); c.pairIds=q.pairIds.map(x=>x+n); ['pairR','pairL','pairLn'].forEach(f=>{ if(q[f]&&!Array.isArray(q[f])) c[f]=shiftK(q[f]); }); return c; })); F.q=w.map(()=>'abc').concat(F.q||[]); const qt={}; Object.keys(F.qtap||{}).forEach(k=>{ qt[+k+w.length]=F.qtap[k]; }); F.qtap=qt; }
    rounds.push(R); fmt[i]=F; badges.push(B); if(P&&R.big) BIGPINS[id+'|'+R.big.img]=P; });
   const T=id==='hg'?base:(TRACKS[id]||{});
   Object.assign(T,{id,ribbon:'Hollandse glorie',name:'Cursus: '+C.t,eyebrow:C.eye,title:C.t,desc:C.desc,rank:base.rank||'Kenner van de Hollandse kunstgeschiedenis',grand:base.grand||'Historicus',icon:base.icon||'tulip',rounds,badges});
-  TRACKS[id]=T; FMT_T[id]=fmt; try{ SHORT[id]=C.short; }catch(e){} });
+  TRACKS[id]=T; FMT_T[id]=fmt; try{ SHORT[id]='Hollandse glorie '+['I','II','III'][['hg','hgb','hgc'].indexOf(id)]; }catch(e){} });
  try{ ['hgb','hgc'].forEach((x,j)=>{ if(!TRACK_ORDER.includes(x)) TRACK_ORDER.splice(TRACK_ORDER.indexOf('hg')+1+j,0,x); }); }catch(e){}
  try{ if(typeof GROUND!=='undefined'){ if(GROUND['hg|2']){ GROUND['hgb|0']=GROUND['hg|2']; delete GROUND['hg|2']; } if(GROUND['hg|3']){ GROUND['hgb|3']=GROUND['hg|3']; delete GROUND['hg|3']; } } }catch(e){}
  migrate();
